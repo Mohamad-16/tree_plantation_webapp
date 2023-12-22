@@ -1,0 +1,56 @@
+<div class="w-full flex flex-col gap-1 flex-[1_0_0%] justify-center">
+  <HmLabel *ngIf="label" fontSize="sm" textColor="text-gray-700" fontWeight="500" [text]="label"></HmLabel>
+<div
+    class="relative rounded-md shadow-sm"
+  >
+    <ng-template [ngIf]="leadingIcon">
+      <div
+        class="pointer-events-non  absolute inset-y-0 left-0 flex items-center pl-3"
+      >
+      <HmIcon [icon]='leadingIcon' size="lg"></HmIcon>
+      </div>
+    </ng-template>
+     
+
+  
+    
+    <input
+      [type]="inputType"
+      [(ngModel)]="value"
+      (ngModelChange)="onValueChange($event)"
+      name="input"
+      required="isRequired"
+      (keyup)="onKeyupChange($event)"
+      (blur)="onBlurChange($event)"
+      (focus)="onFocusChange($event)"
+      class="form-control"
+      [maxlength]="maxLength"
+      [disabled]="disable"
+      [minlength]="minLength"
+      [class]="borderColor ? borderColor : 'border-gray-300'"
+      [ngClass]="{
+          'pl-10': leadingIcon,
+          'pr-10': trailingIcon,
+          'border-0 border-b border-red-500':isRequired,
+
+        }"
+      autocomplete="off"
+      class="dark:bg-darkhmc-800 focus:border-orbis-100 focus:shadow-input   dark:border-darkhmc-600 dark:placeholder-gray-400 dark:text-darkhmc-300 dark:focus:border-slate-600 dark:ring-slate-600 block w-full focus:ring-0 rounded-md   sm:text-sm truncate py-1.5 px-1.5 disabled:opacity-75 disabled:bg-gray-100 disabled:text-gray-700 disabled:pointer-events-none shadowtest"
+      [placeholder]="placeHolder? placeHolder:''"
+    />
+    <ng-template [ngIf]="trailingIcon">
+      <div
+        class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3"
+      >
+      <HmIcon [icon]='trailingIcon' size="lg"></HmIcon>
+      </div>
+    </ng-template>
+  </div>
+</div>
+  <ng-template [ngIf]="helpText">
+    <p class="mt-2 text-sm dark:text-darkhmc-300 text-gray-500">{{ helpText }}</p>
+  </ng-template>
+
+  <ng-template [ngIf]="isRequired && requiredMsg">
+    <p class="text-sm text-red-500 w-full">{{ requiredMsg }}</p>
+  </ng-template>

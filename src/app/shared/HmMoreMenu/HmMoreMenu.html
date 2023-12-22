@@ -1,0 +1,49 @@
+<div class="flex justify-center">
+    <div class="relative ml-3">
+        <!-- <svg (click)="openMenu()" class="flex cursor-pointer" xmlns="http://www.w3.org/2000/svg" width="50" height="50"
+            viewBox="0 0 32 32">
+            <circle cx="16" cy="8" r="2" fill="currentColor" />
+            <circle cx="16" cy="16" r="2" fill="currentColor" />
+            <circle cx="16" cy="24" r="2" fill="currentColor" />
+        </svg> -->
+
+
+        <HmIcon *ngIf="type=='icon'" (click)="openMenu()" icon="charm:menu-kebab"></HmIcon>
+        <HmButton *ngIf="type!='icon' && type !='avatar'" text="check" variant="primary" (click)="openMenu()"
+            [iconTrailing]="iconTrailing" [iconLeading]="iconLeading" [text]="text"> </HmButton>
+        <HmAvatar *ngIf="type=='avatar'" (click)="openMenu()" [isSourceImage]="true" [sourceImage]="sourceImageAvatar"
+            variant="circle"></HmAvatar>
+        <div *ngIf="isOpen">
+            <ul [ngClass]="[position[menuPosition] ? position[menuPosition] : 'right-0' , menuContainerWidthData[menucontainerWidthData] ? menuContainerWidthData[menucontainerWidthData] : 'w-64']"
+                class="absolute right-0 w-64 z-10 mt-2 origin-top-right rounded-md bg-white p-1 py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none transform opacity-100 scale-100 dark:bg-darkhmc-800 dark:text-darkhmc-300  dark:ring-slate-400">
+                <div *ngIf="profile && profile.title" class="relative py-2 px-3 flex items-center gap-x-4 border-b">
+                    <div *ngIf="sourceImageAvatar">
+                        <HmAvatar [isSourceImage]="true" [sourceImage]="sourceImageAvatar" variant="circle" size="md"
+                            status="active" [isNotification]="true" notifyPlacement="top"></HmAvatar>
+                    </div>
+                    <div>
+                        <HmLabel *ngIf="profile.title" [text]="profile.title" transform="normal" fontSize="sm"
+                            fontWeight="900"></HmLabel>
+                        <HmLabel *ngIf="profile.subTitle" [text]="profile.subTitle" transform="normal" fontSize="sm"
+                            color="text-gray-600"></HmLabel>
+                    </div>
+                </div>
+                <li *ngFor="let menu of list; let i=index" class="py-2 flex cursor-pointer rounded"
+                    [ngClass]="[(i + 1) % 3 === 0 ? 'border-b-2 border-b-gray-100' : '',variants[menuVariants] ? variants[menuVariants] : 'primary' ,sizes[menuSizes] ? sizes[menuSizes] : 'md']">
+                    <div class="inline-flex items-center px-1 pt-1 text-sm font-normal flex w-full"
+                        (click)="menuOnClick(menu)">
+                        <ng-container *ngIf="menu.icon" >
+                            <HmIcon [size]="iconSizes[menuIconSizes]" [icon]="menu.icon" class="text-hmc-300 w-5 h-5">
+                            </HmIcon>
+                        </ng-container>
+                        
+
+                        <span class="pl-4 flex justify-start dark:hover:text-darkhmc-100">{{ menu.label }}</span>
+                        <span class="flex justify-end ml-auto pl-8 text-gray-600 dark:text-darkhmc-300">{{ menu.content
+                            }}</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

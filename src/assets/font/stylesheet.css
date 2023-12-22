@@ -1,0 +1,36 @@
+@font-face {
+    font-family: 'Objectivity';
+    src: url('Objectivity-Medium.woff2') format('woff2'),
+        url('Objectivity-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Objectivity';
+    src: url('Objectivity-MediumSlanted.woff2') format('woff2'),
+        url('Objectivity-MediumSlanted.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Objectivity';
+    src: url('Objectivity-MediumSlanted.woff2') format('woff2'),
+        url('Objectivity-MediumSlanted.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Objectivity';
+    src: url('Objectivity-Medium.woff2') format('woff2'),
+        url('Objectivity-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+

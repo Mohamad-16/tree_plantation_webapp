@@ -1,0 +1,20 @@
+<ng-container *ngIf="(text && text != '') || (icon && icon.icon) || (action && action.icon) || (image && image?.imageSrc)">
+    <div  [ngClass]="[
+       variants[variant] ? variants[variant] : variants['primary'],
+       border ? setBorders[variant] : setBorders['primary'],
+       sizes[size] ? sizes[size] : sizes['xs']]" 
+       class="px-2 py-1 relative inline-flex items-center gap-x-1 font-medium  rounded-full">
+       <ng-container *ngIf="image != ''">
+           <HmImage [src]="image" [objectFit]="'cover'" [width]="'20px'" [height]="'20px'" [radius]="'full'" ></HmImage>
+       </ng-container>
+       <ng-container *ngIf="icon">
+           <HmIcon [icon]="icon" [size]="''" [color]="''"></HmIcon>
+       </ng-container>        
+       <span *ngIf="text && text != ''">{{ text }}</span>
+       
+       <ng-template [ngIf]="action">
+               <HmIcon [icon]="action" [size]="''" [color]="''"></HmIcon>
+       </ng-template>
+   </div>
+
+    </ng-container>

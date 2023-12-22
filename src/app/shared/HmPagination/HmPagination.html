@@ -1,0 +1,137 @@
+
+
+<ng-container *ngIf="paginationVariant == 'primary'">
+  <nav class="flex items-center justify-between px-4 py-1 sm:px-0 dark:bg-darkhmc-800 dark:text-darkhmc-300">
+    <div class="-mt-px flex w-0 space-x-2 flex-1">
+        <HmButton routerLink="/" [variant]="variant" [ngClass]="(pageNumber == 1) ? 'opacity-50 pointer-events-none' : ''" size="sm" iconLeading="i-[hm--arrowleft]" text="{{ leftText }}" (click)="changePage(pageNumber - 1,'prev')"
+        [isFullWidth]="false"></HmButton>
+        <!-- <div class="flex items-center space-x-2">
+          <div class="relative    text-left">
+            <div>
+              <button type="button" (click)="openClosePage()" class="inline-flex w-full justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none " id="menu-button" aria-expanded="true" aria-haspopup="true">
+                {{activePerPage}}
+                <svg class="-mr-1 ml-2 h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                </svg>
+              </button>
+            </div>
+          
+          
+            <ng-container *ngIf="showPageList">
+              <div class="absolute left-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="menu-button" tabindex="-1">
+                <div class="py-1" role="none">
+                 
+                  <ng-container *ngFor="let page of pageList">
+                      <button (click)="perPageClick(page)" [ngClass]="page == activePerPage ? 'bg-gray-300' : ''" class="text-gray-700 block w-full hover:bg-gray-200 px-4 py-2 text-left text-sm">{{page}}</button>
+                  </ng-container>
+                </div>
+              </div>
+            </ng-container>
+           
+          </div>
+          <div>
+            Items Per Page
+          </div>
+        </div> -->
+    </div>
+   
+    <div class="hidden items-center space-x-2 md:flex">
+        <ng-container *ngFor="let item of pages">
+          
+          <ng-container *ngIf="((item > pageNumber-3) && (item <= pageNumber) ) || ((item < pageNumber+3) && (item >= pageNumber) )   || (item == pages.length) || item == 1">
+            <HmButton [variant]="(pageNumber === item) ? 'secondary' : 'link_lightgray'" size="sm"  text="{{ item }}" (click)="changePage(item,'pageClick')"
+            [isFullWidth]="false"   >
+          </HmButton>
+         
+
+          </ng-container>
+          <ng-container *ngIf="(pageNumber + 3 == item) || (pageNumber - 3 == item)">
+
+            <div>
+             . . .
+            </div>
+     </ng-container>
+           
+        </ng-container>
+    </div>
+    <div class="-mt-px flex w-0 pt-1 flex-1 justify-end">
+          <HmButton routerLink="/" [variant]="variant" [ngClass]="(pageNumber == pages.length) ? 'opacity-50 pointer-events-none' : ''" size="sm" iconTrailing="i-[hm--arrowright]" text="{{ rightText }}" (click)="changePage(pageNumber + 1,'next')"
+          [isFullWidth]="false"></HmButton>
+    </div>
+  </nav>
+</ng-container>
+
+
+<ng-container *ngIf="paginationVariant == 'secondary'">
+  <div class="flex flex-row-reverse sm:flex-row  items-center justify-between border-t border-gray-200 bg-white px-4 py-3 sm:px-6">
+    <div class="flex flex-1 justify-between sm:hidden">
+      <a href="#" class="relative inline-flex items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">Previous</a>
+      <a href="#" class="relative ml-3 inline-flex items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">Next</a>
+    </div>
+    <div class="sm:flex sm:flex-1 sm:items-center sm:justify-between">
+      <div class="flex items-center space-x-2">
+        <div class="relative    text-left">
+          <div>
+            <button type="button" (click)="openClosePage()" class="inline-flex w-full justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none " id="menu-button" aria-expanded="true" aria-haspopup="true">
+              {{activePerPage}}
+              <svg class="-mr-1 ml-2 h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+              </svg>
+            </button>
+          </div>
+        
+          <!--
+            Dropdown menu, show/hide based on menu state.
+        
+            Entering: "transition ease-out duration-100"
+              From: "transform opacity-0 scale-95"
+              To: "transform opacity-100 scale-100"
+            Leaving: "transition ease-in duration-75"
+              From: "transform opacity-100 scale-100"
+              To: "transform opacity-0 scale-95"
+          -->
+          <ng-container *ngIf="showPageList">
+            <div class="absolute left-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="menu-button" tabindex="-1">
+              <div class="py-1" role="none">
+                <!-- Active: "bg-gray-100 text-gray-900", Not Active: "text-gray-700" -->
+               
+                <ng-container *ngFor="let page of pageList">
+                    <button (click)="perPageClick(page)" [ngClass]="page == activePerPage ? 'bg-gray-300' : ''" class="text-gray-700 block w-full hover:bg-gray-200 px-4 py-2 text-left text-sm">{{page}}</button>
+                </ng-container>
+              </div>
+            </div>
+          </ng-container>
+         
+        </div>
+        <div>
+          Items Per Page
+        </div>
+      </div>
+     
+      <div class="hidden sm:flex">
+        <nav class="isolate inline-flex -space-x-px rounded-md shadow-sm" aria-label="Pagination">
+          <HmButton routerLink="/" [variant]="variant" size="sm" iconLeading="i-[hm--arrowleft]" text="{{ leftText }}" (click)="changePage(pageNumber - 1,'prev')"
+        [isFullWidth]="false"></HmButton>
+          <!-- Current: "z-10 bg-indigo-600 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600", Default: "text-gray-900 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:outline-offset-0" -->
+          <ng-container *ngFor="let item of pages">
+            <ng-container *ngIf="((item > pageNumber-3) && (item <= pageNumber) ) || ((item < pageNumber+3) && (item >= pageNumber) )   || (item == pages.length) || item == 1">
+              <a  (click)="changePage(item,'pageClick')" [ngClass]="(pageNumber === item) ? 'bg-gray-400 text-white' : 'bg-white text-gray-900'" class="relative cursor-pointer inline-flex items-center px-4 py-2 text-sm font-semibold text-gray-900 ring-1 ring-inset ring-gray-300  focus:z-20 focus:outline-offset-0">{{item}}</a>
+            </ng-container>
+            <ng-container *ngIf="(pageNumber + 3 == item) || (pageNumber - 3 == item)">
+              <ng-container *ngIf="!(pages.length == item)">
+                <div class="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-gray-900 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0">
+                  . . .
+                 </div>
+              </ng-container>
+             
+       </ng-container>
+          </ng-container>
+
+         
+          <HmButton routerLink="/" [variant]="variant" size="sm" iconTrailing="i-[hm--arrowright]" text="{{ rightText }}" (click)="changePage(pageNumber + 1,'next')"
+          [isFullWidth]="false"></HmButton>
+        </nav>
+      </div>
+    </div>
+  </div>
+</ng-container>

@@ -1,0 +1,305 @@
+<div class="h-full">
+  <div
+    *ngIf="navVariant == 'sidebar'"
+    [ngClass]="[variantData[variant]['root']]"
+    class="flex flex-grow flex-col overflow-y-auto h-screen w-64 border-r pt-5 pb-4 dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:border dark:border-darkhmc-400"
+  >
+    <ng-container *ngIf="brandLogo">
+      <div class="flex flex-shrink-0 children-center px-4">
+        <img
+          class="h-8 w-auto"
+          src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=600"
+          alt="Your Company"
+        />
+      </div>
+    </ng-container>
+    <div class="mt-5 flex flex-grow flex-col">
+      <nav
+        class="flex-1 space-y-1 px-2 flex flex-col justify-between"
+        aria-label="Sidebar"
+      >
+        <div>
+          <div
+            *ngFor="let menu of menuListVary; let i = index"
+            class="space-y-1"
+          >
+            <button
+              (click)="menuOnClickEventEmit(menu)"
+              [ngClass]="menu.name === currentTitle
+                ? variantData[variant]['menu']['current']
+                : variantData[variant]['menu']['default']
+            "
+              class="group flex w-full children-center rounded-md py-2 pl-2 pr-1 text-left text-sm font-medium focus:outline-none"
+              aria-controls="sub-menu-1"
+              aria-expanded="false"
+            >
+              <span class="mr-3 {{menu.icon}}"> </span>
+              <span class="flex-1">{{ menu.name }}</span>
+              <ng-container *ngIf="menu.badge && menu.badge != ''">
+                <span
+                  [ngClass]="menu.name == currentTitle ? variantData[variant]['badge']['active']
+                            : variantData[variant]['badge']['default']
+                            "
+                  class="ml-3 inline-block rounded-full py-0.5 px-3 text-xs font-medium"
+                  >{{ menu.badge }}</span
+                >
+              </ng-container>
+              <ng-container *ngIf="menu.children.length > 0">
+                <HmIcon
+                  [ngClass]="menu.expanded ? 'rotate-180' : ''"
+                  class="ml-3 flex-shrink-0 transform transition-colors ease-in-out duration-150"
+                  icon="majesticons:chevron-down"
+                  [color]="menu.name === currentTitle ? variantData[variant]['icon']['current']
+                                : variantData[variant]['icon']['default']"
+                  size="lg"
+                >
+                </HmIcon>
+              </ng-container>
+            </button>
+            <div *ngIf="menu.expanded" class="space-y-1">
+              <button
+                *ngFor="let item of menu.children"
+                (click)="menuOnClickEvent(item)"
+                [ngClass]="variantData[variant]['subMenu']['default']"
+                class="group flex w-full text-left pl-11 pr-2 py-2 text-sm font-medium rounded-md"
+              >
+                <span class="flex-1">{{ menu.name }}</span>
+                <span
+                  [ngClass]="
+                              menu.name == currentTitle
+                              ? variantData[variant]['badge']['active']
+                              : variantData[variant]['badge']['default']
+                              "
+                  class="ml-3 inline-block rounded-full py-0.5 px-3 text-xs font-medium"
+                  >{{ menu.badge }}</span
+                >
+              </button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div
+            *ngIf="isDarkMode && isDarkMode == true"
+            class="flex justify-center"
+          >
+            <button
+              class="bg-gray-700 text-center flex justify-center space-x-3 rounded-xl w-40 min-h-max p-2"
+              [ngClass]="variantData[variant]['menu']['default']"
+            >
+              <div>
+                <HmIcon icon="material-symbols:dark-mode"></HmIcon>
+              </div>
+              <div class="text-white font-thin text-xs">Dark Mode</div>
+            </button>
+          </div>
+          <ng-container *ngIf="profileName != ''">
+            <div
+              [ngClass]="variantData[variant]['icon']['current']"
+              class="flex flex-shrink-0 p-4"
+            >
+              <button class="group block w-full flex-shrink-0">
+                <div class="flex justify-between">
+                  <div class="flex children-center">
+                    <div>
+                      <img
+                        class="inline-block h-9 w-9 rounded-full"
+                        [src]="profileImage"
+                        alt=""
+                      />
+                    </div>
+                    <div class="ml-3 text-left">
+                      <p class="text-sm font-medium">{{ profileName }}</p>
+                      <p *ngIf="profileEmail != ''" class="text-xs font-medium">
+                        {{ profileEmail }}
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    *ngIf="navMoreMenu && navMoreMenu.length > 0"
+                    class="flex items-center z-50"
+                  >
+                    <HmMoreMenu
+                      menuIconColor="secondary"
+                      menuVariants="plain"
+                      [list]="navMoreMenu"
+                      variant
+                      menuPosition="topLeft"
+                    >
+                    </HmMoreMenu>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </ng-container>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <div
+    *ngIf="navVariant == 'narrowSidebar'"
+    [ngClass]="[variantData[variant]['root']]"
+    class="hidden w-28 overflow-y-auto md:block h-screen dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:border dark:border-darkhmc-400"
+  >
+    <div class="flex h-full justify-between flex-grow flex-col">
+      <div class="flex w-full flex-col items-center py-3">
+        <ng-container *ngIf="brandLogo != ''">
+          <div class="flex flex-shrink-0 children-center px-4">
+            <img
+              class="h-8 w-auto"
+              src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=600"
+              alt="Your Company"
+            />
+          </div>
+        </ng-container>
+        <div class="mt-6 w-full flex-1 space-y-1 px-2">
+          <div
+            *ngFor="let menu of menuListVary; let i = index"
+            class="space-y-1"
+          >
+            <button
+              [ngClass]="
+                          menu.name === currentTitle
+                          ? variantData[variant]['menu']['current']
+                          : variantData[variant]['menu']['default']
+                          "
+              class="group w-full p-3 rounded-md flex flex-col items-center text-xs font-medium"
+            >
+              <HmIcon
+                size="lg"
+                [color]="menu.name == currentTitle
+                            ? variantData[variant]['menu']['current']
+                            : variantData[variant]['menu']['default']
+                            "
+                [icon]="menu.icon"
+              >
+              </HmIcon>
+              <span class="mt-2">{{ menu.name }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center flex-col p-2">
+        <div *ngIf="isDarkMode && isDarkMode == true">
+          <button>
+            <div
+              class="group w-full p-3 rounded-md flex flex-col items-center text-xs font-medium"
+              [ngClass]="variantData[variant]['menu']['default']"
+            >
+              <HmIcon size="xxxl" icon="material-symbols:dark-mode"></HmIcon>
+            </div>
+          </button>
+        </div>
+        <div *ngIf="profileName != ''">
+          <button>
+            <div
+              class="group w-full p-3 rounded-md flex flex-col items-center text-xs font-medium"
+            >
+              <img
+                class="inline-block h-9 w-9 rounded-full"
+                [src]="profileImage"
+                alt=""
+              />
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="navVariant == 'narrowSidebarWoText'" class="flex h-full">
+    <div class="flex w-20 flex-col">
+      <div
+        [ngClass]="[variantData[variant]['root']]"
+        class="flex border min-h-0 flex-1 flex-col overflow-y-auto dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:border dark:border-darkhmc-400"
+      >
+        <div class="flex-1">
+          <ng-container *ngIf="brandLogo">
+            <div class="flex items-center justify-center py-4">
+              <img
+                class="h-8 w-auto"
+                src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=600"
+                alt="Your Company"
+              />
+            </div>
+          </ng-container>
+
+          <nav
+            aria-label="Sidebar"
+            class="flex flex-col items-center space-y-3 py-6"
+          >
+            <div
+              *ngFor="let menu of menuListVary; let i = index"
+              class="space-y-1"
+            >
+              <button
+                (click)="menuOpen(menu)"
+                [ngClass]="menu.name === currentTitle ? variantData[variant]['menu']['current']
+                          : variantData[variant]['menu']['default']"
+                class="flex items-center rounded-lg p-3"
+              >
+                <span class="{{menu.icon}}"> </span>
+                <!-- <HmIcon [textColor]="menu.name == currentTitle ? variantData[variant]['menu']['current']
+                            : variantData[variant]['menu']['default']
+                            "[icon]="menu.icon">
+                          </HmIcon> -->
+                <span class="sr-only">Home</span>
+              </button>
+            </div>
+          </nav>
+        </div>
+        <div>
+          <div class="flex flex-col items-center space-y-3 flex-shrink-0 pb-5">
+            <div *ngIf="isDarkMode && isDarkMode == true">
+              <button
+                [ngClass]="variantData[variant]['menu']['default']"
+                class="flex items-center rounded-lg p-4"
+              >
+                <HmIcon
+                  [color]="variantData[variant]['menu']['default']"
+                  icon="material-symbols:dark-mode"
+                >
+                </HmIcon>
+                <span class="sr-only">Home</span>
+              </button>
+            </div>
+            <button *ngIf="profileName != ''" class="w-full flex-shrink-0">
+              <img
+                class="mx-auto block h-10 w-10 rounded-full"
+                src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                alt=""
+              />
+              <div class="sr-only">
+                <p>Emily Selman</p>
+                <p>Account settings</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ng-container *ngIf="currentMenuDataNarrowShow">
+      <div class="w-52" [ngClass]="[variantData[variant]['root']]">
+        <div class="pt-7 pb-3 px-3">
+          <div
+            [ngClass]="variantData[variant]['menu']['default']"
+            class="font-semibold text-base"
+          >
+            {{currentMenuDataNarrow?.name}}
+          </div>
+          <div class="ps-3 py-2 space-y-2">
+            <ng-container
+              *ngFor="let children of currentMenuDataNarrow?.children"
+            >
+              <div
+                (click)="subMenuClick(children)"
+                class="px-2 text-sm font-normal rounded-md py-2 cursor-pointer"
+                [ngClass]="children.current ? [variantData[variant]['menu']['current']] : [variantData[variant]['menu']['default']]"
+              >
+                {{children?.name}}
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

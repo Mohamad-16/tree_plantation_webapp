@@ -1,0 +1,257 @@
+<div
+  class="shrink-0 justify-start items-start w-[100%] relative min-h-[750px] w-full"
+>
+  <div
+    class="gap-[32px] flex flex-col w-full min-h-[747px] lt-sm:h-fit shrink-0 justify-start items-center pl-[24px] pr-[24px] pt-[32px] pb-[32px] bg-gray-25 bg-[#fcfdfdff]"
+  >
+    <div
+      class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch"
+    >
+      <HmInputBox
+        placeHolder="Search for Nursery"
+        class="flex-col shrink-0 w-96 justify-start items-start"
+        leadingIcon="i-[hm--searchlg]"
+        (onKeyup)="tableOnSearch($event)"
+      ></HmInputBox>
+      <div
+        class="gap-[12px] flex flex-row min-w-[146px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center"
+      >
+        <HmButton
+          class="flex-row shrink-0 justify-center items-center"
+          text="Add Nursery"
+          size="md"
+          variant="success"
+          iconLeading="i-[hm--plus]"
+          (onClick)="AddNurseryClick($event)"
+        ></HmButton>
+      </div>
+    </div>
+    <div
+      class="flex flex-col w-[100%] min-h-[611px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-start self-stretch bg-white bg-[#ffffffff] border-gray-200 border-[1px]"
+    >
+      <div
+        class="gap-[20px] flex flex-col w-[100%] min-h-[63px] lt-sm:h-fit rounded-tl-[12px] rounded-tr-[12px] shrink-0 justify-start items-start self-stretch bg-white bg-[#ffffffff]"
+      >
+        <div
+          class="gap-[16px] flex flex-row w-[100%] min-h-[42px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[20px]"
+        >
+          <div
+            class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0"
+          >
+            <span
+              class="w-[100%] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-lg text-left font-semibold font-'Inter' text-[18px] leading-[21.784090042114258px]"
+            >
+              All Nursery
+            </span>
+          </div>
+          <div
+            class="flex flex-col min-w-[20px] min-h-[20px] lt-sm:h-fit shrink-0 justify-start items-end"
+          >
+            <div class="i-hm:dotsvertical">
+              <div
+                class="shrink-0 justify-start items-start border-gray-400 border-[1.666666030883789px]"
+              ></div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="w-[100%] h-[1px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+        ></div>
+      </div>
+      <HmTable
+      [columnList]="columnList" [dataList]="dataList"
+        class="flex-row shrink-0 justify-start items-start self-stretch"
+      ></HmTable>
+      <HmPagination 
+      [total]="total"
+      [pageList]="pageList"
+      class="flex-row shrink-0 justify-between items-center self-stretch"
+      leftSourceImage="../assets/images/arrow-left.svg"
+      rightSourceImage="../assets/images/arrow-right.svg"
+      leftText="Previous"
+      rightText="Next"
+      paginationVariant="primary"
+      variant="plain"></HmPagination>
+    </div>
+  </div>
+  <HmSlideOver *ngIf="isSlideOverVisible">
+  <div
+    class="flex flex-col w-[771px] min-h-[1004px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]"
+  >
+    <div
+      class="gap-[8px] flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#f6fffaff]"
+    >
+      <span
+        class="w-[707px] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start text-base-black text-xl text-left font-semibold font-'Inter' text-[20px] leading-[24.204544067382812px]"
+      >
+        Nursery Details
+      </span>
+    </div>
+    <div
+      class="gap-[40px] flex flex-col w-[100%] min-h-[859px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[32px] pb-[90px]"
+    >
+      <div
+        class="gap-[24px] flex flex-col w-[100%] min-h-[100px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+      >
+        <div
+          class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+        >
+          <span
+            class="w-[100%] h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+          >
+            Company Information
+          </span>
+        </div>
+        <div
+          class="gap-[24px] flex flex-row w-[100%] min-h-[57px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+        >
+          <HmInputBox
+            label="Nursery Name"
+            placeHolder="The Agri Horticultural Society Gardens"
+            class="flex-col shrink-0 w-80 justify-start items-start"
+            (onKeyup)="nurseryNameChange($event)"
+          ></HmInputBox>
+          <HmDropdown
+            label="Status"
+            placeHolder="Active"
+            class="flex-col shrink-0 w-80 justify-start items-start"
+            (onChange)="statusChange($event)"
+          ></HmDropdown>
+        </div>
+      </div>
+      <div
+        class="gap-[24px] flex flex-col w-[100%] min-h-[179px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+      >
+        <div
+          class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+        >
+          <span
+            class="w-[707px] h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+          >
+            Details
+          </span>
+        </div>
+        <div
+          class="gap-[24px] flex flex-col w-[100%] min-h-[136px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+        >
+          <div
+            class="gap-[10px] flex flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+          >
+            <HmInputBox
+              label=" Enter Owner Name"
+              placeHolder="Santhosh Kumar"
+              class="flex-col shrink-0 justify-start w-11/12 items-start self-stretch"
+              (onKeyup)="ownerNameChange($event)"
+            ></HmInputBox>
+          </div>
+          <div
+            class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+          >
+            <HmInputBox
+              label=" Mobile Number"
+              placeHolder="+91 - 98765 43210"
+              class="flex-col shrink-0 w-80 justify-start items-start"
+              (onKeyup)="mobileNumber($event)"
+            ></HmInputBox>
+            <HmInputBox
+              label="Email ID"
+              placeHolder="Santhoshorg@gmail.com"
+              class="flex-col shrink-0 w-80 justify-start items-start"
+              (onKeyup)="emailChange($event)"
+            ></HmInputBox>
+          </div>
+        </div>
+      </div>
+      <div
+        class="gap-[24px] flex flex-col w-[100%] min-h-[246px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+      >
+        <div
+          class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+        >
+          <span
+            class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+          >
+            Work Location
+          </span>
+        </div>
+        <div
+          class="gap-[24px] flex flex-row w-[100%] min-h-[57px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+        >
+          <HmDropdown
+            label="District"
+            placeHolder="Select the District"
+            class="flex-col shrink-0 justify-start items-start"
+            (onChange)="districtChange($event)"
+          ></HmDropdown>
+          <HmDropdown
+            label="Area"
+            placeHolder="Select the Area"
+            class="flex-col shrink-0 justify-start items-start"
+            (onChange)="areaChange($event)"
+          ></HmDropdown>
+        </div>
+        <div
+          class="gap-[10px] flex flex-col w-[100%] min-h-[122px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+        >
+          <HmInputBox
+            label="Address"
+            placeHolder="35/1, 3/1, Padmanabha Nagar, Adyar, Chennai, Tamil Nadu 600020"
+            class="flex-col shrink-0 justify-start w-11/12 items-start self-stretch"
+            (onKeyup)="addressChange($event)"
+          ></HmInputBox>
+        </div>
+      </div>
+      <div
+        class="gap-[12px] flex flex-col w-[100%] min-h-[92px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+      >
+        <div
+          class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+        >
+          <span
+            class="w-[707px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+          >
+            Range Officer
+          </span>
+        </div>
+        <div
+          class="gap-[24px] flex flex-row w-[100%] min-h-[61px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+        >
+          <HmDropdown
+            label="Range Officer"
+            placeHolder="Select the Range Officer"
+            class="flex-col shrink-0 justify-start items-start"
+            (onChange)="rangeOfficerChange($event)"
+          ></HmDropdown>
+          <!-- <div
+            class="w-[100%] h-[61px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 bg-[#d9d9d9ff]"
+          ></div> -->
+        </div>
+      </div>
+    </div>
+    <div
+      class="gap-[639px] flex flex-row w-[100%] min-h-[73px] lt-sm:h-fit shrink-0 justify-end items-center self-stretch pl-[32px] pr-[32px] pt-[20px] pb-[20px] bg-base-white bg-[#ffffffff] border-gray-300 border-t-[1px]"
+    >
+      <div
+        class="gap-[40px] flex flex-row w-[100%] min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center grow basis-0"
+      >
+        <HmButton
+        text="Cancel"
+        size="sm"
+        variant="link_lightgray"
+        textSize="sm"
+        class="flex-row shrink-0 justify-center items-center"
+          (onClick)="cancelOnClick($event)"
+        ></HmButton>
+        <HmButton
+        text="Update"
+        size="xl"
+        variant="success"
+        textSize="sm"
+        class="flex-row shrink-0 justify-center items-center"
+          (onClick)="updateOnClick($event)"
+        ></HmButton>
+      </div>
+    </div>
+  </div>
+</HmSlideOver>
+</div>

@@ -1,0 +1,73 @@
+// Copyright 2023 HMSPL
+/**
+ * (HmInputBox - TypeScript)
+ *
+ * @author COE
+ */
+import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+import {
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+} from '@angular/core';
+import { HmIcon } from '@app/shared/HmIcon/HmIcon';
+import { HmLabel } from '@app/shared/HmLabel/HmLabel';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'HmInputBox',
+  templateUrl: './HmInputBox.html',
+  standalone: true,
+  imports: [CommonModule, HmLabel, HmIcon, FormsModule]
+})
+export class HmInputBox implements OnInit {
+  @Input() inputType = "text"; // text | date | number | email | password -its defines input type
+  @Input() label: string = ''; // It contains a lable text
+  @Input() borderColor: string = ''; // Border color
+  @Input() placeHolder: string = ''; // It contains a placeholder text
+  @Input() helpText: string = ''; // It contains extra details about onKeyup
+  @Input() leadingIcon: string = ''; // It contains a icon
+  @Input() trailingIcon: string = ''; // It contains a icon
+  @Input() value: any;
+  @Input() isRequired: boolean =false;
+  @Input() requiredMsg: any = ''
+  @Input() minLength!: any;
+  @Input() maxLength!: any;
+  @Input() disable:boolean = false;
+  @Output() onKeyup = new EventEmitter();
+  @Output() onFocus = new EventEmitter();
+  @Output() onBlur = new EventEmitter();
+
+
+
+  onChange: (newValue: Object | string) => void = () => { };
+
+  ngOnInit() {
+  }
+
+  /**
+   * Determines whether value change on
+   * @param [newValue] 
+   */
+  onValueChange(newValue: any) {
+   
+    if (newValue === undefined) {
+      this.onChange(this.value);
+    } else {
+      this.onChange(newValue);
+      this.value = newValue;
+    }
+    this.onKeyup.emit(newValue);
+  }
+  onKeyupChange(events: any) {
+    this.onKeyup.emit(events);
+  }
+  onBlurChange(events: any) {
+    this.onBlur.emit(events);
+  }
+  onFocusChange(events: any) {
+    this.onFocus.emit(events)
+  }
+}

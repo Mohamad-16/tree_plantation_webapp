@@ -1,0 +1,188 @@
+<div class="flex justify-start">
+  <div class="relative">
+    <div class="space-x-2 flex">
+      <div class="flex">
+        <ng-container *ngFor="let selectCol of selectedColumn">
+          <div class="relative">
+            <button (click)="filterSelect(selectCol.columnName)">
+              <div
+                class="flex space-x-2 items-center rounded-md bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-700 cursor-pointer hover:bg-gray-300"
+              >
+                <div>{{selectCol.columnName}}</div>
+                <div>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="M7.41 8.58L12 13.17l4.59-4.59L18 10l-6 6l-6-6l1.41-1.42Z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </button>
+            <ng-container *ngIf="filterSelectData == selectCol.columnName">
+              <div
+                class="absolute left-0 w-64 z-10 mt-2 origin-top-right rounded-md bg-white p-1 py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none transform opacity-100 scale-100 dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:ring-slate-400"
+              >
+                <div class="flex justify-between">
+                  <div class="flex space-x-1">
+                    <div>{{selectCol.columnName}}</div>
+                    <div class="relative">
+                      <button (click)="filterClick(selectCol)">
+                        <div
+                          class="flex space-x-2 justify-between items-center rounded-md bg-gray-100 px-2.5 py-0.5 text-sm font-medium text-gray-800 cursor-pointer hover:bg-gray-300"
+                        >
+                          <div class="flex space-x-1">
+                            <div class="px-1">{{selectCol.default.name}}</div>
+                            <div>
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  fill="currentColor"
+                                  d="M7.41 8.58L12 13.17l4.59-4.59L18 10l-6 6l-6-6l1.41-1.42Z"
+                                />
+                              </svg>
+                            </div>
+                          </div>
+                        </div>
+                      </button>
+                      <ng-container *ngIf="selectCol.filterListShow">
+                                               <div class="absolute  left-0 w-64 z-30 mt-2 origin-top-right rounded-md bg-white p-1 py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none transform opacity-100 scale-100 dark:bg-darkhmc-800 dark:text-darkhmc-300  dark:ring-slate-400" >
+                                                   <ng-container *ngFor="let selectColData of selectCol.filterList
+                                                   ">
+                                                       <div (click)="clickFilter(selectCol,selectColData)"  class="p-1 px-2  hover:bg-gray-200 ">{{selectColData.name}}</div>
+                                                   </ng-container>
+                                               </div>
+                                            </ng-container>
+                                            
+                    </div>
+                  </div>
+
+                  <div>
+                    <button
+                    (click)="removeCol(selectCol)"
+                      class="rounded-md border p-1 border-gray-300 bg-white text-gray-400 hover:text-gray-500"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 16 16"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8L4.646 5.354a.5.5 0 0 1 0-.708z"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <ng-container *ngIf="(selectCol.type != 'checkbox') && (selectCol.type != 'status')">
+                  <ng-container *ngIf="(selectCol.type != 'date')">
+                    <div class="relative py-1 flex items-center">
+                      <input
+                        type="text"
+                        #input
+                        [(ngModel)]="selectCol.value"
+                        name="table-name"
+                        placeholder="Filter by..."
+                        class="block w-full h-8 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                      />
+                      <div (click)="removeFieldValue(selectCol)" class="absolute inset-y-0 right-0 flex py-1.5 pr-1.5">
+                        <kbd
+                          class="inline-flex items-center rounded border border-gray-200 px-1 font-sans text-sm font-medium text-gray-400"
+                          ><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16"><path fill="currentColor" d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8L4.646 5.354a.5.5 0 0 1 0-.708z"/></svg></kbd>
+                      </div>
+                    </div>
+                  </ng-container>
+                  <ng-container *ngIf="(selectCol.type == 'date')">
+                    <div class="mt-1">
+                      <input
+                      type="date"
+                      name="table-name"
+                      [(ngModel)]="selectCol.value"
+                      placeholder="DD/MM/YYYY"
+                      class="block w-full h-8 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                    />
+                    </div>
+                    
+                  </ng-container>
+                </ng-container>
+                
+                
+              </div>
+            </ng-container>
+          </div>
+        </ng-container>
+      </div>
+      <div>
+        <button (click)="openCloseParentFilter()">
+          <div
+            class="flex space-x-2 items-center rounded-md bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-700 cursor-pointer hover:bg-gray-300"
+          >
+            <div>
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                xmlns="http://www.w3.org/2000/svg"
+                className="mr-2"
+              >
+                <path
+                  d="M5.99967 1.33325V10.6666M1.33301 5.99992H10.6663"
+                  stroke="#667085"
+                />
+              </svg>
+            </div>
+            <div >Add Filter</div>
+          </div>
+        </button>
+      </div>
+      <div>
+        <button (click)="clear()">
+          <div
+            class="flex space-x-2 items-center rounded-md text-[#0086C9] px-2.5 py-0.5 text-[12px] font-medium  cursor-pointer"
+          >
+           
+            <div>Clear</div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <ng-container *ngIf="showParentFilter">
+      <div
+        class="absolute left-0 w-64 z-10 mt-2 origin-top-right rounded-md bg-white p-1 py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none transform opacity-100 scale-100 dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:ring-slate-400"
+      >
+        <div class="p-1 px-2">
+          <div>
+            <input
+              (input)="searchColumn($event)"
+              type="email"
+              name="email"
+              id="email"
+              class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+              placeholder="Filter"
+              aria-describedby="email-description"
+            />
+          </div>
+          <div class="h-36 mt-2 overflow-y-scroll">
+            <div *ngFor="let col of colData">
+              <div (click)="clickCol(col)" class="p-1 px-2 hover:bg-gray-200">
+                {{col.columnName}}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

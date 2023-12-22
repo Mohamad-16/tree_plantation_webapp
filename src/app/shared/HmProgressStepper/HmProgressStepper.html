@@ -1,0 +1,31 @@
+<div class="flex  justify-center items-center">
+    <ng-container *ngFor="let stepper of stepperDetails; let i = index">
+        <div [ngClass]="[stepper.status === 'completed'
+                  ? variantData[variant]?.['completed']
+                  : stepper.status === 'progress'
+                  ? variantData[variant]?.['progress']
+                  : variantData[variant]?.['pending']]"
+            class="w-[35px]  my-3 text-white rounded-full h-[35px] flex justify-center items-center">
+            <ng-container *ngIf="stepper.status === 'progress'; else prompt">
+                <span
+                    class="rounded-full justify-center items-center w-[30px] h-[30px]  border-2 border-solid flex border-hmc-700">
+                    {{ stepper.id }}
+                </span>
+            </ng-container>
+            <ng-template #prompt>
+                {{ stepper.id }}
+            </ng-template>
+        </div>
+        <ng-container *ngIf="i < stepperDetails.length - 1">
+            <div class="h-[2px]" [ngClass]="[stepper.status === 'progress' || stepper.status === 'completed'
+                    ? variantData[variant]?.['completed']
+                    : variantData[variant]?.['pending'],widthData[width]]">
+                <ng-container *ngIf="stepper.status == 'completed' && stepperDetails?.[i + 1]?.status != 'completed'">
+                    <span class="text-center pt-3 block" [ngClass]="[variantData[variant]?.['content']]">
+                        {{ stepper?.content }}
+                    </span>
+                </ng-container>
+            </div>
+        </ng-container>
+    </ng-container>
+  </div>

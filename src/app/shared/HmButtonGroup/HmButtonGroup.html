@@ -1,0 +1,28 @@
+<ng-container *ngIf="buttonGroupData.length != 0">
+    <div class="inline-flex my-3">
+      <span class="isolate inline-flex rounded-md shadow-sm px-2">
+        <button
+          *ngFor="let item of buttonGroupData; let i = index"
+          (click)="buttonclickEvent($event, item)"
+          [ngClass]="[
+            sizes[size],
+            variants[variant],
+            variant === 'plain'
+              ? 'hover:bg-gray-50'
+              : 'hover:bg-hmc-700 border-white',
+            i === 0 ? 'rounded-l-md rtl:rounded-l-[0] rtl:rounded-r-md' : '',
+            i === buttonGroupData.length - 1 ? 'rtl:rounded-l-md rtl:rounded-r-[0] rounded-r-md' : ''
+          ]"
+          class="dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:hover:text-darkhmc-100 dark:focus:outline-none dark:border-darkhmc-600 dark:focus:border-slate-400 dark:ring-slate-800 relative inline-flex items-center border font-medium focus:z-10 focus:outline-none focus:ring-1 focus:border-hmc-500"
+        >
+          <ng-template [ngIf]="item.icon && type != 'false'">
+            <HmIcon [icon]="item.icon" color="text-white dark:hover:text-darkhmc-100" size="sm" class="mx-1"></HmIcon>
+          </ng-template>
+          <ng-template [ngIf]="item.text && type != 'only'">
+            {{ item.text }}
+          </ng-template>
+        </button>
+      </span>
+    </div>
+  
+    </ng-container>

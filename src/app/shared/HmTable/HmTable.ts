@@ -1,0 +1,348 @@
+// Copyright 2023 HMSPL
+/**
+ * (HMTable - TypeScript)
+ *
+ * @author COE
+ */
+import { CommonModule } from "@angular/common";
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output,SimpleChanges,TemplateRef } from "@angular/core";
+import { HmButton } from "@app/shared/HmButton/HmButton";
+import { HmPagination } from "@app/shared/HmPagination/HmPagination";
+import { HmLabel } from "@app/shared/HmLabel/HmLabel";
+import { HmBadge } from "@app/shared/HmBadge/HmBadge";
+import { HmInputBox } from "@app/shared/HmInputBox/HmInputBox";
+import { HmIcon } from "@app/shared/HmIcon/HmIcon";
+import { HmCheckbox } from "@app/shared/HmCheckbox/HmCheckbox";
+import { HmImage } from "@app/shared/HmImage/HmImage";
+
+@Component({
+  selector: 'HmTable',
+  standalone: true,
+  imports: [
+    HmButton,
+    CommonModule,
+    HmPagination,
+    HmLabel,
+    HmBadge,
+    HmInputBox,
+    HmIcon,
+    HmCheckbox,
+    HmImage,
+  ],
+  templateUrl: './HmTable.html',
+})
+export class HmTable implements OnInit,OnChanges {
+  iconActionEvent(obj:any,currentObj:any,rowIndex:any){
+    const response = {
+      overallObject:obj,
+      currentObj:currentObj,
+      rowIndex:rowIndex
+    }
+    this.iconActionClick.emit(response)
+  }
+  @Input() columnList!: any; // It defines the column heading names in table
+  @Input() dataList!: any; // refers table data lists
+  @Input() isBadge!: string; //refers badge icon if available
+  @Input() searchInputText!: string; //refer table header search input
+  //   @Input() tableHeading: any; // refers table header
+  @Input() tableDescription: any;
+  @Input()
+  initialTemplate!: TemplateRef<any>;
+  @Input() isAdd: any = '';
+  @Input() isFilterButton: any = '';
+  @Input() isExportButton: any = {};
+  @Input() tableHeadingData: any = '';
+  @Input() subHeadingData: any = '';
+  @Input() badgeData: any = '';
+  @Input() searchInputData: any = '';
+  @Input() isSorting: boolean = false;
+  @Input() expand: boolean = false;
+  @Input() childColumnList: any=[];
+  @Input() childDataList: any=[];
+  @Input() footList: any=[];
+  @Input() tooltipKey: any="tooltip";
+  dataListArr: any; // datalist array
+  columnListArr: any; //column lists array
+
+  /**
+   * Btn text of hm table
+   */
+  btnText = 'Export'; //
+  size: string = 'md'; //sm | md | lg | xl;
+  variant: string = 'primary'; // plain | main | secondary
+  isRound: boolean = false; //border radius medium for hm table
+  leadingButtonImg: string = '../assets/images/search-icon.svg'; //
+  trailingButtonImg: string = '';
+  dataTableList: any;
+  leadingButtonImgtwo = '../assets/images/icons8-plus.svg';
+  // Pagination
+  pageSize: number = 300; //total page size
+  pageNumber: number = 1;
+  leftArrow = '../assets/images/arrow-left.svg';
+  rightArrow = '../assets/images/arrow-right.svg';
+  paginationSize = 'xs'; //xs | sm | md | lg | xl;
+  paginationVariant = 'plain'; // plain | primary | secondary
+  displayedItems: Array<any> = [];
+  currentSortShow: number | null = null;
+  currentSortBlock: number | null = null;
+  isOpen: boolean[] = [];
+  dataTableConstantData: Array<any> = [];
+  filterShow = false;
+  searchArrayIndex: Array<string> = [];
+  @Output() onActionClick: EventEmitter<any> = new EventEmitter();
+  @Output() onAdvanceSearchEmit: EventEmitter<any> = new EventEmitter();
+  @Output() onButtonEmit: EventEmitter<any> = new EventEmitter();
+  @Output() onFilterEmit: EventEmitter<any> = new EventEmitter();
+  @Output() onSort: EventEmitter<any> = new EventEmitter();
+  @Output() onSelect: EventEmitter<any> = new EventEmitter();
+  @Output() childEvent: EventEmitter<any> = new EventEmitter();
+  @Output() onHeadCheckboxChange: EventEmitter<any> = new EventEmitter();
+  @Output() fileAttachmentEventEvent: EventEmitter<any> = new EventEmitter();
+  @Output() onHyperlinkClick: EventEmitter<any> = new EventEmitter();
+  @Output() iconActionClick: EventEmitter<any> = new EventEmitter();
+  constructor() {}
+  ngOnChanges(changes: SimpleChanges): void {
+    this.dataListArr = this.dataList;
+    this.dataTableList = this.dataListArr;
+    this.dataTableConstantData = this.dataTableList;
+    this.columnListArr = this.columnList;
+    // this.displayedItems = this.dataListArr.slice(0, this.pageSize);
+    console.log(this.columnList);
+    console.log(this.badgeData);
+    console.log(this.initialTemplate);
+    console.log(this.dataTableList ,'dataTableList')
+    
+    
+    this.columnListArr.forEach((element: any, index: any) => {
+      if (
+        element.type == 'phone' ||
+        element.type == 'email' ||
+        element.type == 'text'  ||
+        element.type == 'number'
+      ) {
+        this.searchArrayIndex.push(element.dataField);
+      }
+    });
+  }
+  ngOnInit(): void {
+    this.dataListArr = this.dataList;
+    this.dataTableList = this.dataListArr;
+    this.dataTableConstantData = this.dataTableList;
+    this.columnListArr = this.columnList;
+    // this.displayedItems = this.dataListArr.slice(0, this.pageSize);
+    console.log(this.columnList);
+    console.log(this.badgeData);
+    console.log(this.initialTemplate);
+    
+    
+    this.columnListArr.forEach((element: any, index: any) => {
+      if (
+        element.type == 'phone' ||
+        element.type == 'email' ||
+        element.type == 'text'  ||
+        element.type == 'number'
+      ) {
+        this.searchArrayIndex.push(element.dataField);
+      }
+    });
+  }
+
+  /**
+   * Emitted event
+   * @param event
+   */
+  emittedEvent(event: any) {
+    this.dataTableList = event;
+  }
+
+  /**
+   * action event emit view and edit data
+   * Emitted event
+   * @param event
+   */
+  cellEvent(event: any, addEdit: any) {
+    const response = {
+      data: event,
+      addEdit: addEdit,
+    };
+    this.onActionClick.emit(response);
+  }
+
+  /**
+   * Determines whether handle advanced search on
+   * @param event
+   */
+  onHandleAdvancedSearch(event: any) {
+    this.dataTableList = this.dataTableConstantData.filter(
+      (data: any, index1: any) => {
+        let checkData = false;
+        for (let index2 = 0; index2 < this.searchArrayIndex.length; index2++) {
+          const element = this.searchArrayIndex[index2];
+          var check = data[element];
+          if (
+            check
+              ?.toString()
+              ?.toLocaleLowerCase()
+              ?.includes(event.target.value?.toString()?.toLocaleLowerCase())
+          ) {
+            checkData = true;
+          }
+        }
+        if (checkData == true) {
+          return data;
+        }
+      }
+    );
+
+    this.onAdvanceSearchEmit.emit(event);
+  }
+
+  buttonEvent(event: any) {
+    this.onButtonEmit.emit(event);
+  }
+  menuClick(event: any) {
+    this.onSelect.emit(event);
+  }
+  menuOpen(index: any) {
+    Object.keys(this.isOpen).forEach((key) => {
+      if (parseInt(key) !== index) {
+        this.isOpen[parseInt(key)] = false;
+
+      }
+    });
+
+    this.isOpen[index] = !this.isOpen[index];
+  }
+
+  sortData(event: any, col: any, type: any) {
+    if (type != 'checkbox' && type != 'action') {
+      if (this.isSorting == true) {
+        this.currentSortBlock = event;
+        this.currentSortShow = null;
+
+        if (
+          this.columnListArr[event]['sorting'] == '' ||
+          this.columnListArr[event]['sorting'] == undefined
+        ) {
+        
+
+          this.columnListArr[event]['sorting'] = 'asc';
+         
+          if (type == 'number' || type == 'phone') {
+            this.dataTableList = this.dataTableList.sort((p1: any, p2: any) =>
+              p1?.[col] > p2?.[col] ? 1 : p1?.[col] < p2?.[col] ? -1 : 0
+            );
+          } else {
+            this.dataTableList = this.dataTableList.sort((p1: any, p2: any) =>
+              p1?.[col]?.toString()?.toLocaleLowerCase() >
+              p2?.[col]?.toString()?.toLocaleLowerCase()
+                ? 1
+                : p1?.[col]?.toString()?.toLocaleLowerCase() <
+                  p2?.[col]?.toString()?.toLocaleLowerCase()
+                ? -1
+                : 0
+            );
+          }
+
+          
+        } else if (this.columnListArr[event]['sorting'] == 'asc') {
+         
+
+          this.columnListArr[event]['sorting'] = 'desc';
+          
+          if (type == 'number' || type == 'phone') {
+            this.dataTableList = this.dataTableList.sort((p1: any, p2: any) =>
+              p1?.[col] < p2?.[col] ? 1 : p1?.[col] > p2?.[col] ? -1 : 0
+            );
+          } else {
+            this.dataTableList = this.dataTableList.sort((p1: any, p2: any) =>
+              p1?.[col]?.toString()?.toLocaleLowerCase() <
+              p2?.[col]?.toString()?.toLocaleLowerCase()
+                ? 1
+                : p1?.[col]?.toString()?.toLocaleLowerCase() >
+                  p2?.[col]?.toString()?.toLocaleLowerCase()
+                ? -1
+                : 0
+            );
+          }
+          // this.dataTableList = this.dataTableList.sort((p1:any, p2:any) => (p1?.[col]?.toString()?.toLocaleLowerCase() < p2?.[col]?.toString()?.toLocaleLowerCase()) ? 1 : (p1?.[col]?.toString()?.toLocaleLowerCase() > p2?.[col]?.toString()?.toLocaleLowerCase()) ? -1 : 0);
+         
+        } else if (this.columnListArr[event]['sorting'] == 'desc') {
+          this.columnListArr[event]['sorting'] = '';
+          this.currentSortBlock = null;
+          
+
+          this.dataTableList = [...this.dataTableConstantData];
+          
+        }
+
+        
+      }
+    }
+    const data={
+      colIndex: event,
+      col:col,
+      type: type
+    }
+    this.onSort.emit(data);
+
+  }
+  mouseEnter(i: any) {
+    
+    if (this.isSorting) {
+      this.currentSortShow = i;
+    }
+  }
+
+  filterEvent(data: any) {
+    this.filterShow = !data;
+    this.onFilterEmit.emit(this.filterShow);
+  }
+  onClickExpand(event:any,data:any){
+    console.log(data);
+    this.childEvent.emit(data);
+  }
+  clickFileAttachement(data:any){
+    console.log(data);
+    this.fileAttachmentEventEvent.emit(data)
+  }
+
+  checkTooltip(data:any,tableDataField:any){
+   
+    
+    const tooltip = `${tableDataField}_tooltip`;
+    const hasKey = tooltip in data;
+    if (hasKey) {
+      return true
+    }
+    else{
+      return false
+    }
+  }
+  
+  toolTipValueFunc(data:any,tableDataField:any){
+    const tooltip = `${tableDataField}_tooltip`;
+    return data[tooltip]
+  }
+
+  //Header checkbox check/uncheck all event
+  headerCheck(event:any){
+    this.dataTableList.forEach((dataRow:any) => {
+      this.columnListArr.forEach((column:any) => {
+        if (column.type === 'checkbox') {
+          dataRow[column.dataField] = event.target.checked;
+        }
+      });
+    });
+    this.onHeadCheckboxChange.emit(event);
+  }
+
+  onClickHyperlink(event:any,index:number,column:number){
+    const response = {
+      event: event,
+      row: index,
+      column: column
+    };
+    this.onHyperlinkClick.emit(response);
+  }
+}

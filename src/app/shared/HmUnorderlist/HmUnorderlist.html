@@ -1,0 +1,16 @@
+
+<div class="w-full">
+    <ng-container *ngIf="showListData && showListData.length"> 
+    <ul class="ml-10" [ngClass]="listStyles[listStyle] ? listStyles[listStyle] : ''">
+         <li
+         *ngFor="let data of showListData;"
+           [ngClass]="[
+             transformTypes[transform] ? transformTypes[transform] : transformTypes['normal'],
+             fontSizes[fontSize] ? fontSizes[fontSize] : fontSizes['sm'],
+             fontWeights[fontWeight] ? fontWeights[fontWeight] : fontWeights['400'],
+             color
+           ]"
+         >  {{data.name}} </li>
+       </ul> 
+      </ng-container> 
+   </div>

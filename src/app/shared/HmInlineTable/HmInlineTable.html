@@ -1,0 +1,176 @@
+<div class="w-full">
+    <div class="flex flex-col">
+        <div class="sm:-mx-6 lg:-mx-8">
+            <div class="inline-block w-full sm:px-6 lg:px-8">
+                <div class="overflow-x-auto scroll-smooth min-h-[250px]">
+                    <table
+                        class="min-w-full table-auto overflow-scroll scroll-smooth w-full text-sm font-light dark:bg-darkhmc-800 dark:text-darkhmc-300">
+                        <thead
+                            class="border-b bg-neutral-50 font-medium dark:border-neutral-500 dark:text-neutral-800 dark:bg-darkhmc-800">
+                            <tr>
+                                <ng-container *ngIf="columnListArr && columnListArr.length">
+                                    <th *ngFor="let table of columnListArr; let i = index" scope="col"
+                                        class="px-3 py-3.5 min-w-min text-left text-sm font-semibold text-gray-900 lg:table-cell"
+                                        [ngClass]="table.columnHeaderCellClass">
+                                        <div class="flex">
+                                            <ng-container *ngIf="table.type != 'checkbox'">
+                                                <HmLabel fontSize="xs" color="#475467" [text]="table.columnName">
+                                                </HmLabel>
+                                            </ng-container>
+                                            <ng-container *ngIf="table.type == 'checkbox'">
+                                                <HmCheckbox (click)="headerCheck($event)"></HmCheckbox>
+                                            </ng-container>
+                                        </div>
+                                    </th>
+                                </ng-container>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <ng-container *ngIf="dataTableList && dataTableList.length">
+                                <tr *ngFor="let data of dataTableList; let i=index" class="border-b dark:border-neutral-500">
+                                    <ng-container *ngFor="let table of columnListArr; let j=index">
+                                        <td class="border-transparent min-w-min text-sm  lg:table-cell"
+                                        [ngClass]="[table.type == 'file_upload' ? '': 'px-3 py-3.5','w-['+table.width+']']">
+                                            <div class="flex space-x-2 items-center">
+                                                <div class="flex-1">
+                                                    <ng-template [ngIf]="table.type === 'input'">
+                                                       
+                                                        <input type="text" [(ngModel)]="data[table.dataField]"
+                                                            (ngModelChange)="onValueChange($event,i,j)" name="input" [value]="data[table.dataField]"
+                                                            required="isRequired"
+                                                            [maxLength]="table.maxLength?table.maxLength:500"
+                                                            [minLength]="table.minLength"
+                                                            
+                                                            [disabled]="data[table.disableField] ? data[table.disableField] : false"
+                                                            [ngClass]="{'disabled:opacity-75 disabled:bg-gray-100 pointer-events-none disabled:text-gray-800': data[table.disableField] ? data[table.disableField] : false}"
+                                                            class="rounded-md min-w-[180px] max-w-[230px] border cursor-text flex justify-between scrollbar-hide scroll w-full bg-white py-1.5 px-1.5 shadow-sm sm:text-sm dark:ring-slate-300 border-gray-300 focus:border-orbis-100 focus:shadow-input focus:ring-0 dark:bg-darkhmc-800 dark:text-darkhmc-300"
+                                                            [placeholder]="table.placeHolder? table.placeHolder:''" />
+                                                    </ng-template>
+                                                    <ng-template [ngIf]="table.type === 'number'">
+                                                       
+                                                        <input type="text" numbersonly [(ngModel)]="data[table.dataField]"
+                                                            (ngModelChange)="onValueChange($event,i,j)" name="input" [value]="data[table.dataField]"
+                                                            required="isRequired"
+                                                            [maxLength]="table.maxLength?table.maxLength:500"
+                                                            [minLength]="table.minLength"
+                                                            [disabled]="data[table.disableField] ? data[table.disableField] : false"
+                                                            [ngClass]="{'disabled:opacity-75 disabled:bg-gray-100 pointer-events-none disabled:text-gray-800': data[table.disableField] ? data[table.disableField] : false}"
+                                                            class="rounded-md min-w-[180px] max-w-[230px] border cursor-text flex justify-between scrollbar-hide scroll w-full bg-white py-1.5 px-1.5 shadow-sm sm:text-sm dark:ring-slate-300 border-gray-300 dark:bg-darkhmc-800 dark:text-darkhmc-300"
+                                                            [placeholder]="table.placeHolder? table.placeHolder:''" />
+                                                    </ng-template>
+                                                    <ng-template
+                                                        [ngIf]="table.type === 'email' || table.type === 'date'">
+                                                        <input [type]="table.type" [(ngModel)]="data[table.dataField]" [value]="data[table.dataField]"
+                                                            (ngModelChange)="onValueChange($event,i,j)" name="input"
+                                                            required="isRequired"
+                                                            [maxLength]="table.maxLength?table.maxLength:500"
+                                                            [minLength]="table.minLength"
+                                                            [disabled]="data[table.disableField] ? data[table.disableField] : false"
+                                                            [ngClass]="{'disabled:opacity-75 disabled:bg-gray-100 pointer-events-none disabled:text-gray-800': data[table.disableField] ? data[table.disableField] : false}"
+                                                            class="rounded-md min-w-[180px] max-w-[230px] border cursor-text flex justify-between scrollbar-hide scroll w-full bg-white py-1.5 px-1.5 shadow-sm sm:text-sm dark:ring-slate-300 border-gray-300 dark:bg-darkhmc-800 dark:text-darkhmc-300"
+                                                            [placeholder]="table.placeHolder? table.placeHolder:''" />
+                                                    </ng-template>
+                                                    <ng-template [ngIf]="table.type === 'select'">
+                                                        <select *ngIf="table.dataList && table.dataList.length"
+                                                            id="location" name="location"
+                                                            [(ngModel)]="data[table.dataField]"
+                                                            (ngModelChange)="onSelected($event,i,j)"
+                                                            [attr.placeHolder]="table.placeHolder"
+                                                            [disabled]="data[table.disableField] ? data[table.disableField] : false"
+                                                            [ngClass]="{'disabled:opacity-75 disabled:bg-gray-100 pointer-events-none disabled:text-gray-800': data[table.disableField] ? data[table.disableField] : false}"
+                                                            class="rounded-md min-w-[180px] max-w-[230px] border cursor-text flex justify-between scrollbar-hide scroll w-full bg-white py-1.5 px-1.5 shadow-sm sm:text-sm dark:ring-slate-300 border-gray-300 dark:bg-darkhmc-800 dark:text-darkhmc-300 rtl:bg-left"
+                                                            >
+                                                            <option *ngIf="table.placeHolder">{{table.placeHolder}}</option>
+                                                            <option
+                                                                *ngFor="let item of table.dataList; let i = index"
+                                                                [value]="item.id"
+                                                            >
+                                                                {{ item.name}}
+                                                            </option>
+                                                        </select>
+                                                    </ng-template>
+                                                    <ng-template [ngIf]="table.type === 'multiSelect'">
+                                                        <HmMultiSelect [class]="table.class"
+                                                            [dataList]="table.multiSelectDataList" [label]="table.label"
+                                                            [variant]="table.variant"
+                                                            (onSelect)="multiSelectData($event,i,j)">
+                                                        </HmMultiSelect>
+                                                    </ng-template>
+                                                    <ng-template
+                                                        [ngIf]="table.type === 'checkbox' || table.type === 'radio'">
+                                                        <input [type]="table.type" [id]="table.displayKeyName"
+                                                            [name]="table.displayKeyName"
+                                                            [(ngModel)]="data[table.dataField]"
+                                                            [checked]="data[table.dataField]"
+                                                            [disabled]="data[table.disableField] ? data[table.disableField] : false"
+                                                            [ngClass]="{'disabled:opacity-75 disabled:bg-gray-100 pointer-events-none disabled:text-gray-800': data[table.disableField] ? data[table.disableField] : false}"
+                                                            (click)="onCheckChange($event,i,j)">
+                                                        <label [for]="table.displayKeyName">
+                                                            {{table.displayKeyName}}</label><br>
+                                                    </ng-template>
+                                                    <ng-template [ngIf]="table.type === 'autoComplete'">
+                                                        <HmAutocomplete [label]="table.label"
+                                                            [placeHolder]="table.placeHolder"
+                                                            [dataList]="data[table.dataListField]"
+                                                            [displayKeyName]="table.datakeyname"
+                                                            [selectedValue]="data[table.dataField]"
+                                                            [disable]="data[table.disableField] ? data[table.disableField] : false"
+                                                            (onSelectedItem)="autoCompleteEvent($event,i,j)"
+                                                            (onClearInput)="autocompleteClearEvent($event,i,j)"
+                                                            (onClickInput)="autocompleteClickEvent($event,i,j)"
+                                                            (noDataFound)="autoCompleteDataNotFoundEvent($event,i,j)">
+                                                        </HmAutocomplete>
+                                                    </ng-template>
+                                                    <ng-template [ngIf]="table.type == 'action'">
+                                                        <div class="flex items-center">
+                                                            <!-- <HmIcon color="text-gray-600"
+                                                                (click)="cellEvent(data, 'add')" icon="mdi:eye"
+                                                                size="md" class="mr-2">
+                                                            </HmIcon>
+                                                            <HmIcon color="text-gray-600"
+                                                                (click)="cellEvent(data, 'edit')" size="md"
+                                                                icon="heroicons:pencil-square-20-solid">
+                                                            </HmIcon> -->
+                                                            <HmIcon color="text-red-600"
+                                                                (click)="cellEvent(data, 'delete',i,j)" size="md"
+                                                                icon="material-symbols:delete" >
+                                                            </HmIcon>
+                                                        </div>
+                                                    </ng-template>
+                                                    <ng-template [ngIf]="table.type == 'file_upload'">
+                                                        <div class="min-w-[180px] max-w-[230px] flex justify-center px-3">
+                                                            <button *ngIf="!data[table.dataField]" variant="primary" class=" w-100 flex flex-1 justify-center rounded-md flex h-full capitalize items-center cursor-pointer font-medium focus:outline-none min-w-[125px] max-w-[175px] bg-opacity-100"
+                                                            (click)="handleClick($event,i,j)" [disabled]="data[table.disableField] ? data[table.disableField] : false"
+                                                            [ngClass]="{'disabled:text-gray-400 pointer-events-none': data[table.disableField] ? data[table.disableField] : false}">
+                                                            <p class="mx-1">File Upload</p></button>
+                                                            <div *ngIf="data[table.dataField]" class="truncate">
+                                                                <label  class="underline cursor-pointer" (click)="fileDownload(data[table.dataField],i,j)">{{fileName(data[table.dataField])}}</label><br>
+                                                                <label>{{fileSize(data[table.dataField])}}</label>
+                                                            </div>
+                                                        </div>
+                                                    </ng-template>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </ng-container>
+                                </tr>
+                            </ng-container>
+                        </tbody>
+                        <tfoot>
+                            <ng-container *ngIf="footList && footList.length">
+                                <tr *ngFor="let footData of footList;let i=index"  >
+                                    <ng-container *ngFor="let table of columnListArr; let j=index">
+                                        <td class="border-transparent min-w-min text-gray-900 font-bold text-sm px-3 py-3.5 lg:table-cell">
+                                            {{footData?.[table.dataField]}}
+                                        </td>
+                                    </ng-container>
+                                </tr>
+                            </ng-container>
+
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

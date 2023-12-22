@@ -1,0 +1,40 @@
+<div class="w-full flex flex-col gap-2 flex-[1_0_0%] justify-center">
+    <ng-container *ngIf="label">
+      <HmLabel fontSize="sm" fontWeight="500" [text]="label"></HmLabel>
+    </ng-container>
+  
+    <input
+    [(ngModel)]="value"
+      class="border-gray-300 rounded-lg border h-10 py-2 px-3 shadow w-full"
+      [owlDateTime]="dt1"
+      [disabled]="disabledInput"
+      [min]="min"
+      [max]="max"
+      [selectMode]="selectMode"
+      [rangeSeparator]="rangeSeparator"
+      [owlDateTimeTrigger]="dt1"
+      (dateTimeChange)="dateTimeChange($event)"
+      (dateTimeInput)="dateTimeInput($event)"
+      [placeholder]="placeHolder"
+    />
+    <owl-date-time
+      [pickerType]="pickerType"
+      [pickerMode]="pickerMode"
+      [startView]="startView"
+      [startAt]="startAt"
+      [firstDayOfWeek]="firstDayOfWeek"
+      [showSecondsTimer]="showSecondsTimer"
+      [hideOtherMonths]="hideOtherMonths"
+      [hour12Timer]="hour12Timer"
+      [stepHour]="stepHour"
+      [stepMinute]="stepMinute"
+      [stepSecond]="stepSecond"
+      [disabled]="disabled"
+      (afterPickerOpen)="afterPickerOpen()"
+      (afterPickerClosed)="afterPickerClosed()"
+      (yearSelected)="yearSelected($event)"
+      (monthSelected)="monthSelected($event)"
+      #dt1
+    ></owl-date-time>
+  </div>
+  

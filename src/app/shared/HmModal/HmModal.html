@@ -1,0 +1,94 @@
+
+<div class="fixed z-10" *ngIf="open" @slideDownUp aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>
+    <div class="fixed inset-0 z-10 overflow-y-auto">
+        <div class="flex min-h-full items-end justify-center  text-center sm:items-center sm:p-0">
+            <div #modal [@modal]="{
+              value: true,
+              params: { translateType: getScreenWidth() }
+            }"
+                class="relative transform  overflow-hidden rounded-lg dark:bg-darkhmc-800 dark:text-darkhmc-300 bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg">
+                <div class="bg-white  dark:bg-darkhmc-800 dark:text-darkhmc-300">
+                    <!-- <div class="absolute top-0 right-0 hidden pt-4 pr-4 sm:block">
+                        <div class="rounded-md bg-white dark:bg-darkhmc-800 dark:text-darkhmc-300 text-gray-400 hover:text-gray-500" (click)="onClose($event)">
+                            <span class="sr-only">Close</span>
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </div>
+                    </div> -->
+                    <div class="sm:flex sm:items-start">
+                        <!-- <div *ngIf="icon"
+                            class="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100 dark:bg-darkhmc-800 dark:text-darkhmc-300 sm:mx-0 sm:h-10 sm:w-10">
+                            <HmIcon [icon]="icon" color="text-red-600 dark:text-darkhmc-300" size="xxl"></HmIcon>
+                        </div> -->
+                        <!-- <div class="mt-3 w-full text-center sm:mt-0 sm:ml-4 sm:text-left dark:bg-darkhmc-800 dark:text-darkhmc-300">
+                            <div *ngIf="modalType=='description'">
+                                <h3 class="text-base font-semibold leading-6 text-gray-900 dark:bg-darkhmc-800 dark:text-darkhmc-300" id="modal-title"
+                                    *ngIf="modalTitle.length">
+                                    {{modalTitle}}
+                                </h3>
+                                <div class="mt-2 dark:bg-darkhmc-800 dark:text-darkhmc-300" *ngIf="modalDescription.length">
+                                    <p class="text-sm text-gray-500 break-all">
+                                        {{modalDescription}} 
+                                    
+                                    </p>
+                                </div>
+                                <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 dark:bg-darkhmc-800 dark:text-darkhmc-300">
+                                    <HmButton *ngIf="actionText" (click)="onClose($event)" [text]="actionText"
+                                        [isFullWidth]="true" variant="primary" size="md" variant="primary"
+                                        class="block sm:ml-3"></HmButton>
+                                    <HmButton *ngIf="cancelText" (click)="onClose($event)" [text]="cancelText"
+                                        [isFullWidth]="true" variant="primary" size="md" variant="plain"
+                                        class="block mt-3 sm:mt-0 sm:ml-3"></HmButton>
+                                </div>
+                            </div>
+
+                            
+                            <div class="px-6 py-6 lg:px-8" *ngIf="modalType=='form'">
+                                <form class="space-y-6" action="#">
+                                    <div *ngFor="let data of formData">
+                                        <div class="grid-container grid grid-cols-3 border-gray-200 py-2">
+                                            <div class="col-span-1 block ">
+                                                <div *ngIf="data.label">
+                                                    <HmLabel [text]="data.label" fontSize='sm'></HmLabel>
+                                                </div>
+                                                <div class="col-span-2 w-full" *ngIf="formData.length">
+                                                    <HmInputBox [placeHolder]="data.placeHolder"
+                                                         [leadingIcon]="data?.leadingIcon"
+                                                        [trailingIcon]="data?.trailingIcon" [helpText]="data?.helpText"
+                                                        [borderColor]="data?.borderColor"
+                                                        
+                                                        ></HmInputBox>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2 place-content-around  place-items-center ">
+                                        <div *ngIf="actionText">
+                                            <HmButton [text]="actionText" (click)="onClose($event)" variant="primary"
+                                                size="md" variant="primary"></HmButton>
+                                        </div>
+                                        <div *ngIf="cancelText">
+                                            <HmButton [text]="cancelText" variant="primary" size="md" variant="plain"
+                                                (click)="onClose($event)"></HmButton>
+                                        </div>
+
+                                    </div>  
+                                  <div>
+                                  <HmFileUpload></HmFileUpload>
+                                  </div>
+                                                           
+                                </form>
+                            </div>
+                        </div> -->
+                        <ng-content></ng-content>
+                    </div>
+                </div>
+                <div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>

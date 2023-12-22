@@ -1,0 +1,68 @@
+<div
+  class="gap-[32px] flex flex-col min-h-[758px] lt-sm:h-fit shrink-0 justify-center items-start pl-[24px] pr-[24px] pt-[32px] pb-[48px] bg-gray-25 bg-[#fcfdfdff] w-[100%] relative min-h-[758px]"
+>
+  <HmTab
+  [tabList]="tabList"
+    tabVariant="Underline"
+    class="flex-col shrink-0 justify-start items-start self-stretch"
+    varient="normal"
+    (onSelectTabs)="tabChange($event)"
+  ></HmTab>
+  <div
+    class="gap-[24px] flex flex-col w-[100%] min-h-[612px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+  >
+    <div
+      class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch"
+    >
+      <div
+        class="gap-[17px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start grow basis-0"
+      >
+        <HmInputBox
+          placeHolder="Search by admin name"
+          class="flex-col shrink-0 w-96 justify-start items-start"
+          leadingIcon="i-[hm--searchlg]"
+          (onKeyup)="tableOnSearch($event)"
+        ></HmInputBox>
+        <HmDropdown
+          class="flex-col shrink-0 justify-start items-start"
+          placeHolder="Select Role"
+          (onChange)="roleChange($event)"
+        ></HmDropdown>
+      </div>
+      <div
+        class="gap-[12px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-end items-start grow basis-0"
+      >
+        <HmButton
+          class="flex-row shrink-0 justify-center items-center"
+          text="Add User"
+          size="md"
+          variant="success"
+        iconLeading="i-[hm--plus]"
+          (onClick)="addOnClick($event)"
+        ></HmButton>
+      </div>
+    </div>
+    <div
+      class="flex flex-col w-[100%] lt-sm:h-fit shrink-0 rounded-[8px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]"
+    >
+      <HmTable
+      [columnList]="columnList" [dataList]="dataList"
+      (onActionClick)="editIconClick($event)"
+        class="flex-row shrink-0 justify-start items-start self-stretch"
+      ></HmTable>
+      <HmPagination
+        class="flex-row shrink-0 justify-between items-center self-stretch"
+        [total]="total"
+        [pageList]="pageList"
+          leftText="Previous"
+          rightText="Next"
+          paginationVariant="primary"
+          variant="secondary"
+        (onPageChange)="onPageChange($event)"
+      ></HmPagination>
+    </div>
+  </div>
+  <div>
+    <router-outlet></router-outlet>
+  </div>
+</div>

@@ -1,0 +1,5 @@
+<ng-container *ngIf="src">
+    <img class="mx-auto" (click)="emitData($event)"
+      [ngClass]="[radiusSizes[radius] ? radiusSizes[radius] : 'rounded-none', objectFitTypes[objectFit] ? objectFitTypes[objectFit] : 'object-none', roundingSides[roundingSide] ? roundingSides[roundingSide] : '', roundingCorner[roundingCorners] ? roundingCorner[roundingCorners] : '']"
+      [src]="src" [ngStyle]="{ width: width, height: height }"/>
+    </ng-container>

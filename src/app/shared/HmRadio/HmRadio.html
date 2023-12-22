@@ -1,0 +1,36 @@
+<div>
+    <HmLabel *ngIf="label" transform="uppercase" fontSize="sm" fontWeight="extrabold" [text]="label"></HmLabel>
+    <ng-container *ngIf="description">
+        <p class="text-sm leading-5 text-gray-700 font-medium ">{{ description }}</p>
+    </ng-container>
+    <ng-container *ngIf="inputList && inputList.length">
+        <div [ngClass]="direction == 'row' ? 'flex space-x-4' : 'flex flex-col space-y-4'">
+            <ng-container *ngFor="let item of inputList">
+                <fieldset class="mt-4">
+                    <div class="space-y-4 dark:bg-darkhmc-800" 
+                    >
+                        <div class="flex items-center">
+                            <div class="flex h-5 items-center">
+                                <input id="item.id" [name]="uniqueIdentifier" type="radio" (change)="getRadioEvent(item)"
+                                  [ngClass]="[
+                                  varients[variant]
+                                  ? varients[variant]
+                                  : varients['primary']]"
+                                  [disabled]="disable"
+                                  class="h-4 w-4 border-gray-300 focus:ring-hmc-500 disabled:opacity-75 disabled:text-gray-400 disabled:pointer-events-none" [checked]="item.checked"/>
+                            </div>
+                            <div class="ml-3 text-sm">
+                                <HmLabel *ngIf="item.title" for="item.id" class="block text-sm font-medium text-gray-700 dark:text-darkhmc-300">{{
+                                    item.title }}</HmLabel>
+                                <p *ngIf="item.description" class="text-gray-500">
+                                    {{ item.description }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </ng-container>
+        </div>
+      
+    </ng-container>
+  </div>

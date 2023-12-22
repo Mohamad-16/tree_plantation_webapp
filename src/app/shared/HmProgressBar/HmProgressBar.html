@@ -1,0 +1,67 @@
+<div class="dark:bg-darkhmc-800 dark:text-darkhmc-300 ">
+    <div
+      *ngIf="!indicator"
+      [ngClass]="sizes[size] ? sizes[size] : sizes['md']"
+      class="w-full bg-gray-200 rounded-full dark:bg-darkhmc-600"
+    >
+      <div
+        [ngClass]="sizes[size] ? sizes[size] : sizes['md']"
+        class="{{ barColor }} rounded-full"
+        [ngStyle]="{ width: percentage }"
+      ></div>
+    </div>
+    <div
+      *ngIf="indicator === 'inline'"
+      class="inline-flex justify-between gap-x-2 w-full items-center"
+    >
+      <div
+        [ngClass]="sizes[size] ? sizes[size] : sizes['md']"
+        class="w-full bg-gray-200 rounded-full dark:bg-darkhmc-600"
+      >
+        <div
+          [ngClass]="sizes[size] ? sizes[size] : sizes['md']"
+          class="{{ barColor }} rounded-full"
+          [ngStyle]="{ width: percentage }"
+        ></div>
+      </div>
+      <span class="font-medium text-hmc-700 dark:text-darkhmc-300">
+        {{ percentage }}
+      </span>
+    </div>
+
+    <div *ngIf="indicator === 'top'">
+      <div class="flex justify-between mb-1 flex-row-reverse">
+        <span class="font-medium text-hmc-700 dark:text-darkhmc-300">
+          {{ percentage }}
+        </span>
+      </div>
+      <div
+        [ngClass]="sizes[size] ? sizes[size] : sizes['md']"
+        class="w-full bg-gray-200 rounded-full dark:bg-darkhmc-700"
+      >
+        <div
+          [ngClass]="sizes[size] ? sizes[size] : sizes['md']"
+          class="{{ barColor }} rounded-full"
+          [ngStyle]="{ width: percentage }"
+        ></div>
+      </div>
+    </div>
+
+    <div *ngIf="indicator === 'bottom'">
+      <div
+        [ngClass]="sizes[size] ? sizes[size] : sizes['md']"
+        class="w-full bg-gray-200 rounded-full dark:bg-darkhmc-700"
+      >
+        <div
+          [ngClass]="sizes[size] ? sizes[size] : sizes['md']"
+          class="{{ barColor }} rounded-full"
+          [ngStyle]="{ width: percentage }"
+        ></div>
+      </div>
+      <div class="flex justify-between mb-1 flex-row-reverse">
+        <span class="font-medium text-hmc-700 dark:text-darkhmc-300">
+          {{ percentage }}
+        </span>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,19 @@
+<ng-container *ngIf="isSourceImage">
+    <div class="relative inline-block" (click)="onSelect($event)">
+      
+        <HmImage [src]="sourceImage" [radius]="'full'" [roundingSide]="''"
+        [roundingCorners]="''" [objectFit]="'contain'" [width]="'40px'" [height]="'40px'"></HmImage>
+      
+      <span
+        *ngIf="isNotification"
+        class="absolute right-0 block rounded-full ring-2 ring-white"
+        [ngClass]="[
+          notifySizes[size] ? notifySizes[size] : notifySizes['md'],
+          notifyBackground[status] ? notifyBackground[status] : notifyBackground['active'],
+          notifyPlacements[notifyPlacement] ? notifyPlacements[notifyPlacement] : notifyPlacements['top']
+        ]"
+      >
+      </span>
+    </div>
+  
+</ng-container>

@@ -1,0 +1,32 @@
+<nav class="flex" aria-label="Breadcrumb">
+  <ol role="list" class="flex items-center space-x-4 dark:bg-darkhmc-800">
+    <li *ngFor="let item of pagesData; let first = first">
+      <div class="flex items-center justify-center -sm:gap-x-3 gap-x-px">
+        <ng-template [ngIf]="isIcon && !first && breadCrumbIcon === 'default'">
+          <HmIcon
+            size="xl"
+            [icon]="breadCrumbType[icon] ? breadCrumbType[icon] : icon"
+          >
+          </HmIcon>
+        </ng-template>
+        <ng-template [ngIf]="isIcon && !first && breadCrumbIcon === 'primary'">
+          <HmIcon
+            [icon]="breadCrumbType[icon] ? breadCrumbType[icon] : icon"
+            [ngClass]="[variantData[variant] ? variantData[variant] : variant]"
+            size="xxl"
+            class="mx-1"
+          >
+          </HmIcon>
+        </ng-template>
+        <button
+          routerLink="#"
+          class="ml-4 font-medium"
+          [ngClass]="[variantData[variant] ? variantData[variant] : variant,sizes[size] ? sizes[size] : size,item.current ? 'text-green-700' : '']"
+          (click)="selectPage(item)"
+        >
+          {{ item.name }}
+        </button>
+      </div>
+    </li>
+  </ol>
+</nav>

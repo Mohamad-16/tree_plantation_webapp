@@ -1,0 +1,27 @@
+<section>
+  <div *ngFor="let item of items;index as i" [class.disabled]="item.disabled" [class.active]="expanded.has(i)">
+    <ng-container [ngTemplateOutlet]="(item?.customHeader?.templateRef || defaultHeader)"
+      [ngTemplateOutletContext]="{$implicit: item, index: i, toggle: getToggleState(i)}"></ng-container>
+    <div class="text-hmc-600 ng-star-inserted" [class.expanded]="expanded.has(i)"
+      [@contentExpansion]="expanded.has(i) ? 'expanded':'collapsed'">
+      <ng-container *ngTemplateOutlet="item?.content?.templateRef || defaultHeader">
+      </ng-container>
+    </div>
+  </div>
+</section>
+
+<ng-template #defaultHeader let-item let-index="index">
+
+  <header
+    class="flex w-full justify-between rounded-lg px-4 py-2 text-left text-sm font-medium focus:outline-none focus-visible:ring focus-visible:ring-opacity-75 ng-tns-c83-0 bg-hmc-100 text-hmc-900 hover:bg-hmc-200 focus-visible:ring-hmc-500 dark:bg-darkhmc-700 dark:hover:bg-darkhmc-600 dark:text-darkhmc-300 dark:focus:outline-none"
+    (click)="item.disabled ? {} :toggleState(index,item)">
+    <ng-container *ngTemplateOutlet="item?.customTitle?.templateRef || defaultTitle"></ng-container>
+    <button [disabled]="item.disabled">
+      <HmIcon icon="mdi:chevron-down" size="lg" *ngIf="!expanded.has(index)"></HmIcon>
+      <HmIcon icon="mdi:chevron-up" size="lg" *ngIf="expanded.has(index)"></HmIcon>
+    </button>
+  </header>
+  <ng-template #defaultTitle>
+    <p class="accordion__title">{{item?.title}}</p>
+  </ng-template>
+</ng-template>

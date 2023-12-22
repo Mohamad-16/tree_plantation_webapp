@@ -1,0 +1,11 @@
+<HmButton (click)="togglePopover($event)" [ngClass]="[sizes[fontSize]? sizes[fontSize] : sizes['lg'], variants[variant] ? variants[variant]: variants['primary'], fontSizes[fontSize] ? fontSizes[fontSize] : fontSizes['xxxl']]"
+[isRoundButton]="isRound" [iconTrailing]="icon ? icon : 'mdi:filter-outline'" text="" class="block w-0"></HmButton>
+<div class="absolute z-10">
+  <div #modal [ngClass]="showPopup ? 'block' : 'hidden'">
+    <div class="z-10 flex w-screen max-w-max px-4">
+      <div class="w-screen max-w-sm flex-auto rounded-3xl bg-white p-4 text-sm leading-6 shadow-lg ring-1 ring-gray-900/5  dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:border dark:border-darkhmc-600" >
+          <ng-content></ng-content>
+      </div>
+    </div>
+  </div>
+</div>

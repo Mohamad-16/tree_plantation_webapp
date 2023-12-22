@@ -1,0 +1,16 @@
+<ng-template [ngIf]="accordData.length">
+    <div *ngFor="let item of accordData; let i = index; first as first"  [ngClass]="[first ? '' : 'py-1',variantData[variant]['root'],'py-1']">
+        <button [ngClass]="variantData[variant]['accordionTitle']"  class="flex w-full justify-between rounded-lg  px-4 py-2 text-left text-sm font-medium  focus:outline-none focus-visible:ring  focus-visible:ring-opacity-75" (click)="toggleCollapsed(i, item)">
+          <span >{{ item.accordionTitle }}</span>
+          <HmIcon [ngClass]="collapsedPanels[i] ? 'rotate-180 transform' : ''" icon="mdi:chevron-down" size="lg"></HmIcon>
+        </button>
+        <div @slideDownUp *ngIf="collapsedPanels[i]">
+          <div class="px-4 pt-4 pb-2 text-sm rounded-lg" [ngClass]="variantData[variant]['accordionDescription']">
+            <!-- {{ item.accordionDescription }} -->
+            <!-- *ngIf="item.accordionTitle == 'Angular'" -->
+            <ng-container *ngTemplateOutlet="accordTemplateData; context:{ $implicit: item.accordionDescription}">
+                </ng-container>
+          </div>
+        </div>
+      </div>
+    </ng-template>

@@ -1,0 +1,36 @@
+<div>
+    <div class="block sm:hidden">
+        <HmDropdown [label]="'Select a tab'" (click)="tabDropChanges($event)" [borderColor]="'[#1da1f2]'"
+            [dataList]="tabList" displayKeyName="name">
+        </HmDropdown>
+    </div>
+    <div class="hidden sm:block">
+        <div class="border-b border-gray-200">
+            <nav class="-mb-px flex space-x-2 text-center " aria-label="Tabs">
+                <div *ngFor="let tab of tabList; let i= index" key="tab.name" (click)="tabChanges(tab, i)"
+                    routerLink="/" class="flex " [ngClass]="[
+                    varient === 'fullWidth'
+                    ? 'justify-center w-1/4 py-4 px-1 text-center border-b-2 font-semibold text-xs'
+                    : '',
+                    tab.current ? (tabVariantData['Underline']) : 'border-transparent text-gray-500  dark:!bg-slate-800 dark:!text-slate-300',
+                        'whitespace-nowrap   py-4 px-1 border-b-2'
+                        ]" aria-current="tab.current ? 'page' : undefined">
+                    <span *ngIf="tab.icon" class="mr-2">
+                        <HmIcon [icon]='tab.icon' size="lg" color="text-slate-400 dark:text-darkhmc-300"></HmIcon>
+                    </span>
+                    <span>
+                        {{ tab.name }}
+                    </span>
+                    <span *ngIf="tab.count" [ngClass]="[
+                    (tabVariant!='ButtonGray' &&  tabVariant!='ButtonWhiteBorder')
+                   && tab.current
+                               ? 'bg-hmc-300 text-hmc-800 dark:!bg-slate-700 dark:!text-white'
+                  : 'bg-gray-300 text-gray-600 dark:!bg-slate-700 dark:!text-slate-300',
+                  ]" class="hidden ml-3 py-0.5 px-2.5 rounded-full text-xs font-medium md:inline-block">
+                        {{ tab.count }}
+                    </span>
+                </div>
+            </nav>
+        </div>
+    </div>
+  </div>

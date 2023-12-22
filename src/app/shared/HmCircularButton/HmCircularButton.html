@@ -1,0 +1,14 @@
+<button
+type="button"
+(click)="buttonClick($event)"
+[ngClass]="[
+  sizes[size],
+  variants[variant],
+  variant == 'plain' ? 'hover:bg-gray-50' : 'hover:bg-hmc-700'
+]"
+class="dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:focus:outline-none dark:focus:border-slate-800 dark:ring-slate-800 block p-2 capitalize items-center border rounded-full font-medium shadow-sm focus:outline-none"
+>
+<ng-template [ngIf]="isIcon">
+  <HmIcon [ngClass]="[iconPlacements[size] ? iconPlacements[size] : iconPlacements['xl'], iconBg[variant] ? iconBg[variant] : iconBg['plain']]" [icon]="icon ? icon :IconList['home']"></HmIcon>
+</ng-template>
+</button>
