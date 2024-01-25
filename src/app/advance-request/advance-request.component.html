@@ -1,0 +1,165 @@
+<div
+  class="flex flex-col w-[100%] min-h-[920px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]"
+>
+  <div
+    class="gap-[8px] flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[16px] bg-success-25 bg-[#f6fffaff]"
+  >
+    <span
+      class="w-[707px] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start text-base-black text-xl text-left font-semibold font-'Inter' text-[20px] leading-[24.204544067382812px]"
+    >
+      Advance Request
+    </span>
+  </div>
+  <div
+    class="gap-[24px] flex flex-col w-[100%] min-h-[765px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[32px]"
+  >
+    <div>
+      <div
+        class="gap-[24px] flex flex-row w-[100%] min-h-[57px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+      >
+        <HmInputBox
+          label="Name"
+       
+          placeHolder="{{ isResetScenario ? '' : 'Agalya' }}"
+          class="flex-col shrink-0 w-96 justify-start items-start"
+        ></HmInputBox>
+      </div>
+    </div>
+    <div
+      class="gap-[24px] flex flex-col w-[100%] min-h-[150px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+    >
+      <div
+        class="gap-[24px] flex flex-col w-[100%] min-h-[136px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+      >
+        <div
+          class="gap-[10px] flex flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+        >
+          <HmInputBox
+            label=" Address Line 1"
+            placeHolder="F-block 17, sholinganallur"
+            class="flex-col shrink-0 justify-start w-9/12 items-start self-stretch"
+          ></HmInputBox>
+        </div>
+        <div
+          class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+        >
+          <HmInputBox
+            label=" Address Line 2"
+            placeHolder="Near TechPark"
+            class="flex-col shrink-0 justify-start w-9/12 items-start self-stretch"
+          ></HmInputBox>
+        </div>
+      </div>
+    </div>
+    <div
+      class="gap-[24px] flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+    >
+      <div
+        class="gap-[52px] flex flex-row w-[100%] min-h-[57px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+      >
+        <HmInputBox
+          label="City"
+          placeHolder="Chennai"
+          class="flex-col shrink-0 w-96 justify-start items-start"
+        ></HmInputBox>
+        <HmInputBox
+          label=" Pin Code"
+          placeHolder="630551"
+          class="flex-col shrink-0 w-96 justify-start items-start"
+        ></HmInputBox>
+      </div>
+    </div>
+    <div
+      class="gap-[12px] flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+    >
+      <div
+        class="gap-[52px] flex flex-row w-[100%] min-h-[57px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+      >
+        <HmInputBox
+          label="State"
+          placeHolder="Tamilnadu"
+          class="flex-col shrink-0 justify-start w-96 items-start self-stretch"
+        ></HmInputBox>
+        <HmInputBox
+          label="Mobile Number"
+          placeHolder="+91 9876543210"
+          class="flex-col shrink-0 justify-start w-96 items-start self-stretch"
+        ></HmInputBox>
+      </div>
+    </div>
+    <div
+      class="gap-[12px] flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+    >
+      <HmInputBox
+        label="Land Availability"
+        placeHolder="2 Acre"
+        class="flex-col shrink-0 justify-start w-96 items-start self-stretch"
+      ></HmInputBox>
+    </div>
+    <div
+      class="gap-[24px] flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+    >
+      <div
+        class="gap-[12px] flex flex-col w-[100%] min-h-[57px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+      >
+          <span
+            class="w-[100%] h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-gray-800 text-sm text-left font-normal font-'Inter' text-[16px] leading-[19.363636016845703px]"
+          >
+            Water Facility Available
+          </span>
+       
+        <div class="flex shrink-0 w-[50%] items-center">
+          
+          <HmToggle>
+            (toggle)="onToggle($event)"
+            [variant]="primary"
+            [toggleTitle]="Water FAcility Available"
+          </HmToggle>
+        </div>
+      </div>
+      <div
+        class="gap-[12px] flex flex-col w-[100%] min-h-[57px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+      >
+          <span
+            class="w-[100%] h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-gray-800 text-sm text-left font-normal font-'Inter' text-[16px] leading-[19.363636016845703px]"
+          >
+           Fencing Available
+          </span>
+       
+        <div class="flex shrink-0 w-[50%] items-center">
+          
+          <HmToggle>
+            (toggle)="onToggle($event)"
+            [variant]="primary"
+            [toggleTitle]="Water FAcility Available"
+          </HmToggle>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+  class="gap-[639px] flex flex-row w-[100%] min-h-[73px] lt-sm:h-fit shrink-0 justify-end items-center self-stretch pl-[32px] pr-[32px] pt-[20px] pb-[20px] bg-base-white bg-[#ffffffff] border-gray-300 border-t-[1px]"
+>
+  <div
+    class="gap-[40px] flex flex-row w-[100%] min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center grow basis-0"
+  >
+    <HmButton
+    text="Reset"
+    size="sm"
+    variant="link_lightgray"
+    textSize="sm"
+    (onClick)="cancelOnClick($event)"
+    class="flex-row shrink-0 justify-center items-center"
+      
+    ></HmButton>
+    <HmButton
+    text="Submit"
+    size="xl"
+    variant="success"
+    textSize="sm"
+    class="flex-row shrink-0 justify-center items-center"
+     
+    ></HmButton>
+  </div>
+</div>
+</div>

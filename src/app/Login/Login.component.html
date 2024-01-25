@@ -1,0 +1,180 @@
+<div class="w-full min-h-[743px] relative overflow-hidden rounded-lg bg-cover bg-no-repeat text-center  " style="background-image: url('/assets/forest2.png'); height: 400px">
+  <div
+    class="absolute bottom-0 left-0 right-0 top-0 h-full w-full overflow-hidden bg-fixed  gap-[40px] flex flex-col h-[768px] lt-sm:h-fit shrink-0 justify-start items-center bg-base-white bg-[#ffffffff] w-[100%] relative min-h-[768px]"
+    style="background-color: rgba(0, 0, 0, 0.2)">
+    <div
+      class="flex flex-row w-[100%] min-h-[81px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px]"
+    >
+      <div
+        class="gap-[16px] flex flex-row w-[651px] min-h-[32px] lt-sm:h-fit shrink-0 justify-start items-center"
+      >
+        <div
+          class="gap-[10px] flex flex-col w-[122px] h-[32px] lt-sm:h-fit shrink-0 justify-center items-start "
+        >
+          <div class="i-[hm--alignleft]">
+            <div
+              class="shrink-0 justify-start items-start border-black border-[2px]"
+            ></div>
+          </div>
+          <div
+            class="flex flex-col min-w-[134px] min-h-[55px] lt-sm:h-fit shrink-0 justify-start items-center pl-[8px] pr-[8px] pt-[7px] pb-[7px]"
+          >
+            <span
+              class="w-[100%] min-h-[29px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-green-500 text-2xl text-left font-bold font-'Inter' text-[34px] leading-[29.045454025268555px]"
+              >
+              TBGPCCR
+            </span>
+          </div>
+        </div>
+      </div>
+      <div
+        class="gap-[16px] flex flex-row w-[651px] min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center"
+      >
+        <div
+          class="gap-[10px] flex flex-row min-w-[251px] min-h-[33px] lt-sm:h-fit shrink-0 justify-center items-center"
+        >
+          <div
+            class="gap-[4px] flex flex-row min-w-[160px] min-h-[17px] lt-sm:h-fit shrink-0 justify-center items-center"
+          >
+            <HmLabel
+              
+              fontSize="sm"
+              fontWeight="500"
+              fontStyle="inter"
+              class="flex-row shrink-0 justify-start items-start"
+            ></HmLabel>
+          </div>
+          <HmButton
+            (onClick)="signUp($event)"
+            
+            size="sm"
+            
+            textSize="sm"
+            class="flex-row shrink-0  justify-end items-center"
+          ></HmButton>
+        </div>
+      </div>
+    </div>
+    <div
+      class="gap-[46px] flex flex-col w-[100%] shrink-0 justify-between items-center self-stretch grow basis-0"
+    >
+      <div
+        class="gap-[16px] flex flex-col w-[100%] min-h-[71px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch"
+      >
+        <HmLabel
+          text="Welcome "
+          fontSize="xxxl"
+          fontWeight="700"
+          fontStyle="inter"
+          class="flex-row shrink-0 justify-start items-start"
+        ></HmLabel>
+        <HmLabel
+          text="Login to continue your account"
+          fontSize="base"
+          fontWeight="600"
+          fontStyle="inter"
+          class="flex-row shrink-0 justify-start items-start"
+        ></HmLabel>
+      </div>
+      <div
+        class="gap-[32px] flex flex-col w-[450px] min-h-[289px] lt-sm:h-fit shrink-0 justify-start items-center"
+      >
+        <div
+          class="gap-[32px] flex flex-col min-w-[450px] min-h-[289px] lt-sm:h-fit shrink-0 justify-start items-start"
+        >
+          <div
+            class="gap-[20px] flex flex-col min-w-[450px] min-h-[206px] lt-sm:h-fit shrink-0 justify-start items-start"
+          >
+            <div
+              class="gap-[24px] flex flex-col w-[450px] min-h-[168px] lt-sm:h-fit shrink-0 justify-start items-start"
+            >
+              <HmInputBox
+                (onKeyup)="EmailOnCLick($event)"
+                label="Email"
+                placeHolder="user@gmail.com"
+                class="flex-col shrink-0 justify-start items-start self-stretch"
+              ></HmInputBox>
+              <HmInputBox
+                (onKeyup)="passwordOnClick($event)"
+                label="Password"
+                placeHolder="********"
+                class="flex-col shrink-0 justify-start items-start self-stretch"
+                trailingIcon="i-[hm--eyeoff]"
+              ></HmInputBox>
+            </div>
+            <div
+              class="gap-[24px] flex flex-row w-[100%] min-h-[18px] lt-sm:h-fit shrink-0 justify-between items-center self-stretch"
+            >
+              <div
+                class="gap-[8px] flex flex-row w-[213px] min-h-[18px] lt-sm:h-fit shrink-0 justify-start items-center"
+              >
+                <HmCheckbox
+                [inputList]="inputData"
+                label="Remember Me"
+                (onCheckBoxEmit)="rememberOnChange($event)"
+                  class="flex-row shrink-0 justify-start items-start"
+                  direction="row"
+                  alignment="left"
+                  variant="secondary"
+                ></HmCheckbox>
+              </div>
+              <div
+                class="gap-[10px] flex flex-row w-[213px] min-h-[17px] lt-sm:h-fit shrink-0 justify-end items-center"
+              >
+                <HmButton
+                  (onClick)="forgotOnClick($event)"
+                  text="Forgot Password"
+                  size="sm"
+                  variant="link_color"
+                  textSize="sm"
+                  class="flex-row shrink-0 justify-end items-center"
+                ></HmButton>
+              </div>
+            </div>
+          </div>
+          <HmButton
+            (onClick)="loginOnClick($event)"
+            text="Login"
+            size="sm"
+            variant="success"
+            textSize="sm"
+            class="flex-row shrink-0 justify-center items-center self-stretch"
+          ></HmButton>
+        </div>
+      </div>
+      <div
+        class="gap-[437px] flex flex-row w-[100%] min-h-[68px] lt-sm:h-fit shrink-0 justify-between items-center self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px]"
+      >
+        <div
+          class="gap-[10px] flex flex-col min-w-[433px] min-h-[20px] lt-sm:h-fit shrink-0 justify-start items-start"
+        >
+          <HmButton
+            (onClick)="privacyOnClick($event)"
+            text="Privacy Policy"
+            size="sm"
+            variant="link_color"
+            iconLeading="i-[hm--file02]"
+            textSize="sm"
+            class="flex-row shrink-0 justify-start items-center"
+          ></HmButton>
+        </div>
+        <div
+          class="gap-[10px] flex flex-row min-w-[433px] min-h-[20px] lt-sm:h-fit shrink-0 justify-end items-center"
+        >
+          <HmButton
+            (onClick)="troubleOnClick($event)"
+            text="Having Trouble in Login"
+            size="sm"
+            variant="link_color"
+            textSize="sm"
+            iconLeading="i-[hm--messagequestionsquare]"
+            class="flex-row shrink-0 justify-end items-center"
+          ></HmButton>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="w-full" >
+    <!-- <router-outlet></router-outlet> -->
+  </div>
+</div>
