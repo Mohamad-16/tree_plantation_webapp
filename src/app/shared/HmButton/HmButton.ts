@@ -49,7 +49,7 @@ export class HmButton implements OnInit {
     secondary: ' text-gray-800 border border-gray-300 bg-white',
     plain: 'bg-white border-orbis-900 border text-orbis-900',
     secondary_color: 'bg-hmc-100 text-hmc-700 border-transparent',
-    link_color: 'text-orbis-900 border-transparent dark:border-transparent shadow-none',
+    link_color: 'text-green-700 border-transparent dark:border-transparent shadow-none',
     link_gray:'text-blue-700',
     link_lightgray:'text-gray-500',
     danger:'text-red-700',

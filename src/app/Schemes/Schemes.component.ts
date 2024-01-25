@@ -158,6 +158,10 @@ throw new Error('Method not implemented.');
     {
       columnName: "Name",
       dataField: "name",
+      subStatus: "avatar",
+      subImageDataField: "imageData",
+      cellClassKey: "cellClass",
+      subImagePosition: "right",
       type: "text",
       isSorting: false,
     },
@@ -179,26 +183,31 @@ throw new Error('Method not implemented.');
   dataList2 = [
     {
       name: "Banyan tree",
+      imageData:"assets/IMG00244.png",
       saplingsQuantity: "100",
       action: "i-[hm--trash01]",
     },
     {
       name: "Peepal",
+      imageData:"assets/IMG00245.png",
       saplingsQuantity: "100",
       action: "i-[hm--trash01]",
     },
     {
       name: "Sandal wood tree",
+      imageData:"assets/IMG00246.png",
       saplingsQuantity: "100",
       action: "i-[hm--trash01]",
     },
     {
       name: "Neem tree",
+      imageData:"assets/IMG00247.png",
       saplingsQuantity: "100",
       action: "i-[hm--trash01]",
     },
     {
       name: "Bamboo",
+      imageData:"assets/IMG00248.png",
       saplingsQuantity: "100",
       action: "i-[hm--trash01]",
     },

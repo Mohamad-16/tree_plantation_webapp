@@ -8,7 +8,7 @@
         </svg> -->
 
 
-        <HmIcon *ngIf="type=='icon'" (click)="openMenu()" icon="charm:menu-kebab"></HmIcon>
+        <HmIcon *ngIf="type=='icon'" (click)="openMenu()" icon="i-[hm--chevrondown]"></HmIcon>
         <HmButton *ngIf="type!='icon' && type !='avatar'" text="check" variant="primary" (click)="openMenu()"
             [iconTrailing]="iconTrailing" [iconLeading]="iconLeading" [text]="text"> </HmButton>
         <HmAvatar *ngIf="type=='avatar'" (click)="openMenu()" [isSourceImage]="true" [sourceImage]="sourceImageAvatar"

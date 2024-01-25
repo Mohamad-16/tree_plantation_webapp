@@ -63,6 +63,7 @@ export class HmTable implements OnInit,OnChanges {
   @Input() tooltipKey: any="tooltip";
   dataListArr: any; // datalist array
   columnListArr: any; //column lists array
+  
 
   /**
    * Btn text of hm table
@@ -197,6 +198,19 @@ export class HmTable implements OnInit,OnChanges {
     this.onAdvanceSearchEmit.emit(event);
   }
 
+  isPopoverOpen = false;
+  selectedOption: string | null = null;
+
+  togglePopover() {
+    this.isPopoverOpen = !this.isPopoverOpen;
+  }
+
+  onOptionClick(option: string) {
+  
+    console.log('Selected option:', option);
+    this.selectedOption = option;
+    this.isPopoverOpen = false;
+  }
   buttonEvent(event: any) {
     this.onButtonEmit.emit(event);
   }

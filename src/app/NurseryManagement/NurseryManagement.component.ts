@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-
+import { HttpClient } from '@angular/common/http';
  
 @Component({
   selector: "nursery-management-component, NurseryManagementComponent",
@@ -10,6 +10,7 @@ export class NurseryManagementComponent {
   AddNurseryClick(event: any) {
     this.isSlideOverVisible = !this.isSlideOverVisible;
   }
+  constructor(private http: HttpClient) { }
   columnList = [
     {
       columnName: "Name",

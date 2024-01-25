@@ -1,6 +1,8 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
  import { LayoutComponent } from './Layout/Layout.component'; import { DashboardComponent } from './Dashboard/Dashboard.component'; import { EditprofileComponent } from './Editprofile/Editprofile.component'; import { NurseryManagementComponent } from './NurseryManagement/NurseryManagement.component'; import { UserManagementUserComponent } from './UserManagementUser/UserManagementUser.component'; import { UserManagementROComponent } from './UserManagementRO/UserManagementRO.component'; import { UserManagementAdminComponent } from './UserManagementAdmin/UserManagementAdmin.component'; import { SchemesComponent } from './Schemes/Schemes.component'; import { SaplingManagementComponent } from './SaplingManagement/SaplingManagement.component';
+import { LoginComponent } from './Login/Login.component';
+import { AdvanceRequestComponent } from './advance-request/advance-request.component';
 
 const routes: Routes = [
 {path: "layout",
@@ -35,10 +37,18 @@ children:[
 component:SchemesComponent,
 children:[
 ]},
+{path: "advancerequest",
+component:AdvanceRequestComponent,
+children:[
+]},
 {path: "saplingmanagement",
 component:SaplingManagementComponent,
 children:[
 ]},
+{path:"login",
+component:LoginComponent,
+},
+{ path: '', redirectTo: 'dashboard', pathMatch: 'full' },
 ]
 
 @NgModule({

@@ -40,7 +40,7 @@ import { HmFileUpload } from '@app/shared/HmFileUpload/HmFileUpload';
     trigger('slideDownUp', [
       transition(':enter', [
         style({
-          opacity: 0,
+          // opacity: 0,
         }),
         group([animate('300ms'), query('@modal', [animateChild()])]),
       ]),
@@ -49,7 +49,7 @@ import { HmFileUpload } from '@app/shared/HmFileUpload/HmFileUpload';
           animate(
             '300ms',
             style({
-              opacity: 0,
+              // opacity: 0,
             })
           ),
           query('@modal', [animateChild()]),
@@ -60,7 +60,7 @@ import { HmFileUpload } from '@app/shared/HmFileUpload/HmFileUpload';
       transition(':enter', [
         style({
           transform: '{{translateType}}',
-          opacity: 0,
+          // opacity: 0,
         }),
         animate('300ms ease-out'),
       ]),
@@ -69,7 +69,7 @@ import { HmFileUpload } from '@app/shared/HmFileUpload/HmFileUpload';
           '200ms ease-in',
           style({
             transform: '{{translateType}}',
-            opacity: 0,
+            // opacity: 0,
           })
         ),
       ]),
@@ -101,6 +101,7 @@ export class HmModal {
     if (this.formData) {
       this.formData = JSON.parse(this.formData);
     }
+    this.animation = this.getScreenWidth();
   }
 
   /**

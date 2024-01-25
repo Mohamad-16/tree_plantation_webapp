@@ -33,7 +33,7 @@ export class HmToggle implements OnInit {
     "primary":
       {
         "toggle":"bg-gray-200 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800  peer dark:bg-darkhmc-700  peer-checked:after:border-white  after:bg-white after:border-gray-300  dark:border-darkhmc-600 peer-checked:bg-blue-600",
-        "toggleTitle":"text-gray-700",
+        "toggleTitle":"text-gray-900",
         "toggleSubTitle":"text-gray-500",
       }
     

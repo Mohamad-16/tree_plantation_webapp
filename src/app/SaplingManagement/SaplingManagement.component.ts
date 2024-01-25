@@ -1,11 +1,27 @@
 import { Component, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
-
+import { ApiService } from "@app/api.service";
  
 @Component({
   selector: "sapling-management-component, SaplingManagementComponent",
   templateUrl:'./SaplingManagement.component.html',styleUrls: ['./SaplingManagement.component.css']})
 export class SaplingManagementComponent implements OnInit {
+  public saplingDetails =[];
+
+  constructor(public apiService: ApiService){
+    this.apiService.getSaplingDetails().subscribe(data=>{
+      this.saplingDetails = data;
+      console.log('saplingDataVerification',data)
+    })
+
+  }
+cancelButtonClick($event: any) {
+ this.isModalVisible = false;
+}
+  isModalVisible = false;
+AddSaplingsClick($event: any) {
+    this.isModalVisible=!this.isModalVisible
+}
   ngOnInit(): void {
     this.dataList = this.RequestDataList
   }

@@ -4,7 +4,8 @@ import { CUSTOM_ELEMENTS_SCHEMA,NgModule } from '@angular/core';
     import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     import { AppComponent } from './app.component';
     import { BrowserModule } from '@angular/platform-browser';
-
+    import { HttpClientModule } from '@angular/common/http';
+    import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
      import { LayoutComponent } from './Layout/Layout.component'; 
      import { DashboardComponent } from './Dashboard/Dashboard.component'; 
      import { EditprofileComponent } from './Editprofile/Editprofile.component'; 
@@ -15,11 +16,15 @@ import { CUSTOM_ELEMENTS_SCHEMA,NgModule } from '@angular/core';
       import { SchemesComponent } from './Schemes/Schemes.component';
        import { SaplingManagementComponent } from './SaplingManagement/SaplingManagement.component';
     import { AppRoutingModule } from './app-routing.module';
+import { LoginComponent } from './Login/Login.component';
+import { ApiService } from '@app/api.service';
+import { AdvanceRequestComponent } from './advance-request/advance-request.component';
+
+
    
     
     @NgModule({
-     
-      declarations: [
+    declarations: [
         AppComponent,
         LayoutComponent,
         DashboardComponent,
@@ -29,17 +34,23 @@ import { CUSTOM_ELEMENTS_SCHEMA,NgModule } from '@angular/core';
         UserManagementROComponent,
         UserManagementAdminComponent,
         SchemesComponent,
-        SaplingManagementComponent
-      ],
-      imports: [
+        SaplingManagementComponent,
+        LoginComponent,
+        AdvanceRequestComponent,
+      
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+    bootstrap: [AppComponent],
+    imports: [
         AppRoutingModule,
         BrowserModule,
         CommonModule,
         FormsModule,
         ReactiveFormsModule,
-        SharedModule
-      ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
-      bootstrap: [AppComponent]
-    })
+        SharedModule,
+        BrowserAnimationsModule,
+        HttpClientModule
+       
+    ]
+})
     export class AppModule { }

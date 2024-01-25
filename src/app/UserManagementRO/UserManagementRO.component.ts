@@ -7,10 +7,15 @@ import { Router } from "@angular/router";
   selector: "user-management-ro-component, UserManagementROComponent",
   templateUrl:'./UserManagementRO.component.html',styleUrls: ['./UserManagementRO.component.css']})
 export class UserManagementROComponent {
+pincodeChange($event: any) {
+throw new Error('Method not implemented.');
+}
   isSlideOverVisible = false;
+  isEditScenario = false;
   @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
   constructor(private router :Router){}
   addOnClick(event: any) {
+    this.isEditScenario = false;
     this.isSlideOverVisible = !this.isSlideOverVisible;
   };
   ngOnInit(): void {
@@ -73,7 +78,7 @@ export class UserManagementROComponent {
     },
     {
       type: "multiActionIcon",
-      columnName: "MultiIcon",
+      columnName: "Action",
       dataField: "multiIcon",
       columnIcon: "",
       isSorting: true,
@@ -140,6 +145,7 @@ export class UserManagementROComponent {
   tableOnSearch(event: any) {}
  
   editIconClick(event: any) {
+    this.isEditScenario = true;
     this.isSlideOverVisible = !this.isSlideOverVisible;
   }
   deleteOnClick(event: any) {}
