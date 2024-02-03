@@ -1,39 +1,98 @@
 // api.service.ts
 
-import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Injectable } from "@angular/core";
+import { HttpClient, HttpHeaders } from "@angular/common/http";
+import { Observable } from "rxjs";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class ApiService {
-  private apiUrl = 'https://tsserver.hakunamatatatech.io/'; 
-  public token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbl9pZCI6IjE5IiwiaWF0IjoxNzA1NTYyODUxfQ.hnmWQPjjGkoapvF1llo4f0X9h1TxHjXVet16sZxg-f8'  
+  private apiUrl = "https://tsserver.hakunamatatatech.io/";
+  public token =
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbl9pZCI6IjE5IiwiaWF0IjoxNzA1NTYyODUxfQ.hnmWQPjjGkoapvF1llo4f0X9h1TxHjXVet16sZxg-f8";
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   // GET request
   getDashboardDetails(): Observable<any> {
-
-    
-      const headers =  new HttpHeaders({ 'content-type': 'application/json',
-    'Authorization':  `Bearer ${this.token}`})
-    return this.http.get<any>(this.apiUrl + 'apiserver/web/dashboard',{headers:headers});
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.get<any>(this.apiUrl + "apiserver/web/dashboard", {
+      headers: headers,
+    });
+  }
+  getPincodes(pincode:string): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.get<any>(
+      this.apiUrl + `crud/public/pincodes?jsonapi=true&fields[pincodes]=pincode,area_list,district_list,is_active&timezone=Asia/kolkata&filters={"field":"pincode","operator":"equal","value":${pincode}}`,
+      {
+        headers: headers,
+      }
+    );
+  }
+  getDistricts(): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.get<any>(
+      this.apiUrl + `apiserver/web/getDistricts`,
+      {
+        headers: headers,
+      }
+    );
   }
 
   getSaplingDetails(): Observable<any> {
-
-    
-    const headers =  new HttpHeaders({ 'content-type': 'application/json',
-  'Authorization':  `Bearer ${this.token}`})
-  return this.http.get<any>(this.apiUrl + 'apiserver/web/saplingManagement?limit=10&offset=0&executed_status=Rejected&search_by=anand',{headers:headers});
-}
-
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.get<any>(
+      this.apiUrl +
+        "apiserver/web/saplingManagement?limit=10&offset=0&executed_status=Approved",
+      { headers: headers }
+    );
+  }
+  getNurseryManagementDetails(): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.get<any>(this.apiUrl + "apiserver/web/nurseryManagement", {
+      headers: headers,
+    });
+  }
+  getSchemeManagementDetails(): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.get<any>(this.apiUrl + "apiserver/web/schemeManagement?limit=10&offset=0&search_by=anand", {
+      headers: headers,
+    });
+  }
+  getUserManagementUserDetails(): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.get<any>(this.apiUrl + "apiserver/web/userManagement?role_type_id=4&limit=2&offset=0", {
+      headers: headers,
+    });
+  }
   // POST request
   signUp(data: any): Observable<any> {
-    const headers = { 'content-type': 'application/json'}  
-    return this.http.post<any>(this.apiUrl + 'apiserver/web/signup', data,{'headers':headers});
+    const headers = { "content-type": "application/json" };
+    return this.http.post<any>(this.apiUrl + "apiserver/web/signup", data, {
+      headers: headers,
+    });
   }
 
   // PUT request
@@ -41,4 +100,58 @@ export class ApiService {
     const putUrl = `${this.apiUrl}/${id}`;
     return this.http.put<any>(putUrl, data);
   }
+
+  getRoDetails(area:string ,pincode:string):Observable<any>{
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    console.log(area ,'aresssss');
+    
+    return this.http.get(this.apiUrl + `crud/public/officer_areas?fields[officer_areas]=officer_area_id,pincode,area,district&timezone=Asia/kolkata&fields[admins]=user_name&filters={"aggregator": "and","conditions": [{"field": "officer_areas.pincode","operator": "equal","value": 626001},{"field": "officer_areas.area","operator": "equal","value":${area} },{"field": "admins.is_active","operator": "equal","value":true },{"field": "admins.is_deleted","operator": "equal","value":false}]}`,{
+      headers: headers,
+    })
+  }
+  getUserManagementAdminDetails():Observable<any>{
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+   
+    
+    return this.http.get(this.apiUrl + `apiserver/web/userManagement?role_type_id=1&limit=2&offset=0&search_by=&search_role_type_id=`,{
+      headers: headers,
+    })
+  }
+
+  addNursery(payload:any){
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.post(this.apiUrl + `crud/public/nurseries`,payload,{
+      headers: headers,
+    })
+  }
+  addAdmin(payload:any){
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.post(this.apiUrl + `apiserver/web/addAdmin`,payload,{
+      headers: headers,
+    })
+  }
+
+  addSchemes(payload:any){
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.post(this.apiUrl + `crud/public/schemes`,payload,{
+      headers: headers,
+    })
+  }
+
+
 }

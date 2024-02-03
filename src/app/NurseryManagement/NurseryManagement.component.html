@@ -177,28 +177,32 @@
         <div
           class="gap-[24px] flex flex-row w-[100%] min-h-[57px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
         >
+        <HmInputBox
+              label=" Pin Code"
+              placeHolder="pincode"
+              class="flex-col shrink-0 w-80 justify-start items-start"
+              (onKeyup)="pincode($event)"
+              [maxLength]="pincodeVal"
+            ></HmInputBox>
           <HmDropdown
             label="District"
             placeHolder="Select the District"
             class="flex-col shrink-0 justify-start items-start"
             (onChange)="districtChange($event)"
+            [dataList]="pincodeData[0]?.attributes?.district_list"
           ></HmDropdown>
-          <HmDropdown
-            label="Area"
-            placeHolder="Select the Area"
-            class="flex-col shrink-0 justify-start items-start"
-            (onChange)="areaChange($event)"
-          ></HmDropdown>
+          
         </div>
         <div
             class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
           >
-            <HmInputBox
-              label=" Pin Code"
-              placeHolder="630551"
-              class="flex-col shrink-0 w-80 justify-start items-start"
-              (onKeyup)="mobileNumber($event)"
-            ></HmInputBox>
+          <HmDropdown
+          label="Area"
+          placeHolder="Select the Area"
+          class="flex-col shrink-0 justify-start items-start"
+          (onChange)="areaChange($event)"
+          [dataList]="pincodeData[0]?.attributes?.area_list"
+        ></HmDropdown>
         </div>
         <div
           class="gap-[10px] flex flex-col w-[100%] min-h-[122px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"

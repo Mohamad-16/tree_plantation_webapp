@@ -214,12 +214,13 @@
             <div
               class="gap-[25px] flex flex-row w-[100%] min-h-[77px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
-              <HmDropdown
-                label="Area"
-                placeHolder="Select the Area"
-                class="flex-col shrink-0 justify-start items-start"
-                (onChange)="areaChange($event)"
-              ></HmDropdown>
+            <HmInputBox
+            label=" Pin Code"
+            placeHolder="630551"
+            class="flex-col shrink-0 w-80 justify-start items-start"
+            (onKeyup)="pincodeChange($event)"
+          ></HmInputBox>
+             
               <HmDropdown
                 label="District"
                 placeHolder="Select the District"
@@ -230,12 +231,12 @@
             <div
             class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
           >
-            <HmInputBox
-              label=" Pin Code"
-              placeHolder="630551"
-              class="flex-col shrink-0 w-80 justify-start items-start"
-              (onKeyup)="pincodeChange($event)"
-            ></HmInputBox>
+          <HmDropdown
+          label="Area"
+          placeHolder="Select the Area"
+          class="flex-col shrink-0 justify-start items-start"
+          (onChange)="areaChange($event)"
+        ></HmDropdown>
         </div>
             <HmTextarea
               label="Address"

@@ -34,7 +34,7 @@
       >
         <HmButton
           class="flex-row shrink-0 justify-center items-center"
-          text="Add User"
+          text="Add Admin"
           size="md"
           variant="success"
         iconLeading="i-[hm--plus]"
@@ -74,7 +74,7 @@
             <span
               class="w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-base-black text-xl text-left font-semibold font-'Inter' text-[20px] leading-[24.204544067382812px]"
             >
-            {{ !isEditScenario ? "Add User" : "Edit User" }}
+            {{ !isEditScenario ? "Add Admin" : "Edit User" }}
             </span>
             <!-- <HmButton
               text="Edit"
@@ -214,12 +214,13 @@
               <div
                 class="gap-[25px] flex flex-row w-[100%] min-h-[77px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
               >
-                <HmDropdown
-                  label="Area"
-                  placeHolder="Select the Area"
-                  class="flex-col shrink-0 justify-start items-start"
-                  (onChange)="areaChange($event)"
-                ></HmDropdown>
+              <!-- <HmInputBox
+              label=" Pin Code"
+              placeHolder="630551"
+              class="flex-col shrink-0 w-80 justify-start items-start"
+              (onKeyup)="pincodeChange($event)"
+            ></HmInputBox> -->
+               
                 <HmDropdown
                   label="District"
                   placeHolder="Select the District"
@@ -227,16 +228,16 @@
                   (onChange)="districtChange($event)"
                 ></HmDropdown>
               </div>
-              <div
+              <!-- <div
             class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
           >
-            <HmInputBox
-              label=" Pin Code"
-              placeHolder="630551"
-              class="flex-col shrink-0 w-80 justify-start items-start"
-              (onKeyup)="pincodeChange($event)"
-            ></HmInputBox>
-        </div>
+          <HmDropdown
+          label="Area"
+          placeHolder="Select the Area"
+          class="flex-col shrink-0 justify-start items-start"
+          (onChange)="areaChange($event)"
+        ></HmDropdown>
+        </div> -->
               <HmTextarea
                 label="Address"
                 placeHolder="Enter the work Location Address"

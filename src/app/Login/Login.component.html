@@ -1,7 +1,11 @@
-<div class="w-full min-h-[743px] relative overflow-hidden rounded-lg bg-cover bg-no-repeat text-center  " style="background-image: url('/assets/forest2.png'); height: 400px">
+<div
+  class="w-full min-h-[743px] relative overflow-hidden rounded-lg bg-cover bg-no-repeat text-center"
+  style="background-image: url('/assets/forest2.png'); height: 400px"
+>
   <div
-    class="absolute bottom-0 left-0 right-0 top-0 h-full w-full overflow-hidden bg-fixed  gap-[40px] flex flex-col h-[768px] lt-sm:h-fit shrink-0 justify-start items-center bg-base-white bg-[#ffffffff] w-[100%] relative min-h-[768px]"
-    style="background-color: rgba(0, 0, 0, 0.2)">
+    class="absolute bottom-0 left-0 right-0 top-0 h-full w-full overflow-hidden bg-fixed gap-[40px] flex flex-col h-[768px] lt-sm:h-fit shrink-0 justify-start items-center bg-base-white bg-[#ffffffff] w-[100%] relative min-h-[768px]"
+    style="background-color: rgba(0, 0, 0, 0.2)"
+  >
     <div
       class="flex flex-row w-[100%] min-h-[81px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px]"
     >
@@ -56,7 +60,7 @@
       </div>
     </div>
     <div
-      class="gap-[46px] flex flex-col w-[100%] shrink-0 justify-between items-center self-stretch grow basis-0"
+      class="gap-[20px] flex flex-col w-[100%] shrink-0 justify-between items-center self-stretch grow basis-0"
     >
       <div
         class="gap-[16px] flex flex-col w-[100%] min-h-[71px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch"
@@ -76,72 +80,109 @@
           class="flex-row shrink-0 justify-start items-start"
         ></HmLabel>
       </div>
-      <div
-        class="gap-[32px] flex flex-col w-[450px] min-h-[289px] lt-sm:h-fit shrink-0 justify-start items-center"
-      >
+      <!-- forms -->
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
         <div
-          class="gap-[32px] flex flex-col min-w-[450px] min-h-[289px] lt-sm:h-fit shrink-0 justify-start items-start"
+          class="gap-[32px] flex flex-col w-[450px] min-h-[289px] lt-sm:h-fit shrink-0 justify-start items-center"
         >
           <div
-            class="gap-[20px] flex flex-col min-w-[450px] min-h-[206px] lt-sm:h-fit shrink-0 justify-start items-start"
+            class="gap-[32px] flex flex-col min-w-[450px] min-h-[289px] lt-sm:h-fit shrink-0 justify-start items-start"
           >
             <div
-              class="gap-[24px] flex flex-col w-[450px] min-h-[168px] lt-sm:h-fit shrink-0 justify-start items-start"
+              class="gap-[20px] flex flex-col min-w-[450px] min-h-[206px] lt-sm:h-fit shrink-0 justify-start items-start"
             >
-              <HmInputBox
-                (onKeyup)="EmailOnCLick($event)"
-                label="Email"
-                placeHolder="user@gmail.com"
-                class="flex-col shrink-0 justify-start items-start self-stretch"
-              ></HmInputBox>
-              <HmInputBox
-                (onKeyup)="passwordOnClick($event)"
-                label="Password"
-                placeHolder="********"
-                class="flex-col shrink-0 justify-start items-start self-stretch"
-                trailingIcon="i-[hm--eyeoff]"
-              ></HmInputBox>
+              <div
+                class="gap-[24px] flex flex-col w-[450px] min-h-[168px] lt-sm:h-fit shrink-0 justify-start items-start"
+              >
+                <div class="from-group">
+                  <label class="flex flex-col text-gray-900 justify-center items-center self-stretch">Email</label>
+                  <input class="w-[450px] h-[34px] border-gray-400 rounded"
+                    type="text"
+                    formControlName="username"
+                    placeholder="ghgghj@gmail.com"
+                    [ngClass]="{
+                      'is-invalid': submitted && f['username'].errors
+                    }"
+                  />
+                  <div
+                    *ngIf="submitted && f['username'].errors"
+                    class="invalid-data"
+                  >
+                    <div *ngIf="f['username'].errors['required']">
+                      Email is required
+                    </div>
+                    <div *ngIf="f['username'].errors['email']">
+                      Email is invalid
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="flex flex-col text-gray-900 justify-center items-center self-stretch">Password</label>
+                  <input class="w-[450px] h-[34px] border-gray-400 rounded"
+                    type="text"
+                    formControlName="password"
+                    placeholder="xxxxxxxxx"
+                    [ngClass]="{
+                      'is-invalid': submitted && f['password'].errors
+                    }"
+                  />
+                  <div
+                    *ngIf="submitted && f['password'].errors"
+                    class="invalid-data"
+                  >
+                    <div *ngIf="f['password'].errors['required']">
+                      Password is required
+                    </div>
+                    <div *ngIf="f['password'].errors['minlength']">
+                      Password must be atleast 6 characters
+                    </div>
+                    <div *ngIf="f['password'].errors['maxlength']">
+                      Password must not exceed 20 characters
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="gap-[24px] flex flex-row w-[100%] min-h-[18px] lt-sm:h-fit shrink-0 justify-between items-center self-stretch"
+              >
+                <div
+                  class="gap-[8px] flex flex-row w-[213px] min-h-[18px] lt-sm:h-fit shrink-0 justify-start items-center"
+                >
+                  <HmCheckbox
+                    [inputList]="inputData"
+                    label="Remember Me"
+                    (onCheckBoxEmit)="rememberOnChange($event)"
+                    class="flex-row shrink-0 justify-start items-start"
+                    direction="row"
+                    alignment="left"
+                    variant="secondary"
+                  ></HmCheckbox>
+                </div>
+                <div
+                  class="gap-[10px] flex flex-row w-[213px] min-h-[17px] lt-sm:h-fit shrink-0 justify-end items-center"
+                >
+                  <HmButton
+                    (onClick)="forgotOnClick($event)"
+                    text="Forgot Password"
+                    size="sm"
+                    variant="link_color"
+                    textSize="sm"
+                    class="flex-row shrink-0 justify-end items-center"
+                  ></HmButton>
+                </div>
+              </div>
             </div>
-            <div
-              class="gap-[24px] flex flex-row w-[100%] min-h-[18px] lt-sm:h-fit shrink-0 justify-between items-center self-stretch"
-            >
-              <div
-                class="gap-[8px] flex flex-row w-[213px] min-h-[18px] lt-sm:h-fit shrink-0 justify-start items-center"
+            <div class="form-group">
+              <button
+                type="submit"
+                class="flex-row shrink-0 pb-1 pt-1 pr-4 pl-4 rounded w-[450px] text-gray-900 bg-green-500 justify-center items-center self-stretch"
               >
-                <HmCheckbox
-                [inputList]="inputData"
-                label="Remember Me"
-                (onCheckBoxEmit)="rememberOnChange($event)"
-                  class="flex-row shrink-0 justify-start items-start"
-                  direction="row"
-                  alignment="left"
-                  variant="secondary"
-                ></HmCheckbox>
-              </div>
-              <div
-                class="gap-[10px] flex flex-row w-[213px] min-h-[17px] lt-sm:h-fit shrink-0 justify-end items-center"
-              >
-                <HmButton
-                  (onClick)="forgotOnClick($event)"
-                  text="Forgot Password"
-                  size="sm"
-                  variant="link_color"
-                  textSize="sm"
-                  class="flex-row shrink-0 justify-end items-center"
-                ></HmButton>
-              </div>
+                Login
+              </button>
             </div>
           </div>
-          <HmButton
-            (onClick)="loginOnClick($event)"
-            text="Login"
-            size="sm"
-            variant="success"
-            textSize="sm"
-            class="flex-row shrink-0 justify-center items-center self-stretch"
-          ></HmButton>
         </div>
-      </div>
+      </form>
       <div
         class="gap-[437px] flex flex-row w-[100%] min-h-[68px] lt-sm:h-fit shrink-0 justify-between items-center self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px]"
       >
@@ -174,7 +215,7 @@
       </div>
     </div>
   </div>
-  <div class="w-full" >
+  <div class="w-full">
     <!-- <router-outlet></router-outlet> -->
   </div>
 </div>

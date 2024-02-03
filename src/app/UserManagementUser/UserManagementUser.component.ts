@@ -1,6 +1,9 @@
 import { Component,EventEmitter,Output } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { Router, NavigationEnd } from '@angular/router';
+import { HttpClient } from "@angular/common/http";
+import { ApiService } from "@app/api.service";
+import { Subscription, tap } from "rxjs";
 
 
  
@@ -9,8 +12,16 @@ import { Router, NavigationEnd } from '@angular/router';
   templateUrl:'./UserManagementUser.component.html',styleUrls: ['./UserManagementUser.component.css']})
 export class UserManagementUserComponent {
   @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
-  constructor(private router: Router) {}
-  
+  public userManagementUserDetails : any;
+  dataList: any;
+  private subscription: Subscription = new Subscription;
+  constructor(private router: Router,private http: HttpClient,public apiService: ApiService) {
+    this.subscription.add( this.apiService.getUserManagementUserDetails().subscribe((data) => {
+      this.userManagementUserDetails = data;
+      this.dataList = this.userManagementUserDetails.userList.data;
+      console.log("NurserymanagementDetails", data);
+    }));
+  }
  
   tableOnSearch(event: any) {}
   editIconClick(event: any) {}
@@ -43,13 +54,13 @@ export class UserManagementUserComponent {
     },
     {
       columnName: "Id",
-      dataField: "id",
+      dataField: "user_id",
       type: "text",
       isSorting: false,
     },
     {
       columnName: "User Name",
-      dataField: "name",
+      dataField: "full_name",
       type: "text",
       isSorting: false,
     },
@@ -61,19 +72,19 @@ export class UserManagementUserComponent {
     },
     {
       columnName: "Mobile No",
-      dataField: "mobileNo",
+      dataField: "mobile_number",
       type: "number",
       isSorting: false,
     },
     {
       type: "email",
       columnName: "Email",
-      dataField: "email",
+      dataField: "email_id",
       isSorting: true,
     },
     {
       columnName: "Type",
-      dataField: "type",
+      dataField: "user_type",
       type: "text",
       isSorting: false,
     },
@@ -85,80 +96,80 @@ export class UserManagementUserComponent {
       isSorting: true,
     },
   ];
-  dataList = [
-    {
-      id: "CU01",
-      name: "Denise Adams",
-      location:"chennai",
-      mobileNo: "+91 - 98765 43210",
-      email: "Deniseadams@gmail.com",
-      type: "Farmer",
-      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
-    },
-    {
-      id: "CU02",
-      name: "Nick Pierce",
-      location:"chennai",
-      mobileNo: "+91 - 98765 43210",
-      email: "Nickpierce@gmail.com",
-      type: "Individual",
-      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
-    },
-    {
-      id: "CU03",
-      name: "Brandon Baker",
-      location:"chennai",
-      mobileNo: "+91 - 98765 43210",
-      email: "Brandonbaker@gmail.com",
-      type: "Farmer",
-      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
-    },
-    {
-      id: "CU04",
-      name: "Craig Wood",
-      location:"chennai",
-      mobileNo: "+91 - 98765 43210",
-      email: "Craigwood@gmail.com",
-      type: "Individual",
-      multiIcon: "",
-    },
-    {
-      id: "CU05",
-      name: "Ethan Lawson",
-      location:"chennai",
-      mobileNo: "+91 - 98765 43210",
-      email: "Ethanlawson@gmail.com",
-      type: "Individual",
-      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
-    },
-    {
-      id: "CU06",
-      name: "Carol Guerrero",
-      location:"chennai",
-      mobileNo: "+91 - 98765 43210",
-      email: "Carolguerrero@gmail.com",
-      type: "Volunteer",
-      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
-    },
-    {
-      id: "CU07",
-      name: "Bruce Valdez",
-      location:"chennai",
-      mobileNo: "+91 - 98765 43210",
-      email: "Brucevaldez@gmail.com",
-      type: "Individual",
-      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
-    },
-    {
-      id: "CU08",
-      name: "Rachel Hayes",
-      location:"chennai",
-      mobileNo: "+91 - 98765 43210",
-      email: "Rachelhayes@gmail.com",
-      type: "Volunteer",
-      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
-    },
-  ];
+  // dataList = [
+  //   {
+  //     id: "CU01",
+  //     name: "Denise Adams",
+  //     location:"chennai",
+  //     mobileNo: "+91 - 98765 43210",
+  //     email: "Deniseadams@gmail.com",
+  //     type: "Farmer",
+  //     multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+  //   },
+  //   {
+  //     id: "CU02",
+  //     name: "Nick Pierce",
+  //     location:"chennai",
+  //     mobileNo: "+91 - 98765 43210",
+  //     email: "Nickpierce@gmail.com",
+  //     type: "Individual",
+  //     multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+  //   },
+  //   {
+  //     id: "CU03",
+  //     name: "Brandon Baker",
+  //     location:"chennai",
+  //     mobileNo: "+91 - 98765 43210",
+  //     email: "Brandonbaker@gmail.com",
+  //     type: "Farmer",
+  //     multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+  //   },
+  //   {
+  //     id: "CU04",
+  //     name: "Craig Wood",
+  //     location:"chennai",
+  //     mobileNo: "+91 - 98765 43210",
+  //     email: "Craigwood@gmail.com",
+  //     type: "Individual",
+  //     multiIcon: "",
+  //   },
+  //   {
+  //     id: "CU05",
+  //     name: "Ethan Lawson",
+  //     location:"chennai",
+  //     mobileNo: "+91 - 98765 43210",
+  //     email: "Ethanlawson@gmail.com",
+  //     type: "Individual",
+  //     multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+  //   },
+  //   {
+  //     id: "CU06",
+  //     name: "Carol Guerrero",
+  //     location:"chennai",
+  //     mobileNo: "+91 - 98765 43210",
+  //     email: "Carolguerrero@gmail.com",
+  //     type: "Volunteer",
+  //     multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+  //   },
+  //   {
+  //     id: "CU07",
+  //     name: "Bruce Valdez",
+  //     location:"chennai",
+  //     mobileNo: "+91 - 98765 43210",
+  //     email: "Brucevaldez@gmail.com",
+  //     type: "Individual",
+  //     multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+  //   },
+  //   {
+  //     id: "CU08",
+  //     name: "Rachel Hayes",
+  //     location:"chennai",
+  //     mobileNo: "+91 - 98765 43210",
+  //     email: "Rachelhayes@gmail.com",
+  //     type: "Volunteer",
+  //     multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+  //   },
+  // ];
   pageList = [25, 50, 75, 100];
   total=10;
   tabChange(event: any) {
@@ -169,4 +180,8 @@ export class UserManagementUserComponent {
   deleteButtonClick(event: any) {}
   rejectOnClick(event: any) {}
   approveOnClick(event: any) {}
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+  }
+
 }

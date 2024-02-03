@@ -55,7 +55,7 @@ export class HmInputBox implements OnInit {
    
     if (newValue === undefined) {
       this.onChange(this.value);
-    } else {
+    } else if(newValue.length <= 6 ) {
       this.onChange(newValue);
       this.value = newValue;
     }

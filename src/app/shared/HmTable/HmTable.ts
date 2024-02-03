@@ -14,22 +14,24 @@ import { HmInputBox } from "@app/shared/HmInputBox/HmInputBox";
 import { HmIcon } from "@app/shared/HmIcon/HmIcon";
 import { HmCheckbox } from "@app/shared/HmCheckbox/HmCheckbox";
 import { HmImage } from "@app/shared/HmImage/HmImage";
+import { HmMoreMenu } from "../HmMoreMenu/HmMoreMenu";
 
 @Component({
-  selector: 'HmTable',
-  standalone: true,
-  imports: [
-    HmButton,
-    CommonModule,
-    HmPagination,
-    HmLabel,
-    HmBadge,
-    HmInputBox,
-    HmIcon,
-    HmCheckbox,
-    HmImage,
-  ],
-  templateUrl: './HmTable.html',
+    selector: 'HmTable',
+    standalone: true,
+    templateUrl: './HmTable.html',
+    imports: [
+        HmButton,
+        CommonModule,
+        HmPagination,
+        HmLabel,
+        HmBadge,
+        HmInputBox,
+        HmIcon,
+        HmCheckbox,
+        HmImage,
+        HmMoreMenu
+    ]
 })
 export class HmTable implements OnInit,OnChanges {
   iconActionEvent(obj:any,currentObj:any,rowIndex:any){
@@ -125,6 +127,27 @@ export class HmTable implements OnInit,OnChanges {
       }
     });
   }
+  linksData: Array<any> = [
+    {
+      href: "/account-settings",
+      label: "Mark as Active",
+      icon: "i-[hm--x]",
+      
+    },
+    {
+      href: "/account-settings",
+      label: "Mark as Inactive",
+      icon: "i-[hm--check]",
+     
+    },
+    {
+      href: "/support",
+      label: "Delete",
+      icon: "i-[hm--trash01]",
+     
+    },
+   
+  ];
   ngOnInit(): void {
     this.dataListArr = this.dataList;
     this.dataTableList = this.dataListArr;
