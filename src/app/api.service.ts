@@ -131,6 +131,19 @@ export class ApiService {
       headers: headers,
     })
   }
+  getRole(): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.get<any>(
+      this.apiUrl + `crud/public/roles?jsonapi=true&fields[roles]=role_id,role,is_active&timezone=Asia/kolkata&filters={"field":"role_id","operator":"equal","value":1crud/public/roles?jsonapi=true&fields[roles]=role_id,role,is_active&timezone=Asia/kolkata&filters={"field":"role_id","operator":"equal","value":1}`,
+      {
+        headers: headers,
+      }
+    );
+  }
+
   addAdmin(payload: any) {
     const headers = new HttpHeaders({
       "content-type": "application/json",

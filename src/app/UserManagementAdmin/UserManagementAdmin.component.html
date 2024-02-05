@@ -16,10 +16,8 @@
         <HmInputBox placeHolder="Search by admin name" class="flex-col shrink-0 w-96 justify-start items-start"
           leadingIcon="i-[hm--searchlg]" (onKeyup)="tableOnSearch($event)"></HmInputBox>
         <HmDropdown  class="flex-col shrink-0 justify-start items-start" placeHolder="Select Role"
-          (onChange)="roleChange($event)"></HmDropdown>
-
-
-      </div>
+          (onChange)="roleChanges($event)"></HmDropdown>
+    
       <div
         class="gap-[12px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-end items-start grow basis-0">
 
@@ -138,12 +136,22 @@
                   class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="userIdChange($event)">
                 </HmInputBox>
               </div>
-              <!-- Input for Role -->
+              <!-- Input for Role -->s
               <div
                 class="gap-[24px] flex flex-row w-[100%] min-h-[54px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
   
-    <HmInputBox label="Role" [value]="'Admin ( DFO )'" [disable]="true"  placeHolder="{{ isEditScenario ? 'Forest Ranger' : '' }}"
-                  class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="roleChange($event)"></HmInputBox>
+                <HmDropdown label="Role" [dataList]="RoleList" placeHolder="Select the Role"
+                class="flex-col shrink-0 justify-start items-start"
+                listDisplayKey="role_id" listValueKey="role"
+                value="newOrExistData.role"
+                (onSelect)="roleChanges($event)">
+              </HmDropdown>
+              
+           
+              </div>
+
+
+
                 <!-- <div
                   class="w-[100%] h-[54px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 bg-[#d9d9d9ff]"
                 ></div> -->
@@ -214,14 +222,8 @@
               class="flex-row shrink-0 justify-center items-center" (onClick)="updateOnClick($event)"></HmButton>
           </div>
         </div>
-      </div>
+      
     </HmSlideOver>
-
-
-
-
-
-    
   </div>
   <div>
     <router-outlet></router-outlet>

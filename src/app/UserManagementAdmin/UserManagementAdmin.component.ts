@@ -132,6 +132,8 @@ export class UserManagementAdminComponent {
 
   newOrExistData: NewOrExistData = {
     role_id: 1,
+    role:"",
+    
     user_id : 0,
     first_name: "", // mandatory
     last_name: "",
@@ -157,6 +159,7 @@ export class UserManagementAdminComponent {
 
 
   pageList = [25, 50, 75, 100];
+  RoleList: any;
 
 
 
@@ -182,13 +185,32 @@ export class UserManagementAdminComponent {
      this.districtList = data.districts.map((district: any) => ({ districts: district }));
       console.log("District", this.districtList, this.subscription)
     })))
-
+    this.subscription.add(this.apiService.getRole().subscribe(
+      (data) => {
+        console.log("Role API Response:", data);
+    
+        if (data && data.data && data.data.length > 0) {
+          this.RoleList = data.data.map((item: any) => ({ Role: item.attributes.role }));
+          console.log("RoleList:", this.RoleList, this.subscription);
+        } else {
+          console.warn('No roles found in the response.');
+          // Handle the case where no roles are returned or the structure is unexpected
+        }
+        
+      },
+      (error) => {
+        console.error('API Error:', error);
+        // Handle the error
+      }
+    ));
+    
   }
 
 
 
   ngOnInit(): void {
-    this.getTableData();
+    this.getTableData()
+   
   }
 
   getTableData() {
@@ -203,9 +225,9 @@ export class UserManagementAdminComponent {
   tableOnSearch(event: any) {
   }
 
-  roleChange(event: any) {
-    this.newOrExistData.role_id = event.target.value
-  }
+  // roleChange(event: any) {
+  //   this.newOrExistData.role_id = event.target.value
+  // }
 
   addOnClick(event: any) {
     this.isEditScenario = false;
@@ -317,7 +339,20 @@ export class UserManagementAdminComponent {
       }))
     }
   }
-
+  roleChanges(event: any) {
+    if (event.target && event.target.value) {
+      console.log("Selected_Value", event.target, event.target.value)
+      this.newOrExistData.role= event.target.value
+      this.subscription.add(this.apiService.getRole().subscribe((data) => {
+        // Assuming the roles are present in the 'data' object, you need to extract them.
+        // Also, make sure to assign the extracted roles to some variable that you can bind to the dropdown.
+       console.log("rolelist",data.role);
+        // For example, if the roles are present in data.roles, you can do something like:
+        this.RoleList = data.role;  // Make sure to check the exact structure of your API response
+      }));
+    }
+  }
+  
   areaChange($event: any) { }
 
 
@@ -327,7 +362,8 @@ export class UserManagementAdminComponent {
 }
 interface  NewOrExistData {
   role_id: number;
-  user_id : number
+  user_id : number;
+  role:string;
   first_name: string;
   last_name: string;
   mobile_number: string;
