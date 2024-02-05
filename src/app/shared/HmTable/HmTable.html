@@ -182,7 +182,7 @@
                               </div>
                             </ng-template>
                             <ng-template [ngIf]="table.type === 'checkbox'">
-                              <HmCheckbox [variant]="'secondary'"></HmCheckbox>
+                              <HmCheckbox  (click)="rowCheck($event)"  [variant]="'secondary'"></HmCheckbox>
                             </ng-template>
                             <ng-template [ngIf]="table.type === 'status'">
                               <div

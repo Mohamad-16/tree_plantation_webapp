@@ -122,10 +122,11 @@
       >
         <HmTable
         [columnList]="columnList" [dataList]="dataList"
+        (onRowCheckboxChange)="rowCheck($event)"
           class="flex-row shrink-0 justify-start items-start self-stretch"
         ></HmTable>
         <HmPagination
-          [total]="total"
+          [total]="totalCount"
           [pageList]="pageList"
             class="flex-row shrink-0 justify-between items-center self-stretch"
             leftText="Previous"
@@ -137,7 +138,9 @@
       </div>
     </div>
   </div>
-  <div
+
+  <!-- select and multi select is enabled -->
+  <div *ngIf="isSelectOrMultiSelect"
     class="gap-[20px] flex flex-row w-[100%] min-h-[80px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-base-white bg-[#ffffffff] shadow-[0px_4px_8px_-2px_#10182819] border-gray-300 border-[1px]"
   >
     <div

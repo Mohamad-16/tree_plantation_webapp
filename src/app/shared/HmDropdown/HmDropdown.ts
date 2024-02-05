@@ -5,17 +5,24 @@
  * @author COE
  */
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, forwardRef } from '@angular/core';
+import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule, SelectControlValueAccessor } from '@angular/forms';
 import { HmLabel } from '@app/shared/HmLabel/HmLabel';
 import { HmModal } from '@app/shared/HmModal/HmModal';
-
 @Component({
   selector: 'HmDropdown',
   templateUrl: './HmDropdown.html',
   standalone: true,
-  imports: [CommonModule, HmLabel, HmModal],
+  imports: [CommonModule, HmLabel, HmModal,FormsModule],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => HmDropdown),
+      multi: true
+    }
+  ]
 })
-export class HmDropdown implements OnInit {
+export class HmDropdown implements OnInit,ControlValueAccessor {
   @Input() label: string = ''; // for label name
   @Input() placeHolder: string = ''; // for placeholder value
   @Input() borderColor: string = 'border-gray-300'; // border color class
@@ -23,10 +30,26 @@ export class HmDropdown implements OnInit {
   @Input() listValueKey: string = '';
   @Input() listDisplayKey: string = '';
   @Input() disable: boolean = false;
-  @Output() onChange: EventEmitter<any> = new EventEmitter(); // emit the onselected event
+  @Input() value:string='';
+  @Output() onSelect: EventEmitter<any> = new EventEmitter(); // emit the onselected event
   dropdownDataList: Array<any> = [];
 
+  onChange: (newValue: Object | string) => void = () => { };
+  onTouch: (newValue: Object | string) => void = () => { };
+
   ngOnInit(): void {
+  }
+
+  writeValue(value: any) {
+    this.value = value;
+  }
+
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouch = fn;
   }
 
   /**
@@ -34,7 +57,13 @@ export class HmDropdown implements OnInit {
    * @param value
    */
 
-  onSelect(event: any) {
-    this.onChange.emit(event);
+  onChangeItems(event: any) {
+    if (event === undefined) {
+      this.onChange(this.value);
+    } else {
+      this.onChange(event);
+      this.value = event;
+    }
+    this.onSelect.emit(event);
   }
 }

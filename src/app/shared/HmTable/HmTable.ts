@@ -103,6 +103,8 @@ export class HmTable implements OnInit,OnChanges {
   @Output() fileAttachmentEventEvent: EventEmitter<any> = new EventEmitter();
   @Output() onHyperlinkClick: EventEmitter<any> = new EventEmitter();
   @Output() iconActionClick: EventEmitter<any> = new EventEmitter();
+  @Output() onRowCheckboxChange: EventEmitter<any> = new EventEmitter();
+
   constructor() {}
   ngOnChanges(changes: SimpleChanges): void {
     this.dataListArr = this.dataList;
@@ -372,6 +374,16 @@ export class HmTable implements OnInit,OnChanges {
       });
     });
     this.onHeadCheckboxChange.emit(event);
+  }
+  rowCheck(event:any){
+    // this.dataTableList.forEach((dataRow:any) => {
+    //   this.columnListArr.forEach((column:any) => {
+    //     if (column.type === 'checkbox') {
+    //       dataRow[column.dataField] = event.target.checked;
+    //     }
+    //   });
+    // });
+    this.onRowCheckboxChange.emit(event);
   }
 
   onClickHyperlink(event:any,index:number,column:number){

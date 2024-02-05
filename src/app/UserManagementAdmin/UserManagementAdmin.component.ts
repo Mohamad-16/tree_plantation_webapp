@@ -123,21 +123,22 @@ export class UserManagementAdminComponent {
 
 
   public dataList: any;
- totalCount : any
+  totalCount: any
 
   public userMAnagementAdminDetails: any;
   public districtList: any;
   private subscription: Subscription = new Subscription;
 
 
-  newOrExistData: TotalData = {
+  newOrExistData: NewOrExistData = {
     role_id: 1,
+    user_id : 0,
     first_name: "", // mandatory
     last_name: "",
     mobile_number: "",  // mandatory
     email_id: "",  // mandatory
     password: "",  // mandatory
-    department: "", //organization name  - may be it is default and fixed value 
+    department: "Tamilnadu Forest Department", //organization name  - may be it is default and fixed value 
     department_id: "", // user_id - how to handle this user id > auto generator or ..
     work_location_district: "",    // mandatory
     work_location_address: "",
@@ -150,13 +151,13 @@ export class UserManagementAdminComponent {
 
   isSlideOverVisible = false;
   isEditScenario = false;
-  required =  false;
+  required = false;
 
   @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
 
 
   pageList = [25, 50, 75, 100];
-  
+
 
 
 
@@ -177,7 +178,8 @@ export class UserManagementAdminComponent {
 
 
     this.subscription.add(this.subscription.add(this.apiService.getDistricts().subscribe((data) => {
-      this.districtList = data.districts
+      console.log("District",data)
+     this.districtList = data.districts.map((district: any) => ({ districts: district }));
       console.log("District", this.districtList, this.subscription)
     })))
 
@@ -218,7 +220,7 @@ export class UserManagementAdminComponent {
     this.isEditScenario = true;
     console.log("Edit_Button_is_Clicked", event, event.data.admin_id);
     this.isSlideOverVisible = !this.isSlideOverVisible;
-  
+
     this.apiService.getAdminDetailsById(event.data.admin_id).subscribe(
       (Data: any) => {
         console.log("Admin_Data_for_Edit_Window", Data, typeof Data);
@@ -233,6 +235,7 @@ export class UserManagementAdminComponent {
         this.newOrExistData.work_location_district = Data.work_location_district || "";
         this.newOrExistData.work_location_address = Data.work_location_address || "";
         this.newOrExistData.created_by = Data.created_by || 1;
+        this.newOrExistData.user_id = Data.admin_id || 0
 
         console.log("Altered_Table_data", this.newOrExistData);
       },
@@ -272,35 +275,23 @@ export class UserManagementAdminComponent {
   }
 
   lastNameChange(event: any) {
+    // console.log("last_name",event)
     this.newOrExistData.last_name = event.target.value
   }
-// Assuming this is your UserManagementAdmin.component.ts file
-
-
-  // firstNameChange(event: any) {
-  //   console.log("naameee", event);
-  //   this.totalData.first_name = event.target.value
-  // }
+ 
 
   firstNameChange(event: any) {
-    this.required = true;
-    console.log("naameee", event.target.value);
-  
-    // Check if event.target and event.target.value are defined
-    if (event.target && event.target.value !== undefined) {
-      this.newOrExistData.first_name = event.target.value;
-    } else {
-      console.error('Event target or its value is undefined.');
-    }
+   console.log("First_name",event);
+   
   }
-  
+
 
 
   editButtonClick($event: any) { }
 
   updateOnClick($event: any) {
 
-    console.log("ADD/UPdate data :",this.newOrExistData)
+    console.log("ADD/UPdate data :", this.newOrExistData)
     // this.subscription.add(this.apiService.addAdmin(this.totalData).subscribe(res => {
     //   console.log(res, 'res added');
     // }))
@@ -317,6 +308,7 @@ export class UserManagementAdminComponent {
   }
 
   districtChange(event: any) {
+    console.log("District_time",event)
     if (event.target && event.target.value) {
 
       console.log("Selected_Value", event.target, event.target.value)
@@ -333,8 +325,9 @@ export class UserManagementAdminComponent {
 
 
 }
-interface TotalData {
+interface  NewOrExistData {
   role_id: number;
+  user_id : number
   first_name: string;
   last_name: string;
   mobile_number: string;

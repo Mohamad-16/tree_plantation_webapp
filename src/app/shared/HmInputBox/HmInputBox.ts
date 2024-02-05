@@ -5,7 +5,7 @@
  * @author COE
  */
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, forwardRef } from '@angular/core';
 import {
   EventEmitter,
   Input,
@@ -14,13 +14,21 @@ import {
 } from '@angular/core';
 import { HmIcon } from '@app/shared/HmIcon/HmIcon';
 import { HmLabel } from '@app/shared/HmLabel/HmLabel';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { HmDropdown } from '../HmDropdown/HmDropdown';
 
 @Component({
   selector: 'HmInputBox',
   templateUrl: './HmInputBox.html',
   standalone: true,
-  imports: [CommonModule, HmLabel, HmIcon, FormsModule]
+  imports: [CommonModule, HmLabel, HmIcon, FormsModule],
+  // providers: [
+  //   {
+  //     provide: NG_VALUE_ACCESSOR,
+  //     useExisting: forwardRef(() => HmInputBox),
+  //     multi: true
+  //   }
+  // ]
 })
 export class HmInputBox implements OnInit {
   @Input() inputType = "text"; // text | date | number | email | password -its defines input type

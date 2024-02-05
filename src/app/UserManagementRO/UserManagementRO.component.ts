@@ -12,6 +12,7 @@ import { Subscription } from "rxjs";
 export class UserManagementROComponent {
 
 
+
   isSlideOverVisible = false;
   isEditScenario = false;
 
@@ -159,6 +160,9 @@ export class UserManagementROComponent {
 
 
   }
+
+
+
   addOnClick(event: any) {
     this.isEditScenario = false;
     this.isSlideOverVisible = !this.isSlideOverVisible;
@@ -193,7 +197,15 @@ export class UserManagementROComponent {
   }
 
   deleteOnClick(event: any) { }
-  pageOnChange(event: any) { }
+  pageOnChange(event: any) {
+
+    this.subscription.add(this.apiService.getUserManagementDetails(2, 2, 0).subscribe((data) => {
+      this.userManagementRoDetails = data;
+      this.dataList = this.userManagementRoDetails.userList.data;
+      this.totalCount = data.userList.totalCount
+      console.log("Ro Data", data);
+    }));
+   }
   editButtonClick(event: any) { }
   firstNameChange(event: any) { }
   lastNameChange(event: any) { }
