@@ -12,7 +12,7 @@ export class ApiService {
   public token =
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbl9pZCI6IjE5IiwiaWF0IjoxNzA1NTYyODUxfQ.hnmWQPjjGkoapvF1llo4f0X9h1TxHjXVet16sZxg-f8";
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   // GET request
   getDashboardDetails(): Observable<any> {
@@ -24,7 +24,7 @@ export class ApiService {
       headers: headers,
     });
   }
-  getPincodes(pincode:string): Observable<any> {
+  getPincodes(pincode: string): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
@@ -56,7 +56,7 @@ export class ApiService {
     });
     return this.http.get<any>(
       this.apiUrl +
-        "apiserver/web/saplingManagement?limit=10&offset=0&executed_status=Approved",
+      "apiserver/web/saplingManagement?limit=10&offset=0&executed_status=Approved",
       { headers: headers }
     );
   }
@@ -78,15 +78,79 @@ export class ApiService {
       headers: headers,
     });
   }
-  getUserManagementUserDetails(): Observable<any> {
+  // getUserManagementUserDetails(): Observable<any> {
+  //   const headers = new HttpHeaders({
+  //     "content-type": "application/json",
+  //     Authorization: `Bearer ${this.token}`,
+  //   });
+  //   return this.http.get<any>(this.apiUrl + "apiserver/web/userManagement?role_type_id=4&limit=2&offset=0", {
+  //     headers: headers,
+  //   });
+  // }
+  getUserManagementDetails(role_type_id: number, limit: number, offset: number): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
-    return this.http.get<any>(this.apiUrl + "apiserver/web/userManagement?role_type_id=4&limit=2&offset=0", {
+    console.log("Get_User_list_BY,Roleid", role_type_id, limit, offset);
+    return this.http.get<any>(this.apiUrl + `apiserver/web/userManagement?role_type_id=${role_type_id}&limit=${limit}&offset=${offset}`, {
       headers: headers,
     });
   }
+   // getUserManagementAdminDetails(): Observable<any> {
+  //   const headers = new HttpHeaders({
+  //     "content-type": "application/json",
+  //     Authorization: `Bearer ${this.token}`,
+  //   });
+
+
+  //   return this.http.get(this.apiUrl + `apiserver/web/userManagement?role_type_id=1&limit=2&offset=0&search_by=&search_role_type_id=`, {
+  //     headers: headers,
+  //   })
+  // }
+
+  getRoDetails(area: string, pincode: string): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    console.log(area, 'aresssss');
+
+    return this.http.get(this.apiUrl + `crud/public/officer_areas?fields[officer_areas]=officer_area_id,pincode,area,district&timezone=Asia/kolkata&fields[admins]=user_name&filters={"aggregator": "and","conditions": [{"field": "officer_areas.pincode","operator": "equal","value": 626001},{"field": "officer_areas.area","operator": "equal","value":${area} },{"field": "admins.is_active","operator": "equal","value":true },{"field": "admins.is_deleted","operator": "equal","value":false}]}`, {
+      headers: headers,
+    })
+  }
+ 
+
+  addNursery(payload: any) {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.post(this.apiUrl + `crud/public/nurseries`, payload, {
+      headers: headers,
+    })
+  }
+  addAdmin(payload: any) {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.post(this.apiUrl + `apiserver/web/addAdmin`, payload, {
+      headers: headers,
+    })
+  }
+
+  addSchemes(payload: any) {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.post(this.apiUrl + `crud/public/schemes`, payload, {
+      headers: headers,
+    })
+  }
+
   // POST request
   signUp(data: any): Observable<any> {
     const headers = { "content-type": "application/json" };
@@ -101,57 +165,12 @@ export class ApiService {
     return this.http.put<any>(putUrl, data);
   }
 
-  getRoDetails(area:string ,pincode:string):Observable<any>{
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-    console.log(area ,'aresssss');
-    
-    return this.http.get(this.apiUrl + `crud/public/officer_areas?fields[officer_areas]=officer_area_id,pincode,area,district&timezone=Asia/kolkata&fields[admins]=user_name&filters={"aggregator": "and","conditions": [{"field": "officer_areas.pincode","operator": "equal","value": 626001},{"field": "officer_areas.area","operator": "equal","value":${area} },{"field": "admins.is_active","operator": "equal","value":true },{"field": "admins.is_deleted","operator": "equal","value":false}]}`,{
-      headers: headers,
-    })
-  }
-  getUserManagementAdminDetails():Observable<any>{
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-   
-    
-    return this.http.get(this.apiUrl + `apiserver/web/userManagement?role_type_id=1&limit=2&offset=0&search_by=&search_role_type_id=`,{
-      headers: headers,
-    })
-  }
 
-  addNursery(payload:any){
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-    return this.http.post(this.apiUrl + `crud/public/nurseries`,payload,{
-      headers: headers,
-    })
-  }
-  addAdmin(payload:any){
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-    return this.http.post(this.apiUrl + `apiserver/web/addAdmin`,payload,{
-      headers: headers,
-    })
-  }
+  // Get Admin Details by id
 
-  addSchemes(payload:any){
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-    return this.http.post(this.apiUrl + `crud/public/schemes`,payload,{
-      headers: headers,
-    })
+  getAdminDetailsById(id : number):Observable<any>{
+    const getUrl = `${this.apiUrl}crud/public/admins/${id}`;
+
+    return this.http.get<any>(getUrl)
   }
-
-
 }

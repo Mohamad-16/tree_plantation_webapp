@@ -5,120 +5,14 @@ import { HttpClient } from '@angular/common/http';
 import { ApiService } from "@app/api.service";
 import { Subscription } from "rxjs";
 
- 
+
 @Component({
   selector: "user-management-admin-component, UserManagementAdminComponent",
-  templateUrl:'./UserManagementAdmin.component.html',
-  styleUrls: ['./UserManagementAdmin.component.css']})
+  templateUrl: './UserManagementAdmin.component.html',
+  styleUrls: ['./UserManagementAdmin.component.css']
+})
 export class UserManagementAdminComponent {
 
-  isSlideOverVisible = false;
-  isEditScenario = false;
-  @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
- public userMAnagementAdminDetails:any;
- public districtList : any;
-  pageList = [25, 50, 75, 100];
-  total=10;
-  tabledata:any;
-  dataList: any;
-  private subscription: Subscription = new Subscription;
-  constructor(private router: Router,private http: HttpClient,public apiService: ApiService) {
-    this.subscription.add( this.apiService.getUserManagementUserDetails().subscribe((data) => {
-      this.userMAnagementAdminDetails = data;
-      this.dataList = this.userMAnagementAdminDetails.userList.data;
-      console.log("NurserymanagementDetails", data);
-    }));
-  }
-  totalData = {
-    role_id: 1, 
-    first_name: "", // mandatory
-    last_name: "",
-    mobile_number: "",  // mandatory
-    email_id: "",  // mandatory
-    password: "",  // mandatory
-    department: "", //organization name  - may be it is default and fixed value 
-    department_id: "", // user_id - how to handle this user id > auto generator or ..
-    work_location_district: "",    // mandatory
-    work_location_address: "",
-    created_by: 1  
-  }
-  ngOnInit():void{
-    this.getTableData();
-  }
-  getTableData(){
-   
-  }
-  tabChange(event: any) {
-    this.onSelectTabs.emit(event);
-    this.router.navigate([event.routerLink])
-  }
-  tableOnSearch(event: any) {
-   
-  }
-  roleChange(event: any) {
-    this.totalData.role_id = event.target.value
-  }
-  addOnClick(event: any) {
-    this.isEditScenario = false;
-    this.isSlideOverVisible = !this.isSlideOverVisible;
-  }
-  editIconClick(event: any) {
-    this.isEditScenario = true;
-    this.isSlideOverVisible = !this.isSlideOverVisible;
-  }
-  deleteIconClick(event: any) {}
-  onPageChange(event: any) {}
-userIdChange(event: any) {
-  this.totalData.department_id = event.target.value
-}
-orgChange(event: any) {
-  this.totalData.department = event.target.value
-}
-changePswdOnClick($event: any) {}
-pincodeChange($event: any) {}
-passwordChange(event: any) {
-  this.totalData.password = event.target.value
-}
-emailChange(event: any) {
-  this.totalData.email_id = event.target.value
-}
-mobileChange(event: any) {
-  this.totalData.mobile_number = event.target.value
-}
-lastNameChange(event: any) {
-  this.totalData.last_name = event.target.value
-}
-firstNameChange(event: any) {
-  console.log("naameee",event);
-  
-  this.totalData.first_name = event.target.value
-}
-editButtonClick($event: any) {}
-updateOnClick($event: any) {
-  this.subscription.add(this.apiService.addAdmin(this.totalData).subscribe(res=>{
-    console.log(res ,'res added');
-    
-  }))
-}
-cancelOnClick($event: any) {
-this.isSlideOverVisible=false;
-}
-deleteOnClick($event: any) {}
-addressChange(event: any) {
-  this.totalData.work_location_address = event.target.value
-}
-districtChange(event: any) {
-  if(event.target && event.target.value ){
-    this.totalData.work_location_district = event.target.value
-    this.subscription.add(this.apiService.getDistricts().subscribe((data) => {
-     
-      
-    }))
-    }
-}
-
-areaChange($event: any) {}
- 
   tabList = [
     {
       name: "User",
@@ -225,5 +119,230 @@ areaChange($event: any) {}
   //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   //   },
   // ];
- 
+
+
+
+  public dataList: any;
+ totalCount : any
+
+  public userMAnagementAdminDetails: any;
+  public districtList: any;
+  private subscription: Subscription = new Subscription;
+
+
+  newOrExistData: TotalData = {
+    role_id: 1,
+    first_name: "", // mandatory
+    last_name: "",
+    mobile_number: "",  // mandatory
+    email_id: "",  // mandatory
+    password: "",  // mandatory
+    department: "", //organization name  - may be it is default and fixed value 
+    department_id: "", // user_id - how to handle this user id > auto generator or ..
+    work_location_district: "",    // mandatory
+    work_location_address: "",
+    created_by: 1
+  }
+
+
+  // tabledata: any;
+
+
+  isSlideOverVisible = false;
+  isEditScenario = false;
+  required =  false;
+
+  @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
+
+
+  pageList = [25, 50, 75, 100];
+  
+
+
+
+
+
+
+
+
+  constructor(private router: Router, private http: HttpClient, public apiService: ApiService) {
+
+    // fill the table with data 
+    this.subscription.add(this.apiService.getUserManagementDetails(1, 10, 0).subscribe((data) => {
+      this.userMAnagementAdminDetails = data;
+      this.dataList = this.userMAnagementAdminDetails.userList.data;
+      this.totalCount = this.userMAnagementAdminDetails.userList.totalCount;
+      console.log("UserManageMentAdmin_Data", data);
+    }));
+
+
+    this.subscription.add(this.subscription.add(this.apiService.getDistricts().subscribe((data) => {
+      this.districtList = data.districts
+      console.log("District", this.districtList, this.subscription)
+    })))
+
+  }
+
+
+
+  ngOnInit(): void {
+    this.getTableData();
+  }
+
+  getTableData() {
+
+  }
+
+  tabChange(event: any) {
+    this.onSelectTabs.emit(event);
+    this.router.navigate([event.routerLink])
+  }
+
+  tableOnSearch(event: any) {
+  }
+
+  roleChange(event: any) {
+    this.newOrExistData.role_id = event.target.value
+  }
+
+  addOnClick(event: any) {
+    this.isEditScenario = false;
+    console.log("IsEditScenario is equal to ", this.isEditScenario)
+    this.isSlideOverVisible = !this.isSlideOverVisible;
+
+  }
+
+
+
+  editIconClick(event: any) {
+    this.isEditScenario = true;
+    console.log("Edit_Button_is_Clicked", event, event.data.admin_id);
+    this.isSlideOverVisible = !this.isSlideOverVisible;
+  
+    this.apiService.getAdminDetailsById(event.data.admin_id).subscribe(
+      (Data: any) => {
+        console.log("Admin_Data_for_Edit_Window", Data, typeof Data);
+
+        // Mapping values from data to totalData
+        this.newOrExistData.first_name = Data.first_name || "";
+        this.newOrExistData.last_name = Data.last_name || "";
+        this.newOrExistData.mobile_number = Data.mobile_number || "";
+        this.newOrExistData.email_id = Data.email_id || "";
+        this.newOrExistData.department = Data.department || "";
+        this.newOrExistData.department_id = Data.department_id || "";
+        this.newOrExistData.work_location_district = Data.work_location_district || "";
+        this.newOrExistData.work_location_address = Data.work_location_address || "";
+        this.newOrExistData.created_by = Data.created_by || 1;
+
+        console.log("Altered_Table_data", this.newOrExistData);
+      },
+      (error) => {
+        console.error("Error fetching admin data", error);
+      }
+    );
+  }
+
+
+  deleteIconClick(event: any) { }
+
+  onPageChange(event: any) { }
+
+  userIdChange(event: any) {
+    this.newOrExistData.department_id = event.target.value
+  }
+
+  orgChange(event: any) {
+    this.newOrExistData.department = event.target.value
+  }
+
+  changePswdOnClick($event: any) { }
+
+  pincodeChange($event: any) { }
+
+  passwordChange(event: any) {
+    this.newOrExistData.password = event.target.value
+  }
+
+  emailChange(event: any) {
+    this.newOrExistData.email_id = event.target.value
+  }
+
+  mobileChange(event: any) {
+    this.newOrExistData.mobile_number = event.target.value
+  }
+
+  lastNameChange(event: any) {
+    this.newOrExistData.last_name = event.target.value
+  }
+// Assuming this is your UserManagementAdmin.component.ts file
+
+
+  // firstNameChange(event: any) {
+  //   console.log("naameee", event);
+  //   this.totalData.first_name = event.target.value
+  // }
+
+  firstNameChange(event: any) {
+    this.required = true;
+    console.log("naameee", event.target.value);
+  
+    // Check if event.target and event.target.value are defined
+    if (event.target && event.target.value !== undefined) {
+      this.newOrExistData.first_name = event.target.value;
+    } else {
+      console.error('Event target or its value is undefined.');
+    }
+  }
+  
+
+
+  editButtonClick($event: any) { }
+
+  updateOnClick($event: any) {
+
+    console.log("ADD/UPdate data :",this.newOrExistData)
+    // this.subscription.add(this.apiService.addAdmin(this.totalData).subscribe(res => {
+    //   console.log(res, 'res added');
+    // }))
+  }
+
+  cancelOnClick($event: any) {
+    this.isSlideOverVisible = false;
+  }
+
+  deleteOnClick($event: any) { }
+
+  addressChange(event: any) {
+    this.newOrExistData.work_location_address = event.target.value
+  }
+
+  districtChange(event: any) {
+    if (event.target && event.target.value) {
+
+      console.log("Selected_Value", event.target, event.target.value)
+      this.newOrExistData.work_location_district = event.target.value
+      this.subscription.add(this.apiService.getDistricts().subscribe((data) => {
+      }))
+    }
+  }
+
+  areaChange($event: any) { }
+
+
+
+
+
+}
+interface TotalData {
+  role_id: number;
+  first_name: string;
+  last_name: string;
+  mobile_number: string;
+  email_id: string;
+  password: string;
+  department: string;
+  department_id: string;
+  work_location_district: string;
+  work_location_address: string;
+  created_by: number;
 }

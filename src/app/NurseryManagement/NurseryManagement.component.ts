@@ -10,12 +10,13 @@ import { Subscription, tap } from "rxjs";
 })
 export class NurseryManagementComponent implements OnDestroy {
   isSlideOverVisible = false;
-  public nurseryManagementDetails : any;
-  pincodeData:any[] = []
+  public nurseryManagementDetails: any;
+  pincodeData: any[] = []
   dataList: any;
   pincodeVal = 6
   private subscription: Subscription = new Subscription;
-  constructor(private http: HttpClient,public apiService: ApiService) {
+  isEditScenario: boolean = false;
+  constructor(private http: HttpClient, public apiService: ApiService) {
     this.subscription.add(this.apiService.getNurseryManagementDetails().subscribe((data) => {
       this.nurseryManagementDetails = data;
       this.dataList = this.nurseryManagementDetails.nuerseryList.data;
@@ -24,19 +25,19 @@ export class NurseryManagementComponent implements OnDestroy {
   }
 
   totalData = {
-    nursery_name:"",
-    nursery_name_tamil:"",
-    owner:"",
-    email_id:"",
-    mobile_number:"",
-    address_line1:"",
-    address_line2:"",
-    area:"",
-    district:"",
-    work_location_pincode:"",
-    range_officer_id:"",
-    updated_by:"",
-}
+    nursery_name: "",
+    nursery_name_tamil: "",
+    owner: "",
+    email_id: "",
+    mobile_number: "",
+    address_line1: "",
+    address_line2: "",
+    area: "",
+    district: "",
+    work_location_pincode: "",
+    range_officer_id: "",
+    updated_by: "",
+  }
 
   AddNurseryClick(event: any) {
     this.isSlideOverVisible = !this.isSlideOverVisible;
@@ -163,16 +164,16 @@ export class NurseryManagementComponent implements OnDestroy {
   // ];
   pageList = [25, 50, 75, 100];
   total = 15;
-  tableOnSearch(event: any) {}
+  tableOnSearch(event: any) { }
 
-  moreIconClick(event: any) {}
-  onPageChange(event: any) {}
+  moreIconClick(event: any) { }
+  onPageChange(event: any) { }
   nurseryNameChange(event: any) {
-    console.log('namecheck',event)
+    console.log('namecheck', event)
     this.totalData.nursery_name = event.target.value
   }
   statusChange(event: any) {
-   
+
   }
   ownerNameChange(event: any) {
     this.totalData.owner = event.target.value
@@ -187,13 +188,13 @@ export class NurseryManagementComponent implements OnDestroy {
     this.totalData.district = event.target.value
   }
   areaChange(event: any) {
-    if(event.target && event.target.value ){
+    if (event.target && event.target.value) {
       this.totalData.area = event.target.value;
-      this.apiService.getRoDetails('VIRUDHUNAGAR',this.pincodeData[0]?.id).subscribe(res=>{
-          console.log(res ,'ressss rooooooo');
-          
-        })
-      }
+      this.apiService.getRoDetails('VIRUDHUNAGAR', this.pincodeData[0]?.id).subscribe(res => {
+        console.log(res, 'ressss rooooooo');
+
+      })
+    }
   }
   addressChange(event: any) {
     this.totalData.address_line1 = event.target.value
@@ -205,30 +206,30 @@ export class NurseryManagementComponent implements OnDestroy {
     this.isSlideOverVisible = false;
   }
   updateOnClick(event: any) {
-    this.subscription.add(this.apiService.addNursery(this.totalData).subscribe(res=>{
-      console.log(res ,'res added');
-      
+    this.subscription.add(this.apiService.addNursery(this.totalData).subscribe(res => {
+      console.log(res, 'res added');
+
     }))
   }
 
   pincode(event: any) {
-    if(event.target && event.target.value && event.target.value.length == 6){
+    if (event.target && event.target.value && event.target.value.length == 6) {
       this.totalData.work_location_pincode = event.target.value;
-    this.subscription.add(this.apiService.getPincodes(event.target.value).pipe(
-      tap(res=>{ 
-        this.pincodeData = res.data;
-        
-       })
-    ).subscribe(()=>{}))
+      this.subscription.add(this.apiService.getPincodes(event.target.value).pipe(
+        tap(res => {
+          this.pincodeData = res.data;
+
+        })
+      ).subscribe(() => { }))
 
     }
 
-    if(event.target && event.target.value ){
-      this.subscription.add(this.apiService.getRoDetails("VIRUDHUNAGAR","626001").subscribe(res=>{
-          console.log(res ,'ressss rooooooo');
-          
-        }))
-      }
+    if (event.target && event.target.value) {
+      this.subscription.add(this.apiService.getRoDetails("VIRUDHUNAGAR", "626001").subscribe(res => {
+        console.log(res, 'ressss rooooooo');
+
+      }))
+    }
   }
 
   ngOnDestroy(): void {

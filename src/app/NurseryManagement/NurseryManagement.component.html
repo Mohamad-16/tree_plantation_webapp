@@ -257,7 +257,7 @@
           (onClick)="cancelOnClick($event)"
         ></HmButton>
         <HmButton
-        text="Update"
+        text="{{ isEditScenario ? 'Update' : 'Add' }}"
         size="xl"
         variant="success"
         textSize="sm"

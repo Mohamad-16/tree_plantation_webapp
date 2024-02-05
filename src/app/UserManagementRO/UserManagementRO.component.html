@@ -4,6 +4,8 @@
   <div
     class="gap-[32px] flex flex-col w-full min-h-[742px] lt-sm:h-fit shrink-0 justify-start items-start pl-[24px] pr-[24px] pt-[32px] pb-[32px] bg-gray-25 bg-[#fcfdfdff]"
   >
+  <!-- User,Ro,Admin Tabs -->
+
     <HmTab
     [tabList]="tabList"
       tabVariant="Underline"
@@ -20,6 +22,8 @@
         <div
           class="gap-[12px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0"
         >
+        <!-- Fliter by name -->
+
           <HmInputBox
             placeHolder="Search by RO Name"
             class="flex-col shrink-0 w-96 justify-start items-start"
@@ -30,6 +34,8 @@
         <div
           class="gap-[12px] flex flex-row min-w-[111px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center"
         >
+
+        <!-- Add new Range officer -->
           <HmButton
             class="flex-row shrink-0 justify-center items-center"
             text="Add Ro"
@@ -43,13 +49,17 @@
       <div
         class="flex flex-col w-[100%] min-h-[548px] lt-sm:h-fit shrink-0 rounded-[8px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]"
       >
+      <!-- Table Data -->
+
         <HmTable
         [columnList]="columnlist" [dataList]="dataList"
         (onActionClick)="editIconClick($event)"
           class="flex-row shrink-0 justify-start items-start self-stretch"
         ></HmTable>
+      <!-- Pagination for the table data -->
+
         <HmPagination
-        [total]="total"
+        [total]="totalCount"
         [pageList]="pageList"
           class="flex-row shrink-0 justify-between items-center self-stretch"
           leftText="Previous"
@@ -58,6 +68,7 @@
           variant="secondary"
           (onPageChange)="pageOnChange($event)"
         ></HmPagination>
+
       </div>
     </div>
   </div>
@@ -93,9 +104,13 @@
         <div
           class="gap-[40px] flex flex-col w-[100%] min-h-[768px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
         >
+            <!-- Personal Details -->
+
           <div
             class="gap-[24px] flex flex-col w-[100%] min-h-[259px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
           >
+             <!-- Header Personal -->
+
             <div
               class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
@@ -105,6 +120,8 @@
                 Personal
               </span>
             </div>
+              <!-- input for first and last name -->
+
             <div
               class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
@@ -121,6 +138,8 @@
                 (onKeyup)="lastNameChange($event)"
               ></HmInputBox>
             </div>
+              <!-- input for mobile number and email -->
+
             <div
               class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
@@ -137,6 +156,8 @@
                 (onKeyup)="emailChange($event)"
               ></HmInputBox>
             </div>
+              <!-- input for password & change password-->
+
             <div
               class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
@@ -147,7 +168,7 @@
                 class="flex-col shrink-0 w-80 justify-start items-start"
                 (onKeyup)="passwordChange($event)"
               ></HmInputBox>
-              <HmButton
+              <HmButton *ngIf="isEditScenario"
                 text="Change Password"
                 size="sm"
                 variant="link_gray"
@@ -157,9 +178,13 @@
               ></HmButton>
             </div>
           </div>
+            <!-- company Details -->
+
           <div
             class="gap-[24px] flex flex-col w-[100%] min-h-[177px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
           >
+            <!-- Header Company -->
+
             <div
               class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
@@ -169,6 +194,8 @@
                 Company Information
               </span>
             </div>
+              <!-- Input for organization and user Id -->
+
             <div
               class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
@@ -185,6 +212,8 @@
                 (onKeyup)="userIdChange($event)"
               ></HmInputBox>
             </div>
+              <!-- Input for Role -->
+
             <div
               class="gap-[24px] flex flex-row w-[100%] min-h-[54px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
@@ -199,9 +228,13 @@
               ></div> -->
             </div>
           </div>
+            <!-- Work Location Details -->
+
           <div
             class="gap-[24px] flex flex-col w-[100%] min-h-[242px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
           >
+            <!-- Work Location Header -->
+
             <div
               class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
@@ -211,6 +244,8 @@
                 Work Location
               </span>
             </div>
+            <!-- Input for pincode & District -->
+
             <div
               class="gap-[25px] flex flex-row w-[100%] min-h-[77px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
@@ -223,20 +258,26 @@
              
               <HmDropdown
                 label="District"
+                [dataList]="districtList"
                 placeHolder="Select the District"
                 class="flex-col shrink-0 justify-start items-start"
                 (onChange)="districtChange($event)"
               ></HmDropdown>
             </div>
+            <!-- Input for Area -->
+
             <div
             class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
           >
           <HmDropdown
           label="Area"
+          [dataList]="areaList"
           placeHolder="Select the Area"
           class="flex-col shrink-0 justify-start items-start"
           (onChange)="areaChange($event)"
         ></HmDropdown>
+        <!-- Input for Work location address -->
+
         </div>
             <HmTextarea
               label="Address"
@@ -246,7 +287,9 @@
             ></HmTextarea>
           </div>
         </div>
-        <div
+          <!-- Delete Range or user or admin -->
+
+        <div *ngIf="isEditScenario"
           class="gap-[8px] flex flex-col w-[707px] min-h-[36px] lt-sm:h-fit shrink-0 justify-start items-start"
         >
           <HmButton
@@ -260,6 +303,8 @@
           ></HmButton>
         </div>
       </div>
+        <!-- Button for clear and add or update -->
+
       <div
         class="gap-[639px] flex flex-row w-[100%] min-h-[73px] lt-sm:h-fit shrink-0 justify-end items-start self-stretch pl-[32px] pr-[32px] pt-[20px] pb-[20px] bg-base-white bg-[#ffffffff] border-gray-300 border-t-[1px]"
       >

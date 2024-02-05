@@ -11,16 +11,31 @@ import { Subscription, tap } from "rxjs";
   selector: "user-management-user-component, UserManagementUserComponent",
   templateUrl:'./UserManagementUser.component.html',styleUrls: ['./UserManagementUser.component.css']})
 export class UserManagementUserComponent {
+
+
   @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
   public userManagementUserDetails : any;
   dataList: any;
+  
   private subscription: Subscription = new Subscription;
   constructor(private router: Router,private http: HttpClient,public apiService: ApiService) {
-    this.subscription.add( this.apiService.getUserManagementUserDetails().subscribe((data) => {
+
+    // this.subscription.add( this.apiService.getUserManagementUserDetails().subscribe((data) => {
+    //   this.userManagementUserDetails = data;
+    //   this.dataList = this.userManagementUserDetails.userList.data;
+    //   console.log("NurserymanagementDetails", data);
+    // }));
+
+    this.subscription.add( this.apiService.getUserManagementDetails(4,2,0).subscribe((data) => {
       this.userManagementUserDetails = data;
       this.dataList = this.userManagementUserDetails.userList.data;
       console.log("NurserymanagementDetails", data);
     }));
+
+
+
+
+
   }
  
   tableOnSearch(event: any) {}
