@@ -1,20 +1,49 @@
 import { Component, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { ApiService } from "@app/api.service";
+import { ActivatedRoute, Router } from "@angular/router";
  
 @Component({
   selector: "sapling-management-component, SaplingManagementComponent",
   templateUrl:'./SaplingManagement.component.html',styleUrls: ['./SaplingManagement.component.css']})
 export class SaplingManagementComponent implements OnInit {
-  public saplingDetails =[];
 
-  constructor(public apiService: ApiService){
+  public saplingDetails =[];
+  formDisabled: boolean = false;
+  formEditable: boolean = false;
+  tableName: string = '';
+  id: string = '';
+  selectedItem: any;
+
+  constructor(public apiService: ApiService, private route: ActivatedRoute, private router: Router){
     this.apiService.getSaplingDetails().subscribe(data=>{
       this.saplingDetails = data;
       console.log('saplingDataVerification',data)
     })
+    this.route.params.subscribe((params: { [x: string]: string; }) => {
 
+      this.tableName = params['TableName'];
+      this.id = params['id'] ? params['id'].toString() : '';
+
+      if (params['action'] == 'view') {
+        this.formDisabled = true
+        this.formEditable = false
+      }
+      else if (params['action'] == 'edit') {
+        this.formDisabled = false;
+        this.formEditable = true;
+      }
+      else if (params['action'] == 'create') {
+        this.formDisabled = false;
+        this.formEditable = false;
+      }
+    })
   }
+  
+  openDetailedView() {
+    this.router.navigate(['saplingsdetailview']);
+  }
+
 cancelButtonClick($event: any) {
  this.isModalVisible = false;
 }
@@ -24,7 +53,26 @@ AddSaplingsClick($event: any) {
 }
   ngOnInit(): void {
     this.dataList = this.RequestDataList
-  }
+    
+      // this.route.params.subscribe(params => {
+      //   this.tableName = params['TableName'];
+      //   this.id = params['id'] ? params['id'].toString() : '';
+      //   if (this.tableName && this.id) {
+      //     this.apiService.GetDataById(this.tableName, parseInt(this.id)).subscribe(
+      //       (data:any) => {
+      //         this.fillFormWithData(data);
+      //       },
+      //       (error: any) => {
+      //         console.error('Error fetching data by ID:', error);
+      //       }
+      //     );
+      //   }
+      // });
+      // this.form = this.formBuilder.group({});
+  
+  
+    }
+  
   tabList = [
     {
       name: "Request",
@@ -496,6 +544,11 @@ AddSaplingsClick($event: any) {
     }
     
   }
+  showDetailView(item: any) {
+    this.selectedItem = item;
+  }
+
+
   tableOnSearch(event: any) {}
   deleteIconClick(event: any) {}
   pageOnChange(event: any) {}

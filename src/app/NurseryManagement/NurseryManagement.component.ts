@@ -65,6 +65,18 @@ export class NurseryManagementComponent implements OnDestroy {
       isSorting: false,
     },
     {
+      columnName: "Closing Time",
+      dataField: "Closing_Time",
+      type: "",
+      isSorting: false,
+    },
+    {
+      columnName: "Opening Time",
+      dataField: "Opening_Time",
+      type: "",
+      isSorting: false,
+    },
+    {
       type: "badge",
       columnName: "Status",
       dataField: "is_active",
