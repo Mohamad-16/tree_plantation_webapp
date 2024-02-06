@@ -10,7 +10,8 @@ import { Observable } from "rxjs";
 export class ApiService {
   private apiUrl = "https://tsserver.hakunamatatatech.io/";
   public token =
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbl9pZCI6IjE5IiwiaWF0IjoxNzA1NTYyODUxfQ.hnmWQPjjGkoapvF1llo4f0X9h1TxHjXVet16sZxg-f8";
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbl9pZCI6IjMzIiwiaWF0IjoxNzA3MTI0MjU1fQ.lQcnOKpf8Wzyeu0tn03Q4qdLwSXh6M36Tkk8Mz4bXVM"
+    // "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbl9pZCI6IjE5IiwiaWF0IjoxNzA1NTYyODUxfQ.hnmWQPjjGkoapvF1llo4f0X9h1TxHjXVet16sZxg-f8";
 
   constructor(private http: HttpClient) { }
 
@@ -43,6 +44,35 @@ export class ApiService {
     });
     return this.http.get<any>(
       this.apiUrl + `apiserver/web/getDistricts`,
+      {
+        headers: headers,
+      }
+    );
+  }
+
+  getFliterUser(value:any):Observable<any>{
+    console.log("value_for_Filter",value);
+    
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.get<any>(
+      this.apiUrl + `apiserver/web/userManagement?role_type_id=4&limit=2&offset=0&search_by=${value}`,
+      {
+        headers: headers,
+      }
+    );
+
+  }
+
+  getRole(): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.get<any>(
+      this.apiUrl + 'crud/public/roles?fields[roles]=role_id,role,is_active&timezone=Asia/kolkata&filters={"field":"role_id","operator":"equal","value":1}',
       {
         headers: headers,
       }
@@ -131,19 +161,6 @@ export class ApiService {
       headers: headers,
     })
   }
-  getRole(): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-    return this.http.get<any>(
-      this.apiUrl + `crud/public/roles?jsonapi=true&fields[roles]=role_id,role,is_active&timezone=Asia/kolkata&filters={"field":"role_id","operator":"equal","value":1crud/public/roles?jsonapi=true&fields[roles]=role_id,role,is_active&timezone=Asia/kolkata&filters={"field":"role_id","operator":"equal","value":1}`,
-      {
-        headers: headers,
-      }
-    );
-  }
-
   addAdmin(payload: any) {
     const headers = new HttpHeaders({
       "content-type": "application/json",

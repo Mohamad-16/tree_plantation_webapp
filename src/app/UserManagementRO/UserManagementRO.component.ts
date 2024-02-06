@@ -43,32 +43,32 @@ export class UserManagementROComponent {
     },
     {
       columnName: "Id",
-      dataField: "id",
+      dataField: "admin_id",
       type: "text",
       isSorting: false,
     },
     {
       columnName: "User Name",
-      dataField: "userName",
+      dataField: "user_name",
       type: "text",
       isSorting: false,
     },
     {
       columnName: "Location",
-      dataField: "location",
+      dataField: "districts",
       type: "text",
       isSorting: false,
     },
     {
       columnName: "Mobile No",
-      dataField: "mobileNo",
+      dataField: "mobile_number",
       type: "number",
       isSorting: false,
     },
     {
       type: "email",
       columnName: "Email",
-      dataField: "email",
+      dataField: "email_id",
       isSorting: true,
     },
     {
