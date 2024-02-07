@@ -11,6 +11,10 @@ import { Subscription } from "rxjs";
 })
 export class UserManagementROComponent {
 
+  addROAreas($event: any) {
+    throw new Error('Method not implemented.');
+  }
+
 
 
   isSlideOverVisible = false;
@@ -35,41 +39,44 @@ export class UserManagementROComponent {
     },
   ];
   columnlist = [
+
     {
-      type: "checkbox",
-      columnName: "Checkbox",
-      dataField: "checkbox",
-      isSorting: true,
-    },
-    {
-      columnName: "Id",
-      dataField: "id",
+      columnName: "UserId",
+      dataField: "admin_id",
       type: "text",
       isSorting: false,
     },
     {
       columnName: "User Name",
-      dataField: "userName",
+      dataField: "user_name",
       type: "text",
       isSorting: false,
     },
-    {
-      columnName: "Location",
-      dataField: "location",
-      type: "text",
-      isSorting: false,
-    },
+
     {
       columnName: "Mobile No",
-      dataField: "mobileNo",
+      dataField: "mobile_number",
       type: "number",
       isSorting: false,
     },
     {
       type: "email",
       columnName: "Email",
-      dataField: "email",
+      dataField: "email_id",
       isSorting: true,
+    }, {
+      columnName: "Location",
+      dataField: "districts",
+      type: "text",
+      isSorting: false,
+    },
+    {
+      type: "badge",
+      columnName: "Status",
+      dataField: "is_active",
+      columnIcon: "",
+      isSorting: true,
+      isAction: true,
     },
     {
       type: "multiActionIcon",
@@ -79,6 +86,72 @@ export class UserManagementROComponent {
       isSorting: true,
     },
   ];
+
+  // columnList2: any;
+  // dataList2: any;
+
+  columnList2 = [{
+    columnName: "Pincode",
+    dataField: "pincode",
+    type: "text",
+    isSorting: false,
+  },
+  {
+    columnName: "District",
+    dataField: "district",
+    type: "text",
+    isSorting: false,
+  },
+  {
+    type: "text",
+    columnName: "Area",
+    dataField: "area",
+    isSorting: true,
+  },
+
+  {
+    type: "Action",
+    columnName: "Action",
+    dataField: "multiIcon",
+    columnIcon: "",
+    isSorting: true,
+  },
+  ];;
+  dataList2 = [
+    {
+      "pincode": "632312",
+      "district": "tiruvanamalai",
+      "area": "kilarasampattu",
+      "multiIcon": ",i-[hm--trash01]]"
+    },
+    {
+      "pincode": "123456",
+      "district": "sampledistrict",
+      "area": "samplearea",
+      "multiIcon": ",i-[hm--trash01]]"
+    },
+    {
+      "pincode": "987654",
+      "district": "anotherdistrict",
+      "area": "anotherarea",
+      "multiIcon": ",i-[hm--trash01]]"
+    },
+    {
+      "pincode": "111111",
+      "district": "somedistrict",
+      "area": "somearea",
+      "multiIcon": ",i-[hm--trash01]]"
+    },
+    {
+      "pincode": "444444",
+      "district": "thirddistrict",
+      "area": "thirdarea",
+      "multiIcon": ",i-[hm--trash01]]"
+    }
+  ];
+
+
+
   // dataList = [
   //   {
   //     id: "CU01",
@@ -145,13 +218,18 @@ export class UserManagementROComponent {
   districtList: any;
   totalCount: number = 1;
 
+  search_user_type_id: number | undefined
+  search_by: string | undefined
+  pageNo: number = 0;
+  pageSize: number = 10;
+
   areaList: any;
   private subscription: Subscription = new Subscription;
 
 
   constructor(private router: Router, private apiService: ApiService) {
 
-    this.subscription.add(this.apiService.getUserManagementDetails(2, 2, 0).subscribe((data) => {
+    this.subscription.add(this.apiService.getUserManagementDetails(2, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
       this.userManagementRoDetails = data;
       this.dataList = this.userManagementRoDetails.userList.data;
       this.totalCount = data.userList.totalCount
@@ -176,8 +254,16 @@ export class UserManagementROComponent {
     this.onSelectTabs.emit(event);
     this.router.navigate([event.routerLink])
   }
-
-  tableOnSearch(event: any) { }
+  tableOnSearch(event: any) {
+    this.search_by = event;
+    console.log("Table_on_search", this.search_by);
+    this.subscription.add(this.apiService.getUserManagementDetails(2, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
+      this.userManagementRoDetails = data;
+      this.dataList = this.userManagementRoDetails.userList.data;
+      this.totalCount = data.userList.totalCount
+      console.log("UsermanagementRODetails", this.dataList);
+    }));
+  }
 
   editIconClick(event: any) {
     this.isEditScenario = true;
@@ -198,14 +284,15 @@ export class UserManagementROComponent {
 
   deleteOnClick(event: any) { }
   pageOnChange(event: any) {
-
-    this.subscription.add(this.apiService.getUserManagementDetails(2, 2, 0).subscribe((data) => {
+    this.pageNo = event;
+    console.log("pageNo", this.pageNo);
+    this.subscription.add(this.apiService.getUserManagementDetails(2, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
       this.userManagementRoDetails = data;
       this.dataList = this.userManagementRoDetails.userList.data;
       this.totalCount = data.userList.totalCount
       console.log("Ro Data", data);
     }));
-   }
+  }
   editButtonClick(event: any) { }
   firstNameChange(event: any) { }
   lastNameChange(event: any) { }

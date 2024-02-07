@@ -33,14 +33,14 @@ import { HmIcon } from '../HmIcon/HmIcon';
                           <div *ngIf="slideOvertitle" class="text-lg capitalize  font-medium text-gray-900 dark:text-darkhmc-300">
                               {{ slideOvertitle }}
                           </div>
-                          <div class="ml-3 flex h-7 items-center">
+                          <!-- <div class="ml-3 flex h-7 items-center"> -->
                           <!-- <HmButton (click)="closeSlideover(); $event.preventDefault()" variant="transparent" [isRoundButton]="false" size="xs" iconTrailing="i-[hm--xclose]">
 </HmButton> -->
 
-                          </div>
+                          <!-- </div> -->
                       </div>
                   </div>
-                  <div class="relative mt-6 flex-1 px-4 sm:px-6">
+                  <div class="relative mt-0 flex-1 px-4 sm:px-6">
                       <div class="absolute z-10 inset-0 ">
                           <div class="h-full  border-gray-200" aria-hidden="true">
                               <!-- content -->

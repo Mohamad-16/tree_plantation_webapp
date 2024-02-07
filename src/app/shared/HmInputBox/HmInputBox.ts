@@ -14,7 +14,7 @@ import {
 } from '@angular/core';
 import { HmIcon } from '@app/shared/HmIcon/HmIcon';
 import { HmLabel } from '@app/shared/HmLabel/HmLabel';
-import { FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { HmDropdown } from '../HmDropdown/HmDropdown';
 
 @Component({
@@ -22,15 +22,28 @@ import { HmDropdown } from '../HmDropdown/HmDropdown';
   templateUrl: './HmInputBox.html',
   standalone: true,
   imports: [CommonModule, HmLabel, HmIcon, FormsModule],
-  // providers: [
-  //   {
-  //     provide: NG_VALUE_ACCESSOR,
-  //     useExisting: forwardRef(() => HmInputBox),
-  //     multi: true
-  //   }
-  // ]
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => HmInputBox),
+      multi: true
+    }
+  ]
 })
-export class HmInputBox implements OnInit {
+export class HmInputBox implements OnInit ,ControlValueAccessor{
+
+  writeValue(value: any) {
+    this.value = value;
+  }
+
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouch = fn;
+  }
+
   @Input() inputType = "text"; // text | date | number | email | password -its defines input type
   @Input() label: string = ''; // It contains a lable text
   @Input() borderColor: string = ''; // Border color
@@ -49,8 +62,9 @@ export class HmInputBox implements OnInit {
   @Output() onBlur = new EventEmitter();
 
 
-
   onChange: (newValue: Object | string) => void = () => { };
+  onTouch: (newValue: Object | string) => void = () => { };
+
 
   ngOnInit() {
   }
