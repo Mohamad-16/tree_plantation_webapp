@@ -33,23 +33,18 @@ export class UserManagementAdminComponent {
   ];
   columnList = [
     {
-      columnName: "User Name",
-      dataField: "user_name",
-      type: "text",
-      isSorting: false,
-    },
-    {
       columnName: "UserId",
       dataField: "admin_id",
       type: "text",
       isSorting: false,
     },
     {
-      columnName: "Role",
-      dataField: "role",
+      columnName: "User Name",
+      dataField: "user_name",
       type: "text",
       isSorting: false,
     },
+   
     {
       columnName: "Mobile No",
       dataField: "mobile_number",
@@ -61,6 +56,20 @@ export class UserManagementAdminComponent {
       columnName: "Email",
       dataField: "email_id",
       isSorting: true,
+    },
+    {
+      columnName: "Location",
+      dataField: "work_location_district",
+      type: "text",
+      isSorting: false,
+    },
+    {
+      type: "badge",
+      columnName: "Status",
+      dataField: "is_active",
+      columnIcon: "",
+      isSorting: true,
+      isAction: true,
     },
     {
       type: "multiActionIcon",
@@ -126,7 +135,7 @@ export class UserManagementAdminComponent {
   // public dataList: any;
   totalCount: any
 
-  public userMAnagementAdminDetails: any;
+  public userManagementAdminDetails: any;
   public dataList: any
   public districtList: any;
   public roleList: any;
@@ -134,14 +143,13 @@ export class UserManagementAdminComponent {
 
 
   newOrExistData: NewOrExistData = {
-    role_id: 1,
-    role: "",
-    user_id: 0,
+    role_id: 0,
+    role: "Admin ( DFO )",
     first_name: "", // mandatory
     last_name: "",
-    mobile_number: "",  // mandatory
+    mobile_number : null,
     email_id: "",  // mandatory
-    password: "",  // mandatory
+    password: "**********",  // mandatory
     department: "Tamilnadu Forest Department", //organization name  - may be it is default and fixed value 
     department_id: "", // user_id - how to handle this user id > auto generator or ..
     work_location_district: "",    // mandatory
@@ -164,6 +172,13 @@ export class UserManagementAdminComponent {
   isMobileNumberInvalid: boolean = false;
   isEmailInvalid: boolean = false;
   isPasswordInvalid: boolean = false;
+  search_user_type_id: number | undefined
+  search_by: string | undefined
+  pageNo: number = 0;
+  pageSize: number = 10;
+
+  icon : string = 'i-[hm--eyeoff]'
+  isChangepwdNotClick : boolean = false
 
 
 
@@ -176,13 +191,19 @@ export class UserManagementAdminComponent {
   constructor(private router: Router, private http: HttpClient, public apiService: ApiService, private validService: ValidateService) {
 
     // fill the table with data 
-    this.subscription.add(this.apiService.getUserManagementDetails(1, 10, 0).subscribe((data) => {
-      this.userMAnagementAdminDetails = data;
-      this.dataList = this.userMAnagementAdminDetails.userList.data;
-      this.totalCount = this.userMAnagementAdminDetails.userList.totalCount;
-      console.log("UserManageMentAdmin_Data", data);
+    // this.subscription.add(this.apiService.getUserManagementDetails(1, 10, 0).subscribe((data) => {
+    //   this.userManagementAdminDetails = data;
+    //   this.dataList = this.userManagementAdminDetails.userList.data;
+    //   this.totalCount = this.userManagementAdminDetails.userList.totalCount;
+    //   console.log("UserManageMentAdmin_Data", data);
+    // }));
+    this.subscription.add(this.apiService.getUserManagementDetails(1, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
+      this.userManagementAdminDetails = data;
+      this.search_user_type_id = 1;
+      this.dataList = this.userManagementAdminDetails.userList.data;
+      this.totalCount = data.userList.totalCount
+      console.log("UsermanagementDetails", this.dataList);
     }));
-
 
     this.subscription.add(this.apiService.getDistricts().subscribe((data) => {
       console.log("District", data)
@@ -213,16 +234,24 @@ export class UserManagementAdminComponent {
     this.onSelectTabs.emit(event);
     this.router.navigate([event.routerLink])
   }
-
   tableOnSearch(event: any) {
+    this.search_by = event.target.value;
 
+    console.log("Table_on_search", this.search_by);
+    this.subscription.add(this.apiService.getUserManagementDetails(1, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
+      this.userManagementAdminDetails = data;
 
+      this.dataList = this.userManagementAdminDetails.userList.data;
+      this.totalCount = data.userList.totalCount
+      console.log("UsermanagementDetails", this.dataList);
+    }));
   }
 
-  roleChangeSideOver(event: any) {
-    console.log("Sideover role change", event)
-    // this.newOrExistData.role_id = event.target.value
-  }
+
+  // roleChangeSideOver(event: any) {
+  //   console.log("Sideover role change", event)
+  //   this.newOrExistData.role_id = event.target.value
+  // }
   roleChange(event: any) {
   }
 
@@ -232,20 +261,8 @@ export class UserManagementAdminComponent {
     console.log("IsEditScenario is equal to ", this.isEditScenario)
     this.isSlideOverVisible = !this.isSlideOverVisible;
 
-    this.newOrExistData = {
-      role_id: 1,
-      role: "",
-      user_id: 0,
-      first_name: "", // mandatory
-      last_name: "",
-      mobile_number: "",  // mandatory
-      email_id: "",  // mandatory
-      password: "",  // mandatory
-      department: "Tamilnadu Forest Department", //organization name  - may be it is default and fixed value 
-      department_id: "", // user_id - how to handle this user id > auto generator or ..
-      work_location_district: "",    // mandatory
-      work_location_address: "",
-    }
+    this.newOrExistData.department = "Tamilnadu Forest Department";
+
   }
 
 
@@ -269,7 +286,7 @@ export class UserManagementAdminComponent {
         this.newOrExistData.work_location_district = this.formatString(Data.work_location_district) || "";
         this.newOrExistData.work_location_address = Data.work_location_address || "";
         // this.newOrExistData.created_by = Data.created_by || 1;
-        this.newOrExistData.user_id = Data.admin_id || 0
+        this.newOrExistData.department_id = Data.admin_id || 0
         this.newOrExistData.role = Data.role_id.role || ""
 
         console.log("Altered_Table_data", this.newOrExistData);
@@ -285,9 +302,22 @@ export class UserManagementAdminComponent {
   }
   deleteIconClick(event: any) { }
 
-  onPageChange(event: any) { }
+  onPageChange(event: any) {
+
+    this.subscription.add(this.apiService.getUserManagementDetails(1, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
+      this.userManagementAdminDetails = data;
+
+      this.dataList = this.userManagementAdminDetails.userList.data;
+      this.totalCount = data.userList.totalCount
+      console.log("UsermanagementDetails", this.dataList);
+    }));
+
+
+  }
 
   userIdChange(event: any) {
+
+    console.log("Userid_change", event)
     this.newOrExistData.department_id = event.target.value
   }
 
@@ -295,7 +325,15 @@ export class UserManagementAdminComponent {
     this.newOrExistData.department = event.target.value
   }
 
-  changePswdOnClick($event: any) { }
+  changePswdOnClick($event: any) {
+    this.icon= "i-[hm--eye]"
+    console.log("changclicke",this.isChangepwdNotClick)
+    this.isChangepwdNotClick = true
+    console.log("changclicke",this.isChangepwdNotClick)
+
+    this.newOrExistData.password  = '' 
+
+   }
 
   pincodeChange($event: any) { }
 
@@ -325,7 +363,7 @@ export class UserManagementAdminComponent {
     const isValid = this.validService.validateInput(input, 'mobileNumber')
 
     if (isValid) {
-      this.newOrExistData.mobile_number = input;
+      this.newOrExistData.mobile_number = parseInt(input);
     }
 
     this.isMobileNumberInvalid = !isValid;
@@ -356,12 +394,15 @@ export class UserManagementAdminComponent {
 
   updateOnClick($event: any) {
 
-    console.log("formvalid",this.isFormInvalid);
-    
-    console.log("ADD/UPdate data :", this.newOrExistData)
-    // this.subscription.add(this.apiService.addAdmin(this.totalData).subscribe(res => {
-    //   console.log(res, 'res added');
-    // }))
+    console.log("formvalid", this.isFormInvalid);
+
+
+    const outputObject = { ...this.newOrExistData };
+    delete outputObject.role;
+    console.log("ADD/UPdate data :", this.newOrExistData,outputObject)
+    this.subscription.add(this.apiService.addAdmin(outputObject).subscribe(res => {
+      console.log(res, 'res added');
+    }))
   }
 
   // In your component class
@@ -410,11 +451,11 @@ export class UserManagementAdminComponent {
 }
 interface NewOrExistData {
   role_id: number;
-  role: string
-  user_id: number
+  role?: string
+
   first_name: string;
   last_name: string;
-  mobile_number: string;
+  mobile_number: number | null;
   email_id: string;
   password: string;
   department: string;

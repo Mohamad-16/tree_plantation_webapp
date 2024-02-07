@@ -10,8 +10,8 @@ import { Observable } from "rxjs";
 export class ApiService {
   private apiUrl = "https://tsserver.hakunamatatatech.io/";
   public token =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbl9pZCI6IjMzIiwiaWF0IjoxNzA3MTI0MjU1fQ.lQcnOKpf8Wzyeu0tn03Q4qdLwSXh6M36Tkk8Mz4bXVM"
-    // "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbl9pZCI6IjE5IiwiaWF0IjoxNzA1NTYyODUxfQ.hnmWQPjjGkoapvF1llo4f0X9h1TxHjXVet16sZxg-f8";
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbl9pZCI6IjMzIiwiaWF0IjoxNzA3MTI0MjU1fQ.lQcnOKpf8Wzyeu0tn03Q4qdLwSXh6M36Tkk8Mz4bXVM"
+  // "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbl9pZCI6IjE5IiwiaWF0IjoxNzA1NTYyODUxfQ.hnmWQPjjGkoapvF1llo4f0X9h1TxHjXVet16sZxg-f8";
 
   constructor(private http: HttpClient) { }
 
@@ -50,9 +50,9 @@ export class ApiService {
     );
   }
 
-  getFliterUser(value:any):Observable<any>{
-    console.log("value_for_Filter",value);
-    
+  getFliterUser(value: any): Observable<any> {
+    console.log("value_for_Filter", value);
+
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
@@ -65,7 +65,37 @@ export class ApiService {
     );
 
   }
+  getFliterRO(value: any): Observable<any> {
+    console.log("value_for_Filter", value);
 
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.get<any>(
+      this.apiUrl + `apiserver/web/userManagement?role_type_id=2&limit=2&offset=0&search_by=${value}`,
+      {
+        headers: headers,
+      }
+    );
+
+  }
+
+  getFliterAdmin(role_type_id: number, limit: number, offset: number, search_by: any, search_role_type_id: number): Observable<any> {
+    console.log("value_for_Filter", search_by);
+
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.get<any>(
+      this.apiUrl + `apiserver/web/userManagement?role_type_id=${role_type_id}&limit=${limit}&offset=${offset}&search_by=${search_by}&search_role_type_id=${search_role_type_id ? search_role_type_id : ""}`,
+      {
+        headers: headers,
+      }
+    );
+
+  }
   getRole(): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
@@ -117,17 +147,19 @@ export class ApiService {
   //     headers: headers,
   //   });
   // }
-  getUserManagementDetails(role_type_id: number, limit: number, offset: number): Observable<any> {
+
+
+  getUserManagementDetails(role_type_id: number, limit: number, offset: number, search_by: any | null|undefined, search_role_type_id: number | undefined): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
     console.log("Get_User_list_BY,Roleid", role_type_id, limit, offset);
-    return this.http.get<any>(this.apiUrl + `apiserver/web/userManagement?role_type_id=${role_type_id}&limit=${limit}&offset=${offset}`, {
+    return this.http.get<any>(this.apiUrl + `apiserver/web/userManagement?role_type_id=${role_type_id}&limit=${limit}&offset=${offset}&search_by=${search_by ? search_by : ""}&search_role_type_id=${search_role_type_id ? search_role_type_id : ""}`, {
       headers: headers,
     });
   }
-   // getUserManagementAdminDetails(): Observable<any> {
+  // getUserManagementAdminDetails(): Observable<any> {
   //   const headers = new HttpHeaders({
   //     "content-type": "application/json",
   //     Authorization: `Bearer ${this.token}`,
@@ -150,7 +182,7 @@ export class ApiService {
       headers: headers,
     })
   }
- 
+
 
   addNursery(payload: any) {
     const headers = new HttpHeaders({
@@ -198,7 +230,7 @@ export class ApiService {
 
   // Get Admin Details by id
 
-  getAdminDetailsById(id : number):Observable<any>{
+  getAdminDetailsById(id: number): Observable<any> {
     const getUrl = `${this.apiUrl}crud/public/admins/${id}`;
 
     return this.http.get<any>(getUrl)

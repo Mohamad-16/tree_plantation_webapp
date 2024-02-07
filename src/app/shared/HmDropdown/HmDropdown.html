@@ -1,11 +1,11 @@
 
 
 <div class="w-full">
-  <HmLabel *ngIf="label" fontSize="sm" textColor="text-gray-700" fontWeight="500" [text]="label"></HmLabel>
-  <select #select id="location" name="location" (change)="onChangeItems(select.value)" [disabled]="disable"
-    [attr.placeHolder]="placeHolder" [(ngModel)]="value"  [ngClass]="[borderColor ? borderColor : '']" class="mt-1 border block w-80 rounded-md py-2 pl-3 pr-10 text-base  rtl:bg-left
+  <HmLabel *ngIf="label" fontSize="sm" textColor="text-gray-700" fontWeight="500" class="w-full" [text]="label"></HmLabel>
+  <select #select id="location" name="location" (change)="onChangeItems($event)" [disabled]="disable"
+    [attr.placeHolder]="placeHolder" [(ngModel)]="value"  [ngClass]="[borderColor ? borderColor : '']" class="mt-1 border block rounded-md py-2 w-full h-9 pl-3 pr-10 text-base  rtl:bg-left
         focus:outline-none focus:ring-0  sm:text-sm dark:ring-slate-800 dark:focus:border-gray-500 
-      dark:border-darkhmc-600 dark:bg-darkhmc-800 dark:text-darkhmc-300 truncate py-1.5 px-1.5 disabled:opacity-75 disabled:bg-gray-100 disabled:text-gray-700 disabled:pointer-events-none focus:border-orbis-100 focus:shadow-input">
+      dark:border-darkhmc-600 dark:bg-darkhmc-800 dark:text-darkhmc-300 truncate  px-1.5 disabled:opacity-75 disabled:bg-gray-100 disabled:text-gray-700 disabled:pointer-events-none focus:border-orbis-100 focus:shadow-input">
     <option *ngIf="placeHolder">{{placeHolder}}</option>
     <option *ngFor="let item of dataList; let i = index" [value]="item[listValueKey] ? item[listDisplayKey] :item" [selected]="item.current">
       {{ item[listDisplayKey] ? item[listDisplayKey] :item   }}

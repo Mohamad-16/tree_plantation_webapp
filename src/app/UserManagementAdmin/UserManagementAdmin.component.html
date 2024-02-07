@@ -15,9 +15,6 @@
         <!-- Fliter by name or role -->
         <HmInputBox placeHolder="Search by admin name" class="flex-col shrink-0 w-96 justify-start items-start"
           leadingIcon="i-[hm--searchlg]" (onKeyup)="tableOnSearch($event)"></HmInputBox>
-        <HmDropdown  class="flex-col shrink-0 justify-start items-start" placeHolder="Select Role"
-          (onChange)="roleChange($event)"></HmDropdown>
-
 
       </div>
       <div
@@ -48,7 +45,7 @@
       <div
         class="flex flex-col w-[773px] min-h-[1033px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]">
         <div
-          class="gap-[8px] flex flex-col w-[100%] min-h-[84px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#f6fffaff]">
+          class="gap-[8px]  flex flex-col w-[100%] min-h-[84px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#f6fffaff]">
           <div
             class="gap-[324px] flex flex-row w-[100%] min-h-[36px] lt-sm:h-fit shrink-0 justify-between items-center self-stretch">
             <span
@@ -74,7 +71,7 @@
           
             <!-- Personal Details -->
             <div
-              class="gap-[24px] flex flex-col w-[100%] min-h-[259px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+              class="gap-[24px] flex flex-col w-[100%] min-h-[200px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
              <!-- Header Personal -->
               <div
                 class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
@@ -117,10 +114,10 @@
                   class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="emailChange($event)"></HmInputBox>
               </div>
               <!-- input for password & change password-->
-              <div
+              <div  *ngIf="isEditScenario"
                 class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-                <HmInputBox label="Password" [value]="newOrExistData.password" placeHolder="{{ isEditScenario ? (newOrExistData.password? newOrExistData.password: 'Create Password for User') : 'Create Password for User'}}"
-                  trailingIcon="i-[hm--outlineeye]" class="flex-col shrink-0 w-80 justify-start items-start"
+                <HmInputBox label="Password" [disable]="isEditScenario && !isChangepwdNotClick"  [value]="newOrExistData.password" placeHolder="{{ isEditScenario ? (newOrExistData.password? newOrExistData.password: 'Create Password for User') : 'Create Password for User'}}"
+                  [trailingIcon]="icon" class="flex-col shrink-0 w-80 justify-start items-start"
                   (onKeyup)="passwordChange($event)"></HmInputBox>
                 <HmButton *ngIf="isEditScenario" text="Change Password" size="sm" variant="link_gray" textSize="sm"
                   class="flex-row shrink-0 pt-7 justify-start items-start" (onClick)="changePswdOnClick($event)">
@@ -145,7 +142,7 @@
                 <HmInputBox label="Organization" [value]="newOrExistData.department" [disable]="true"
                   placeHolder="{{ isEditScenario ? 'Tamil Nadu Forest Department' : '' }}"
                   class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="orgChange($event)"></HmInputBox>
-                <HmInputBox label="User ID" [value]="newOrExistData.user_id" [disable]="true" *ngIf="isEditScenario" placeHolder="{{ isEditScenario ? 'TNF-102' : '' }}"
+                <HmInputBox label="User ID" *ngIf="isEditScenario" [disable]="true" [value]="newOrExistData.department_id"   placeHolder="{{ isEditScenario ? 'TNF-102' : '' }}"
                   class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="userIdChange($event)">
                 </HmInputBox>
               </div>
@@ -153,8 +150,8 @@
               <div
                 class="gap-[24px] flex flex-row w-[100%] min-h-[54px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
   
-                <HmDropdown label="Role" [dataList]="roleList" [disable]="isEditScenario"  placeHolder="Select the Role"
-                class="flex-col shrink-0 justify-start items-start"  listDisplayKey="role" listValueKey="role_id" [value]="newOrExistData.role" (onSelect)="roleChangeSideOver($event)"></HmDropdown>
+                <HmDropdown label="Role" [dataList]="roleList" [disable]="true"  placeHolder="Select the Role"
+                class="flex-col shrink-0 justify-start w-80 items-start"  listDisplayKey="role" listValueKey="role_id" [value]="newOrExistData.role!=undefined? newOrExistData.role:'' "></HmDropdown>
           
                  <!-- <HmInputBox label="Role" [value]="'Admin ( DFO )'" [disable]="true"  placeHolder="{{ isEditScenario ? 'Forest Ranger' : '' }}"
                   class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="roleChange($event)"></HmInputBox> -->
@@ -186,7 +183,7 @@
               (onKeyup)="pincodeChange($event)"
             ></HmInputBox> -->
                 <HmDropdown label="District" [dataList]="districtList"   placeHolder="Select the District"
-                  class="flex-col shrink-0 justify-start items-start"  listDisplayKey="districts" listValueKey="districts"  [value]="newOrExistData.work_location_district" (onSelect)="districtChange($event)"></HmDropdown>
+                  class="flex-col shrink-0 justify-start items-start w-80"  listDisplayKey="districts" listValueKey="districts"  [value]="newOrExistData.work_location_district" (onSelect)="districtChange($event)"></HmDropdown>
              
           
                 </div>

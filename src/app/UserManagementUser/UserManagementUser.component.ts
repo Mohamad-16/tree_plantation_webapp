@@ -18,6 +18,12 @@ export class UserManagementUserComponent {
   public userManagementUserDetails: any;
   dataList: any;
   totalCount: number = 0;
+  search_user_type_id : number | undefined
+  search_by : string | undefined
+
+  pageNo : number =0;
+  pageSize : number = 10;
+
 
   private subscription: Subscription = new Subscription;
   constructor(private router: Router, private http: HttpClient, public apiService: ApiService) {
@@ -28,7 +34,7 @@ export class UserManagementUserComponent {
     //   console.log("NurserymanagementDetails", data);
     // }));
 
-    this.subscription.add(this.apiService.getUserManagementDetails(4, 10, 0).subscribe((data) => {
+    this.subscription.add(this.apiService.getUserManagementDetails(4,this.pageSize,this.pageNo,this.search_by,this.search_user_type_id).subscribe((data) => {
       this.userManagementUserDetails = data;
       this.dataList = this.userManagementUserDetails.userList.data;
       this.totalCount = data.userList.totalCount
@@ -38,10 +44,11 @@ export class UserManagementUserComponent {
     }));
   }
 
-  tableOnSearch(event: any) { 
-const searchElement = event;
-    console.log("Table_on_search",searchElement);
+  tableOnSearch(event: any) {
+    this.search_by= event;
+    console.log("Table_on_search_user", this.search_by);
     this.subscription.add(this.apiService.getFliterUser(event.target.value).subscribe((data) => {
+      this.userManagementUserDetails = data;
       this.dataList = this.userManagementUserDetails.userList.data;
       this.totalCount = data.userList.totalCount
       console.log("UsermanagementUserDetails", this.dataList);
@@ -52,11 +59,12 @@ const searchElement = event;
   editIconClick(event: any) { }
   rowCheck(event: any) {
     console.log("table row check box clicked ");
-    
-   }
+
+  }
   deleteIconClick(event: any) { }
   pageOnChange(event: any) {
-    this.subscription.add(this.apiService.getUserManagementDetails(4, 10, event.target.value).subscribe((data) => {
+    this.pageNo =  event
+    this.subscription.add(this.apiService.getUserManagementDetails(4, this.pageSize,this.pageNo,this.search_by,this.search_user_type_id).subscribe((data) => {
       this.userManagementUserDetails = data;
       this.dataList = this.userManagementUserDetails.userList.data;
       this.totalCount = data.userList.totalCount
@@ -82,14 +90,9 @@ const searchElement = event;
     },
   ];
   columnList = [
+    
     {
-      type: "checkbox",
-      columnName: "Checkbox",
-      dataField: "checkbox",
-      isSorting: true,
-    },
-    {
-      columnName: "Id",
+      columnName: "UserId",
       dataField: "user_id",
       type: "text",
       isSorting: false,
@@ -100,7 +103,7 @@ const searchElement = event;
       type: "text",
       isSorting: false,
     },
-     
+
     {
       columnName: "Mobile No",
       dataField: "mobile_number",
@@ -118,6 +121,14 @@ const searchElement = event;
       dataField: "user_type",
       type: "text",
       isSorting: false,
+    },
+    {
+      type: "badge",
+      columnName: "Status",
+      dataField: "is_active",
+      columnIcon: "",
+      isSorting: true,
+      isAction: true,
     },
     {
       type: "Action",

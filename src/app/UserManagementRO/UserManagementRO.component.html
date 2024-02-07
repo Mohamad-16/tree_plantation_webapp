@@ -1,91 +1,54 @@
-<div
-  class="shrink-0 justify-start items-start w-[100%] relative min-h-[800px]"
->
+<div class="shrink-0 justify-start items-start w-[100%] relative min-h-[800px]">
   <div
-    class="gap-[32px] flex flex-col w-full min-h-[742px] lt-sm:h-fit shrink-0 justify-start items-start pl-[24px] pr-[24px] pt-[32px] pb-[32px] bg-gray-25 bg-[#fcfdfdff]"
-  >
-  <!-- User,Ro,Admin Tabs -->
+    class="gap-[32px] flex flex-col w-full min-h-[742px] lt-sm:h-fit shrink-0 justify-start items-start pl-[24px] pr-[24px] pt-[32px] pb-[32px] bg-gray-25 bg-[#fcfdfdff]">
+    <!-- User,Ro,Admin Tabs -->
 
-    <HmTab
-    [tabList]="tabList"
-      tabVariant="Underline"
-      class="flex-col shrink-0 justify-start items-start self-stretch"
-      varient="normal"
-      (onSelectTabs)="tabChange($event)"
-    ></HmTab>
+    <HmTab [tabList]="tabList" tabVariant="Underline" class="flex-col shrink-0 justify-start items-start self-stretch"
+      varient="normal" (onSelectTabs)="tabChange($event)"></HmTab>
     <div
-      class="gap-[24px] flex flex-col w-[100%] min-h-[612px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch"
-    >
+      class="gap-[24px] flex flex-col w-[100%] min-h-[612px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
       <div
-        class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-between items-start self-stretch"
-      >
+        class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-between items-start self-stretch">
         <div
-          class="gap-[12px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0"
-        >
-        <!-- Fliter by name -->
+          class="gap-[12px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+          <!-- Fliter by name -->
 
-          <HmInputBox
-            placeHolder="Search by RO Name"
-            class="flex-col shrink-0 w-96 justify-start items-start"
-            leadingIcon="i-[hm--searchlg]"
-            (onKeyup)="tableOnSearch($event)"
-          ></HmInputBox>
+          <HmInputBox placeHolder="Search by RO Name" class="flex-col shrink-0 w-96 justify-start items-start"
+            leadingIcon="i-[hm--searchlg]" (onKeyup)="tableOnSearch($event)"></HmInputBox>
         </div>
         <div
-          class="gap-[12px] flex flex-row min-w-[111px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center"
-        >
+          class="gap-[12px] flex flex-row min-w-[111px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center">
 
-        <!-- Add new Range officer -->
-          <HmButton
-            class="flex-row shrink-0 justify-center items-center"
-            text="Add Ro"
-            size="md"
-            variant="success"
-          iconLeading="i-[hm--plus]"
-            (onClick)="addOnClick($event)"
-          ></HmButton>
+          <!-- Add new Range officer -->
+          <HmButton class="flex-row shrink-0 justify-center items-center" text="Add Ro" size="md" variant="success"
+            iconLeading="i-[hm--plus]" (onClick)="addOnClick($event)"></HmButton>
         </div>
       </div>
       <div
-        class="flex flex-col w-[100%] min-h-[548px] lt-sm:h-fit shrink-0 rounded-[8px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]"
-      >
-      <!-- Table Data -->
+        class="flex flex-col w-[100%] min-h-[548px] lt-sm:h-fit shrink-0 rounded-[8px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]">
+        <!-- Table Data -->
 
-        <HmTable
-        [columnList]="columnlist" [dataList]="dataList"
-        (onActionClick)="editIconClick($event)"
-          class="flex-row shrink-0 justify-start items-start self-stretch"
-        ></HmTable>
-      <!-- Pagination for the table data -->
+        <HmTable [columnList]="columnlist" [dataList]="dataList" (onActionClick)="editIconClick($event)"
+          class="flex-row shrink-0 justify-start items-start self-stretch"></HmTable>
+        <!-- Pagination for the table data -->
 
-        <HmPagination
-        [total]="totalCount"
-        [pageList]="pageList"
-          class="flex-row shrink-0 justify-between items-center self-stretch"
-          leftText="Previous"
-          rightText="Next"
-          paginationVariant="primary"
-          variant="secondary"
-          (onPageChange)="pageOnChange($event)"
-        ></HmPagination>
+        <HmPagination [total]="totalCount" [pageList]="pageList"
+          class="flex-row shrink-0 justify-between items-center self-stretch" leftText="Previous" rightText="Next"
+          paginationVariant="primary" variant="secondary" (onPageChange)="pageOnChange($event)"></HmPagination>
 
       </div>
     </div>
   </div>
-  <HmSlideOver  *ngIf="isSlideOverVisible">
+  <HmSlideOver *ngIf="isSlideOverVisible">
     <div
-      class="flex flex-col w-[773px] min-h-[1033px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]"
-    >
+      class="flex flex-col w-[773px] min-h-[1033px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]">
       <div
-        class="gap-[8px] flex flex-col w-[100%] min-h-[84px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#f6fffaff]"
-      >
+        class="gap-[8px] flex flex-col w-[100%] min-h-[84px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#f6fffaff]">
         <div
-          class="gap-[324px] flex flex-row w-[100%] min-h-[36px] lt-sm:h-fit shrink-0 justify-between items-center self-stretch"
-        >
+          class="gap-[324px] flex flex-row w-[100%] min-h-[36px] lt-sm:h-fit shrink-0 justify-between items-center self-stretch">
           <span
-            class="w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-base-black text-xl text-left font-semibold font-'Inter' text-[20px] leading-[24.204544067382812px]"
-          >
-          {{ !isEditScenario ? "Add Ro" : "Edit RO" }}
+            class="w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-base-black text-xl text-left font-semibold font-'Inter' text-[20px] leading-[24.204544067382812px]">
+            {{ !isEditScenario ? "Add Ro" : "Edit RO" }}
           </span>
           <!-- <HmButton
             text="Edit"
@@ -99,154 +62,103 @@
         </div>
       </div>
       <div
-        class="gap-[8px] flex flex-col w-[100%] min-h-[876px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[32px] pb-[32px]"
-      >
+        class="gap-[8px] flex flex-col w-[100%] min-h-[876px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[32px] pb-[32px]">
         <div
-          class="gap-[40px] flex flex-col w-[100%] min-h-[768px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-        >
-            <!-- Personal Details -->
+          class="gap-[40px] flex flex-col w-[100%] min-h-[768px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+          <!-- Personal Details -->
 
           <div
-            class="gap-[24px] flex flex-col w-[100%] min-h-[259px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-          >
-             <!-- Header Personal -->
+            class="gap-[24px] flex flex-col w-[100%] min-h-[259px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+            <!-- Header Personal -->
 
             <div
-              class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-            >
+              class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
               <span
-                class="w-[708px] h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
-              >
+                class="w-[708px] h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
                 Personal
               </span>
             </div>
-              <!-- input for first and last name -->
+            <!-- input for first and last name -->
 
             <div
-              class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-            >
-              <HmInputBox
-                label=" First Name"
-                placeHolder="{{ isEditScenario ? 'Ramesh' : '' }}"
-                class="flex-col shrink-0 w-80 justify-start items-start"
-                (onKeyup)="firstNameChange($event)"
-              ></HmInputBox>
-              <HmInputBox
-                label="Last Name"
-                placeHolder="{{ isEditScenario ? 'Kumar' : '' }}"
-                class="flex-col shrink-0 w-80 justify-start items-start"
-                (onKeyup)="lastNameChange($event)"
-              ></HmInputBox>
+              class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+              <HmInputBox label=" First Name" placeHolder="{{ isEditScenario ? 'Ramesh' : '' }}"
+                class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="firstNameChange($event)">
+              </HmInputBox>
+              <HmInputBox label="Last Name" placeHolder="{{ isEditScenario ? 'Kumar' : '' }}"
+                class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="lastNameChange($event)">
+              </HmInputBox>
             </div>
-              <!-- input for mobile number and email -->
+            <!-- input for mobile number and email -->
 
             <div
-              class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-            >
-              <HmInputBox
-                label=" Mobile Number"
-                placeHolder="{{ isEditScenario ? '+91 - 98765 43210' : '' }}"
-                class="flex-col shrink-0 w-80 justify-start items-start"
-                (onKeyup)="mobileChange($event)"
-              ></HmInputBox>
-              <HmInputBox
-                label="Email ID"
-                placeHolder="{{ isEditScenario ? 'Enter Users Email Id' : '' }}"
-                class="flex-col shrink-0 w-80 justify-start items-start"
-                (onKeyup)="emailChange($event)"
-              ></HmInputBox>
+              class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+              <HmInputBox label=" Mobile Number" placeHolder="{{ isEditScenario ? '+91 - 98765 43210' : '' }}"
+                class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="mobileChange($event)"></HmInputBox>
+              <HmInputBox label="Email ID" placeHolder="{{ isEditScenario ? 'Enter Users Email Id' : '' }}"
+                class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="emailChange($event)"></HmInputBox>
             </div>
-              <!-- input for password & change password-->
+            <!-- input for password & change password-->
 
             <div
-              class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-            >
-              <HmInputBox
-                label="Password"
-                placeHolder="{{ isEditScenario ? 'Create Password for User' : '' }}"
-                trailingIcon="i-[hm--eyeoff]"
-                class="flex-col shrink-0 w-80 justify-start items-start"
-                (onKeyup)="passwordChange($event)"
-              ></HmInputBox>
-              <HmButton *ngIf="isEditScenario"
-                text="Change Password"
-                size="sm"
-                variant="link_gray"
-                textSize="sm"
-                class="flex-row shrink-0 pt-7 justify-start items-start"
-                (onClick)="changePswdOnClick($event)"
-              ></HmButton>
+              class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+              <HmInputBox label="Password" placeHolder="{{ isEditScenario ? 'Create Password for User' : '' }}"
+                trailingIcon="i-[hm--eyeoff]" class="flex-col shrink-0 w-80 justify-start items-start"
+                (onKeyup)="passwordChange($event)"></HmInputBox>
+              <HmButton *ngIf="isEditScenario" text="Change Password" size="sm" variant="link_gray" textSize="sm"
+                class="flex-row shrink-0 pt-7 justify-start items-start" (onClick)="changePswdOnClick($event)">
+              </HmButton>
             </div>
           </div>
-            <!-- company Details -->
+          <!-- company Details -->
 
           <div
-            class="gap-[24px] flex flex-col w-[100%] min-h-[177px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-          >
+            class="gap-[24px] flex flex-col w-[100%] min-h-[177px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
             <!-- Header Company -->
 
             <div
-              class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-            >
+              class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
               <span
-                class="w-[707px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
-              >
+                class="w-[707px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
                 Company Information
               </span>
             </div>
-              <!-- Input for organization and user Id -->
+            <!-- Input for organization and user Id -->
 
             <div
-              class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-            >
-              <HmInputBox
-                label="Organization"
-                placeHolder="{{ isEditScenario ? 'Tamil Nadu Forest Department' : '' }}"
-                class="flex-col shrink-0 w-80 justify-start items-start"
-                (onKeyup)="orgChange($event)"
-              ></HmInputBox>
-              <HmInputBox
-                label="User ID"
-                placeHolder="{{ isEditScenario ? 'TNF-102' : '' }}"
-                class="flex-col shrink-0 w-80 justify-start items-start"
-                (onKeyup)="userIdChange($event)"
-              ></HmInputBox>
+              class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+              <HmInputBox label="Organization" placeHolder="{{ isEditScenario ? 'Tamil Nadu Forest Department' : '' }}"
+                class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="orgChange($event)"></HmInputBox>
+              <HmInputBox label="User ID" placeHolder="{{ isEditScenario ? 'TNF-102' : '' }}"
+                class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="userIdChange($event)"></HmInputBox>
             </div>
-              <!-- Input for Role -->
+            <!-- Input for Role -->
 
             <div
-              class="gap-[24px] flex flex-row w-[100%] min-h-[54px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-            >
-              <HmInputBox
-                label="Role"
-                placeHolder="{{ isEditScenario ? 'Forest Ranger' : '' }}"
-                class="flex-col shrink-0 w-80 justify-start items-start"
-                (onKeyup)="roleChange($event)"
-              ></HmInputBox>
+              class="gap-[24px] flex flex-row w-[100%] min-h-[54px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+              <HmInputBox label="Role" placeHolder="{{ isEditScenario ? 'Forest Ranger' : '' }}"
+                class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="roleChange($event)"></HmInputBox>
               <!-- <div
                 class="w-[100%] h-[54px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 bg-[#d9d9d9ff]"
               ></div> -->
             </div>
           </div>
-            <!-- Work Location Details -->
+          <!-- Work Location Details -->
 
           <div
-            class="gap-[24px] flex flex-col w-[100%] min-h-[242px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-          >
+            class="gap-[24px] flex flex-col w-[100%] min-h-[242px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
             <!-- Work Location Header -->
 
             <div
-              class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-            >
+              class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
               <span
-                class="w-[707px] h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
-              >
+                class="w-[707px] h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
                 Work Location
               </span>
             </div>
             <!-- Input for pincode & District -->
 
-            <div
+            <!-- <div
               class="gap-[25px] flex flex-row w-[100%] min-h-[77px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
             <HmInputBox
@@ -263,10 +175,12 @@
                 class="flex-col shrink-0 justify-start items-start"
                 (onChange)="districtChange($event)"
               ></HmDropdown>
-            </div>
+            </div> -->
+
+
             <!-- Input for Area -->
 
-            <div
+            <!-- <div
             class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
           >
           <HmDropdown
@@ -276,62 +190,64 @@
           class="flex-col shrink-0 justify-start items-start"
           (onChange)="areaChange($event)"
         ></HmDropdown>
-        <!-- Input for Work location address -->
 
-        </div>
-            <HmTextarea
-              label="Address"
-              placeHolder="Enter the work Location Address"
-              class="flex-col shrink-0 justify-start items-start self-stretch"
-              (onKeyup)="addressChange($event)"
-            ></HmTextarea>
+        </div> -->
+            <div
+              class="gap-[24px] flex flex-col w-[100%] min-h-[448px] lt-sm:h-fit shrink-0 rounded-[4px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff]">
+              <div
+                class="flex flex-row w-[100%] gap-[4px]  min-h-[61px] lt-sm:h-fit shrink-0 justify-start items-end self-stretch">
+
+                <HmInputBox label="Pincode" placeHolder="Enter the pincode"
+                  class="flex-col shrink-0 w-48 justify-end items-start " (onKeyup)="pincodeChange($event)">
+                </HmInputBox>
+
+                <HmDropdown label="District" placeHolder="Select the district"
+                  class="flex-col shrink-0 w-52 justify-start items-start" (onChange)="districtChange($event)">
+                </HmDropdown>
+
+                <HmDropdown label="Area" placeHolder="Select the area"
+                  class="flex-col shrink-0 w-52  justify-start items-start" (onChange)="areaChange($event)">
+                </HmDropdown> 
+
+                <HmButton text="Add" size="md" variant="success" textSize="md"
+                  class="flex-row shrink-0 justify-center items-end" iconLeading="i-[hm--plus]"
+                  (onClick)="addROAreas($event)"></HmButton>
+              </div>
+              <HmTable [columnList]="columnList2" [dataList]="dataList2"
+                class="flex-row flex-wrap shrink-0 justify-start items-start self-stretch"></HmTable>
+            </div>
+
+            <!-- Input for Work location address -->
+
+            <HmTextarea label="Address" placeHolder="Enter the work Location Address"
+              class="flex-col shrink-0 justify-start items-start self-stretch" (onKeyup)="addressChange($event)">
+            </HmTextarea>
           </div>
         </div>
-          <!-- Delete Range or user or admin -->
+        <!-- Delete Range or user or admin -->
 
         <div *ngIf="isEditScenario"
-          class="gap-[8px] flex flex-col w-[707px] min-h-[36px] lt-sm:h-fit shrink-0 justify-start items-start"
-        >
-          <HmButton
-            text="Delete this Ranger Account"
-            size="sm"
-            variant="danger"
-           iconLeading="i-[hm--user01]"
-            textSize="sm"
-            class="flex-row shrink-0 justify-center items-center"
-            (onClick)="deleteOnClick($event)"
-          ></HmButton>
+          class="gap-[8px] flex flex-col w-[707px] min-h-[36px] lt-sm:h-fit shrink-0 justify-start items-start">
+          <HmButton text="Delete this Ranger Account" size="sm" variant="danger" iconLeading="i-[hm--user01]"
+            textSize="sm" class="flex-row shrink-0 justify-center items-center" (onClick)="deleteOnClick($event)">
+          </HmButton>
         </div>
       </div>
-        <!-- Button for clear and add or update -->
+      <!-- Button for clear and add or update -->
 
       <div
-        class="gap-[639px] flex flex-row w-[100%] min-h-[73px] lt-sm:h-fit shrink-0 justify-end items-start self-stretch pl-[32px] pr-[32px] pt-[20px] pb-[20px] bg-base-white bg-[#ffffffff] border-gray-300 border-t-[1px]"
-      >
+        class="gap-[639px] flex flex-row w-[100%] min-h-[73px] lt-sm:h-fit shrink-0 justify-end items-start self-stretch pl-[32px] pr-[32px] pt-[20px] pb-[20px] bg-base-white bg-[#ffffffff] border-gray-300 border-t-[1px]">
         <div
-          class="gap-[10px] flex flex-row w-[100%] min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center grow basis-0"
-        >
-          <HmButton
-            text="Cancel"
-            size="sm"
-            size="md"
-            variant="transparent"
-            class="flex-row shrink-0 justify-center items-center"
-            (onClick)="cancelOnClick($event)"
-          ></HmButton>
-          <HmButton
-          text="{{ isEditScenario ? 'Update' : 'Add' }}"
-            size="sm"
-            variant="success"
-            textSize="sm"
-            class="flex-row shrink-0 justify-center items-center"
-            (onClick)="updateOnClick($event)"
-          ></HmButton>
+          class="gap-[10px] flex flex-row w-[100%] min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center grow basis-0">
+          <HmButton text="Cancel" size="sm" size="md" variant="transparent"
+            class="flex-row shrink-0 justify-center items-center" (onClick)="cancelOnClick($event)"></HmButton>
+          <HmButton text="{{ isEditScenario ? 'Update' : 'Add' }}" size="sm" variant="success" textSize="sm"
+            class="flex-row shrink-0 justify-center items-center" (onClick)="updateOnClick($event)"></HmButton>
         </div>
       </div>
     </div>
   </HmSlideOver>
-<div>
-  <router-outlet></router-outlet>
-</div>
+  <div>
+    <router-outlet></router-outlet>
+  </div>
 </div>
