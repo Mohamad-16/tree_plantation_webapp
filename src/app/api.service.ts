@@ -96,6 +96,7 @@ export class ApiService {
     );
 
   }
+  
   getRole(): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
