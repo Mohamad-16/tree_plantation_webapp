@@ -47,6 +47,12 @@ export class NurseryManagementComponent implements OnDestroy {
   }
   columnList = [
     {
+      type: "checkbox",
+      columnName: "Checkbox",
+      dataField: "checkbox",
+      isSorting: true,
+    },
+    {
       columnName: "Name",
       dataField: "nursery_name",
       type: "text",

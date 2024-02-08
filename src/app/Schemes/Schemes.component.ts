@@ -17,7 +17,7 @@ export class SchemesComponent {
   constructor(private http: HttpClient,public apiService: ApiService) {
     this.subscription.add(this.apiService.getSchemeManagementDetails().subscribe((data) => {
       this.schemeDetails = data;
-      this.dataList = this.schemeDetails.nuerseryList.data;
+      this.dataList = this.schemeDetails.schemeList.data 
       console.log("schememanagementDetails", data);
     }));
   }
@@ -48,22 +48,29 @@ totalData ={
   
 }
 
+
 columnList = [
   {
+    type: "checkbox",
+    columnName: "Checkbox",
+    dataField: "checkbox",
+    isSorting: true,
+  },
+  {
     columnName: "Name",
-    dataField: "nursery_name",
+    dataField: "scheme_name",
     type: "text",
     isSorting: false,
   },
   {
     columnName: "Owner",
-    dataField: "owner",
+    dataField: "organizer_name",
     type: "text",
     isSorting: false,
   },
   {
     columnName: "Mobile No",
-    dataField: "mobile_number",
+    dataField: "organizer_mobile_number",
     type: "number",
     isSorting: false,
   },

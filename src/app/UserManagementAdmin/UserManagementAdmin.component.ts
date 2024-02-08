@@ -33,6 +33,12 @@ export class UserManagementAdminComponent {
   ];
   columnList = [
     {
+      type: "checkbox",
+      columnName: "Checkbox",
+      dataField: "checkbox",
+      isSorting: true,
+    },
+    {
       columnName: "UserId",
       dataField: "admin_id",
       type: "text",
@@ -44,7 +50,7 @@ export class UserManagementAdminComponent {
       type: "text",
       isSorting: false,
     },
-   
+
     {
       columnName: "Mobile No",
       dataField: "mobile_number",
@@ -147,13 +153,15 @@ export class UserManagementAdminComponent {
     role: "Admin ( DFO )",
     first_name: "", // mandatory
     last_name: "",
-    mobile_number : null,
+    mobile_number: null,
     email_id: "",  // mandatory
     password: "**********",  // mandatory
     department: "Tamilnadu Forest Department", //organization name  - may be it is default and fixed value 
     department_id: "", // user_id - how to handle this user id > auto generator or ..
     work_location_district: "",    // mandatory
     work_location_address: "",
+    is_active: true
+
   }
 
 
@@ -177,8 +185,11 @@ export class UserManagementAdminComponent {
   pageNo: number = 0;
   pageSize: number = 10;
 
-  icon : string = 'i-[hm--eyeoff]'
-  isChangepwdNotClick : boolean = false
+  icon: string = 'i-[hm--eyeoff]'
+  isChangepwdNotClick: boolean = false
+
+  errorMessage : string = '';
+
 
 
 
@@ -197,13 +208,7 @@ export class UserManagementAdminComponent {
     //   this.totalCount = this.userManagementAdminDetails.userList.totalCount;
     //   console.log("UserManageMentAdmin_Data", data);
     // }));
-    this.subscription.add(this.apiService.getUserManagementDetails(1, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
-      this.userManagementAdminDetails = data;
-      this.search_user_type_id = 1;
-      this.dataList = this.userManagementAdminDetails.userList.data;
-      this.totalCount = data.userList.totalCount
-      console.log("UsermanagementDetails", this.dataList);
-    }));
+   this.onChange();
 
     this.subscription.add(this.apiService.getDistricts().subscribe((data) => {
       console.log("District", data)
@@ -326,14 +331,14 @@ export class UserManagementAdminComponent {
   }
 
   changePswdOnClick($event: any) {
-    this.icon= "i-[hm--eye]"
-    console.log("changclicke",this.isChangepwdNotClick)
+    this.icon = "i-[hm--eye]"
+    console.log("changclicke", this.isChangepwdNotClick)
     this.isChangepwdNotClick = true
-    console.log("changclicke",this.isChangepwdNotClick)
+    console.log("changclicke", this.isChangepwdNotClick)
 
-    this.newOrExistData.password  = '' 
+    this.newOrExistData.password = ''
 
-   }
+  }
 
   pincodeChange($event: any) { }
 
@@ -387,7 +392,13 @@ export class UserManagementAdminComponent {
 
     this.isFirstNameInvalid = !isValid;
   }
+  onStatusToggleChange(event: any) {
+    console.log("Status Change", event);
 
+    // this.newOrExistData= 
+
+
+  }
 
 
   editButtonClick($event: any) { }
@@ -397,12 +408,54 @@ export class UserManagementAdminComponent {
     console.log("formvalid", this.isFormInvalid);
 
 
-    const outputObject = { ...this.newOrExistData };
-    delete outputObject.role;
-    console.log("ADD/UPdate data :", this.newOrExistData,outputObject)
-    this.subscription.add(this.apiService.addAdmin(outputObject).subscribe(res => {
-      console.log(res, 'res added');
-    }))
+
+    // this.subscription.add(this.apiService.addAdmin(outputObject).subscribe(res => {
+    //   console.log(res, 'res added');
+    // }))
+
+
+    // for admin Add
+    if (!this.isEditScenario) {
+      const addAdmin: addNewadmin = {
+
+        role_id: this.newOrExistData.role_id,
+        first_name: this.newOrExistData.first_name,
+        last_name: this.newOrExistData.last_name,
+        mobile_number: this.newOrExistData.mobile_number || 0, // Assuming mobile_number is optional
+        email_id: this.newOrExistData.email_id,
+        department: this.newOrExistData.department,
+        work_location_district: this.newOrExistData.work_location_district,
+        work_location_address: this.newOrExistData.work_location_address
+      };
+
+      console.log("ADD/UPdate data :", addAdmin)
+
+      this.subscription.add(this.apiService.addAdmin(addAdmin).subscribe(res => {
+        console.log(res, 'res added _ admin successfully');
+        this.isSlideOverVisible= false
+        this.onChange()
+      
+      }, (error: any) => {
+        console.error('Error occurred:', error);
+        this.errorMessage = error.error.message
+        // You can handle the error here, display a message, or take any appropriate action
+      }
+      ))
+
+
+
+
+
+
+    }
+    else {
+
+    }
+
+
+
+
+
   }
 
   // In your component class
@@ -430,7 +483,7 @@ export class UserManagementAdminComponent {
     console.log("District_time", event)
 
     if (event) {
-      this.newOrExistData.work_location_district = event
+      this.newOrExistData.work_location_district = event.value
     }
 
     // if (event.target && event.target.value) {
@@ -444,7 +497,18 @@ export class UserManagementAdminComponent {
 
   areaChange($event: any) { }
 
-
+  onChange(){
+    this.subscription.add(this.apiService.getUserManagementDetails(1, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
+      this.userManagementAdminDetails = data;
+      this.search_user_type_id = 1;
+      this.dataList = this.userManagementAdminDetails.userList.data;
+      this.totalCount = data.userList.totalCount
+      console.log("UsermanagementDetails", this.dataList,data);
+  
+      this.newOrExistData.role_id = 1
+      this.newOrExistData.role = "Admin ( DFO )"
+    }));
+  }
 
 
 
@@ -462,5 +526,35 @@ interface NewOrExistData {
   department_id: string;
   work_location_district: string;
   work_location_address: string;
+  is_active: boolean
 
+}
+
+
+
+
+
+interface editStatus {
+
+  "is_active": boolean,   // true or false 
+  "updated_on": string,  // current date and time format   2024-01-18 07:18:49.938
+  "updated by": number  // admin id ( get from admin details)
+
+}
+
+interface addNewadmin {
+  "role_id": number, // here role-id = 1 only  1-> (Admin - DFO ) // mandatory
+  "first_name": string, // mandatory
+  "last_name": string,
+  "mobile_number": number,  // mandatory
+  "email_id": string,  // mandatory
+  "department": string, //organization name  - may be it is default and fixed value 
+  "work_location_district": string,    // mandatory
+  "work_location_address": string
+}
+
+interface changePassword {
+  "password": string,
+  "updated_on": string, // current date and time format   2024-01-18 07:18:49.938
+  "updated by": number // admin id ( get from admin details)
 }

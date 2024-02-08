@@ -90,6 +90,12 @@ export class UserManagementUserComponent {
     },
   ];
   columnList = [
+    {
+      type: "checkbox",
+      columnName: "Checkbox",
+      dataField: "checkbox",
+      isSorting: true,
+    },
     
     {
       columnName: "UserId",

@@ -29,7 +29,7 @@ public logoutPage : boolean = false;
     },
     {
       name: "Sapling Management",
-      icon: "",
+      icon: "i-[hm--boldtree]",
       expanded: false,
       routerLink: '/saplingmanagement',
       children: [],
