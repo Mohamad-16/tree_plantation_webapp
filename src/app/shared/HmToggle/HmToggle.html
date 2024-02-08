@@ -7,15 +7,15 @@
       <div
         (click)="onToggle()"
         class="w-11 h-6 peer-focus:outline-none peer-focus:ring-4 peer-checked:after:translate-x-full rounded-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:border after:rounded-full after:h-5 after:w-5 after:transition-all"
-        [ngClass]="variantData['primary']['toggle']"
+        [ngClass]="variantData[variant]['toggle']"
       ></div>
     </label>
     </div>
     <div *ngIf="toggleTitle && toggleTitle != ''">
-      <div [ngClass]="variantData['primary']['toggleTitle']" >
+      <div [ngClass]="variantData[variant]['toggleTitle']" >
           {{toggleTitle}}
       </div>
-      <div *ngIf="SubToggleTitle && SubToggleTitle != ''" [ngClass]="variantData['primary']['toggleSubTitle']" >
+      <div *ngIf="SubToggleTitle && SubToggleTitle != ''" [ngClass]="variantData[variant]['toggleSubTitle']" >
          {{SubToggleTitle}}
       </div>
     </div>
