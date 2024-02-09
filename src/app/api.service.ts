@@ -144,7 +144,7 @@ export class ApiService {
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
-    return this.http.get<any>(this.apiUrl + "apiserver/web/schemeManagement?limit=10&offset=0&search_by=anand", {
+    return this.http.get<any>(this.apiUrl + "apiserver/web/schemeManagement?limit=10&offset=0&search_by=", {
       headers: headers,
     });
   }

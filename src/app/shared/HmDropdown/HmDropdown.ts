@@ -57,13 +57,31 @@ export class HmDropdown implements OnInit,ControlValueAccessor {
    * @param value
    */
 
-  onChangeItems(event: any) {
-    if (event === undefined) {
-      this.onChange(this.value);
-    } else {
-      this.onChange(event);
-      this.value = event;
-    }
-    this.onSelect.emit(event);
+  // onChangeItems(event: any) {
+  //   if (event === undefined) {
+  //     this.onChange(this.value);
+  //   } else {
+  //     this.onChange(event);
+  //     this.value = event;
+  //   }
+  //   this.onSelect.emit(event);
+  // }
+
+  // onChangeItems(selectedValue: any) {
+  //   const selectedItem = this.dataList.find(item => item[this.listValueKey] === selectedValue);
+  //   const selectedDisplayKey = selectedItem ? selectedItem[this.listDisplayKey] : null;
+  //   this.onChange(selectedDisplayKey);
+  //   this.value = selectedDisplayKey;
+  //   this.onSelect.emit({ value: selectedValue, displayKey: selectedDisplayKey, listValueKey: this.listValueKey });
+  // }
+  onChangeItems(selectedValue: any) {
+    const selectedItem = this.dataList.find(item => item[this.listValueKey] === selectedValue);
+    const selectedDisplayKey = selectedItem ? selectedItem[this.listDisplayKey] : null;
+    this.onChange(selectedValue);
+    this.value = selectedValue;
+    this.onSelect.emit({ value: selectedValue, displayKey: selectedDisplayKey, listValueKey: this.listValueKey });
   }
+  
+
+
 }

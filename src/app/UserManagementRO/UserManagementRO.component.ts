@@ -39,6 +39,12 @@ export class UserManagementROComponent {
     },
   ];
   columnlist = [
+    {
+      type: "checkbox",
+      columnName: "Checkbox",
+      dataField: "checkbox",
+      isSorting: true,
+    },
 
     {
       columnName: "UserId",
