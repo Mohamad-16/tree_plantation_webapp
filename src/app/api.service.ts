@@ -8,6 +8,16 @@ import { Observable } from "rxjs";
   providedIn: "root",
 })
 export class ApiService {
+  getAdvanceRequestDetails(): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.get<any>(this.apiUrl + "apiserver/web/dashboard", {
+      headers: headers,
+    });
+    
+  }
   private apiUrl = "https://tsserver.hakunamatatatech.io/";
   public token =
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbl9pZCI6IjMzIiwiaWF0IjoxNzA3MTI0MjU1fQ.lQcnOKpf8Wzyeu0tn03Q4qdLwSXh6M36Tkk8Mz4bXVM"
@@ -226,6 +236,8 @@ export class ApiService {
     const putUrl = `${this.apiUrl}/${id}`;
     return this.http.put<any>(putUrl, data);
   }
+ 
+
 
 
   // Get Admin Details by id
