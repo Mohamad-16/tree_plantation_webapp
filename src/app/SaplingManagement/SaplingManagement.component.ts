@@ -132,7 +132,7 @@ AddSaplingsClick($event: any) {
       isSorting: false,
     },
     {
-      columnName: "Executed By",
+      columnName: "Approval Status",
       dataField: "executedBy",
       type: "select",
       isSorting: false,
