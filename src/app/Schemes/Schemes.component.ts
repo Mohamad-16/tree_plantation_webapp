@@ -9,6 +9,9 @@ import { ApiService } from "@app/api.service";
   templateUrl:'./Schemes.component.html',
   styleUrls: ['./Schemes.component.css']})
 export class SchemesComponent {
+addSapling($event: any) {
+throw new Error('Method not implemented.');
+}
 approveOnClick($event: any) {
 throw new Error('Method not implemented.');
 }
