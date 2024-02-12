@@ -8,7 +8,7 @@
       class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch"
     >
       <HmInputBox
-        placeHolder="Search for Scheme"
+        placeHolder="Search for Scheme Name,Owner"
         leadingIcon="i-[hm--searchlg]"
         class="flex-col shrink-0 w-80 justify-start items-start"
         (onKeyup)="tableOnSearch($event)"
@@ -43,15 +43,6 @@
             >
               All Schemes
             </span>
-          </div>
-          <div
-            class="flex flex-col min-w-[20px] min-h-[20px] lt-sm:h-fit shrink-0 justify-start items-end"
-          >
-            <div class="i-hm:dotsvertical">
-              <div
-                class="shrink-0 justify-start items-start border-gray-400 border-[1.666666030883789px]"
-              ></div>
-            </div>
           </div>
         </div>
         <div
@@ -279,12 +270,18 @@
               <div
                 class="gap-[24px] flex flex-row w-[100%] min-h-[63px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
               >
+              <div>
                 <HmDropdown
                   label="Status"
-                  placeHolder="Inactive"
+                  placeHolder="Select Status"
                   class="flex-col shrink-0 w-[695px] justify-start items-start"
-                  (onChange)="statusChange($event)"
-                ></HmDropdown>
+                  (onSelect)="statusChange($event)"
+                >
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
+                </HmDropdown>
+              </div>
+              
               </div>
               <div
                 class="gap-[24px] flex flex-row w-[80%] min-h-[117px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"

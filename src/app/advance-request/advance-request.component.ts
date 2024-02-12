@@ -88,11 +88,7 @@ export class AdvanceRequestComponent implements OnInit{
         routerLink: "",
         current: true,
       },
-      {
-        name: "Transfer to Ro",
-        routerLink: "",
-        current: false,
-      },
+    
       {
         name: "Approved",
         routerLink: "",
@@ -421,115 +417,7 @@ export class AdvanceRequestComponent implements OnInit{
       Action: "i-[hm--trash01]",
     }
   ];
-    TRODataList = [ {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Transfer to RO",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Transfer to RO",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Transfer to RO",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Transfer to RO",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Transfer to RO",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Transfer to RO",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Transfer to RO",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Transfer to RO",
-      Action: "i-[hm--trash01]",
-    },,
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Transfer to RO",
-      Action: "i-[hm--trash01]",
-    },,
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Transfer to RO",
-      Action: "i-[hm--trash01]",
-    },,
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Transfer to RO",
-      Action: "i-[hm--trash01]",
-    },,
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Transfer to RO",
-      Action: "i-[hm--trash01]",
-    },
-  ];
+   
     pageList = [25, 50, 75, 100];
     total=10;
     excutedName = ''
@@ -539,9 +427,6 @@ export class AdvanceRequestComponent implements OnInit{
         case "Request":
           this.dataList = this.RequestDataList
           break;
-          case "Transfer to Ro":
-            this.dataList = this.TRODataList
-            break;
             case "Approved":
               this.dataList = this.approvedDataList
               break;

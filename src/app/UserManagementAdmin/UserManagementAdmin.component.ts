@@ -74,7 +74,7 @@ detailview(data: any) {
     },
     {
       type: "badge",
-      columnName: "Status",
+      columnName: "Approval Status",
       dataField: "is_active",
       columnIcon: "",
       isSorting: true,

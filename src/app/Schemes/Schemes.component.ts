@@ -25,16 +25,25 @@ throw new Error('Method not implemented.');
   selectedRowIds : any = []
   
   private subscription: Subscription = new Subscription;
-  constructor(private http: HttpClient,public apiService: ApiService) {
-    this.subscription.add(this.apiService.getSchemeManagementDetails().subscribe((data) => {
+  constructor(private http: HttpClient, public apiService: ApiService) {}
+
+  async ngOnInit(): Promise<void> {
+    try {
+      const data = await this.apiService.getSchemeManagementDetails().toPromise();
+
       this.schemeDetails = data;
      
 
       this.dataList = this.schemeDetails.schemeList.data.map((item:any) => ({ ...item, isChecked: false }));
 
       console.log("schememanagementDetails", data,this.dataList);
-    }));
+    } catch (error) {
+      console.error('Error fetching scheme management details:', error);
+      // Handle error, e.g., show an error message to the user
+    }
   }
+  
+  
   addOnClick(event: any) {
     this.isSlideOverVisible = !this.isSlideOverVisible;
   }
@@ -96,16 +105,14 @@ columnList = [
     isSorting: true,
     isAction: true,
   },
-  {
-    type: "moreMenu",
-    columnName: "Action",
-    dataField: "Action",
-    columnIcon: "",
-    isSorting: true,
-    isAction: true,
-    subStatus: "icon",
-    subStatusIconName: "iconname",
-  },
+{
+      type: "Action",
+      columnName: "Action",
+      dataField: "Action",
+      isSorting: true,
+      isAction: true,
+      subStatus: "icon",
+    },
 ];
   // dataList = [
   //   {
@@ -285,13 +292,38 @@ columnList = [
     },
   ];
   pageOnChange(event:any) {}
-  addSapling(event: any) {
-    this.subscription.add(this.apiService.addSchemes(this.totalData).subscribe(res=>{
-      console.log(res ,'res added');
-      
-    }))
-  }
+  // addSapling(event: any) {
+  //   // Check if the sapling already exists in the dataList2 array
+  //   const existingSapling = this.dataList2.find(sapling => sapling.name === this.totalData.sapling_name);
+  
+  //   // If the sapling already exists, you can prevent adding it or update the quantity
+  //   if (existingSapling) {
+  //     // For example, you can update the quantity of the existing sapling
+  //     existingSapling.saplingsQuantity += this.totalData.quantity;
+  //     console.log('Sapling quantity updated:', existingSapling);
+  //   } else {
+  //     // If the sapling does not exist, add it to the dataList2 array
+  //     const newSaplingData = {
+  //       name: this.totalData.sapling_name,
+  //       saplingsQuantity: this.totalData.quantity,
+  //       action: "i-[hm--trash01]",
+  //     };
+  //     this.dataList2.push(newSaplingData);
+  //     console.log('New sapling added:', newSaplingData);
+  //   }
+  
+  //   // Clear the sapling data after adding
+  //   this.clearSaplingData();
+  // }
+  
+  // Helper method to clear sapling data after adding
+  // clearSaplingData() {
+  //   this.totalData.sapling_name = ''; // Clear sapling name
+  //   this.totalData.quantity = ''; // Clear quantity
+  // }
+  
   cancelOnClick(event: any) {
+
    this.isSlideOverVisible = false;
   }
   addSchemesOnClick(event: any) {}

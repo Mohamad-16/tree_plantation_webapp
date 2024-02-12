@@ -8,6 +8,7 @@ import { ApiService } from "@app/api.service";
   templateUrl:'./Dashboard.component.html',styleUrls: ['./Dashboard.component.css']})
 export class DashboardComponent {
   public dashBoardDetails : any;
+  public schemesList:any;
 
   constructor(public apiService: ApiService){
     this.apiService.getDashboardDetails().subscribe(data=>{
@@ -15,7 +16,10 @@ export class DashboardComponent {
       // this.userCount  = this.dashBoardDetails[0].userCount;
       console.log('dashboardDataVerification',data)
     })
-
+    this.apiService.getSchemeManagementDetails().subscribe(data=>{
+      this.schemesList = data;
+      console.log('SchemesListData',data)
+    })
   }
   moreClick(event: any) {}
 }

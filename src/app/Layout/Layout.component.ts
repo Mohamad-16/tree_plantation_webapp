@@ -141,9 +141,7 @@ public logoutPage : boolean = false;
   }
  
   menuOnclick(event:any){
-    console.log(event);
-    this.router.navigate([event.routerLink])
-    
+    this.router.navigate([event.routerLink])    
   }
   getMenuData(event: any) {
     console.log(event,"editttttt");
