@@ -59,7 +59,7 @@
         ></div>
       </div>
       <HmTable
-      [columnList]="columnList" [dataList]="dataList"
+      [columnList]="columnList" [dataList]="dataList" idColumnName="scheme_id"  (onHeadOrRowCheckboxChange)="handleRowCheckboxChange($event.data,$event.isChecked)"
         class="flex-row shrink-0 justify-start items-start self-stretch"
       ></HmTable>
       <HmPagination
@@ -73,6 +73,149 @@
         (onPageChange)="pageOnChange($event)"
       ></HmPagination>
     </div>
+    <!-- For multi select  -->
+    <div
+      class="gap-[20px] flex flex-row w-[100%] min-h-[80px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] shadow-[0px_4px_8px_-2px_#10182819]"
+    >
+      <div
+        class="gap-[6px] flex flex-col min-w-[100px] min-h-[40px] lt-sm:h-fit shrink-0 justify-center items-start"
+      >
+        <span
+          class="min-w-[100px] min-h-[15px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-xs text-right font-normal font-'Inter' text-[12px] leading-[14.522727012634277px]"
+        >
+          Custom Selection
+        </span>
+        <span
+          class="min-w-[44px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-md text-right font-bold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+        >
+          10/10
+        </span>
+      </div>
+      <div
+        class="gap-[24px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-end items-start grow basis-0"
+      >
+        <HmButton
+          text="Delete"
+          size="md"
+          variant="transparent"
+          class="flex-row shrink-0 justify-center items-center"
+          iconLeading="i-[hm--trash01]"
+          (onClick)="deleteButtonClick($event)"
+        ></HmButton>
+        <HmButton
+          text="Rejected"
+          size="md"
+          variant="error"
+          textSize="lg"
+          iconLeading="i-[hm--xclose]"
+          class="flex-row shrink-0 justify-center items-center"
+          (onClick)="rejectOnClick($event)"
+        ></HmButton>
+        <HmButton
+          text="Approved"
+          size="lg"
+          variant="success"
+          iconLeading="i-[hm--check]"
+          class="flex-row shrink-0 justify-center items-center"
+          (onClick)="approveOnClick($event)"
+        ></HmButton>
+      </div>
+    </div><div
+    class="gap-[20px] flex flex-row w-[100%] min-h-[80px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] shadow-[0px_4px_8px_-2px_#10182819]"
+  >
+    <div
+      class="gap-[6px] flex flex-col min-w-[100px] min-h-[40px] lt-sm:h-fit shrink-0 justify-center items-start"
+    >
+      <span
+        class="min-w-[100px] min-h-[15px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-xs text-right font-normal font-'Inter' text-[12px] leading-[14.522727012634277px]"
+      >
+        Custom Selection
+      </span>
+      <span
+        class="min-w-[44px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-md text-right font-bold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+      >
+        10/10
+      </span>
+    </div>
+    <div
+      class="gap-[24px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-end items-start grow basis-0"
+    >
+      <HmButton
+        text="Delete"
+        size="md"
+        variant="transparent"
+        class="flex-row shrink-0 justify-center items-center"
+        iconLeading="i-[hm--trash01]"
+        (onClick)="deleteButtonClick($event)"
+      ></HmButton>
+      <HmButton
+        text="Rejected"
+        size="md"
+        variant="error"
+        textSize="lg"
+        iconLeading="i-[hm--xclose]"
+        class="flex-row shrink-0 justify-center items-center"
+        (onClick)="rejectOnClick($event)"
+      ></HmButton>
+      <HmButton
+        text="Approved"
+        size="lg"
+        variant="success"
+        iconLeading="i-[hm--check]"
+        class="flex-row shrink-0 justify-center items-center"
+        (onClick)="approveOnClick($event)"
+      ></HmButton>
+    </div>
+  </div>
+<div *ngIf="isSelected">
+  <div
+  class="gap-[20px] flex flex-row w-[100%] min-h-[80px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] shadow-[0px_4px_8px_-2px_#10182819]"
+>
+  <div
+    class="gap-[6px] flex flex-col min-w-[100px] min-h-[40px] lt-sm:h-fit shrink-0 justify-center items-start"
+  >
+    <span
+      class="min-w-[100px] min-h-[15px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-xs text-right font-normal font-'Inter' text-[12px] leading-[14.522727012634277px]"
+    >
+      Custom Selection
+    </span>
+    <span
+      class="min-w-[44px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-md text-right font-bold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+    >
+      {{this.selectedRowIds.length}}/{{this.dataList.length}}
+    </span>
+  </div>
+  <div
+    class="gap-[24px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-end items-start grow basis-0"
+  >
+    <HmButton
+      text="Delete"
+      size="md"
+      variant="transparent"
+      class="flex-row shrink-0 justify-center items-center"
+      iconLeading="i-[hm--trash01]"
+      (onClick)="deleteButtonClick($event)"
+    ></HmButton>
+    <HmButton
+      text="Rejected"
+      size="md"
+      variant="error"
+      textSize="lg"
+      iconLeading="i-[hm--xclose]"
+      class="flex-row shrink-0 justify-center items-center"
+      (onClick)="rejectOnClick($event)"
+    ></HmButton>
+    <HmButton
+      text="Approved"
+      size="lg"
+      variant="success"
+      iconLeading="i-[hm--check]"
+      class="flex-row shrink-0 justify-center items-center"
+      (onClick)="approveOnClick($event)"
+    ></HmButton>
+  </div>
+</div>
+</div>
   </div>
   <HmSlideOver *ngIf="isSlideOverVisible">
   <div

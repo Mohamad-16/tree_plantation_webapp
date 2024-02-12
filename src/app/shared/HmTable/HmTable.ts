@@ -5,7 +5,7 @@
  * @author COE
  */
 import { CommonModule } from "@angular/common";
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output,SimpleChanges,TemplateRef } from "@angular/core";
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, TemplateRef } from "@angular/core";
 import { HmButton } from "@app/shared/HmButton/HmButton";
 import { HmPagination } from "@app/shared/HmPagination/HmPagination";
 import { HmLabel } from "@app/shared/HmLabel/HmLabel";
@@ -17,28 +17,29 @@ import { HmImage } from "@app/shared/HmImage/HmImage";
 import { HmMoreMenu } from "../HmMoreMenu/HmMoreMenu";
 
 @Component({
-    selector: 'HmTable',
-    standalone: true,
-    templateUrl: './HmTable.html',
-    imports: [
-        HmButton,
-        CommonModule,
-        HmPagination,
-        HmLabel,
-        HmBadge,
-        HmInputBox,
-        HmIcon,
-        HmCheckbox,
-        HmImage,
-        HmMoreMenu
-    ]
+  selector: 'HmTable',
+  standalone: true,
+  templateUrl: './HmTable.html',
+  imports: [
+    HmButton,
+    CommonModule,
+    HmPagination,
+    HmLabel,
+    HmBadge,
+    HmInputBox,
+    HmIcon,
+    HmCheckbox,
+    HmImage,
+    HmMoreMenu
+  ]
 })
-export class HmTable implements OnInit,OnChanges {
-  iconActionEvent(obj:any,currentObj:any,rowIndex:any){
+export class HmTable implements OnInit, OnChanges {
+
+  iconActionEvent(obj: any, currentObj: any, rowIndex: any) {
     const response = {
-      overallObject:obj,
-      currentObj:currentObj,
-      rowIndex:rowIndex
+      overallObject: obj,
+      currentObj: currentObj,
+      rowIndex: rowIndex
     }
     this.iconActionClick.emit(response)
   }
@@ -59,13 +60,14 @@ export class HmTable implements OnInit,OnChanges {
   @Input() searchInputData: any = '';
   @Input() isSorting: boolean = false;
   @Input() expand: boolean = false;
-  @Input() childColumnList: any=[];
-  @Input() childDataList: any=[];
-  @Input() footList: any=[];
-  @Input() tooltipKey: any="tooltip";
+  @Input() childColumnList: any = [];
+  @Input() childDataList: any = [];
+  @Input() footList: any = [];
+  @Input() tooltipKey: any = "tooltip";
+  @Input() idColumnName :string ='';
   dataListArr: any; // datalist array
   columnListArr: any; //column lists array
-  
+
 
   /**
    * Btn text of hm table
@@ -92,6 +94,12 @@ export class HmTable implements OnInit,OnChanges {
   dataTableConstantData: Array<any> = [];
   filterShow = false;
   searchArrayIndex: Array<string> = [];
+
+  //for checkbox select functionalities
+  selectedRowIds: any[] = [];
+  isHeaderChecked: boolean = false;
+
+
   @Output() onActionClick: EventEmitter<any> = new EventEmitter();
   @Output() onAdvanceSearchEmit: EventEmitter<any> = new EventEmitter();
   @Output() onButtonEmit: EventEmitter<any> = new EventEmitter();
@@ -99,13 +107,17 @@ export class HmTable implements OnInit,OnChanges {
   @Output() onSort: EventEmitter<any> = new EventEmitter();
   @Output() onSelect: EventEmitter<any> = new EventEmitter();
   @Output() childEvent: EventEmitter<any> = new EventEmitter();
-  @Output() onHeadCheckboxChange: EventEmitter<any> = new EventEmitter();
+  // @Output() onHeadCheckboxChange: EventEmitter<any> = new EventEmitter();
   @Output() fileAttachmentEventEvent: EventEmitter<any> = new EventEmitter();
   @Output() onHyperlinkClick: EventEmitter<any> = new EventEmitter();
   @Output() iconActionClick: EventEmitter<any> = new EventEmitter();
-  @Output() onRowCheckboxChange: EventEmitter<any> = new EventEmitter();
+  // @Output() onRowCheckboxChange: EventEmitter<any> = new EventEmitter(); 
+  @Output() onHeadOrRowCheckboxChange: EventEmitter<CheckboxChangeEvent> = new EventEmitter<CheckboxChangeEvent>();
 
-  constructor() {}
+
+  
+
+  constructor() { }
   ngOnChanges(changes: SimpleChanges): void {
     this.dataListArr = this.dataList;
     this.dataTableList = this.dataListArr;
@@ -115,14 +127,14 @@ export class HmTable implements OnInit,OnChanges {
     console.log(this.columnList);
     console.log(this.badgeData);
     console.log(this.initialTemplate);
-    console.log(this.dataTableList ,'dataTableList')
-    
-    
+    console.log(this.dataTableList, 'dataTableList')
+
+
     this.columnListArr.forEach((element: any, index: any) => {
       if (
         element.type == 'phone' ||
         element.type == 'email' ||
-        element.type == 'text'  ||
+        element.type == 'text' ||
         element.type == 'number'
       ) {
         this.searchArrayIndex.push(element.dataField);
@@ -134,21 +146,21 @@ export class HmTable implements OnInit,OnChanges {
       href: "/account-settings",
       label: "Mark as Active",
       icon: "i-[hm--x]",
-      
+
     },
     {
       href: "/account-settings",
       label: "Mark as Inactive",
       icon: "i-[hm--check]",
-     
+
     },
     {
       href: "/support",
       label: "Delete",
       icon: "i-[hm--trash01]",
-     
+
     },
-   
+
   ];
   ngOnInit(): void {
     this.dataListArr = this.dataList;
@@ -159,13 +171,13 @@ export class HmTable implements OnInit,OnChanges {
     console.log(this.columnList);
     console.log(this.badgeData);
     console.log(this.initialTemplate);
-    
-    
+
+
     this.columnListArr.forEach((element: any, index: any) => {
       if (
         element.type == 'phone' ||
         element.type == 'email' ||
-        element.type == 'text'  ||
+        element.type == 'text' ||
         element.type == 'number'
       ) {
         this.searchArrayIndex.push(element.dataField);
@@ -186,13 +198,93 @@ export class HmTable implements OnInit,OnChanges {
    * Emitted event
    * @param event
    */
+
   cellEvent(event: any, addEdit: any) {
+    console.log("Cellevent", event, addEdit);
+
     const response = {
       data: event,
       addEdit: addEdit,
     };
     this.onActionClick.emit(response);
   }
+
+  cellEventEdit(event: any, edit: string) {
+    const response = {
+      data: event,
+      addEdit: edit,
+    };
+    this.iconActionClick.emit(response);
+  }
+  cellEventDelete(event: any, del: string) {
+    const response = {
+      data: event,
+      addEdit: del,
+    };
+    this.iconActionClick.emit(response);
+  }
+
+
+
+
+  headerCheck(event: any) {
+    this.isHeaderChecked = event ; // Update header checkbox state
+    this.selectedRowIds = []; // Clear the selected IDs array
+  
+    // Loop through the data and update checkboxes
+    this.dataTableList.forEach((dataRow: any) => {
+      this.columnListArr.forEach((column: any) => {
+        if (column.type === 'checkbox') {
+
+          dataRow[column.dataField] = event;
+          if (event) {
+            console.log("Vaaaaaaaaaaaaaaalue",dataRow);
+            
+            this.selectedRowIds.push(dataRow[this.idColumnName]); // Push checked IDs to the array
+          }
+        }
+      });
+    });
+  
+    // Emit the event with the array of checked IDs
+    this.emitCheckedIds(this.selectedRowIds,true);
+
+  }
+  
+  rowCheck(event: any, rowData: any) {
+    // If the checkbox is unchecked, remove the ID from the selectedRowIds array
+    // if (!event.target.checked) {
+
+    if (!event ) {
+      const indexToRemove = this.selectedRowIds.indexOf(rowData[this.idColumnName]);
+      if (indexToRemove !== -1) {
+        this.selectedRowIds.splice(indexToRemove, 1);
+      }
+    } else {
+      // If the checkbox is checked, add the ID to the selectedRowIds array if it's not already present
+      if (!this.selectedRowIds.includes(rowData[this.idColumnName])) {
+        this.selectedRowIds.push(rowData[this.idColumnName]);
+      }
+    }
+  
+    // Update header checkbox state based on row checkboxes
+    this.isHeaderChecked = this.isHeaderCheckboxChecked();
+  
+    console.log("header_un_checked_al",this.isHeaderChecked);
+    
+    // Emit the event with the updated array of checked IDs
+    this.emitCheckedIds(this.selectedRowIds,true);
+  }
+  isHeaderCheckboxChecked() {
+    // Check if all rows are selected
+    return this.selectedRowIds.length === this.dataTableList.length;
+  }
+  
+  emitCheckedIds(ids: any[], isChecked: boolean) {
+    // Emit the event with the array of checked IDs and the checkbox state
+    this.onHeadOrRowCheckboxChange.emit({ data: ids, isChecked: isChecked });
+  }
+
 
   /**
    * Determines whether handle advanced search on
@@ -231,7 +323,7 @@ export class HmTable implements OnInit,OnChanges {
   }
 
   onOptionClick(option: string) {
-  
+
     console.log('Selected option:', option);
     this.selectedOption = option;
     this.isPopoverOpen = false;
@@ -263,10 +355,10 @@ export class HmTable implements OnInit,OnChanges {
           this.columnListArr[event]['sorting'] == '' ||
           this.columnListArr[event]['sorting'] == undefined
         ) {
-        
+
 
           this.columnListArr[event]['sorting'] = 'asc';
-         
+
           if (type == 'number' || type == 'phone') {
             this.dataTableList = this.dataTableList.sort((p1: any, p2: any) =>
               p1?.[col] > p2?.[col] ? 1 : p1?.[col] < p2?.[col] ? -1 : 0
@@ -274,21 +366,21 @@ export class HmTable implements OnInit,OnChanges {
           } else {
             this.dataTableList = this.dataTableList.sort((p1: any, p2: any) =>
               p1?.[col]?.toString()?.toLocaleLowerCase() >
-              p2?.[col]?.toString()?.toLocaleLowerCase()
+                p2?.[col]?.toString()?.toLocaleLowerCase()
                 ? 1
                 : p1?.[col]?.toString()?.toLocaleLowerCase() <
                   p2?.[col]?.toString()?.toLocaleLowerCase()
-                ? -1
-                : 0
+                  ? -1
+                  : 0
             );
           }
 
-          
+
         } else if (this.columnListArr[event]['sorting'] == 'asc') {
-         
+
 
           this.columnListArr[event]['sorting'] = 'desc';
-          
+
           if (type == 'number' || type == 'phone') {
             this.dataTableList = this.dataTableList.sort((p1: any, p2: any) =>
               p1?.[col] < p2?.[col] ? 1 : p1?.[col] > p2?.[col] ? -1 : 0
@@ -296,38 +388,38 @@ export class HmTable implements OnInit,OnChanges {
           } else {
             this.dataTableList = this.dataTableList.sort((p1: any, p2: any) =>
               p1?.[col]?.toString()?.toLocaleLowerCase() <
-              p2?.[col]?.toString()?.toLocaleLowerCase()
+                p2?.[col]?.toString()?.toLocaleLowerCase()
                 ? 1
                 : p1?.[col]?.toString()?.toLocaleLowerCase() >
                   p2?.[col]?.toString()?.toLocaleLowerCase()
-                ? -1
-                : 0
+                  ? -1
+                  : 0
             );
           }
           // this.dataTableList = this.dataTableList.sort((p1:any, p2:any) => (p1?.[col]?.toString()?.toLocaleLowerCase() < p2?.[col]?.toString()?.toLocaleLowerCase()) ? 1 : (p1?.[col]?.toString()?.toLocaleLowerCase() > p2?.[col]?.toString()?.toLocaleLowerCase()) ? -1 : 0);
-         
+
         } else if (this.columnListArr[event]['sorting'] == 'desc') {
           this.columnListArr[event]['sorting'] = '';
           this.currentSortBlock = null;
-          
+
 
           this.dataTableList = [...this.dataTableConstantData];
-          
+
         }
 
-        
+
       }
     }
-    const data={
+    const data = {
       colIndex: event,
-      col:col,
+      col: col,
       type: type
     }
     this.onSort.emit(data);
 
   }
   mouseEnter(i: any) {
-    
+
     if (this.isSorting) {
       this.currentSortShow = i;
     }
@@ -337,56 +429,35 @@ export class HmTable implements OnInit,OnChanges {
     this.filterShow = !data;
     this.onFilterEmit.emit(this.filterShow);
   }
-  onClickExpand(event:any,data:any){
+  onClickExpand(event: any, data: any) {
     console.log(data);
     this.childEvent.emit(data);
   }
-  clickFileAttachement(data:any){
+  clickFileAttachement(data: any) {
     console.log(data);
     this.fileAttachmentEventEvent.emit(data)
   }
 
-  checkTooltip(data:any,tableDataField:any){
-   
-    
+  checkTooltip(data: any, tableDataField: any) {
+
+
     const tooltip = `${tableDataField}_tooltip`;
     const hasKey = tooltip in data;
     if (hasKey) {
       return true
     }
-    else{
+    else {
       return false
     }
   }
-  
-  toolTipValueFunc(data:any,tableDataField:any){
+
+  toolTipValueFunc(data: any, tableDataField: any) {
     const tooltip = `${tableDataField}_tooltip`;
     return data[tooltip]
   }
 
-  //Header checkbox check/uncheck all event
-  headerCheck(event:any){
-    this.dataTableList.forEach((dataRow:any) => {
-      this.columnListArr.forEach((column:any) => {
-        if (column.type === 'checkbox') {
-          dataRow[column.dataField] = event.target.checked;
-        }
-      });
-    });
-    this.onHeadCheckboxChange.emit(event);
-  }
-  rowCheck(event:any){
-    // this.dataTableList.forEach((dataRow:any) => {
-    //   this.columnListArr.forEach((column:any) => {
-    //     if (column.type === 'checkbox') {
-    //       dataRow[column.dataField] = event.target.checked;
-    //     }
-    //   });
-    // });
-    this.onRowCheckboxChange.emit(event);
-  }
-
-  onClickHyperlink(event:any,index:number,column:number){
+ 
+  onClickHyperlink(event: any, index: number, column: number) {
     const response = {
       event: event,
       row: index,
@@ -394,4 +465,9 @@ export class HmTable implements OnInit,OnChanges {
     };
     this.onHyperlinkClick.emit(response);
   }
+}
+// Define a custom interface or type for the emitted data
+interface CheckboxChangeEvent {
+  data: any; // Data to be emitted
+  isChecked: boolean; // Boolean value indicating whether the checkbox is checked or unchecked
 }

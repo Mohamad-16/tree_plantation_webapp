@@ -9,16 +9,30 @@ import { ApiService } from "@app/api.service";
   templateUrl:'./Schemes.component.html',
   styleUrls: ['./Schemes.component.css']})
 export class SchemesComponent {
+approveOnClick($event: any) {
+throw new Error('Method not implemented.');
+}
+rejectOnClick($event: any) {
+throw new Error('Method not implemented.');
+}
+deleteButtonClick($event: any) {
+throw new Error('Method not implemented.');
+}
   isSlideOverVisible = false;
   public schemeDetails : any;
   dataList:any;
+  isSelected :boolean = false
+  selectedRowIds : any = []
   
   private subscription: Subscription = new Subscription;
   constructor(private http: HttpClient,public apiService: ApiService) {
     this.subscription.add(this.apiService.getSchemeManagementDetails().subscribe((data) => {
       this.schemeDetails = data;
-      this.dataList = this.schemeDetails.schemeList.data 
-      console.log("schememanagementDetails", data);
+     
+
+      this.dataList = this.schemeDetails.schemeList.data.map((item:any) => ({ ...item, isChecked: false }));
+
+      console.log("schememanagementDetails", data,this.dataList);
     }));
   }
   addOnClick(event: any) {
@@ -282,4 +296,10 @@ columnList = [
   }
   addSchemesOnClick(event: any) {}
 
+  handleRowCheckboxChange(selectedRowIds: any[],checked : boolean) {
+    console.log("Selected Row IDs:", selectedRowIds);
+    this.isSelected = true;
+    this.selectedRowIds=selectedRowIds
+    // Do whatever you need to do with the selected row IDs
+  }
 }

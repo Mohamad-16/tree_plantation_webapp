@@ -1,52 +1,92 @@
-<HmLabel *ngIf="topLabel.text" [transform]="topLabel.transform" [fontSize]="topLabel.fontSize" [fontWeight]="topLabel.fontWeight"
-        [text]="topLabel.text">
-    </HmLabel>
-    <ng-container *ngIf="description">
-        <p class="text-sm leading-5 text-gray-500">{{ description }}</p>
-    </ng-container>
-    <div class="space-y-5 dark:bg-darkhmc-800">
-        <div class="relative flex" [ngClass]="
-            directionsType[direction] === 'column' ? 'flex-col' : 'flex-row'">
-            <ng-container *ngIf="inputData && inputData.length > 0; else emptyCheckbox">
-                <ng-container *ngFor="let item of inputData">
-                    <div class="relative flex items-start" [ngClass]="{
+<HmLabel
+  *ngIf="topLabel.text"
+  [transform]="topLabel.transform"
+  [fontSize]="topLabel.fontSize"
+  [fontWeight]="topLabel.fontWeight"
+  [text]="topLabel.text"
+>
+</HmLabel>
+<ng-container *ngIf="description">
+  <p class="text-sm leading-5 text-gray-500">{{ description }}</p>
+</ng-container>
+<div class="space-y-5 dark:bg-darkhmc-800">
+  <div
+    class="relative flex"
+    [ngClass]="
+            directionsType[direction] === 'column' ? 'flex-col' : 'flex-row'"
+  >
+    <ng-container *ngIf="inputData && inputData.length > 0; else emptyCheckbox">
+      <ng-container *ngFor="let item of inputData">
+        <div
+          class="relative flex items-center"
+          [ngClass]="{
                 'flex-row-reverse':
                   directionsType[direction] === 'row' &&
                   alignmentsType[alignment] === 'right',
                 'pl-2': direction === 'row',
-                'mb-2': directionsType[direction] !== 'row'
-              }">
-                        <div class="flex h-5 items-center">
-                            <input id="comments" aria-describedby="comments-description" (click)="checkBoXEvnt($event)"
-                                name="{{ label }}" type="checkbox"
-                                [ngClass]="[varients[variant] ? varients[variant] : varients['primary']]"
-                                class="h-4 w-4 rounded border-gray-800 text-hmc-600 focus:ring-hmc-600" />
-                        </div>
-                        <div class="ml-3 text-sm">
-                            <HmLabel *ngIf="item.title" [transform]="label.transform" [fontSize]="label.fontSize" [fontWeight]="label.fontWeight"
-        [text]="item.title"
-                                class="font-medium text-gray-700 dark:text-darkhmc-300"></HmLabel>
-                            <ng-template [ngIf]="item.description" id="comments-description" class="text-gray-500">
-                                {{ item?.description }}
-                            </ng-template>
-                        </div>
-                    </div>
-                </ng-container>
-            </ng-container>
+                'mb-2': directionsType[direction] !== 'row' && inputData.length !== 1
+              }"
+        >
+          <div class="flex items-center">
+            <input
+              id="comments"
+              aria-describedby="comments-description"
+              (click)="checkBoXEvnt($event)"
+              name="{{ label }}"
+              type="checkbox"
+              [ngClass]="[varients[variant] ? varients[variant] : varients['primary']]"
+              class="h-4 w-4 rounded border-gray-800 text-primary-600 focus:ring-primary-600"
+            />
+          </div>
+          <div class="ml-3 text-sm">
+            <HmLabel
+              *ngIf="item.title"
+              [transform]="label.transform"
+              [fontSize]="label.fontSize"
+              [fontWeight]="label.fontWeight"
+              [text]="item.title"
+              class="font-medium text-gray-700 dark:text-darkhmc-300"
+            ></HmLabel>
+            <ng-template
+              [ngIf]="item.description"
+              id="comments-description"
+              class="text-gray-500"
+            >
+              {{ item?.description }}
+            </ng-template>
+          </div>
         </div>
-        <ng-template #emptyCheckbox>
-            <div class="space-y-5">
-                <div [ngClass]="{'flex-row-reverse':alignmentsType[alignment] === 'right'}" class="relative flex justify-center items-center">
-                    <div class="h-6">
-                        <input name="{{ label }}" type="checkbox" [ngClass]="[varients[variant]]"
-                            class="h-4 w-4 rounded border-gray-700 text-hmc-600 focus:ring-hmc-600" />
-                    </div>
-                    <div class="ml-3 text-sm leading-6">
-                        <HmLabel *ngIf="label.text" [transform]="label.transform" [fontSize]="label.fontSize" [fontWeight]="label.fontWeight"
-        [text]="label.text" class="font-medium text-gray-700"></HmLabel>
-                        <p *ngIf="description" class="text-gray-500">{{ description }}</p>
-                    </div>
-                </div>
-            </div>
-        </ng-template>
+      </ng-container>
+    </ng-container>
+  </div>
+  <ng-template #emptyCheckbox>
+    <div class="space-y-5">
+      <div
+        [ngClass]="{'flex-row-reverse':alignmentsType[alignment] === 'right'}"
+        class="relative flex justify-center items-center"
+      >
+        <div class="h-6">
+          <input
+            name="{{ label }}"
+            (ngModelChange)="checkBoXEvnt($event)"
+            [(ngModel)]="value"
+            type="checkbox"
+            [ngClass]="[varients[variant]]"
+            class="h-4 w-4 rounded border-gray-700 text-primary-600 focus:ring-primary-600"
+          />
+        </div>
+        <div class="ml-3 text-sm leading-6">
+          <HmLabel
+            *ngIf="label.text"
+            [transform]="label.transform"
+            [fontSize]="label.fontSize"
+            [fontWeight]="label.fontWeight"
+            [text]="label.text"
+            class="font-medium text-gray-700"
+          ></HmLabel>
+          <p *ngIf="description" class="text-gray-500">{{ description }}</p>
+        </div>
+      </div>
     </div>
+  </ng-template>
+</div>

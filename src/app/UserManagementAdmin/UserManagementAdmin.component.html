@@ -7,7 +7,7 @@
 
 
   <div
-    class="gap-[24px] flex flex-col w-[100%] min-h-[612px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+    class=" gap-[24px] flex flex-col w-[100%] min-h-[612px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
     <div
       class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch">
       <div
@@ -27,10 +27,10 @@
       </div>
     </div>
     <div
-      class="flex flex-col w-[100%] lt-sm:h-fit shrink-0 rounded-[8px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]">
+      class=" flex flex-col w-[100%] lt-sm:h-fit shrink-0 rounded-[8px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]">
 
       <!-- Table Data -->
-      <HmTable [columnList]="columnList" [dataList]="dataList" (onActionClick)="editIconClick($event)"
+      <HmTable [columnList]="columnList" [dataList]="dataList" (iconActionClick)="editIconClick($event)" (onActionClick)="detailview($event)"
         class="flex-row shrink-0 justify-start items-start self-stretch"></HmTable>
 
       <!-- Pagination for the table data -->
@@ -153,7 +153,7 @@
               <div
                 class="gap-[24px] flex flex-row w-[100%] min-h-[54px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
-                <HmDropdown label="Role" [dataList]="roleList" [disable]="false" placeHolder="Select the Role"
+                <HmDropdown label="Role" [dataList]="roleList" [disable]="true" placeHolder="Select the Role"
                   class="flex-col shrink-0 justify-start w-80 items-start" listDisplayKey="role" listValueKey="role_id"
                   [value]="newOrExistData.role!=undefined? newOrExistData.role:'' "></HmDropdown>
 

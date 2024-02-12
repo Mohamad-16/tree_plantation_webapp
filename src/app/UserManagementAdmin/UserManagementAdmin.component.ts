@@ -13,6 +13,9 @@ import { ValidateService } from "@app/validate.service";
   styleUrls: ['./UserManagementAdmin.component.css']
 })
 export class UserManagementAdminComponent {
+detailview(data: any) {
+  console.log("Detail_View",data)
+}
 
   tabList = [
     {
@@ -58,7 +61,7 @@ export class UserManagementAdminComponent {
       isSorting: false,
     },
     {
-      type: "email",
+      type: "text",
       columnName: "Email",
       dataField: "email_id",
       isSorting: true,
@@ -262,6 +265,21 @@ export class UserManagementAdminComponent {
 
   addOnClick(event: any) {
 
+    this.newOrExistData = {
+      role_id: 0,
+      role: "Admin ( DFO )",
+      first_name: "", // mandatory
+      last_name: "",
+      mobile_number: null,
+      email_id: "",  // mandatory
+      password: "**********",  // mandatory
+      department: "Tamilnadu Forest Department", //organization name  - may be it is default and fixed value 
+      department_id: "", // user_id - how to handle this user id > auto generator or ..
+      work_location_district: "",    // mandatory
+      work_location_address: "",
+      is_active: true
+  
+    }
     this.isEditScenario = false;
     console.log("IsEditScenario is equal to ", this.isEditScenario)
     this.isSlideOverVisible = !this.isSlideOverVisible;
@@ -273,6 +291,8 @@ export class UserManagementAdminComponent {
 
 
   editIconClick(event: any) {
+    console.log("Editiconclick",event)
+   if(event.event=='add'){
     this.isEditScenario = true;
     console.log("Edit_Button_is_Clicked", event, event.data.admin_id);
     this.isSlideOverVisible = !this.isSlideOverVisible;
@@ -300,6 +320,10 @@ export class UserManagementAdminComponent {
         console.error("Error fetching admin data", error);
       }
     );
+   }
+   else if(event.event=='delete'){
+    console.log("DeleteAction")
+   }
   }
 
   formatString(input: string): string {
@@ -503,7 +527,7 @@ export class UserManagementAdminComponent {
       this.search_user_type_id = 1;
       this.dataList = this.userManagementAdminDetails.userList.data;
       this.totalCount = data.userList.totalCount
-      console.log("UsermanagementDetails", this.dataList,data);
+      console.log("UsermanagementDetails", this.dataList,"dtat",data);
   
       this.newOrExistData.role_id = 1
       this.newOrExistData.role = "Admin ( DFO )"
