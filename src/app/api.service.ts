@@ -144,10 +144,23 @@ export class ApiService {
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
-    return this.http.get<any>(this.apiUrl + "apiserver/web/schemeManagement?limit=10&offset=0&search_by=", {
-      headers: headers,
+
+    return new Observable<any>(observer => {
+      this.http.get<any>(
+        this.apiUrl + "apiserver/web/schemeManagement?limit=10&offset=0&search_by=",
+        { headers: headers }
+      ).toPromise()
+      .then(response => {
+        observer.next(response);
+        observer.complete();
+      })
+      .catch(error => {
+        observer.error(error);
+      });
     });
   }
+
+  
   // getUserManagementUserDetails(): Observable<any> {
   //   const headers = new HttpHeaders({
   //     "content-type": "application/json",

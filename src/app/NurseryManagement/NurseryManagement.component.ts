@@ -91,15 +91,14 @@ export class NurseryManagementComponent implements OnDestroy {
       isAction: true,
     },
     {
-      type: "moreMenu",
+      type: "Action",
       columnName: "Action",
       dataField: "Action",
-      columnIcon: "",
       isSorting: true,
       isAction: true,
       subStatus: "icon",
-      subStatusIconName: "iconname",
     },
+    
   ];
   // dataLists = [
   //   {

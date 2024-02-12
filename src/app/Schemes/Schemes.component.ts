@@ -14,13 +14,35 @@ export class SchemesComponent {
   dataList:any;
   
   private subscription: Subscription = new Subscription;
-  constructor(private http: HttpClient,public apiService: ApiService) {
-    this.subscription.add(this.apiService.getSchemeManagementDetails().subscribe((data) => {
+  constructor(private http: HttpClient, public apiService: ApiService) {}
+
+  async ngOnInit(): Promise<void> {
+    try {
+      const data = await this.apiService.getSchemeManagementDetails().toPromise();
+
       this.schemeDetails = data;
-      this.dataList = this.schemeDetails.schemeList.data 
-      console.log("schememanagementDetails", data);
-    }));
+      this.dataList= this.schemeDetails.schemeList.data
+      if (this.schemeDetails && this.schemeDetails.schemeList && this.schemeDetails.schemeList.data) {
+        this.dataList = this.schemeDetails.schemeList.data.map((scheme: any) => ({
+          name: scheme.scheme_name,
+          subText: scheme.district,
+          owner: scheme.organizer_name,
+          mobileNo: scheme.organizer_mobile_number,
+          badge: scheme.badge,
+          Action: scheme.Action,
+        }));
+        console.log("schememanagementDetails", this.dataList);
+      } else {
+        console.error('Error: Unexpected response structure.');
+      //   // Handle the unexpected response structure, e.g., display an error message to the user
+       }
+    } catch (error) {
+      console.error('Error fetching scheme management details:', error);
+      // Handle error, e.g., show an error message to the user
+    }
   }
+  
+  
   addOnClick(event: any) {
     this.isSlideOverVisible = !this.isSlideOverVisible;
   }
@@ -82,16 +104,14 @@ columnList = [
     isSorting: true,
     isAction: true,
   },
-  {
-    type: "moreMenu",
-    columnName: "Action",
-    dataField: "Action",
-    columnIcon: "",
-    isSorting: true,
-    isAction: true,
-    subStatus: "icon",
-    subStatusIconName: "iconname",
-  },
+{
+      type: "Action",
+      columnName: "Action",
+      dataField: "Action",
+      isSorting: true,
+      isAction: true,
+      subStatus: "icon",
+    },
 ];
   // dataList = [
   //   {
