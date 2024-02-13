@@ -48,7 +48,7 @@
             <tbody>
               <ng-container *ngIf="dataTableList && dataTableList.length">
                 <ng-container *ngFor="let data of dataTableList; let i=index">
-                  <tr class="border-b bg-white dark:border-neutral-500">
+                  <tr class="border-b bg-white dark:border-neutral-500" (click)="onRowClick(data)">
                     <ng-container *ngFor="let table of columnListArr; let j=index">
                       <td  
                         class="border-transparent whitespace-nowrap hover:bg-gray-100 px-3 py-3.5 text-sm lg:table-cell"
@@ -62,7 +62,7 @@
                           </div>
                           <div class="text-gray-900 flex space-x-2 items-start font-medium text-xs gap-1" >
                             <ng-template   [ngIf]="table.type === 'text' || table.type === 'number'">
-                              <div (click)="cellEvent(data,'detailview')" > {{ data[table.dataField] }}</div>
+                              <div> {{ data[table.dataField] }}</div>
                             </ng-template>
                             <ng-template [ngIf]="table.type === 'input'">
                               {{ data[table.dataField] }}
@@ -164,10 +164,10 @@
                             </ng-template>
                             <ng-template [ngIf]="table.type == 'multiActionIcon'">
                               <div class="flex items-center">
-                                <HmIcon color="text-gray-600" (click)="cellEventEdit(data, 'add')" icon="i-[hm--edit05]"
+                                <HmIcon color="text-gray-600" (click)="cellEventIcon(data, 'edit', $event)" icon="i-[hm--edit05]"
                                   size="base" class="mr-2">
                                 </HmIcon>
-                                <HmIcon color="text-gray-600" (click)="cellEventDelete(data, 'delete')"
+                                <HmIcon color="text-gray-600" (click)="cellEventIcon(data, 'delete', $event)"
                                   icon="i-[hm--trash01]" size="base" class="mr-2">
                                 </HmIcon>
                               </div>

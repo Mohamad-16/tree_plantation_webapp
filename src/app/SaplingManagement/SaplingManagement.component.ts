@@ -39,9 +39,24 @@ export class SaplingManagementComponent implements OnInit {
       }
     })
   }
+
+  // Details page redirect function
   
-  openDetailedView() {
-    this.router.navigate(['saplingsdetailview']);
+  openDetailedView(event:any) {
+    // console.log(event,'details event');
+    
+    // this.router.navigate(['saplingsdetailview']);
+  }
+
+  // Edit and Delete button click event function
+  
+  iconClickView(event:any){
+    if(event.type === 'edit'){
+      // console.log('event edit',event);
+    }
+    else{
+      // console.log('event delete',event);
+    }
   }
 
 cancelButtonClick($event: any) {
@@ -138,9 +153,9 @@ AddSaplingsClick($event: any) {
       isSorting: false,
     },
     {
-      type: "Action",
+      type: "multiActionIcon",
       columnName: "Action",
-      dataField: "Action",
+      dataField: "multiIcon",
       isSorting: true,
       isAction: true,
       subStatus: "icon",
@@ -155,7 +170,7 @@ AddSaplingsClick($event: any) {
       organizerName: "Phoenix Baker",
       nurseryName: "Tamil Nadu Government...",
       executedBy: "Pending",
-      Action: "i-[hm--trash01]",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
     },
     {
       eventName: "200 Tree Planting Event",
@@ -164,7 +179,7 @@ AddSaplingsClick($event: any) {
       organizerName: "Lana Steiner",
       nurseryName: "Kaivalya Garden Center",
       executedBy: "Pending",
-      Action: "i-[hm--trash01]",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
     },
     {
       eventName: "200 Tree Planting Event",
@@ -173,7 +188,7 @@ AddSaplingsClick($event: any) {
       organizerName: "Demi Wilkinson",
       nurseryName: "Gaja Nursery & Garden",
       executedBy: "Pending",
-      Action: "i-[hm--trash01]",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
     },
     {
       eventName: "200 Tree Planting Event",
@@ -182,7 +197,7 @@ AddSaplingsClick($event: any) {
       organizerName: "Candice Wu",
       nurseryName: "Chennai Nursery Garden",
       executedBy: "Pending",
-      Action: "i-[hm--trash01]",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
     },
     {
       eventName: "200 Tree Planting Event",
@@ -191,7 +206,7 @@ AddSaplingsClick($event: any) {
       organizerName: "Natali Craig",
       nurseryName: "Anand Nursery & Garden",
       executedBy: "Pending",
-      Action: "i-[hm--trash01]",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
     },
     {
       eventName: "200 Tree Planting Event",
@@ -200,7 +215,7 @@ AddSaplingsClick($event: any) {
       organizerName: "Natali Craig",
       nurseryName: "Anand Nursery & Garden",
       executedBy: "Pending",
-      Action: "i-[hm--trash01]",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
     },
     {
       eventName: "200 Tree Planting Event",
@@ -209,7 +224,7 @@ AddSaplingsClick($event: any) {
       organizerName: "Phoenix Baker",
       nurseryName: "Tamil Nadu Government...",
       executedBy: "Pending",
-      Action: "i-[hm--trash01]",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
     },
     {
       eventName: "200 Tree Planting Event",
@@ -218,7 +233,7 @@ AddSaplingsClick($event: any) {
       organizerName: "Lana Steiner",
       nurseryName: "Kaivalya Garden Center",
       executedBy: "Pending",
-      Action: "i-[hm--trash01]",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
     },
     {
       eventName: "200 Tree Planting Event",
@@ -227,7 +242,7 @@ AddSaplingsClick($event: any) {
       organizerName: "Demi Wilkinson",
       nurseryName: "Gaja Nursery & Garden",
       executedBy: "Pending",
-      Action: "i-[hm--trash01]",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
     },
   ];
   approvedDataList = [ {
@@ -237,7 +252,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Approved",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -246,7 +261,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Approved",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -255,7 +270,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Approved",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -264,7 +279,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Approved",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -273,7 +288,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Approved",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -282,7 +297,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Approved",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -291,7 +306,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Approved",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -300,7 +315,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Approved",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -309,7 +324,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Approved",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -318,7 +333,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Approved",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   }
 ];
   rejectedDataList = [ {
@@ -328,7 +343,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Rejected",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -337,7 +352,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Rejected",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -346,7 +361,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Rejected",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -355,7 +370,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Rejected",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -364,7 +379,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Rejected",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -373,7 +388,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Rejected",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -382,7 +397,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Rejected",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -391,7 +406,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Rejected",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -400,7 +415,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Rejected",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -409,7 +424,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Rejected",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   }
 ];
   TRODataList = [ {
@@ -419,7 +434,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Transfer to RO",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -428,7 +443,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Transfer to RO",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -437,7 +452,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Transfer to RO",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -446,7 +461,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Transfer to RO",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -455,7 +470,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Transfer to RO",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -464,7 +479,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Transfer to RO",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -473,7 +488,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Transfer to RO",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
   {
     eventName: "200 Tree Planting Event",
@@ -482,7 +497,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Transfer to RO",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },,
   {
     eventName: "200 Tree Planting Event",
@@ -491,7 +506,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Transfer to RO",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },,
   {
     eventName: "200 Tree Planting Event",
@@ -500,7 +515,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Transfer to RO",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },,
   {
     eventName: "200 Tree Planting Event",
@@ -509,7 +524,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Transfer to RO",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },,
   {
     eventName: "200 Tree Planting Event",
@@ -518,7 +533,7 @@ AddSaplingsClick($event: any) {
     organizerName: "Demi Wilkinson",
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Transfer to RO",
-    Action: "i-[hm--trash01]",
+    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
 ];
   pageList = [25, 50, 75, 100];

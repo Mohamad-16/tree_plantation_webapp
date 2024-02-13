@@ -61,7 +61,8 @@
             [columnList]="columnlist"
             [dataList]="dataList"
             class="flex-row shrink-0 justify-start items-start self-stretch"
-            (onActionClick)="openDetailedView() "
+            (onActionRowClick)="openDetailedView($event) "
+            (iconMultiActionClick)="iconClickView($event)"
           ></HmTable>
           <HmPagination
             [total]="total"

@@ -101,6 +101,8 @@ export class HmTable implements OnInit, OnChanges {
 
 
   @Output() onActionClick: EventEmitter<any> = new EventEmitter();
+  @Output() onActionRowClick: EventEmitter<any> = new EventEmitter();
+  @Output() iconMultiActionClick: EventEmitter<any> = new EventEmitter();
   @Output() onAdvanceSearchEmit: EventEmitter<any> = new EventEmitter();
   @Output() onButtonEmit: EventEmitter<any> = new EventEmitter();
   @Output() onFilterEmit: EventEmitter<any> = new EventEmitter();
@@ -209,22 +211,18 @@ export class HmTable implements OnInit, OnChanges {
     this.onActionClick.emit(response);
   }
 
-  cellEventEdit(event: any, edit: string) {
+  cellEventIcon(data: any, type: string, event: Event) {
+    event.stopPropagation();
     const response = {
-      data: event,
-      addEdit: edit,
+      data: data,
+      type: type,
     };
-    this.iconActionClick.emit(response);
-  }
-  cellEventDelete(event: any, del: string) {
-    const response = {
-      data: event,
-      addEdit: del,
-    };
-    this.iconActionClick.emit(response);
+    this.iconMultiActionClick.emit(response);
   }
 
-
+  onRowClick(row:any){
+    this.onActionRowClick.emit(row)
+  }
 
 
   headerCheck(event: any) {
