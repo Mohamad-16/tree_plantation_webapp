@@ -270,6 +270,15 @@ getDashboardUserCount(): Observable<any> {
       headers: headers,
     })
   }
+  addSaplings(payload: any) {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.post(this.apiUrl + `saplings/list`, payload, {
+      headers: headers,
+    })
+  }
 
   addSchemes(payload: any) {
     const headers = new HttpHeaders({
