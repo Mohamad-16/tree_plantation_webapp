@@ -49,8 +49,9 @@
           class="w-[100%] h-[1px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
         ></div>
       </div>
-      <HmTable
-      [columnList]="columnList" [dataList]="dataList" idColumnName="scheme_id"  (onHeadOrRowCheckboxChange)="handleRowCheckboxChange($event.data,$event.isChecked)"
+            
+            <HmTable (onActionRowClick)="openDetailedView($event) "
+      [columnList]="columnList" [dataList]="dataList" idColumnName="scheme_id"   (onHeadOrRowCheckboxChange)="handleRowCheckboxChange($event.data,$event.isChecked)"
         class="flex-row shrink-0 justify-start items-start self-stretch"
       ></HmTable>
       <HmPagination
