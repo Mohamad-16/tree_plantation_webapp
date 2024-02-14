@@ -129,7 +129,7 @@ AddSaplingsClick($event: any) {
       subText: {
         type: "subText",
         subDataField: "subText",
-        rowCellClass: "text-gray-600 font-bold",
+        rowCellClass: "text-gray-400 ",
       },
     },
     {

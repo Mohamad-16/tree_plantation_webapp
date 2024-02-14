@@ -34,6 +34,7 @@ import { HmMoreMenu } from "../HmMoreMenu/HmMoreMenu";
   ]
 })
 export class HmTable implements OnInit, OnChanges {
+data: any;
 
   iconActionEvent(obj: any, currentObj: any, rowIndex: any) {
     const response = {
