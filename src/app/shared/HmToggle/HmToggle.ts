@@ -11,7 +11,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 export class HmToggle implements OnInit {
   @Output() onToggleChange: EventEmitter<boolean> = new EventEmitter<boolean>();
   
-  isChecked: boolean = false;
+@Input()  isChecked: boolean = false;
   @Input() variant = 'primary';
   @Input() toggleTitle = '';
   @Input() SubToggleTitle = '';

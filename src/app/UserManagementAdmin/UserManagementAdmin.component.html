@@ -30,7 +30,8 @@
       class=" flex flex-col w-[100%] lt-sm:h-fit shrink-0 rounded-[8px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]">
 
       <!-- Table Data -->
-      <HmTable [columnList]="columnList" [dataList]="dataList" (iconActionClick)="editIconClick($event)" (onActionClick)="detailview($event)"
+      <HmTable [columnList]="columnList" [dataList]="dataList" (onActionRowClick)="openDetailedView($event) "
+      (iconMultiActionClick)="iconClickView($event)"
         class="flex-row shrink-0 justify-start items-start self-stretch"></HmTable>
 
       <!-- Pagination for the table data -->
@@ -153,12 +154,12 @@
               <div
                 class="gap-[24px] flex flex-row w-[100%] min-h-[54px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
-                <HmDropdown label="Role" [dataList]="roleList" [disable]="true" placeHolder="Select the Role"
+                <!-- <HmDropdown label="Role" [dataList]="roleList" [disable]="true" placeHolder="Select the Role"
                   class="flex-col shrink-0 justify-start w-80 items-start" listDisplayKey="role" listValueKey="role_id"
-                  [value]="newOrExistData.role!=undefined? newOrExistData.role:'' "></HmDropdown>
+                  value="'DFO'"></HmDropdown> -->
 
-                <!-- <HmInputBox label="Role" [value]="'Admin ( DFO )'" [disable]="true"  placeHolder="{{ isEditScenario ? 'Forest Ranger' : '' }}"
-                  class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="roleChange($event)"></HmInputBox> -->
+                <HmInputBox label="Role" [value]="'Admin ( DFO )'" [disable]="true"  placeHolder="{{ isEditScenario ? 'Forest Ranger' : '' }}"
+                  class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="roleChange($event)"></HmInputBox>
 
 
                 <!-- <div
@@ -226,7 +227,7 @@
               <div
                 class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
-                <HmToggle variant="secondary" (onClick)="onStatusToggleChange($event)"></HmToggle>
+                <HmToggle  [isChecked]="newOrExistData.is_active" variant="secondary"  (onClick)="onStatusToggleChange($event)"></HmToggle>
               </div>
 
 
