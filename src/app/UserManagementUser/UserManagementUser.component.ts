@@ -84,7 +84,7 @@ export class UserManagementUserComponent {
       current: false,
     },
     {
-      name: "Admin",
+      name: "DFO",
       routerLink: "/usermanagementadmin",
       current: false,
     },

@@ -29,7 +29,7 @@ detailview(data: any) {
       current: false,
     },
     {
-      name: "Admin",
+      name: "DFO",
       routerLink: "/usermanagementadmin",
       current: true,
     },

@@ -12,15 +12,7 @@ export class SchemesComponent {
 addSapling($event: any) {
 throw new Error('Method not implemented.');
 }
-approveOnClick($event: any) {
-throw new Error('Method not implemented.');
-}
-rejectOnClick($event: any) {
-throw new Error('Method not implemented.');
-}
-deleteButtonClick($event: any) {
-throw new Error('Method not implemented.');
-}
+
   isSlideOverVisible = false;
   public schemeDetails : any;
   dataList:any;
@@ -330,6 +322,11 @@ columnList = [
    this.isSlideOverVisible = false;
   }
   addSchemesOnClick(event: any) {}
+
+deleteButtonClick($event: any) {
+  console.log("Selected Row IDs:", this.selectedRowIds,"Delete event");
+
+  }
 
   handleRowCheckboxChange(selectedRowIds: any[],checked : boolean) {
     console.log("Selected Row IDs:", selectedRowIds);

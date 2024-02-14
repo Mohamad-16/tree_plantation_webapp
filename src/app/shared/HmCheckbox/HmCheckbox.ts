@@ -72,14 +72,7 @@ export class HmCheckbox implements OnInit {
    * @param event
    */
   checkBoXEvnt(event: any) {
-
-    // const target = event.target as HTMLInputElement;
-    // this.value = target.checked;
-
     this.value= event
-    console.log("Checkbox",this.value,event)
-
-
     this.onChange.emit(this.value);
   }
   varients: Varient = {

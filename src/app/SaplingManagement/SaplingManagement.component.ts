@@ -14,10 +14,14 @@ export class SaplingManagementComponent implements OnInit {
   tableName: string = '';
   id: string = '';
   selectedItem: any;
+  selectedRowIds : any = []
+  dataList:any[] = [];
 
   constructor(public apiService: ApiService, private route: ActivatedRoute, private router: Router){
     this.apiService.getSaplingDetails().subscribe(data=>{
       this.saplingDetails = data;
+      // this.dataList = this.schemeDetails.schemeList.data.map((item:any) => ({ ...item, isChecked: false }));
+
       console.log('saplingDataVerification',data)
     })
     this.route.params.subscribe((params: { [x: string]: string; }) => {
@@ -161,7 +165,6 @@ AddSaplingsClick($event: any) {
       subStatus: "icon",
     },
   ];
-  dataList:any[] = [];
   RequestDataList = [
     {
       eventName: "200 Tree Planting Event",
@@ -561,6 +564,12 @@ AddSaplingsClick($event: any) {
   }
   showDetailView(item: any) {
     this.selectedItem = item;
+  }
+  
+  handleRowCheckboxChange(selectedRowIds: any[],checked : boolean) {
+    console.log("Selected Row IDs:", selectedRowIds);
+    // this.isSelected = true;
+    this.selectedRowIds=selectedRowIds
   }
 
 

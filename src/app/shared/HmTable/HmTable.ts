@@ -236,7 +236,6 @@ export class HmTable implements OnInit, OnChanges {
 
           dataRow[column.dataField] = event;
           if (event) {
-            console.log("Vaaaaaaaaaaaaaaalue",dataRow);
             
             this.selectedRowIds.push(dataRow[this.idColumnName]); // Push checked IDs to the array
           }
@@ -268,7 +267,6 @@ export class HmTable implements OnInit, OnChanges {
     // Update header checkbox state based on row checkboxes
     this.isHeaderChecked = this.isHeaderCheckboxChecked();
   
-    console.log("header_un_checked_al",this.isHeaderChecked);
     
     // Emit the event with the updated array of checked IDs
     this.emitCheckedIds(this.selectedRowIds,true);
