@@ -15,7 +15,7 @@ throw new Error('Method not implemented.');
 
   isSlideOverVisible = false;
   public schemeDetails : any;
-  dataList:any;
+  
   isSelected :boolean = false
   selectedRowIds : any = []
   
@@ -109,86 +109,86 @@ columnList = [
       subStatus: "icon",
     },
 ];
-  // dataList = [
-  //   {
-  //     name: "The Agri Horticultural Society Gardens",
-  //     subText: "Gopalapuram, Chennai",
-  //     owner: "Santhosh Kumar",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "error",
-  //       type: "status",
-  //     },
-  //     badge:'Active',
-  //     Action: "i-[hm--dotshorizontal]",
-  //   },
-  //   {
-  //     name: "Tamil Nadu Government Horticulture",
-  //     subText: "Arumbakkam, Chennai",
-  //     owner: "Sathish Kumarr",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "success",
-  //       type: "status",
-  //     },
-  //     badge:'Active',
-  //     Action: "i-[hm--dotshorizontal]"
-  //   },
-  //   {
-  //     name: "Kaivalya Garden Center",
-  //     subText: "Anna Nagar, Chennai",
-  //     owner: "Akash",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "success",
-  //       type: "status",
-  //     },
-  //     badge:'Inactive',
-  //     Action: "i-[hm--dotshorizontal]"
-  //   },
-  //   {
-  //     name: "Gaja Nursery & Garden",
-  //     subText: "Choolaimedu, Chennai",
-  //     owner: "Senthil Kumar",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "error",
-  //       type: "status",
-  //     },
-  //     badge:'Inactive',
-  //     Action: "i-[hm--dotshorizontal]"
-  //   },
-  //   {
-  //     name: "Chennai Nursery Garden",
-  //     subText: "Tharamani, Chennai",
-  //     owner: "Ashok Selvan",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "error",
-  //       type: "status",
-  //     },
-  //     badge:'Active',
-  //     Action: "i-[hm--dotshorizontal]"
-  //   },
-  //   {
-  //     name: "Anand Nursery & Garden",
-  //     subText: "Kolathur, Chennai",
-  //     owner: "Kumara Raja",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "success",
-  //       type: "status",
-  //     },
-  //     badge:'Inactive',
-  //     Action: "i-[hm--dotshorizontal]"
-  //   },
-  // ];
+  dataList = [
+    {
+      scheme_name: "The Agri Horticultural Society Gardens",
+      subText: "Gopalapuram, Chennai",
+      organizer_name: "Santhosh Kumar",
+      organizer_mobile_number: "+91 - 98765 43210",
+      statusText: {
+        text: "Available",
+        variant: "error",
+        type: "status",
+      },
+      Status:'Active',
+      Action: "i-[hm--dotshorizontal]",
+    },
+    {
+      scheme_name: "Tamil Nadu Government Horticulture",
+      subText: "Arumbakkam, Chennai",
+      organizer_name: "Sathish Kumarr",
+      organizer_mobile_number: "+91 - 98765 43210",
+      statusText: {
+        text: "Available",
+        variant: "success",
+        type: "status",
+      },
+    Status:'Active',
+      Action: "i-[hm--dotshorizontal]"
+    },
+    {
+      scheme_name: "Kaivalya Garden Center",
+      subText: "Anna Nagar, Chennai",
+      organizer_name: "Akash",
+      organizer_mobile_number: "+91 - 98765 43210",
+      statusText: {
+        text: "Available",
+        variant: "success",
+        type: "status",
+      },
+      Status:'Active',
+      Action: "i-[hm--dotshorizontal]"
+    },
+    {
+      scheme_name: "Gaja Nursery & Garden",
+      subText: "Choolaimedu, Chennai",
+      organizer_name: "Senthil Kumar",
+      organizer_mobile_number: "+91 - 98765 43210",
+      statusText: {
+        text: "Available",
+        variant: "error",
+        type: "status",
+      },
+      Status:'Inactive',
+      Action: "i-[hm--dotshorizontal]"
+    },
+    {
+      scheme_name: "Chennai Nursery Garden",
+      subText: "Tharamani, Chennai",
+      organizer_name: "Ashok Selvan",
+      organizer_mobile_number: "+91 - 98765 43210",
+      statusText: {
+        text: "Available",
+        variant: "error",
+        type: "status",
+      },
+      badge:'Active',
+      Action: "i-[hm--dotshorizontal]"
+    },
+    {
+      scheme_name: "Anand Nursery & Garden",
+      subText: "Kolathur, Chennai",
+      organizer_name: "Kumara Raja",
+      organizer_mobile_number: "+91 - 98765 43210",
+      statusText: {
+        text: "Available",
+        variant: "success",
+        type: "status",
+      },
+      badge:'Inactive',
+      Action: "i-[hm--dotshorizontal]"
+    },
+  ];
   pageList = [25, 50, 75, 100];
   total=10;
   

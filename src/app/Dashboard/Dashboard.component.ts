@@ -12,12 +12,12 @@ export class DashboardComponent {
    
 
   constructor(public apiService: ApiService){
-    this.apiService.getDashboardDetails().subscribe(data=>{
+    this.apiService.getDashboardschemes().subscribe(data=>{
       this.dashBoardDetails = data;
       // this.userCount  = this.dashBoardDetails[0].userCount;
       console.log('dashboardDataVerification',data)
     })
-    this.apiService.getSchemeManagementDetails().subscribe(data=>{
+    this.apiService.getDashboardRequest().subscribe(data=>{
       this.schemesList = data;
       console.log('SchemesListData',data)
     })
