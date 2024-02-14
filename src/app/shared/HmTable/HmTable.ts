@@ -34,6 +34,7 @@ import { HmMoreMenu } from "../HmMoreMenu/HmMoreMenu";
     ]
 })
 export class HmTable implements OnInit,OnChanges {
+data: any;
   iconActionEvent(obj:any,currentObj:any,rowIndex:any){
     const response = {
       overallObject:obj,
@@ -51,6 +52,7 @@ export class HmTable implements OnInit,OnChanges {
   @Input()
   initialTemplate!: TemplateRef<any>;
   @Input() isAdd: any = '';
+  @Input() badgeMenulist: Array<any> = []; //badgeMenulist
   @Input() isFilterButton: any = '';
   @Input() isExportButton: any = {};
   @Input() tableHeadingData: any = '';
@@ -229,6 +231,11 @@ export class HmTable implements OnInit,OnChanges {
   togglePopover() {
     this.isPopoverOpen = !this.isPopoverOpen;
   }
+  menuOnClick(menu: any, i: number, munuIndex: number, table: any) {
+    this.dataTableList[i][table.dataField] = menu.name;
+    this.isOpen[i] = !this.isOpen[i];
+  }
+
 
   onOptionClick(option: string) {
   
