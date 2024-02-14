@@ -35,6 +35,29 @@ export class ApiService {
       headers: headers,
     });
   }
+  
+  // GET request
+  getDashboardschemes(): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.get<any>(this.apiUrl + "webAdmin/monthSchemeList?district", {
+      headers: headers,
+    });
+  }
+
+  getDashboardRequest(): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.get<any>(this.apiUrl + "webAdmin/monthSchemeList?district", {
+      headers: headers,
+    });
+  }
+
+  
   getPincodes(pincode: string): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
@@ -159,6 +182,7 @@ export class ApiService {
       });
     });
   }
+
 
   
   // getUserManagementUserDetails(): Observable<any> {

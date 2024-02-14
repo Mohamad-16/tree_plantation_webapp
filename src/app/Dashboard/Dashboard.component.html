@@ -121,7 +121,7 @@
       >
         <div
           class="flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start bg-white bg-[#ffffffff]"
-        *ngFor=" let upcommingEvent of dashBoardDetails?.schemeMonthList; index as i">
+        *ngFor=" let upcommingEvent of dashBoardDetails?.schemesList; index as i">
           <div
             class="flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0"
           >
@@ -134,7 +134,7 @@
                 <span
                   class="min-w-[159px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-sm text-left font-medium font-'Inter' text-[14px] leading-[16.94318199157715px]"
                 >
-                 {{upcommingEvent.scheme_name}}
+                 {{upcommingEvent.schemeName}}
                 </span>
                 <div
                   class="gap-[14px] flex flex-row min-w-[370px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start"
@@ -145,7 +145,7 @@
                     <span
                       class="min-w-[90px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-600 text-sm text-left font-normal font-'Inter' text-[14px] leading-[16.94318199157715px]"
                     >
-                     {{upcommingEvent.formatted_start_date}}
+                     {{upcommingEvent.formattedStartDate}}
                     </span>
                     <div
                       class="h-[12px] lt-sm:h-fit shrink-0 justify-start items-start border-gray-300 border-[1px]"
@@ -226,7 +226,7 @@
         >
           <div
             class="flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start bg-white bg-[#ffffffff]"
-          *ngFor="let requestEvent of dashBoardDetails?.saplingRequestMonthList?.data; index as i">
+          *ngFor="let requestEvent of schemesList?.schemesList; index as i">
             <div
               class="flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0"
             >
@@ -239,7 +239,7 @@
                   <span
                     class="min-w-[159px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-sm text-left font-medium font-'Inter' text-[14px] leading-[16.94318199157715px]"
                   >
-                    {{requestEvent.event_name}}
+                    {{requestEvent.schemeName}}
                   </span>
                   <div
                     class="gap-[14px] flex flex-row min-w-[370px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start"
@@ -250,7 +250,7 @@
                       <span
                         class="min-w-[90px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-600 text-sm text-left font-normal font-'Inter' text-[14px] leading-[16.94318199157715px]"
                       >
-                        {{requestEvent.formatted_start_date}}
+                        {{requestEvent.formattedStartDate}}
                       </span>
                       <div
                         class="h-[12px] lt-sm:h-fit shrink-0 justify-start items-start border-gray-300 border-[1px]"
@@ -262,7 +262,7 @@
                       <span
                         class="min-w-[151px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-600 text-sm text-left font-normal font-'Inter' text-[14px] leading-[16.94318199157715px]"
                       >
-                      {{requestEvent.location}}, {{requestEvent.district}}
+                      {{requestEvent.venue}}, {{requestEvent.district}}
                       </span>
                       <div
                         class="h-[12px] lt-sm:h-fit shrink-0 justify-start items-start border-gray-300 border-[1px]"
