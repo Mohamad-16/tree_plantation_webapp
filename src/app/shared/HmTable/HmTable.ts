@@ -220,6 +220,14 @@ export class HmTable implements OnInit, OnChanges {
     };
     this.iconMultiActionClick.emit(response);
   }
+  cellEventAction(data: any, type: string, event: Event) {
+    event.stopPropagation();
+    const response = {
+      data: data,
+      type: type,
+    };
+    this.iconActionClick.emit(response);
+  }
 
   onRowClick(row:any){
     this.onActionRowClick.emit(row)

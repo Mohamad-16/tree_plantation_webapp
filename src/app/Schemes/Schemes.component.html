@@ -25,21 +25,14 @@
         </div>
         <div class="w-[100%] h-[1px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"></div>
       </div>
-            
-            <HmTable (onActionRowClick)="openDetailedView($event) "
-      [columnList]="columnList" [dataList]="dataList" idColumnName="scheme_id"   (onHeadOrRowCheckboxChange)="handleRowCheckboxChange($event.data,$event.isChecked)"
-        class="flex-row shrink-0 justify-start items-start self-stretch"
-      ></HmTable>
-      <HmPagination
-      [total]="total"
-        [pageList]="pageList"
-          class="flex-row shrink-0 justify-between items-center self-stretch"
-          leftText="Previous"
-          rightText="Next"
-          paginationVariant="primary"
-          variant="secondary"
-        (onPageChange)="pageOnChange($event)"
-      ></HmPagination>
+
+      <HmTable (onActionRowClick)="openDetailedView($event) " (iconMultiActionClick)="multiIconClick($event)"
+        [columnList]="columnList" [dataList]="dataList" idColumnName="scheme_id"
+        (onHeadOrRowCheckboxChange)="handleRowCheckboxChange($event.data,$event.isChecked)"
+        class="flex-row shrink-0 justify-start items-start self-stretch"></HmTable>
+      <HmPagination [total]="total" [pageList]="pageList"
+        class="flex-row shrink-0 justify-between items-center self-stretch" leftText="Previous" rightText="Next"
+        paginationVariant="primary" variant="secondary" (onPageChange)="pageOnChange($event)"></HmPagination>
     </div>
     <!-- For multi select  -->
 
@@ -71,14 +64,15 @@
       <div class="flex justify-between items-center p-4 bg-white shadow-md">
         <div id="name" class="flex items-center">
           <span class="text-gray-900 text-xs font-normal">Custom Selection</span>
-          <span class="text-gray-900 text-md font-bold ml-2">{{ this.selectedRowIds.length }}/{{ this.dataList.length }}</span>
+          <span class="text-gray-900 text-md font-bold ml-2">{{ this.selectedRowIds.length }}/{{ this.dataList.length
+            }}</span>
         </div>
         <div id="button" class="flex items-center">
           <HmButton text="Delete" size="md" variant="transparent" class="delete-button" iconLeading="i-[hm--trash01]"
             (onClick)="deleteButtonClick($event)"></HmButton>
         </div>
       </div>
-      
+
     </div>
   </div>
   <HmSlideOver *ngIf="isSlideOverVisible">
@@ -89,7 +83,7 @@
         <div class="gap-[324px] flex flex-row w-[707px] min-h-[24px] lt-sm:h-fit shrink-0 justify-between items-center">
           <span
             class="w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-base-black text-xl text-left font-semibold font-'Inter' text-[20px] leading-[24.204544067382812px]">
-            Add Schemes
+            {{ !isEditScenario ? "Add Schemes" : "Edit Schemes" }}
           </span>
         </div>
       </div>
@@ -106,12 +100,26 @@
           </div>
           <div
             class="gap-[24px] flex flex-col w-[100%] min-h-[428px] lt-sm:h-fit shrink-0 justify-start items-end self-stretch">
-            <div
+            <div *ngIf="!isImageUpload"
               class="gap-[24px] flex flex-row w-[100%] min-h-[120px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
               <div
                 class="gap-[16px] flex flex-col w-[100%] min-h-[120px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
-                <HmFileUpload [isMultiple]="true" [accept]="'image/*'" [maxSize]="5" (fileSelected)="uploadFile($event)"
+                <HmFileUpload [isMultiple]="true"  [accept]="'image/*'" [maxSize]="5" (fileSelected)="uploadFile($event)"
                   text="Upload Cheque Copy/Penny Drop Validation" class="flex-grow-1 self-stretch"></HmFileUpload>
+
+              </div>
+            </div>
+
+
+            <div *ngIf="isImageUpload"
+              class="gap-[24px] flex flex-row w-[100%] min-h-[120px] lt-sm:h-fit shrink-0 justify-start items-start relative">
+              <div
+                class="gap-[16px] flex flex-col w-[100%] min-h-[120px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                <input type="image" src="../../assets/forest1.png"
+                  class="relative  sm:w-full  dark:bg-darkhmc-800 dark:text-darkhmc-300 h-36 object-cover">
+                 <HmIcon (click)="clearIconClick($event)" size="xs"
+                class="i-[hm--boldclosesquare] bg-white absolute z-20 bottom-32 right-0"></HmIcon>
+
               </div>
             </div>
             <div
@@ -141,12 +149,12 @@
                 </span>
                 <div
                   class="gap-[6px] flex flex-col w-[80%] min-h-[96px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-                  <HmFileUpload [isMultiple]="true" [accept]="'image/*'" [maxSize]="5"
+                  <HmFileUpload [isMultiple]="true"  [isUpload]="true" [fileData]="fileData"[accept]="'image/*'" [maxSize]="5"
                     (fileSelected)="uploadFile($event)" class="flex-grow-1 w-[330px]"></HmFileUpload>
                 </div>
               </div>
               <HmTextarea label="Description" placeHolder="Enter your Description"
-                class="flex-col shrink-0 w-[340px] h-48 justify-start items-start"
+                class="flex-col shrink-0 w-[340px] h-32  justify-start items-start"
                 (onKeyup)="descriptionChange($event)"></HmTextarea>
             </div>
           </div>
@@ -164,10 +172,14 @@
             class="gap-[24px] flex flex-col w-[100%] min-h-[448px] lt-sm:h-fit shrink-0 rounded-[4px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff]">
             <div
               class="flex flex-row w-[100%] gap-[20px] min-h-[61px] lt-sm:h-fit shrink-0 justify-start items-end self-stretch">
-              <HmDropdown label="Sapling Name" placeHolder="Select the saplings"
-                class="flex-col shrink-0 justify-start items-start" (onChange)="saplingChange($event)"></HmDropdown>
+            
+              <HmAutocomplete label="Select Sapling" class="w-72" [value]="''" [dataList]="autoCompleteDataList"
+              (onEmitSelectedData)="autoCompleteEvent($event)" [isAddNewOption]="isCreated" [addNewOptionText]="buttonText">
+            </HmAutocomplete>
+              <!-- <HmDropdown label="Sapling Name" placeHolder="Select the saplings"
+                class="flex-col shrink-0 justify-start items-start" (onChange)="saplingChange($event)"></HmDropdown> -->
               <HmInputBox label="Quantity" placeHolder="Enter the quantity"
-                class="flex-col shrink-0 w-64 justify-end items-start" (onKeyup)="quantityChange($event)"></HmInputBox>
+                class="flex-col shrink-0 w-72 justify-end items-start" (onKeyup)="quantityChange($event)"></HmInputBox>
               <HmButton text="Add" size="md" variant="success" textSize="md"
                 class="flex-row shrink-0 justify-center items-end" iconLeading="i-[hm--plus]"
                 (onClick)="addSapling($event)"></HmButton>
