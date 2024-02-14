@@ -9,6 +9,7 @@ import { ApiService } from "@app/api.service";
 export class DashboardComponent {
   public dashBoardDetails : any;
   public schemesList:any;
+   
 
   constructor(public apiService: ApiService){
     this.apiService.getDashboardschemes().subscribe(data=>{
