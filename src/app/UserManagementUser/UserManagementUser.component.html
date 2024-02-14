@@ -28,8 +28,9 @@
           <span
             class="min-w-[70px] min-h-[44px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-4xl text-left font-semibold font-'Inter' text-[36px] leading-[43.568180084228516px]"
           >
-          {{userManagementUserDetails?.userCount?.farmerCount?.count}}
-          </span>
+          <!-- {{userManagementUserDetails?.userCount?.farmerCount?.count}} -->
+          {{2}}
+        </span>
         </div>
         <div
           class="gap-[14px] flex flex-col w-[48px] h-[82px] lt-sm:h-fit shrink-0 justify-end items-center"
@@ -56,7 +57,8 @@
           <span
             class="min-w-[69px] min-h-[44px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-4xl text-left font-semibold font-'Inter' text-[36px] leading-[43.568180084228516px]"
           >
-          {{userManagementUserDetails?.userCount?.ngoCount?.count}}
+          <!-- {{userManagementUserDetails?.userCount?.ngoCount?.count}}   -->
+          {{2}}
 
           </span>
         </div>
@@ -85,7 +87,8 @@
           <span
             class="min-w-[69px] min-h-[44px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-4xl text-left font-semibold font-'Inter' text-[36px] leading-[43.568180084228516px]"
           >
-          {{userManagementUserDetails?.userCount?.individualCount?.count}}
+          <!-- {{userManagementUserDetails?.userCount?.individualCount?.count}} -->
+          {{4}}
 
           </span>
         </div>
@@ -111,7 +114,7 @@
         class="gap-[10px] flex flex-col w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-center items-start self-stretch"
       >
         <HmInputBox
-          placeHolder="Search by Name, Mobile No"
+          placeHolder="Search by Name, User Type"
           class="flex-col shrink-0 w-96 justify-start items-start"
           leadingIcon="i-[hm--searchlg]"
           (onKeyup)="tableOnSearch($event)"

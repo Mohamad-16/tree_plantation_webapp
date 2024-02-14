@@ -8,12 +8,46 @@ import { Observable } from "rxjs";
   providedIn: "root",
 })
 export class ApiService {
+  getAdvanceRequestDetails(): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.get<any>(this.apiUrl + "apiserver/web/dashboard", {
+      headers: headers,
+    });
+    
+  }
   private apiUrl = "https://tsserver.hakunamatatatech.io/";
   public token =
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbl9pZCI6IjMzIiwiaWF0IjoxNzA3MTI0MjU1fQ.lQcnOKpf8Wzyeu0tn03Q4qdLwSXh6M36Tkk8Mz4bXVM"
   // "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbl9pZCI6IjE5IiwiaWF0IjoxNzA1NTYyODUxfQ.hnmWQPjjGkoapvF1llo4f0X9h1TxHjXVet16sZxg-f8";
 
   constructor(private http: HttpClient) { }
+
+
+
+// dashboard GET request
+
+getDashboardUserCount(): Observable<any> {
+  const headers = new HttpHeaders({
+    "content-type": "application/json",
+    Authorization: `Bearer ${this.token}`,
+  });
+  return this.http.get<any>(this.apiUrl + "users/list", {
+    headers: headers,
+  });
+}
+
+
+
+
+
+
+
+
+
+
 
   // GET request
   getDashboardDetails(): Observable<any> {
@@ -25,6 +59,29 @@ export class ApiService {
       headers: headers,
     });
   }
+  
+  // GET request
+  getDashboardschemes(): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.get<any>(this.apiUrl + "webAdmin/monthSchemeList?district", {
+      headers: headers,
+    });
+  }
+
+  getDashboardRequest(): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.get<any>(this.apiUrl + "webAdmin/monthSchemeList?district", {
+      headers: headers,
+    });
+  }
+
+  
   getPincodes(pincode: string): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
@@ -134,10 +191,24 @@ export class ApiService {
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
-    return this.http.get<any>(this.apiUrl + "apiserver/web/schemeManagement?limit=10&offset=0&search_by=", {
-      headers: headers,
+
+    return new Observable<any>(observer => {
+      this.http.get<any>(
+        this.apiUrl + "apiserver/web/schemeManagement?limit=10&offset=0&search_by=",
+        { headers: headers }
+      ).toPromise()
+      .then(response => {
+        observer.next(response);
+        observer.complete();
+      })
+      .catch(error => {
+        observer.error(error);
+      });
     });
   }
+
+
+  
   // getUserManagementUserDetails(): Observable<any> {
   //   const headers = new HttpHeaders({
   //     "content-type": "application/json",
@@ -226,6 +297,8 @@ export class ApiService {
     const putUrl = `${this.apiUrl}/${id}`;
     return this.http.put<any>(putUrl, data);
   }
+ 
+
 
 
   // Get Admin Details by id

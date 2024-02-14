@@ -176,7 +176,6 @@ export class HmNavMenuLeft1 implements OnInit {
    * @param menu
    */
   menuOnClickEventEmit(menu: any) {
-    console.log(menu ,'menuuuuu');
       this.currentTitle = menu.name
     this.onClick.emit(menu);
     menu.expanded = !menu.expanded;

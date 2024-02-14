@@ -7,13 +7,13 @@
 
 
   <div
-    class="gap-[24px] flex flex-col w-[100%] min-h-[612px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+    class=" gap-[24px] flex flex-col w-[100%] min-h-[612px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
     <div
       class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch">
       <div
         class="gap-[17px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start grow basis-0">
         <!-- Fliter by name or role -->
-        <HmInputBox placeHolder="Search by admin name" class="flex-col shrink-0 w-96 justify-start items-start"
+        <HmInputBox placeHolder="Search by Admin name,District" class="flex-col shrink-0 w-96 justify-start items-start"
           leadingIcon="i-[hm--searchlg]" (onKeyup)="tableOnSearch($event)"></HmInputBox>
 
       </div>
@@ -27,10 +27,11 @@
       </div>
     </div>
     <div
-      class="flex flex-col w-[100%] lt-sm:h-fit shrink-0 rounded-[8px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]">
+      class=" flex flex-col w-[100%] lt-sm:h-fit shrink-0 rounded-[8px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]">
 
       <!-- Table Data -->
-      <HmTable [columnList]="columnList" [dataList]="dataList" (onActionClick)="editIconClick($event)"
+      <HmTable [columnList]="columnList" [dataList]="dataList" (onActionRowClick)="openDetailedView($event) "
+      (iconMultiActionClick)="iconClickView($event)"
         class="flex-row shrink-0 justify-start items-start self-stretch"></HmTable>
 
       <!-- Pagination for the table data -->
@@ -153,12 +154,12 @@
               <div
                 class="gap-[24px] flex flex-row w-[100%] min-h-[54px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
-                <HmDropdown label="Role" [dataList]="roleList" [disable]="false" placeHolder="Select the Role"
+                <!-- <HmDropdown label="Role" [dataList]="roleList" [disable]="true" placeHolder="Select the Role"
                   class="flex-col shrink-0 justify-start w-80 items-start" listDisplayKey="role" listValueKey="role_id"
-                  [value]="newOrExistData.role!=undefined? newOrExistData.role:'' "></HmDropdown>
+                  value="'DFO'"></HmDropdown> -->
 
-                <!-- <HmInputBox label="Role" [value]="'Admin ( DFO )'" [disable]="true"  placeHolder="{{ isEditScenario ? 'Forest Ranger' : '' }}"
-                  class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="roleChange($event)"></HmInputBox> -->
+                <HmInputBox label="Role" [value]="'Admin ( DFO )'" [disable]="true"  placeHolder="{{ isEditScenario ? 'Forest Ranger' : '' }}"
+                  class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="roleChange($event)"></HmInputBox>
 
 
                 <!-- <div
@@ -190,8 +191,6 @@
                   class="flex-col shrink-0 justify-start items-start w-80" listDisplayKey="districts"
                   listValueKey="districts" [value]="newOrExistData.work_location_district"
                   (onSelect)="districtChange($event)"></HmDropdown>
-
-
               </div>
 
               <!-- <div
@@ -228,7 +227,7 @@
               <div
                 class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
-                <HmToggle variant="secondary" (onClick)="onStatusToggleChange($event)"></HmToggle>
+                <HmToggle  [isChecked]="newOrExistData.is_active" variant="secondary"  (onClick)="onStatusToggleChange($event)"></HmToggle>
               </div>
 
 

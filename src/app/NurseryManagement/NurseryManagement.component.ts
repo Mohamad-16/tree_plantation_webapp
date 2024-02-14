@@ -12,16 +12,15 @@ export class NurseryManagementComponent implements OnDestroy {
   isSlideOverVisible = false;
   public nurseryManagementDetails: any;
   pincodeData: any[] = []
-  dataList: any;
   pincodeVal = 6
   private subscription: Subscription = new Subscription;
   isEditScenario: boolean = false;
-  constructor(private http: HttpClient, public apiService: ApiService) {
-    this.subscription.add(this.apiService.getNurseryManagementDetails().subscribe((data) => {
-      this.nurseryManagementDetails = data;
-      this.dataList = this.nurseryManagementDetails.nuerseryList.data;
-      console.log("NurserymanagementDetails", data);
-    }));
+  constructor(private http: HttpClient) {
+    // this.subscription.add(this.apiService.getNurseryManagementDetails().subscribe((data) => {
+    //   this.nurseryManagementDetails = data;
+    //   this.dataList = this.nurseryManagementDetails.nuerseryList.data;
+    //   console.log("NurserymanagementDetails", data);
+    // }));
   }
 
   totalData = {
@@ -70,105 +69,115 @@ export class NurseryManagementComponent implements OnDestroy {
       type: "number",
       isSorting: false,
     },
-    
+    // {
+    //   columnName: "Closing Time",
+    //   dataField: "Closing_Time",
+    //   type: "",
+    //   isSorting: false,
+    // },
+    // {
+    //   columnName: "Opening Time",
+    //   dataField: "Opening_Time",
+    //   type: "",
+    //   isSorting: false,
+    // },
     {
       type: "badge",
-      columnName: "Status",
+      columnName: "Approval Status",
       dataField: "is_active",
       columnIcon: "",
       isSorting: true,
       isAction: true,
     },
     {
-      type: "moreMenu",
+      type: "Action",
       columnName: "Action",
       dataField: "Action",
-      columnIcon: "",
       isSorting: true,
       isAction: true,
       subStatus: "icon",
-      subStatusIconName: "iconname",
+    },
+    
+  ];
+  dataLists = [
+    {
+      nursery_name: "The Agri Horticultural Society Gardens",
+      subText: "Gopalapuram, Chennai",
+      owner: "Santhosh Kumar",
+      mobile_number: "+91 - 98765 43210",
+      statusText: {
+        text: "Available",
+        variant: "error",
+        type: "status",
+      },
+      badge: "Active",
+      Action: "i-[hm--dotshorizontal]",
+    },
+    {
+      nursery_name: "Tamil Nadu Government Horticulture",
+      subText: "Arumbakkam, Chennai",
+      owner: "Sathish Kumarr",
+      mobile_number: "+91 - 98765 43210",
+      statusText: {
+        text: "Available",
+        variant: "success",
+        type: "status",
+      },
+      badge: "Active",
+      actionIcon: "i-[hm--dotshorizontal]",
+    },
+    {
+      nursery_name: "Kaivalya Garden Center",
+      subText: "Anna Nagar, Chennai",
+      owner: "Akash",
+      mobile_number: "+91 - 98765 43210",
+      statusText: {
+        text: "Available",
+        variant: "success",
+        type: "status",
+      },
+      badge: "Inactive",
+    },
+    {
+      nursery_name: "Gaja Nursery & Garden",
+      subText: "Choolaimedu, Chennai",
+      owner: "Senthil Kumar",
+      mobile_number: "+91 - 98765 43210",
+      statusText: {
+        text: "Available",
+        variant: "error",
+        type: "status",
+      },
+      badge: "Inactive",
+      actionIcon: "i-[hm--dotshorizontal]",
+    },
+    {
+      nursery_name: "Chennai Nursery Garden",
+      subText: "Tharamani, Chennai",
+      owner: "Ashok Selvan",
+      mobile_number: "+91 - 98765 43210",
+      statusText: {
+        text: "Available",
+        variant: "error",
+        type: "status",
+      },
+      badge: "Active",
+      actionIcon: "i-[hm--dotshorizontal]",
+    },
+    {
+      nursery_name: "Anand Nursery & Garden",
+      subText: "Kolathur, Chennai",
+      owner: "Kumara Raja",
+      mobile_number: "+91 - 98765 43210",
+      statusText: {
+        text: "Available",
+        variant: "success",
+        type: "status",
+      },
+      badge: "Inactive",
+      actionIcon: "i-[hm--dotshorizontal]",
     },
   ];
-  // dataLists = [
-  //   {
-  //     name: "The Agri Horticultural Society Gardens",
-  //     subText: "Gopalapuram, Chennai",
-  //     owner: "Santhosh Kumar",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "error",
-  //       type: "status",
-  //     },
-  //     badge: "Active",
-  //     Action: "i-[hm--dotshorizontal]",
-  //   },
-  //   {
-  //     name: "Tamil Nadu Government Horticulture",
-  //     subText: "Arumbakkam, Chennai",
-  //     owner: "Sathish Kumarr",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "success",
-  //       type: "status",
-  //     },
-  //     badge: "Active",
-  //     actionIcon: "i-[hm--dotshorizontal]",
-  //   },
-  //   {
-  //     name: "Kaivalya Garden Center",
-  //     subText: "Anna Nagar, Chennai",
-  //     owner: "Akash",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "success",
-  //       type: "status",
-  //     },
-  //     badge: "Inactive",
-  //   },
-  //   {
-  //     name: "Gaja Nursery & Garden",
-  //     subText: "Choolaimedu, Chennai",
-  //     owner: "Senthil Kumar",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "error",
-  //       type: "status",
-  //     },
-  //     badge: "Inactive",
-  //     actionIcon: "i-[hm--dotshorizontal]",
-  //   },
-  //   {
-  //     name: "Chennai Nursery Garden",
-  //     subText: "Tharamani, Chennai",
-  //     owner: "Ashok Selvan",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "error",
-  //       type: "status",
-  //     },
-  //     badge: "Active",
-  //     actionIcon: "i-[hm--dotshorizontal]",
-  //   },
-  //   {
-  //     name: "Anand Nursery & Garden",
-  //     subText: "Kolathur, Chennai",
-  //     owner: "Kumara Raja",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "success",
-  //       type: "status",
-  //     },
-  //     badge: "Inactive",
-  //     actionIcon: "i-[hm--dotshorizontal]",
-  //   },
-  // ];
   pageList = [25, 50, 75, 100];
   total = 15;
   tableOnSearch(event: any) { }
@@ -194,15 +203,22 @@ export class NurseryManagementComponent implements OnDestroy {
   districtChange(event: any) {
     this.totalData.district = event.target.value
   }
+  // areaChange(event: any) {
+  //   if (event.target && event.target.value) {
+  //     this.totalData.area = event.target.value;
+  //     this.apiService.getRoDetails('VIRUDHUNAGAR', this.pincodeData[0]?.id).subscribe(res => {
+  //       console.log(res, 'ressss rooooooo');
+
+  //     })
+  //   }
+  // }
   areaChange(event: any) {
+    // Simply assign the selected value to totalData.area
     if (event.target && event.target.value) {
       this.totalData.area = event.target.value;
-      this.apiService.getRoDetails('VIRUDHUNAGAR', this.pincodeData[0]?.id).subscribe(res => {
-        console.log(res, 'ressss rooooooo');
-
-      })
     }
-  }
+  } 
+
   addressChange(event: any) {
     this.totalData.address_line1 = event.target.value
   }
@@ -212,32 +228,43 @@ export class NurseryManagementComponent implements OnDestroy {
   cancelOnClick(event: any) {
     this.isSlideOverVisible = false;
   }
-  updateOnClick(event: any) {
-    this.subscription.add(this.apiService.addNursery(this.totalData).subscribe(res => {
-      console.log(res, 'res added');
+  // updateOnClick(event: any) {
+  //   this.subscription.add(this.apiService.addNursery(this.totalData).subscribe(res => {
+  //     console.log(res, 'res added');
 
-    }))
+  //   }))
+  // }
+  updateOnClick(event: any) {
+    // Removed the API service call
+    console.log('Data to be added:', this.totalData);
   }
 
+  // pincode(event: any) {
+  //   if (event.target && event.target.value && event.target.value.length == 6) {
+  //     this.totalData.work_location_pincode = event.target.value;
+  //     this.subscription.add(this.apiService.getPincodes(event.target.value).pipe(
+  //       tap(res => {
+  //         this.pincodeData = res.data;
+
+  //       })
+  //     ).subscribe(() => { }))
+
+  //   }
+
+  //   if (event.target && event.target.value) {
+  //     this.subscription.add(this.apiService.getRoDetails("VIRUDHUNAGAR", "626001").subscribe(res => {
+  //       console.log(res, 'ressss rooooooo');
+
+  //     }))
+  //   }
+  // }
   pincode(event: any) {
     if (event.target && event.target.value && event.target.value.length == 6) {
+      // Assign the entered pincode to totalData.work_location_pincode
       this.totalData.work_location_pincode = event.target.value;
-      this.subscription.add(this.apiService.getPincodes(event.target.value).pipe(
-        tap(res => {
-          this.pincodeData = res.data;
-
-        })
-      ).subscribe(() => { }))
-
-    }
-
-    if (event.target && event.target.value) {
-      this.subscription.add(this.apiService.getRoDetails("VIRUDHUNAGAR", "626001").subscribe(res => {
-        console.log(res, 'ressss rooooooo');
-
-      }))
     }
   }
+
 
   ngOnDestroy(): void {
     this.subscription.unsubscribe();

@@ -9,18 +9,36 @@ import { ApiService } from "@app/api.service";
   templateUrl:'./Schemes.component.html',
   styleUrls: ['./Schemes.component.css']})
 export class SchemesComponent {
+addSapling($event: any) {
+throw new Error('Method not implemented.');
+}
+
   isSlideOverVisible = false;
   public schemeDetails : any;
-  dataList:any;
+  
+  isSelected :boolean = false
+  selectedRowIds : any = []
   
   private subscription: Subscription = new Subscription;
-  constructor(private http: HttpClient,public apiService: ApiService) {
-    this.subscription.add(this.apiService.getSchemeManagementDetails().subscribe((data) => {
+  constructor(private http: HttpClient, public apiService: ApiService) {}
+
+  async ngOnInit(): Promise<void> {
+    try {
+      const data = await this.apiService.getSchemeManagementDetails().toPromise();
+
       this.schemeDetails = data;
-      this.dataList = this.schemeDetails.schemeList.data 
-      console.log("schememanagementDetails", data);
-    }));
+     
+
+      this.dataList = this.schemeDetails.schemeList.data.map((item:any) => ({ ...item, isChecked: false }));
+
+      console.log("schememanagementDetails", data,this.dataList);
+    } catch (error) {
+      console.error('Error fetching scheme management details:', error);
+      // Handle error, e.g., show an error message to the user
+    }
   }
+  
+  
   addOnClick(event: any) {
     this.isSlideOverVisible = !this.isSlideOverVisible;
   }
@@ -82,97 +100,95 @@ columnList = [
     isSorting: true,
     isAction: true,
   },
-  {
-    type: "moreMenu",
-    columnName: "Action",
-    dataField: "Action",
-    columnIcon: "",
-    isSorting: true,
-    isAction: true,
-    subStatus: "icon",
-    subStatusIconName: "iconname",
-  },
+{
+      type: "Action",
+      columnName: "Action",
+      dataField: "Action",
+      isSorting: true,
+      isAction: true,
+      subStatus: "icon",
+    },
 ];
-  // dataList = [
-  //   {
-  //     name: "The Agri Horticultural Society Gardens",
-  //     subText: "Gopalapuram, Chennai",
-  //     owner: "Santhosh Kumar",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "error",
-  //       type: "status",
-  //     },
-  //     badge:'Active',
-  //     Action: "i-[hm--dotshorizontal]",
-  //   },
-  //   {
-  //     name: "Tamil Nadu Government Horticulture",
-  //     subText: "Arumbakkam, Chennai",
-  //     owner: "Sathish Kumarr",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "success",
-  //       type: "status",
-  //     },
-  //     badge:'Active',
-  //     Action: "i-[hm--dotshorizontal]"
-  //   },
-  //   {
-  //     name: "Kaivalya Garden Center",
-  //     subText: "Anna Nagar, Chennai",
-  //     owner: "Akash",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "success",
-  //       type: "status",
-  //     },
-  //     badge:'Inactive',
-  //     Action: "i-[hm--dotshorizontal]"
-  //   },
-  //   {
-  //     name: "Gaja Nursery & Garden",
-  //     subText: "Choolaimedu, Chennai",
-  //     owner: "Senthil Kumar",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "error",
-  //       type: "status",
-  //     },
-  //     badge:'Inactive',
-  //     Action: "i-[hm--dotshorizontal]"
-  //   },
-  //   {
-  //     name: "Chennai Nursery Garden",
-  //     subText: "Tharamani, Chennai",
-  //     owner: "Ashok Selvan",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "error",
-  //       type: "status",
-  //     },
-  //     badge:'Active',
-  //     Action: "i-[hm--dotshorizontal]"
-  //   },
-  //   {
-  //     name: "Anand Nursery & Garden",
-  //     subText: "Kolathur, Chennai",
-  //     owner: "Kumara Raja",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "success",
-  //       type: "status",
-  //     },
-  //     badge:'Inactive',
-  //     Action: "i-[hm--dotshorizontal]"
-  //   },
-  // ];
+  dataList = [
+    {
+      scheme_name: "The Agri Horticultural Society Gardens",
+      subText: "Gopalapuram, Chennai",
+      organizer_name: "Santhosh Kumar",
+      organizer_mobile_number: "+91 - 98765 43210",
+      statusText: {
+        text: "Available",
+        variant: "error",
+        type: "status",
+      },
+      Status:'Active',
+      Action: "i-[hm--dotshorizontal]",
+    },
+    {
+      scheme_name: "Tamil Nadu Government Horticulture",
+      subText: "Arumbakkam, Chennai",
+      organizer_name: "Sathish Kumarr",
+      organizer_mobile_number: "+91 - 98765 43210",
+      statusText: {
+        text: "Available",
+        variant: "success",
+        type: "status",
+      },
+    Status:'Active',
+      Action: "i-[hm--dotshorizontal]"
+    },
+    {
+      scheme_name: "Kaivalya Garden Center",
+      subText: "Anna Nagar, Chennai",
+      organizer_name: "Akash",
+      organizer_mobile_number: "+91 - 98765 43210",
+      statusText: {
+        text: "Available",
+        variant: "success",
+        type: "status",
+      },
+      Status:'Active',
+      Action: "i-[hm--dotshorizontal]"
+    },
+    {
+      scheme_name: "Gaja Nursery & Garden",
+      subText: "Choolaimedu, Chennai",
+      organizer_name: "Senthil Kumar",
+      organizer_mobile_number: "+91 - 98765 43210",
+      statusText: {
+        text: "Available",
+        variant: "error",
+        type: "status",
+      },
+      Status:'Inactive',
+      Action: "i-[hm--dotshorizontal]"
+    },
+    {
+      scheme_name: "Chennai Nursery Garden",
+      subText: "Tharamani, Chennai",
+      organizer_name: "Ashok Selvan",
+      organizer_mobile_number: "+91 - 98765 43210",
+      statusText: {
+        text: "Available",
+        variant: "error",
+        type: "status",
+      },
+      badge:'Active',
+      Action: "i-[hm--dotshorizontal]"
+    },
+    {
+      scheme_name: "Anand Nursery & Garden",
+      subText: "Kolathur, Chennai",
+      organizer_name: "Kumara Raja",
+      organizer_mobile_number: "+91 - 98765 43210",
+      statusText: {
+        text: "Available",
+        variant: "success",
+        type: "status",
+      },
+      badge:'Inactive',
+      Action: "i-[hm--dotshorizontal]"
+    },
+  ];
   pageList = [25, 50, 75, 100];
   total=10;
   
@@ -271,15 +287,51 @@ columnList = [
     },
   ];
   pageOnChange(event:any) {}
-  addSapling(event: any) {
-    this.subscription.add(this.apiService.addSchemes(this.totalData).subscribe(res=>{
-      console.log(res ,'res added');
-      
-    }))
-  }
+  // addSapling(event: any) {
+  //   // Check if the sapling already exists in the dataList2 array
+  //   const existingSapling = this.dataList2.find(sapling => sapling.name === this.totalData.sapling_name);
+  
+  //   // If the sapling already exists, you can prevent adding it or update the quantity
+  //   if (existingSapling) {
+  //     // For example, you can update the quantity of the existing sapling
+  //     existingSapling.saplingsQuantity += this.totalData.quantity;
+  //     console.log('Sapling quantity updated:', existingSapling);
+  //   } else {
+  //     // If the sapling does not exist, add it to the dataList2 array
+  //     const newSaplingData = {
+  //       name: this.totalData.sapling_name,
+  //       saplingsQuantity: this.totalData.quantity,
+  //       action: "i-[hm--trash01]",
+  //     };
+  //     this.dataList2.push(newSaplingData);
+  //     console.log('New sapling added:', newSaplingData);
+  //   }
+  
+  //   // Clear the sapling data after adding
+  //   this.clearSaplingData();
+  // }
+  
+  // Helper method to clear sapling data after adding
+  // clearSaplingData() {
+  //   this.totalData.sapling_name = ''; // Clear sapling name
+  //   this.totalData.quantity = ''; // Clear quantity
+  // }
+  
   cancelOnClick(event: any) {
+
    this.isSlideOverVisible = false;
   }
   addSchemesOnClick(event: any) {}
 
+deleteButtonClick($event: any) {
+  console.log("Selected Row IDs:", this.selectedRowIds,"Delete event");
+
+  }
+
+  handleRowCheckboxChange(selectedRowIds: any[],checked : boolean) {
+    console.log("Selected Row IDs:", selectedRowIds);
+    this.isSelected = true;
+    this.selectedRowIds=selectedRowIds
+    // Do whatever you need to do with the selected row IDs
+  }
 }
