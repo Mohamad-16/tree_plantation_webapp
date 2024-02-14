@@ -27,60 +27,97 @@ export class ApiService {
 
 
 
-// dashboard GET request
+// Dashboard GET request
 
-getDashboardUserCount(): Observable<any> {
-  const headers = new HttpHeaders({
-    "content-type": "application/json",
-    Authorization: `Bearer ${this.token}`,
-  });
-  return this.http.get<any>(this.apiUrl + "users/list", {
-    headers: headers,
-  });
-}
-
-
-
-
-
-
-
-
-
-
-
-  // GET request
-  getDashboardDetails(): Observable<any> {
+  async getUpcomingschemes(): Promise<any> {
     const headers = new HttpHeaders({
-      "content-type": "application/json",
+      'content-type': 'application/json',
       Authorization: `Bearer ${this.token}`,
     });
-    return this.http.get<any>(this.apiUrl + "apiserver/web/dashboard", {
-      headers: headers,
-    });
-  }
-  
-  // GET request
-  getDashboardschemes(): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-    return this.http.get<any>(this.apiUrl + "webAdmin/monthSchemeList?district", {
-      headers: headers,
-    });
+
+    try {
+      const response = await this.http.get<any>(this.apiUrl + 'webAdmin/monthSchemeList?district', {
+        headers: headers,
+      }).toPromise();
+      
+      // You can modify the response here if needed
+      return response;
+    } catch (error) {
+      throw error; // Rethrow the error to be handled by the calling code
+    }
   }
 
-  getDashboardRequest(): Observable<any> {
+  async getSaplingRequest(): Promise<any> {
     const headers = new HttpHeaders({
-      "content-type": "application/json",
+      'content-type': 'application/json',
       Authorization: `Bearer ${this.token}`,
     });
-    return this.http.get<any>(this.apiUrl + "webAdmin/monthSchemeList?district", {
-      headers: headers,
-    });
+
+    try {
+      const response = await this.http.get<any>(this.apiUrl + 'webAdmin/monthSchemeList?district', {
+        headers: headers,
+      }).toPromise();
+      
+      // You can modify the response here if needed
+      return response;
+    } catch (error) {
+      throw error; // Rethrow the error to be handled by the calling code
+    }
   }
 
+  async getTotalUsers(body: any): Promise<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.post<any>(this.apiUrl + 'users/list', body, {
+        headers: headers,
+      }).toPromise();
+      
+      // You can modify the response here if needed
+      return response;
+    } catch (error) {
+      throw error; // Rethrow the error to be handled by the calling code
+    }
+  }
+
+  async getTotalSchemes(body: any): Promise<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.post<any>(this.apiUrl + 'schemes/list', body, {
+        headers: headers,
+      }).toPromise();
+      
+      // You can modify the response here if needed
+      return response;
+    } catch (error) {
+      throw error; // Rethrow the error to be handled by the calling code
+    }
+  }
+
+  async getSaplingPlanted(body:any): Promise<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.post<any>(this.apiUrl + 'plantings/list', body, {
+        headers: headers,
+      }).toPromise();
+      
+      // You can modify the response here if needed
+      return response;
+    } catch (error) {
+      throw error; // Rethrow the error to be handled by the calling code
+    }
+  }
   
   getPincodes(pincode: string): Observable<any> {
     const headers = new HttpHeaders({
