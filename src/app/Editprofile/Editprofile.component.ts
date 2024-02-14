@@ -7,6 +7,8 @@ import { Router } from "@angular/router";
   selector: "editprofile-component, EditprofileComponent",
   templateUrl:'./Editprofile.component.html',styleUrls: ['./Editprofile.component.css']})
 export class EditprofileComponent {
+  isChangePassword :boolean=false
+
   constructor(private router: Router) {}
   breadCrumbList = [
     {
@@ -18,10 +20,19 @@ export class EditprofileComponent {
       href: '/editprofile', current: true 
     },
   ];
+
+  breadCrumbData(event: Event) {
+    console.log("EDIT_EVENT",event)
+    this.router.navigate(['/dashboard']);
+
+  }
   editOnClick(event: any) {}
   ViewDetailsClick(event: any) {}
   settingsClick(event: any) {}
-  profileImageClick(event: any) {}
+  profileImageClick(event: any) {
+    console.log("EDIT_EVENT",event)
+
+  }
   firstNameChange(event: any) {}
   lastNameChange(event: any) {}
   dobChange(event: any) {}

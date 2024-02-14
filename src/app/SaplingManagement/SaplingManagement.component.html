@@ -61,7 +61,12 @@
             [columnList]="columnlist"
             [dataList]="dataList"
             class="flex-row shrink-0 justify-start items-start self-stretch"
-            (onActionClick)="openDetailedView() "
+            (onActionRowClick)="openDetailedView($event) "
+            (iconMultiActionClick)="iconClickView($event)"
+            idColumnName="eventName"
+            (onHeadOrRowCheckboxChange)="handleRowCheckboxChange($event.data,$event.isChecked)"
+          
+
           ></HmTable>
           <HmPagination
             [total]="total"
@@ -76,7 +81,7 @@
         </div>
       </div>
     </div>
-    <div
+    <div *ngIf="this.selectedRowIds.length!=0"
       class="gap-[20px] flex flex-row w-[100%] min-h-[80px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] shadow-[0px_4px_8px_-2px_#10182819]"
     >
       <div
@@ -90,7 +95,7 @@
         <span
           class="min-w-[44px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-md text-right font-bold font-'Inter' text-[16px] leading-[19.363636016845703px]"
         >
-          10/10
+        {{this.selectedRowIds.length}}/{{this.dataList.length}}
         </span>
       </div>
       <div

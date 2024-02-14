@@ -33,7 +33,7 @@ export class UserManagementROComponent {
       current: true,
     },
     {
-      name: "Admin",
+      name: "DFO",
       routerLink: "/usermanagementadmin",
       current: false,
     },

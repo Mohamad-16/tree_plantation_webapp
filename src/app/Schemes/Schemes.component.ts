@@ -9,9 +9,15 @@ import { ApiService } from "@app/api.service";
   templateUrl:'./Schemes.component.html',
   styleUrls: ['./Schemes.component.css']})
 export class SchemesComponent {
+addSapling($event: any) {
+throw new Error('Method not implemented.');
+}
+
   isSlideOverVisible = false;
   public schemeDetails : any;
   dataList:any;
+  isSelected :boolean = false
+  selectedRowIds : any = []
   
   private subscription: Subscription = new Subscription;
   constructor(private http: HttpClient, public apiService: ApiService) {}
@@ -21,21 +27,11 @@ export class SchemesComponent {
       const data = await this.apiService.getSchemeManagementDetails().toPromise();
 
       this.schemeDetails = data;
-      this.dataList= this.schemeDetails.schemeList.data
-      if (this.schemeDetails && this.schemeDetails.schemeList && this.schemeDetails.schemeList.data) {
-        this.dataList = this.schemeDetails.schemeList.data.map((scheme: any) => ({
-          name: scheme.scheme_name,
-          subText: scheme.district,
-          owner: scheme.organizer_name,
-          mobileNo: scheme.organizer_mobile_number,
-          badge: scheme.badge,
-          Action: scheme.Action,
-        }));
-        console.log("schememanagementDetails", this.dataList);
-      } else {
-        console.error('Error: Unexpected response structure.');
-      //   // Handle the unexpected response structure, e.g., display an error message to the user
-       }
+     
+
+      this.dataList = this.schemeDetails.schemeList.data.map((item:any) => ({ ...item, isChecked: false }));
+
+      console.log("schememanagementDetails", data,this.dataList);
     } catch (error) {
       console.error('Error fetching scheme management details:', error);
       // Handle error, e.g., show an error message to the user
@@ -326,5 +322,16 @@ columnList = [
    this.isSlideOverVisible = false;
   }
   addSchemesOnClick(event: any) {}
-  addSapling(event: any) {}
+
+deleteButtonClick($event: any) {
+  console.log("Selected Row IDs:", this.selectedRowIds,"Delete event");
+
+  }
+
+  handleRowCheckboxChange(selectedRowIds: any[],checked : boolean) {
+    console.log("Selected Row IDs:", selectedRowIds);
+    this.isSelected = true;
+    this.selectedRowIds=selectedRowIds
+    // Do whatever you need to do with the selected row IDs
+  }
 }
