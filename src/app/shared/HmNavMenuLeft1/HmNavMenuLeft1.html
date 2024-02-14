@@ -33,8 +33,10 @@
               aria-controls="sub-menu-1"
               aria-expanded="false"
             >
-              <span class="mr-3 {{menu.icon}}"> </span>
-              <span class="flex-1">{{ menu.name }}</span>
+              <span class="mr-3 {{menu.icon}}" [ngClass]="menu.name === currentTitle
+              ? 'text-white': 'text-black'"> </span>
+              <span class="flex-1" [ngClass]="menu.name === currentTitle
+              ? 'text-white': 'text-black'">{{ menu.name }}</span>
               <ng-container *ngIf="menu.badge && menu.badge != ''">
                 <span
                   [ngClass]="menu.name == currentTitle ? variantData[variant]['badge']['active']

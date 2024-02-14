@@ -2,7 +2,7 @@
 
 import { Injectable } from "@angular/core";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
-import { Observable } from "rxjs";
+import { BehaviorSubject, Observable } from "rxjs";
 
 @Injectable({
   providedIn: "root",
@@ -25,6 +25,18 @@ export class ApiService {
 
   constructor(private http: HttpClient) { }
 
+  private currentTitleSubject = new BehaviorSubject<string>('');
+  currentTitle$: Observable<string> = this.currentTitleSubject.asObservable();
+
+  // active header name
+
+  setCurrentTitle(title: string) {
+    this.currentTitleSubject.next(title);
+  }
+
+  getCurrentTitle(): Observable<string> {
+    return this.currentTitle$;
+  }
 
 
 // Dashboard GET request

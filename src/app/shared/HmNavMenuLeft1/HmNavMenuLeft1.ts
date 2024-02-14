@@ -10,6 +10,7 @@ import { Output, EventEmitter } from "@angular/core";
 import { Router } from "@angular/router";
 import { HmIcon } from "@app/shared/HmIcon/HmIcon";
 import { HmMoreMenu } from "@app/shared/HmMoreMenu/HmMoreMenu";
+import { ApiService } from "@app/api.service";
 
 interface MenuItem {
   name: string;
@@ -148,11 +149,11 @@ export class HmNavMenuLeft1 implements OnInit {
   /**
    * this below function will exceute in first time
    */
-  constructor(private router: Router) {}
+  constructor(private router: Router, private apiService: ApiService) {}
   ngOnInit(): void {
     this.menuListVary = JSON.parse(JSON.stringify(Array.from(this.menuList)));
     this.currentTitle = this.menuListVary[0]["name"];
-
+    this.apiService.setCurrentTitle(this.currentTitle);
     this.firstData = true;
     this.constMenuList = JSON.parse(JSON.stringify(Array.from(this.menuList)));
     console.log(this.constMenuList);
@@ -176,7 +177,8 @@ export class HmNavMenuLeft1 implements OnInit {
    * @param menu
    */
   menuOnClickEventEmit(menu: any) {
-      this.currentTitle = menu.name
+      this.currentTitle = menu.name;
+      this.apiService.setCurrentTitle(this.currentTitle);
     this.onClick.emit(menu);
     menu.expanded = !menu.expanded;
   }
