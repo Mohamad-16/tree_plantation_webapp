@@ -87,51 +87,47 @@
           Credentials
         </span>
       </div>
-      <!-- <div
-        class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
+      <div
+        class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-center relative">
         <HmInputBox label="Password" placeHolder="XXXXXXXXXXXX" class="flex-col shrink-0 w-96 justify-start items-start"
           trailingIcon="i-[hm--eye]" (onKeyup)="passwordChange($event)"></HmInputBox>
-        <HmButton text="Change Password" size="sm" variant="link_gray" textSize="sm"
-          class="flex-row shrink-0  justify-center items-center"></HmButton>
-      </div> -->
-
-      <div class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit justify-start items-center relative">
-        <HmInputBox label="Password" [disable]="!isChangePassword" placeHolder="XXXXXXXXXXXX" class="flex-col shrink-0 w-96 justify-start items-start"
-            trailingIcon="i-[hm--eyeoff]" (onKeyup)="passwordChange($event)"></HmInputBox>
-        <div id="b" class="absolute bottom-[2px]  left-[394px]">
-            <HmButton text="Change Password" size="sm" variant="link_gray" textSize="sm"
-                class="flex-row shrink-0 bottom-2"></HmButton>
-    </div>
-    <div
-      class="gap-[12px] flex flex-col w-[100%] min-h-[103px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-      <div
-        class="gap-[8px] flex flex-row w-[100%] min-h-[35px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch pt-[8px] pb-[8px]">
-        <span
-          class="w-[707px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
-          Company Information
-        </span>
+        <div class="absolute bottom-[2px]  left-[394px]">
+          <HmButton text="Change Password" size="sm" variant="link_gray" textSize="sm"
+            class="flex-row shrink-0  bottom-2 "></HmButton>
+        </div>
       </div>
       <div
-        class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
-        <HmInputBox label="Organization" [disable]="true"  placeHolder="TN-Forest Department"
-          class="flex-col shrink-0 w-96 justify-start items-start"></HmInputBox>
-        <HmInputBox label="User ID" [disable]="true"  placeHolder="TNF-023" class="flex-col shrink-0 w-96 justify-start items-start">
-        </HmInputBox>
-        <HmDropdown label="Role"[disable]="true"  placeHolder="Super Admin" class="flex-col shrink-0 w-80 justify-start items-start">
-        </HmDropdown>
+        class="gap-[12px] flex flex-col w-[100%] min-h-[103px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+        <div
+          class="gap-[8px] flex flex-row w-[100%] min-h-[35px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch pt-[8px] pb-[8px]">
+          <span
+            class="w-[707px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+            Company Information
+          </span>
+        </div>
+        <div
+          class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
+          <HmInputBox label="Organization" [disable]="true" placeHolder="TN-Forest Department"
+            class="flex-col shrink-0 w-96 justify-start items-start"></HmInputBox>
+          <HmInputBox label="User ID" [disable]="true" placeHolder="TNF-023"
+            class="flex-col shrink-0 w-96 justify-start items-start">
+          </HmInputBox>
+          <HmDropdown label="Role" [disable]="true" placeHolder="Super Admin"
+            class="flex-col shrink-0 w-80 justify-start items-start">
+          </HmDropdown>
+        </div>
+      </div>
+      <div
+        class="gap-[8px] flex flex-col w-[100%] min-h-[73px] lt-sm:h-fit shrink-0 justify-center items-end self-stretch pt-[20px] pb-[20px] border-gray-100 border-t-[1px]">
+        <div class="gap-[40px] flex flex-row w-[305px] min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center">
+          <HmButton text="Cancel" size="sm" variant="link_lightgray" textSize="sm" (onClick)="cancelOnClick($event)"
+            class="flex-row shrink-0 justify-center items-center"></HmButton>
+          <HmButton text="Update" size="xl" variant="success" textSize="sm"
+            class="flex-row shrink-0 justify-center items-center"></HmButton>
+        </div>
       </div>
     </div>
-    <div
-      class="gap-[8px] flex flex-col w-[100%] min-h-[73px] lt-sm:h-fit shrink-0 justify-center items-end self-stretch pt-[20px] pb-[20px] border-gray-100 border-t-[1px]">
-      <div class="gap-[40px] flex flex-row w-[305px] min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center">
-        <HmButton text="Cancel" size="sm" variant="link_lightgray" textSize="sm" (onClick)="cancelOnClick($event)"
-          class="flex-row shrink-0 justify-center items-center"></HmButton>
-        <HmButton text="Update" size="xl" variant="success" textSize="sm"
-          class="flex-row shrink-0 justify-center items-center"></HmButton>
-      </div>
+    <div w-full>
+      <router-outlet></router-outlet>
     </div>
   </div>
-  <div w-full>
-    <router-outlet></router-outlet>
-  </div>
-</div>
