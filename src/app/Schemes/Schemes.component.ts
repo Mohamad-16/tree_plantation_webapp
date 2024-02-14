@@ -113,6 +113,12 @@ columnList = [
     dataField: "schemeName",
     type: "text",
     isSorting: false,
+    subText:{
+      type:'subText',
+      subDataField:'area',
+      rowCellClass: "text-grey-900 font-bold",
+
+    }
   },
   {
     columnName: "Owner",
