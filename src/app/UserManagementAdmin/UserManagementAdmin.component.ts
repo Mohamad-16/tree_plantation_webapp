@@ -34,6 +34,68 @@ detailview(data: any) {
       current: true,
     },
   ];
+  // columnList = [
+  //   {
+  //     type: "checkbox",
+  //     columnName: "Checkbox",
+  //     dataField: "checkbox",
+  //     isSorting: true,
+  //   },
+  //   {
+  //     columnName: "UserId",
+  //     dataField: "admin_id",
+  //     type: "text",
+  //     isSorting: false,
+  //   },
+  //   {
+  //     columnName: "User Name",
+  //     dataField: "user_name",
+  //     type: "text",
+  //     isSorting: false,
+  //   },
+
+  //   {
+  //     columnName: "Mobile No",
+  //     dataField: "mobile_number",
+  //     type: "number",
+  //     isSorting: false,
+  //   },
+  //   {
+  //     type: "text",
+  //     columnName: "Email",
+  //     dataField: "email_id",
+  //     isSorting: true,
+  //   },
+  //   {
+  //     columnName: "Location",
+  //     dataField: "work_location_district",
+  //     type: "text",
+  //     isSorting: false,
+  //   },
+  //   {
+  //     type: "badge",
+  //     columnName: "Approval Status",
+  //     dataField: "is_active",
+  //     columnIcon: "",
+  //     isSorting: true,
+  //     isAction: true,
+  //   },
+  //   {
+  //     type: "multiActionIcon",
+  //     columnName: "Action",
+  //     dataField: "multiIcon",
+  //     columnIcon: "",
+  //     isSorting: true,
+  //   },
+  // ];
+
+
+  //     userName: "Olivia Rhye",
+  //     userId: "TNF102",
+  //     role: "Admin",
+  //     mobileNo: "+91 - 98765 43210",
+  //     email: "Oliviarhye@gmail.com",
+  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   columnList = [
     {
       type: "checkbox",
@@ -43,32 +105,32 @@ detailview(data: any) {
     },
     {
       columnName: "UserId",
-      dataField: "admin_id",
+      dataField: "userId",
       type: "text",
       isSorting: false,
     },
     {
       columnName: "User Name",
-      dataField: "user_name",
+      dataField: "userName",
       type: "text",
       isSorting: false,
     },
 
     {
       columnName: "Mobile No",
-      dataField: "mobile_number",
+      dataField: "mobileNo",
       type: "number",
       isSorting: false,
     },
     {
       type: "text",
       columnName: "Email",
-      dataField: "email_id",
+      dataField: "email",
       isSorting: true,
     },
     {
       columnName: "Location",
-      dataField: "work_location_district",
+      dataField: "location",
       type: "text",
       isSorting: false,
     },
@@ -88,56 +150,79 @@ detailview(data: any) {
       isSorting: true,
     },
   ];
-  // dataList = [
-  //   {
-  //     userName: "Olivia Rhye",
-  //     userId: "TNF102",
-  //     role: "Admin",
-  //     mobileNo: "+91 - 98765 43210",
-  //     email: "Oliviarhye@gmail.com",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //   },
-  //   {
-  //     userName: "Phoenix Baker",
-  //     userId: "TNF103",
-  //     role: "Sub Admin",
-  //     mobileNo: "+91 - 98765 43210",
-  //     email: "Phoenixbaker@gmail.com",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //   },
-  //   {
-  //     userName: "Lana Steiner",
-  //     userId: "TNF104",
-  //     role: "Sub Admin",
-  //     mobileNo: "+91 - 98765 43210",
-  //     email: "Lanasteiner@gmail.com",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //   },
-  //   {
-  //     userName: "Demi Wilkinson",
-  //     userId: "TNF105",
-  //     role: "Admin",
-  //     mobileNo: "+91 - 98765 43210",
-  //     email: "Demiwilkinson@gmail.com",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //   },
-  //   {
-  //     userName: "Candice Wu",
-  //     userId: "TNF106",
-  //     role: "Admin",
-  //     mobileNo: "+91 - 98765 43210",
-  //     email: "Candicewu@gmail.com",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //   },
-  //   {
-  //     userName: "Natali Craig",
-  //     userId: "TNF107",
-  //     role: "Admin",
-  //     mobileNo: "+91 - 98765 43210",
-  //     email: "Natalicraig@gmail.com",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //   },
-  // ];
+  dataList = [
+    {
+      userName: "Olivia Rhye",
+      userId: "TNF102",
+      role: "Admin",
+      mobileNo: "+91 - 98765 43210",
+      email: "Oliviarhye@gmail.com",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      location : "Tiruvannamalai",
+      is_active : true
+    },
+    {
+      userName: "Phoenix Baker",
+      userId: "TNF103",
+      role: "Sub Admin",
+      mobileNo: "+91 - 98765 43210",
+      email: "Phoenixbaker@gmail.com",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      location : "Vellore",
+      is_active : true
+      ,
+
+    },
+    {
+      userName: "Lana Steiner",
+      userId: "TNF104",
+      role: "Sub Admin",
+      mobileNo: "+91 - 98765 43210",
+      email: "Lanasteiner@gmail.com",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      location : "chennai",
+      is_active : true
+
+
+    },
+    {
+      userName: "Demi Wilkinson",
+      userId: "TNF105",
+      role: "Admin",
+      mobileNo: "+91 - 98765 43210",
+      email: "Demiwilkinson@gmail.com",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      location : "Madurai",
+      is_active : true
+
+
+    },
+    {
+      userName: "Candice Wu",
+      userId: "TNF106",
+      role: "Admin",
+      mobileNo: "+91 - 98765 43210",
+      email: "Candicewu@gmail.com",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      location : "Ariyalur",
+      is_active : true
+
+
+    },
+    {
+      userName: "Natali Craig",
+      userId: "TNF107",
+      role: "Admin",
+      mobileNo: "+91 - 98765 43210",
+      email: "Natalicraig@gmail.com",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      location : "Chengalpattu",
+      is_active : true
+
+
+
+    },
+  ];
 
 
 
@@ -145,8 +230,8 @@ detailview(data: any) {
   totalCount: any
 
   public userManagementAdminDetails: any;
-  public dataList: any
-  public districtList: any;
+  // public dataList: any
+  // public districtList: any;
   public roleList: any;
   private subscription: Subscription = new Subscription;
 
@@ -166,6 +251,47 @@ detailview(data: any) {
     is_active: true
 
   }
+
+  districtList: string[] = [
+    "Ariyalur",
+    "Chengalpattu",
+    "Chennai",
+    "Coimbatore",
+    "Cuddalore",
+    "Dharmapuri",
+    "Dindigul",
+    "Erode",
+    "Kallakurichi",
+    "Kancheepuram",
+    "Kanyakumari",
+    "Karur",
+    "Krishnagiri",
+    "Madurai",
+    "Nagapattinam",
+    "Namakkal",
+    "Nilgiris",
+    "Perambalur",
+    "Pudukkottai",
+    "Ramanathapuram",
+    "Ranipet",
+    "Salem",
+    "Sivaganga",
+    "Tenkasi",
+    "Thanjavur",
+    "Theni",
+    "Thoothukudi",
+    "Tiruchirappalli",
+    "Tirunelveli",
+    "Tirupathur",
+    "Tiruppur",
+    "Tiruvallur",
+    "Tiruvannamalai",
+    "Tiruvarur",
+    "Vellore",
+    "Viluppuram",
+    "Virudhunagar"
+  ];
+  
 
 
   // tabledata: any;
@@ -203,6 +329,8 @@ detailview(data: any) {
 
 
   constructor(private router: Router, private http: HttpClient, public apiService: ApiService, private validService: ValidateService) {
+    this.newOrExistData.role = "Admin ( DFO )"
+  
 
     // fill the table with data 
     // this.subscription.add(this.apiService.getUserManagementDetails(1, 10, 0).subscribe((data) => {
@@ -211,20 +339,20 @@ detailview(data: any) {
     //   this.totalCount = this.userManagementAdminDetails.userList.totalCount;
     //   console.log("UserManageMentAdmin_Data", data);
     // }));
-   this.onChange();
+  //  this.onChange();
 
-    this.subscription.add(this.apiService.getDistricts().subscribe((data) => {
-      console.log("District", data)
-      this.districtList = data.districts.map((district: any) => ({ districts: district }));
-      console.log("District", this.districtList, this.subscription)
-    }))
+  //   this.subscription.add(this.apiService.getDistricts().subscribe((data) => {
+  //     console.log("District", data)
+  //     this.districtList = data.districts.map((district: any) => ({ districts: district }));
+  //     console.log("District", this.districtList, this.subscription)
+  //   }))
 
-    this.subscription.add(this.apiService.getRole().subscribe((role) => {
-      console.log("Role", role)
-      this.roleList = role.data
-      //  this.districtList = data.districts.map((district: any) => ({ districts: district }));
-      console.log("Role_List", this.roleList, this.subscription)
-    }))
+  //   this.subscription.add(this.apiService.getRole().subscribe((role) => {
+  //     console.log("Role", role)
+  //     this.roleList = role.data
+  //     //  this.districtList = data.districts.map((district: any) => ({ districts: district }));
+  //     console.log("Role_List", this.roleList, this.subscription)
+  //   }))
 
   }
 
@@ -518,6 +646,32 @@ detailview(data: any) {
     //   }))
     // }
   }
+  openDetailedView(event:any) {
+    // console.log(event,'details event');
+    
+    // this.router.navigate(['saplingsdetailview']);
+  }
+  iconClickView(event:any){
+    if(event.type === 'edit'){
+      console.log('event edit',event);
+      this.isSlideOverVisible= true
+      this.isEditScenario = true
+
+       this.newOrExistData.first_name= event.data.userName
+     this.newOrExistData.mobile_number  = event.data.mobileNo
+       this.newOrExistData.email_id = event.data.email
+       this.newOrExistData.work_location_district = event.data.location
+       this.newOrExistData.is_active = event.data.is_active
+
+      console.log("edit view", this.newOrExistData)
+
+
+
+    }
+    else{
+      // console.log('event delete',event);
+    }
+  }
 
   areaChange($event: any) { }
 
@@ -539,7 +693,7 @@ detailview(data: any) {
 }
 interface NewOrExistData {
   role_id: number;
-  role?: string
+  role: string
 
   first_name: string;
   last_name: string;

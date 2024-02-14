@@ -16,7 +16,7 @@ export class UserManagementUserComponent {
 
   @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
   public userManagementUserDetails: any;
-  dataList: any;
+  // dataList: any;
   totalCount: number = 0;
   search_user_type_id : number | undefined
   search_by : string | undefined
@@ -34,14 +34,14 @@ export class UserManagementUserComponent {
     //   console.log("NurserymanagementDetails", data);
     // }));
 
-    this.subscription.add(this.apiService.getUserManagementDetails(4,this.pageSize,this.pageNo,this.search_by,this.search_user_type_id).subscribe((data) => {
-      this.userManagementUserDetails = data;
-      this.dataList = this.userManagementUserDetails.userList.data;
-      this.totalCount = data.userList.totalCount
-      console.log("UsermanagementUserDetails", this.dataList);
+    // this.subscription.add(this.apiService.getUserManagementDetails(4,this.pageSize,this.pageNo,this.search_by,this.search_user_type_id).subscribe((data) => {
+    //   this.userManagementUserDetails = data;
+    //   this.dataList = this.userManagementUserDetails.userList.data;
+    //   this.totalCount = data.userList.totalCount
+    //   console.log("UsermanagementUserDetails", this.dataList);
 
 
-    }));
+    // }));
   }
 
   tableOnSearch(event: any) {
@@ -89,135 +89,214 @@ export class UserManagementUserComponent {
       current: false,
     },
   ];
-  columnList = [
-    {
-      type: "checkbox",
-      columnName: "Checkbox",
-      dataField: "checkbox",
-      isSorting: true,
-    },
+  // id: "CU01",
+    // name: "Denise Adams",
+    // location:"chennai",
+    // mobileNo: "+91 - 98765 43210",
+    // email: "Deniseadams@gmail.com",
+    // type: "Farmer",
+    // multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+    columnList = [
     
-    {
-      columnName: "UserId",
-      dataField: "user_id",
-      type: "text",
-      isSorting: false,
-    },
-    {
-      columnName: "User Name",
-      dataField: "full_name",
-      type: "text",
-      isSorting: false,
-    },
+      {
+        type: "checkbox",
+        columnName: "Checkbox",
+        dataField: "checkbox",
+        isSorting: true,
+      },
+      
+      {
+        columnName: "UserId",
+        dataField: "id",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "User Name",
+        dataField: "name",
+        type: "text",
+        isSorting: false,
+      },
+  
+      {
+        columnName: "Mobile No",
+        dataField: "mobileNo",
+        type: "number",
+        isSorting: false,
+      },
+      {
+        type: "email",
+        columnName: "Email",
+        dataField: "email",
+        isSorting: true,
+      },
+      {
+        columnName: "Type",
+        dataField: "type",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        type: "badge",
+        columnName: "Approval Status",
+        dataField: "is_active",
+        columnIcon: "",
+        isSorting: true,
+        isAction: true,
+      },
+      {
+        type: "Action",
+        columnName: "Action",
+        dataField: "multiIcon",
+        columnIcon: "",
+        isSorting: true,
+      },
+    ];
+  // columnList = [
+    
+  //   {
+  //     type: "checkbox",
+  //     columnName: "Checkbox",
+  //     dataField: "checkbox",
+  //     isSorting: true,
+  //   },
+    
+  //   {
+  //     columnName: "UserId",
+  //     dataField: "user_id",
+  //     type: "text",
+  //     isSorting: false,
+  //   },
+  //   {
+  //     columnName: "User Name",
+  //     dataField: "full_name",
+  //     type: "text",
+  //     isSorting: false,
+  //   },
 
-    {
-      columnName: "Mobile No",
-      dataField: "mobile_number",
-      type: "number",
-      isSorting: false,
-    },
-    {
-      type: "email",
-      columnName: "Email",
-      dataField: "email_id",
-      isSorting: true,
-    },
-    {
-      columnName: "Type",
-      dataField: "user_type",
-      type: "text",
-      isSorting: false,
-    },
-    {
-      type: "badge",
-      columnName: "Approval Status",
-      dataField: "is_active",
-      columnIcon: "",
-      isSorting: true,
-      isAction: true,
-    },
-    {
-      type: "Action",
-      columnName: "Action",
-      dataField: "multiIcon",
-      columnIcon: "",
-      isSorting: true,
-    },
-  ];
-  // dataList = [
   //   {
-  //     id: "CU01",
-  //     name: "Denise Adams",
-  //     location:"chennai",
-  //     mobileNo: "+91 - 98765 43210",
-  //     email: "Deniseadams@gmail.com",
-  //     type: "Farmer",
-  //     multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+  //     columnName: "Mobile No",
+  //     dataField: "mobile_number",
+  //     type: "number",
+  //     isSorting: false,
   //   },
   //   {
-  //     id: "CU02",
-  //     name: "Nick Pierce",
-  //     location:"chennai",
-  //     mobileNo: "+91 - 98765 43210",
-  //     email: "Nickpierce@gmail.com",
-  //     type: "Individual",
-  //     multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+  //     type: "email",
+  //     columnName: "Email",
+  //     dataField: "email_id",
+  //     isSorting: true,
   //   },
   //   {
-  //     id: "CU03",
-  //     name: "Brandon Baker",
-  //     location:"chennai",
-  //     mobileNo: "+91 - 98765 43210",
-  //     email: "Brandonbaker@gmail.com",
-  //     type: "Farmer",
-  //     multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+  //     columnName: "Type",
+  //     dataField: "user_type",
+  //     type: "text",
+  //     isSorting: false,
   //   },
   //   {
-  //     id: "CU04",
-  //     name: "Craig Wood",
-  //     location:"chennai",
-  //     mobileNo: "+91 - 98765 43210",
-  //     email: "Craigwood@gmail.com",
-  //     type: "Individual",
-  //     multiIcon: "",
+  //     type: "badge",
+  //     columnName: "Approval Status",
+  //     dataField: "is_active",
+  //     columnIcon: "",
+  //     isSorting: true,
+  //     isAction: true,
   //   },
   //   {
-  //     id: "CU05",
-  //     name: "Ethan Lawson",
-  //     location:"chennai",
-  //     mobileNo: "+91 - 98765 43210",
-  //     email: "Ethanlawson@gmail.com",
-  //     type: "Individual",
-  //     multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
-  //   },
-  //   {
-  //     id: "CU06",
-  //     name: "Carol Guerrero",
-  //     location:"chennai",
-  //     mobileNo: "+91 - 98765 43210",
-  //     email: "Carolguerrero@gmail.com",
-  //     type: "Volunteer",
-  //     multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
-  //   },
-  //   {
-  //     id: "CU07",
-  //     name: "Bruce Valdez",
-  //     location:"chennai",
-  //     mobileNo: "+91 - 98765 43210",
-  //     email: "Brucevaldez@gmail.com",
-  //     type: "Individual",
-  //     multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
-  //   },
-  //   {
-  //     id: "CU08",
-  //     name: "Rachel Hayes",
-  //     location:"chennai",
-  //     mobileNo: "+91 - 98765 43210",
-  //     email: "Rachelhayes@gmail.com",
-  //     type: "Volunteer",
-  //     multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+  //     type: "Action",
+  //     columnName: "Action",
+  //     dataField: "multiIcon",
+  //     columnIcon: "",
+  //     isSorting: true,
   //   },
   // ];
+  dataList = [
+    {
+      id: "CU01",
+      name: "Denise Adams",
+      location:"chennai",
+      mobileNo: "+91 - 98765 43210",
+      email: "Deniseadams@gmail.com",
+      type: "Farmer",
+      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+      is_active : true
+    },
+    {
+      id: "CU02",
+      name: "Nick Pierce",
+      location:"chennai",
+      mobileNo: "+91 - 98765 43210",
+      email: "Nickpierce@gmail.com",
+      type: "Individual",
+      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+      is_active : true
+
+    },
+    {
+      id: "CU03",
+      name: "Brandon Baker",
+      location:"chennai",
+      mobileNo: "+91 - 98765 43210",
+      email: "Brandonbaker@gmail.com",
+      type: "Farmer",
+      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+      is_active : true
+
+    },
+    {
+      id: "CU04",
+      name: "Craig Wood",
+      location:"chennai",
+      mobileNo: "+91 - 98765 43210",
+      email: "Craigwood@gmail.com",
+      type: "Individual",
+      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+      is_active : true
+
+    },
+    {
+      id: "CU05",
+      name: "Ethan Lawson",
+      location:"chennai",
+      mobileNo: "+91 - 98765 43210",
+      email: "Ethanlawson@gmail.com",
+      type: "Individual",
+      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+      is_active : true
+
+    },
+    {
+      id: "CU06",
+      name: "Carol Guerrero",
+      location:"chennai",
+      mobileNo: "+91 - 98765 43210",
+      email: "Carolguerrero@gmail.com",
+      type: "Volunteer",
+      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+      is_active : true
+
+    },
+    {
+      id: "CU07",
+      name: "Bruce Valdez",
+      location:"chennai",
+      mobileNo: "+91 - 98765 43210",
+      email: "Brucevaldez@gmail.com",
+      type: "Individual",
+      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+      is_active : true
+
+    },
+    {
+      id: "CU08",
+      name: "Rachel Hayes",
+      location:"chennai",
+      mobileNo: "+91 - 98765 43210",
+      email: "Rachelhayes@gmail.com",
+      type: "Volunteer",
+      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+      is_active : true
+
+    },
+  ];
 
 
   isSelectOrMultiSelect: boolean = false

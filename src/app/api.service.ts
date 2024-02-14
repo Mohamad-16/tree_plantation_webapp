@@ -25,6 +25,30 @@ export class ApiService {
 
   constructor(private http: HttpClient) { }
 
+
+
+// dashboard GET request
+
+getDashboardUserCount(): Observable<any> {
+  const headers = new HttpHeaders({
+    "content-type": "application/json",
+    Authorization: `Bearer ${this.token}`,
+  });
+  return this.http.get<any>(this.apiUrl + "users/list", {
+    headers: headers,
+  });
+}
+
+
+
+
+
+
+
+
+
+
+
   // GET request
   getDashboardDetails(): Observable<any> {
     const headers = new HttpHeaders({

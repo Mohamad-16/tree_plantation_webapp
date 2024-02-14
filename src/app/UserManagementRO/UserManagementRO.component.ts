@@ -38,6 +38,14 @@ export class UserManagementROComponent {
       current: false,
     },
   ];
+
+  // id: "CU05",
+  // userName: "Candice",
+  // location: "Mudhumalai",
+  // mobileNo: "+91 - 9876543210",
+  // email: "oliviaRihye@gmail.com",
+  // multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+  // is_active:true
   columnlist = [
     {
       type: "checkbox",
@@ -48,31 +56,31 @@ export class UserManagementROComponent {
 
     {
       columnName: "UserId",
-      dataField: "admin_id",
+      dataField: "id",
       type: "text",
       isSorting: false,
     },
     {
       columnName: "User Name",
-      dataField: "user_name",
+      dataField: "userName",
       type: "text",
       isSorting: false,
     },
 
     {
       columnName: "Mobile No",
-      dataField: "mobile_number",
+      dataField: "mobileNo",
       type: "number",
       isSorting: false,
     },
     {
       type: "email",
       columnName: "Email",
-      dataField: "email_id",
+      dataField: "email",
       isSorting: true,
     }, {
       columnName: "Location",
-      dataField: "districts",
+      dataField: "location",
       type: "text",
       isSorting: false,
     },
@@ -92,6 +100,61 @@ export class UserManagementROComponent {
       isSorting: true,
     },
   ];
+
+  // columnlist = [
+  //   {
+  //     type: "checkbox",
+  //     columnName: "Checkbox",
+  //     dataField: "checkbox",
+  //     isSorting: true,
+  //   },
+
+  //   {
+  //     columnName: "UserId",
+  //     dataField: "admin_id",
+  //     type: "text",
+  //     isSorting: false,
+  //   },
+  //   {
+  //     columnName: "User Name",
+  //     dataField: "user_name",
+  //     type: "text",
+  //     isSorting: false,
+  //   },
+
+  //   {
+  //     columnName: "Mobile No",
+  //     dataField: "mobile_number",
+  //     type: "number",
+  //     isSorting: false,
+  //   },
+  //   {
+  //     type: "email",
+  //     columnName: "Email",
+  //     dataField: "email_id",
+  //     isSorting: true,
+  //   }, {
+  //     columnName: "Location",
+  //     dataField: "districts",
+  //     type: "text",
+  //     isSorting: false,
+  //   },
+  //   {
+  //     type: "badge",
+  //     columnName: "Approval Status",
+  //     dataField: "is_active",
+  //     columnIcon: "",
+  //     isSorting: true,
+  //     isAction: true,
+  //   },
+  //   {
+  //     type: "multiActionIcon",
+  //     columnName: "Action",
+  //     dataField: "multiIcon",
+  //     columnIcon: "",
+  //     isSorting: true,
+  //   },
+  // ];
 
   // columnList2: any;
   // dataList2: any;
@@ -122,13 +185,16 @@ export class UserManagementROComponent {
     columnIcon: "",
     isSorting: true,
   },
-  ];;
+  ];
+
+
   dataList2 = [
     {
       "pincode": "632312",
       "district": "tiruvanamalai",
       "area": "kilarasampattu",
       "multiIcon": ",i-[hm--trash01]]"
+      
     },
     {
       "pincode": "123456",
@@ -158,56 +224,69 @@ export class UserManagementROComponent {
 
 
 
-  // dataList = [
-  //   {
-  //     id: "CU01",
-  //     userName: "Ramesh",
-  //     location: "Yelagiri",
-  //     mobileNo: "+91 - 9876543210",
-  //     email: "oliviaRihye@gmail.com",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //   },
-  //   {
-  //     id: "CU02",
-  //     userName: "Suresh",
-  //     location: "Pallikonda",
-  //     mobileNo: "+91 - 9876543210",
-  //     email: "oliviaRihye@gmail.com",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //   },
-  //   {
-  //     id: "CU02",
-  //     userName: "LingeshWar",
-  //     location: "KolliHill",
-  //     mobileNo: "+91 - 9876543210",
-  //     email: "oliviaRihye@gmail.com",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //   },
-  //   {
-  //     id: "CU06",
-  //     userName: "Natali",
-  //     location: "Pichavaram",
-  //     mobileNo: "+91 - 9876543210",
-  //     email: "oliviaRihye@gmail.com",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //   },
-  //   {
-  //     id: "CU04",
-  //     userName: "Mathew",
-  //     location: "Vinayagapuram",
-  //     mobileNo: "+91 - 9876543210",
-  //     email: "oliviaRihye@gmail.com",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //   },
-  //   {
-  //     id: "CU05",
-  //     userName: "Candice",
-  //     location: "Mudhumalai",
-  //     mobileNo: "+91 - 9876543210",
-  //     email: "oliviaRihye@gmail.com",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //   },
-  // ];
+  dataList = [
+    {
+      id: "CU01",
+      userName: "Ramesh",
+      location: "Yelagiri",
+      mobileNo: "+91 - 9876543210",
+      email: "oliviaRihye@gmail.com",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      is_active:true
+
+
+    },
+    {
+      id: "CU02",
+      userName: "Suresh",
+      location: "Pallikonda",
+      mobileNo: "+91 - 9876543210",
+      email: "oliviaRihye@gmail.com",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      is_active:true
+
+    },
+    {
+      id: "CU02",
+      userName: "LingeshWar",
+      location: "KolliHill",
+      mobileNo: "+91 - 9876543210",
+      email: "oliviaRihye@gmail.com",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      is_active:true
+
+    },
+    {
+      id: "CU06",
+      userName: "Natali",
+      location: "Pichavaram",
+      mobileNo: "+91 - 9876543210",
+      email: "oliviaRihye@gmail.com",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      is_active:true
+
+    },
+    {
+      id: "CU04",
+      userName: "Mathew",
+      location: "Vinayagapuram",
+      mobileNo: "+91 - 9876543210",
+      email: "oliviaRihye@gmail.com",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      is_active:true
+
+    },
+    {
+      id: "CU05",
+      userName: "Candice",
+      location: "Mudhumalai",
+      mobileNo: "+91 - 9876543210",
+      email: "oliviaRihye@gmail.com",
+      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      is_active:true
+
+    },
+  ];
 
 
 
@@ -220,7 +299,7 @@ export class UserManagementROComponent {
 
 
   public userManagementRoDetails: any;
-  dataList: any;
+  // dataList: any;
   districtList: any;
   totalCount: number = 1;
 
@@ -235,12 +314,12 @@ export class UserManagementROComponent {
 
   constructor(private router: Router, private apiService: ApiService) {
 
-    this.subscription.add(this.apiService.getUserManagementDetails(2, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
-      this.userManagementRoDetails = data;
-      this.dataList = this.userManagementRoDetails.userList.data;
-      this.totalCount = data.userList.totalCount
-      console.log("Ro Data", data);
-    }));
+    // this.subscription.add(this.apiService.getUserManagementDetails(2, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
+    //   this.userManagementRoDetails = data;
+    //   this.dataList = this.userManagementRoDetails.userList.data;
+    //   this.totalCount = data.userList.totalCount
+    //   console.log("Ro Data", data);
+    // }));
 
 
   }
