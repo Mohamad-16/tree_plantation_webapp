@@ -3,38 +3,73 @@ import { CommonModule } from "@angular/common";
 import { Subscription, tap } from "rxjs";
 import { HttpClient } from "@angular/common/http";
 import { ApiService } from "@app/api.service";
+import { QueryParam } from "@app/Interface/query-param";
+import { SchemesTableResponse } from "@app/Interface/schemes-table-response";
  
 @Component({
   selector: "schemes-component, SchemesComponent",
   templateUrl:'./Schemes.component.html',
   styleUrls: ['./Schemes.component.css']})
 export class SchemesComponent {
-addSapling($event: any) {
-throw new Error('Method not implemented.');
-}
+
 
   isSlideOverVisible = false;
   public schemeDetails : any;
-  
+  dataList:any;
   isSelected :boolean = false
   selectedRowIds : any = []
   
+  queryOptions:QueryParam = {
+    index: 0,
+    limit: 10,
+    orderByTable: 'schemes',
+    orderByField: 'scheme_id',
+    sort: 'desc',
+    aggregator: 'and',
+    filters: [
+      {
+        tableName: 'schemes',
+        fieldName: 'is_deleted',
+        operator: '=',
+        fieldValue: false
+      },
+      {
+        tableName: 'schemes',
+        fieldName: 'schemeName',
+        operator: 'like',
+        fieldValue: '100'
+      }
+    ]
+  };
+  
+
+
+
   private subscription: Subscription = new Subscription;
-  constructor(private http: HttpClient, public apiService: ApiService) {}
+  constructor( public apiService: ApiService) {
 
-  async ngOnInit(): Promise<void> {
+  }
+
+  ngOnInit(): void {
+    this.getTableData(this.queryOptions)
+  }
+
+
+  // loat the table data for schemes
+  async getTableData(payload: QueryParam) {
     try {
-      const data = await this.apiService.getSchemeManagementDetails().toPromise();
-
-      this.schemeDetails = data;
-     
-
-      this.dataList = this.schemeDetails.schemeList.data.map((item:any) => ({ ...item, isChecked: false }));
-
-      console.log("schememanagementDetails", data,this.dataList);
+      const response = await this.apiService.getSchemesTableList(payload);
+      // Check if response is defined and contains schemesList
+      if (response && 'schemesList' in response) {
+        this.dataList = (response as SchemesTableResponse).schemesList;
+        this.total =  (response as SchemesTableResponse).total;
+      } else {
+        // Handle the case when response is undefined or schemesList is not present
+        console.error('Invalid response format');
+      }
     } catch (error) {
-      console.error('Error fetching scheme management details:', error);
-      // Handle error, e.g., show an error message to the user
+      // Handle error here
+      console.error('Error fetching schemes table list:', error);
     }
   }
   
@@ -66,7 +101,6 @@ totalData ={
   
 }
 
-
 columnList = [
   {
     type: "checkbox",
@@ -76,26 +110,32 @@ columnList = [
   },
   {
     columnName: "Name",
-    dataField: "scheme_name",
+    dataField: "schemeName",
     type: "text",
     isSorting: false,
+    subText:{
+      type:'subText',
+      subDataField:'area',
+      rowCellClass: "text-grey-900 font-bold",
+
+    }
   },
   {
     columnName: "Owner",
-    dataField: "organizer_name",
+    dataField: "organizerName",
     type: "text",
     isSorting: false,
   },
   {
     columnName: "Mobile No",
-    dataField: "organizer_mobile_number",
+    dataField: "organizerMobileNumber",
     type: "number",
     isSorting: false,
   },
   {
     type: "badge",
     columnName: "Status",
-    dataField: "is_active",
+    dataField: "isActive",
     columnIcon: "",
     isSorting: true,
     isAction: true,
@@ -109,86 +149,86 @@ columnList = [
       subStatus: "icon",
     },
 ];
-  dataList = [
-    {
-      scheme_name: "The Agri Horticultural Society Gardens",
-      subText: "Gopalapuram, Chennai",
-      organizer_name: "Santhosh Kumar",
-      organizer_mobile_number: "+91 - 98765 43210",
-      statusText: {
-        text: "Available",
-        variant: "error",
-        type: "status",
-      },
-      Status:'Active',
-      Action: "i-[hm--dotshorizontal]",
-    },
-    {
-      scheme_name: "Tamil Nadu Government Horticulture",
-      subText: "Arumbakkam, Chennai",
-      organizer_name: "Sathish Kumarr",
-      organizer_mobile_number: "+91 - 98765 43210",
-      statusText: {
-        text: "Available",
-        variant: "success",
-        type: "status",
-      },
-    Status:'Active',
-      Action: "i-[hm--dotshorizontal]"
-    },
-    {
-      scheme_name: "Kaivalya Garden Center",
-      subText: "Anna Nagar, Chennai",
-      organizer_name: "Akash",
-      organizer_mobile_number: "+91 - 98765 43210",
-      statusText: {
-        text: "Available",
-        variant: "success",
-        type: "status",
-      },
-      Status:'Active',
-      Action: "i-[hm--dotshorizontal]"
-    },
-    {
-      scheme_name: "Gaja Nursery & Garden",
-      subText: "Choolaimedu, Chennai",
-      organizer_name: "Senthil Kumar",
-      organizer_mobile_number: "+91 - 98765 43210",
-      statusText: {
-        text: "Available",
-        variant: "error",
-        type: "status",
-      },
-      Status:'Inactive',
-      Action: "i-[hm--dotshorizontal]"
-    },
-    {
-      scheme_name: "Chennai Nursery Garden",
-      subText: "Tharamani, Chennai",
-      organizer_name: "Ashok Selvan",
-      organizer_mobile_number: "+91 - 98765 43210",
-      statusText: {
-        text: "Available",
-        variant: "error",
-        type: "status",
-      },
-      badge:'Active',
-      Action: "i-[hm--dotshorizontal]"
-    },
-    {
-      scheme_name: "Anand Nursery & Garden",
-      subText: "Kolathur, Chennai",
-      organizer_name: "Kumara Raja",
-      organizer_mobile_number: "+91 - 98765 43210",
-      statusText: {
-        text: "Available",
-        variant: "success",
-        type: "status",
-      },
-      badge:'Inactive',
-      Action: "i-[hm--dotshorizontal]"
-    },
-  ];
+  // dataList = [
+  //   {
+  //     name: "The Agri Horticultural Society Gardens",
+  //     subText: "Gopalapuram, Chennai",
+  //     owner: "Santhosh Kumar",
+  //     mobileNo: "+91 - 98765 43210",
+  //     statusText: {
+  //       text: "Available",
+  //       variant: "error",
+  //       type: "status",
+  //     },
+  //     badge:'Active',
+  //     Action: "i-[hm--dotshorizontal]",
+  //   },
+  //   {
+  //     name: "Tamil Nadu Government Horticulture",
+  //     subText: "Arumbakkam, Chennai",
+  //     owner: "Sathish Kumarr",
+  //     mobileNo: "+91 - 98765 43210",
+  //     statusText: {
+  //       text: "Available",
+  //       variant: "success",
+  //       type: "status",
+  //     },
+  //     badge:'Active',
+  //     Action: "i-[hm--dotshorizontal]"
+  //   },
+  //   {
+  //     name: "Kaivalya Garden Center",
+  //     subText: "Anna Nagar, Chennai",
+  //     owner: "Akash",
+  //     mobileNo: "+91 - 98765 43210",
+  //     statusText: {
+  //       text: "Available",
+  //       variant: "success",
+  //       type: "status",
+  //     },
+  //     badge:'Inactive',
+  //     Action: "i-[hm--dotshorizontal]"
+  //   },
+  //   {
+  //     name: "Gaja Nursery & Garden",
+  //     subText: "Choolaimedu, Chennai",
+  //     owner: "Senthil Kumar",
+  //     mobileNo: "+91 - 98765 43210",
+  //     statusText: {
+  //       text: "Available",
+  //       variant: "error",
+  //       type: "status",
+  //     },
+  //     badge:'Inactive',
+  //     Action: "i-[hm--dotshorizontal]"
+  //   },
+  //   {
+  //     name: "Chennai Nursery Garden",
+  //     subText: "Tharamani, Chennai",
+  //     owner: "Ashok Selvan",
+  //     mobileNo: "+91 - 98765 43210",
+  //     statusText: {
+  //       text: "Available",
+  //       variant: "error",
+  //       type: "status",
+  //     },
+  //     badge:'Active',
+  //     Action: "i-[hm--dotshorizontal]"
+  //   },
+  //   {
+  //     name: "Anand Nursery & Garden",
+  //     subText: "Kolathur, Chennai",
+  //     owner: "Kumara Raja",
+  //     mobileNo: "+91 - 98765 43210",
+  //     statusText: {
+  //       text: "Available",
+  //       variant: "success",
+  //       type: "status",
+  //     },
+  //     badge:'Inactive',
+  //     Action: "i-[hm--dotshorizontal]"
+  //   },
+  // ];
   pageList = [25, 50, 75, 100];
   total=10;
   
@@ -327,11 +367,17 @@ deleteButtonClick($event: any) {
   console.log("Selected Row IDs:", this.selectedRowIds,"Delete event");
 
   }
-
+  addSapling($event: any) {
+    throw new Error('Method not implemented.');
+    }
   handleRowCheckboxChange(selectedRowIds: any[],checked : boolean) {
     console.log("Selected Row IDs:", selectedRowIds);
     this.isSelected = true;
     this.selectedRowIds=selectedRowIds
     // Do whatever you need to do with the selected row IDs
   }
+  openDetailedView(event: any) {
+    console.log("Detail_view",event)
+    }
 }
+

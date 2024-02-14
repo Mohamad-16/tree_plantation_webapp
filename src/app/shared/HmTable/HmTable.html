@@ -196,50 +196,97 @@
                                   menuIconSizes="md" icon="i-[hm--dotshorizontal]"></HmMoreMenu>
                               </div>
                             </ng-template>
-                            <ng-template [ngIf]="table.type == 'iconAction'">
-                              <div class="flex items-center space-x-3">
-                                <ng-container *ngIf="data[table.dataField].length != 0">
-                                  <ng-container *ngFor="let actionIcon of data[table.dataField] let iconIndex = index">
-                                    <div>
-                                      <HmIcon size="text-lg" [icon]="actionIcon"
-                                        (click)="iconActionEvent(data[table.dataField],actionIcon,i)"></HmIcon>
-                                      <span *ngIf="actionIcon == ''">
-                                        {{ 'Not Found' }}
-                                      </span>
-                                    </div>
-                                  </ng-container>
-                                </ng-container>
+                            <ng-template [ngIf]="table.type === 'select'">
+                              <div class="flex relative items-center">
+
+                                <div *ngIf="data[table.dataField]"
+                                      [ngClass]="[(data[table.dataField] == 'success' || 
+                                data[table.dataField] == 'Approved') ? 'bg-success-50 text-success-700' : '',
+                                (data[table.dataField] == 'Rejected' || data[table.dataField] == 'Closed') ? 'bg-error-50 text-error-700' : '',
+                                (data[table.dataField] == 'In Process' || data[table.dataField] == 'In Progress' || 
+                                data[table.dataField] == 'Requested') ? 'bg-warning-50 text-warning-700' : '',
+                                (data[table.dataField] == 'Pending') ? 'bg-lightblue-50 text-lightblue-700' : '']"
+                                  (click)="menuOpen(i)"
+                                  class="flex items-center rounded-full px-2 py-1 gap-1">
+                                  {{ data[table.dataField] }}
+                                  <HmIcon class="text-current"
+                                    icon='mdi:chevron-down'></HmIcon>
+                                </div>
+
                               </div>
+
                             </ng-template>
+                            <ng-template [ngIf]="isOpen[i]">
+                              <ul class="absolute right-5 z-10 mt-5 origin-top-left rounded-md bg-white p-2 py-1 shadow-sm  ring-black ring-opacity-5 focus:outline-none transform opacity-100 scale-100 dark:bg-darkhmc-800 dark:text-darkhmc-300  dark:ring-slate-400">
+
+                                <li *ngFor="let menu of badgeMenulist; let menuIndex=index"
+                                  class="py-2 flex cursor-pointer hover:bg-gray-50 rounded border-b-2 border-b-gray-100 md">
+
+                                  <div (click)="menuOnClick(menu,i,menuIndex,table)"
+                                    class="items-center px-1 pt-1 text-sm font-normal flex w-full">
+                                    <div [ngClass]="[menu.bgColor, 'rounded-full w-2 h-2']"></div>
+
+                                    <span class="pl-4 flex justify-start  dark:hover:text-darkhmc-100">{{ menu.name }}</span>
+
+                                  </div>
+                                </li>
+                              </ul>
+                            </ng-template>
+
                           </div>
+                          <div>
+
+                            <HmIcon *ngIf="table.subStatus == 'icon'"
+                              [icon]="data[table.iconname]">
+
+                            </HmIcon>
+                          </div>
+
                         </div>
-                      </td>
-                    </ng-container>
-                  </tr>
-                  <ng-container *ngIf="expand">
-                    <tr *ngIf="data['expand'] == true">
-                      <td [colSpan]="columnList.length" class="p-2">
-                        <HmTable [dataList]="childDataList" [columnList]="childColumnList"></HmTable>
-                      </td>
-                    </tr>
-                  </ng-container>
-                </ng-container>
-              </ng-container>
-            </tbody>
-            <tfoot>
-              <ng-container *ngIf="footList && footList.length">
-                <tr *ngFor="let footData of footList;let i=index">
-                  <ng-container *ngFor="let table of columnListArr; let j=index">
-                    <td class="border-transparent min-w-min text-gray-900 font-bold text-sm px-3 py-3.5 lg:table-cell">
-                      {{footData?.[table.dataField]}}
+                        <div *ngIf="table && table.subText"
+                          [ngClass]="table.subText.rowCellClass">
+                          <ng-template [ngIf]="table.subText.type === 'subText'">
+                            {{ data[table.subText.subDataField] }}
+                          </ng-template>
+                        </div>
+                  
+                    
+                      
                     </td>
                   </ng-container>
-                </tr>
+                  </ng-container>
+
+               
+                <ng-container *ngIf="expand">
+                  <tr *ngIf="data['expand'] == true">
+                    <td [colSpan]="columnList.length"
+                      class="p-2">
+                      <HmTable [dataList]="childDataList"
+                        [columnList]="childColumnList"></HmTable>
+                    </td>
+
+                  </tr>
+                </ng-container>
+
               </ng-container>
-            </tfoot>
-          </table>
-        </div>
+
+          
+          </tbody>
+          <tfoot>
+            <ng-container *ngIf="footList && footList.length">
+              <tr *ngFor="let footData of footList;let i=index">
+                <ng-container *ngFor="let table of columnListArr; let j=index">
+                  <td class="border-transparent min-w-min text-gray-900 font-bold text-sm px-3 py-3.5 lg:table-cell">
+                    {{footData?.[table.dataField]}}
+                  </td>
+                </ng-container>
+              </tr>
+            </ng-container>
+
+          </tfoot>
+        </table>
       </div>
     </div>
   </div>
+</div>
 </div>
