@@ -55,7 +55,8 @@ export class HmButton implements OnInit {
     danger:'text-red-700',
     transparent: 'text-gray-900 border-transparent dark:border-transparent shadow-none',
     error:"text-red-700 bg-error-300 border border-red-800",
-    success:"text-grey-900 bg-green-500"
+    success:"text-grey-900 bg-green-500",
+    transfertoro:"text-blue-600 bg-error-300 border border-blue-700",
     
   };
   /**
