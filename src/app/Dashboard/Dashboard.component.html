@@ -95,10 +95,10 @@
     class="gap-[12px] flex flex-row w-[100%] min-h-[467px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[12px] pb-[12px] bg-white bg-[#ffffffff]"
   >
     <div
-      class="overflow-hidden flex flex-col w-[100%] min-h-[443px] lt-sm:h-fit shrink-0 rounded-[11px] justify-start items-start grow basis-0 bg-[#ffffffff] border-gray-200 border-[1px]"
+      class="overflow-auto flex flex-col w-[100%] min-h-[443px] lt-sm:h-fit shrink-0 rounded-[11px] justify-start items-start grow basis-0 bg-[#ffffffff] border-gray-200 border-[1px]"
     >
       <div
-        class="gap-[20px] flex flex-row w-[100%] h-[83px] lt-sm:h-fit rounded-tl-[4px] rounded-tr-[4px] shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] border-gray-200 border-b-[1px]"
+        class="gap-[20px] flex flex-row w-[100%] h-[83px] lt-sm:h-fit rounded-tl-[4px] rounded-tr-[4px] shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] border-gray-200 border-b-[1px] sticky top-0 z-10"
       >
         <div
           class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0"
@@ -203,7 +203,7 @@
       class="overflow-hidden flex flex-col w-[100%] h-[443px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-start grow basis-0 bg-[#ffffffff] border-gray-200 border-[1px]"
     >
       <div
-        class="gap-[20px] flex flex-row w-[100%] h-[83px] lt-sm:h-fit rounded-tl-[4px] rounded-tr-[4px] shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] border-gray-200 border-b-[1px]"
+        class="gap-[20px] flex flex-row w-[100%] h-[83px] lt-sm:h-fit rounded-tl-[4px] rounded-tr-[4px] shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] border-gray-200 border-b-[1px] sticky top-0 z-10"
       >
         <div
           class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0"
@@ -240,7 +240,7 @@
         >
           <div
             class="flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start bg-white bg-[#ffffffff]"
-          *ngFor="let requestEvent of schemesList?.schemesList; index as i">
+          *ngFor="let requestEvent of schemesList?.requestsList; index as i">
             <div
               class="flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0"
             >
@@ -253,7 +253,8 @@
                   <span
                     class="min-w-[159px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-1000 text-sm text-left font-medium font-'Inter' text-[14px] leading-[16.94318199157715px]"
                   >
-                    {{requestEvent.schemeName}}
+                  100 Tree planting event
+                    <!-- {{requestEvent.schemeName}} -->
                   </span>
                   <div
                     class="gap-[14px] flex flex-row min-w-[370px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start"
@@ -276,7 +277,7 @@
                       <span
                         class="min-w-[151px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-500 text-sm text-left font-normal font-'Inter' text-[14px] leading-[16.94318199157715px]"
                       >
-                      {{requestEvent.venue}}, {{requestEvent.district}}
+                      {{requestEvent.location}}, {{requestEvent.district}}
                       </span>
                       <div
                         class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-gray-300 border-[1px] relative bottom-1"
