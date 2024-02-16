@@ -12,7 +12,7 @@ interface User {
   mobileNo: any;
   email: any;
   type: any;
-  multiIcon: string;
+  Action: string;
   is_active: any;
 }
 
@@ -100,7 +100,7 @@ export class UserManagementUserComponent implements OnInit{
                 "fieldValue": false
             }
         ]
-    }
+      }
       const totalDtata = await this.apiService.getUsersList(userData);
       let userValue = totalDtata.usersList;
       userValue.forEach((data:any)=>{
@@ -111,7 +111,7 @@ export class UserManagementUserComponent implements OnInit{
           mobileNo: data.mobileNumber,
           email: data.emailId,
           type: data.userType,
-          multiIcon: "i-[hm--trash01]]",
+          Action: "i-[hm--trash01]]",
           is_active : data.isActive
     
         }
@@ -121,6 +121,32 @@ export class UserManagementUserComponent implements OnInit{
     } catch (error) {
       // console.error('Error fetching tatal user data:', error);
     }
+  }
+
+  async actionDelete(event:any){
+    let date = new Date();
+    let formattedDate = date.toISOString().slice(0, 19).replace('T', ' ');
+    let admin_Id = 3
+    let dltData = {
+      "is_deleted": true, //true
+      "updated_by": admin_Id  , // admin id
+      "updated_on": formattedDate
+    }
+    let id = event.data.id;
+    try{
+      let deleteData = await this.apiService.updateUser(id,dltData);
+      // console.log(deleteData,'delete output');
+       
+    }catch(error){
+      console.log(error,'error');
+      
+    }
+
+  }
+
+  detailsPageLoad(event:any){
+    // console.log(event, 'detail page load');
+    
   }
 
   tableOnSearch(event: any) {

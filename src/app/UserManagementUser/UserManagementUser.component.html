@@ -124,6 +124,8 @@
         <HmTable
         [columnList]="columnList" [dataList]="getUsers"
         (onRowCheckboxChange)="rowCheck($event)"
+        (iconActionClick)="actionDelete($event)"
+        (onActionRowClick)="detailsPageLoad($event)"
           class="flex-row shrink-0 justify-start items-start self-stretch"
         ></HmTable>
 

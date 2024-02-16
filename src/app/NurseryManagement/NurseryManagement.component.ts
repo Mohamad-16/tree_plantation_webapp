@@ -1,21 +1,30 @@
-import { Component, OnDestroy } from "@angular/core";
+import { Component, OnDestroy, OnInit } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { ApiService } from "@app/api.service";
 import { Subscription, tap } from "rxjs";
 
+interface nursery {
+  nursery_name: String,
+  subText: String,
+  owner: String,
+  mobile_number: any,
+  is_active: Boolean,
+  actionIcon: any,
+}
 @Component({
   selector: "nursery-management-component, NurseryManagementComponent",
   templateUrl: "./NurseryManagement.component.html",
   styleUrls: ["./NurseryManagement.component.css"],
 })
-export class NurseryManagementComponent implements OnDestroy {
+export class NurseryManagementComponent implements OnDestroy, OnInit {
   isSlideOverVisible = false;
   public nurseryManagementDetails: any;
   pincodeData: any[] = []
+  dataList:any[]=[];
   pincodeVal = 6
   private subscription: Subscription = new Subscription;
   isEditScenario: boolean = false;
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient, private apiService: ApiService) {
     // this.subscription.add(this.apiService.getNurseryManagementDetails().subscribe((data) => {
     //   this.nurseryManagementDetails = data;
     //   this.dataList = this.nurseryManagementDetails.nuerseryList.data;
@@ -55,6 +64,11 @@ export class NurseryManagementComponent implements OnDestroy {
       columnName: "Name",
       dataField: "nursery_name",
       type: "text",
+      subText: {
+        type: "subText",
+        subDataField: "subText",
+        rowCellClass: "text-gray-400 text-xs",
+      },
       isSorting: false,
     },
     {
@@ -69,18 +83,6 @@ export class NurseryManagementComponent implements OnDestroy {
       type: "number",
       isSorting: false,
     },
-    // {
-    //   columnName: "Closing Time",
-    //   dataField: "Closing_Time",
-    //   type: "",
-    //   isSorting: false,
-    // },
-    // {
-    //   columnName: "Opening Time",
-    //   dataField: "Opening_Time",
-    //   type: "",
-    //   isSorting: false,
-    // },
     {
       type: "badge",
       columnName: "Approval Status",
@@ -89,6 +91,7 @@ export class NurseryManagementComponent implements OnDestroy {
       isSorting: true,
       isAction: true,
     },
+    
     {
       type: "Action",
       columnName: "Action",
@@ -99,85 +102,7 @@ export class NurseryManagementComponent implements OnDestroy {
     },
     
   ];
-  dataLists = [
-    {
-      nursery_name: "The Agri Horticultural Society Gardens",
-      subText: "Gopalapuram, Chennai",
-      owner: "Santhosh Kumar",
-      mobile_number: "+91 - 98765 43210",
-      statusText: {
-        text: "Available",
-        variant: "error",
-        type: "status",
-      },
-      badge: "Active",
-      Action: "i-[hm--dotshorizontal]",
-    },
-    {
-      nursery_name: "Tamil Nadu Government Horticulture",
-      subText: "Arumbakkam, Chennai",
-      owner: "Sathish Kumarr",
-      mobile_number: "+91 - 98765 43210",
-      statusText: {
-        text: "Available",
-        variant: "success",
-        type: "status",
-      },
-      badge: "Active",
-      actionIcon: "i-[hm--dotshorizontal]",
-    },
-    {
-      nursery_name: "Kaivalya Garden Center",
-      subText: "Anna Nagar, Chennai",
-      owner: "Akash",
-      mobile_number: "+91 - 98765 43210",
-      statusText: {
-        text: "Available",
-        variant: "success",
-        type: "status",
-      },
-      badge: "Inactive",
-    },
-    {
-      nursery_name: "Gaja Nursery & Garden",
-      subText: "Choolaimedu, Chennai",
-      owner: "Senthil Kumar",
-      mobile_number: "+91 - 98765 43210",
-      statusText: {
-        text: "Available",
-        variant: "error",
-        type: "status",
-      },
-      badge: "Inactive",
-      actionIcon: "i-[hm--dotshorizontal]",
-    },
-    {
-      nursery_name: "Chennai Nursery Garden",
-      subText: "Tharamani, Chennai",
-      owner: "Ashok Selvan",
-      mobile_number: "+91 - 98765 43210",
-      statusText: {
-        text: "Available",
-        variant: "error",
-        type: "status",
-      },
-      badge: "Active",
-      actionIcon: "i-[hm--dotshorizontal]",
-    },
-    {
-      nursery_name: "Anand Nursery & Garden",
-      subText: "Kolathur, Chennai",
-      owner: "Kumara Raja",
-      mobile_number: "+91 - 98765 43210",
-      statusText: {
-        text: "Available",
-        variant: "success",
-        type: "status",
-      },
-      badge: "Inactive",
-      actionIcon: "i-[hm--dotshorizontal]",
-    },
-  ];
+
   pageList = [25, 50, 75, 100];
   total = 15;
   tableOnSearch(event: any) { }
@@ -218,6 +143,64 @@ export class NurseryManagementComponent implements OnDestroy {
       this.totalData.area = event.target.value;
     }
   } 
+
+  ngOnInit(): void {
+    this.getList();
+  }
+
+  async getList(){
+    try{
+
+      const payload = {
+        "index": 0,
+        "limit": 10,
+        "orderByTable": "nurseries",
+        "orderByField": "nurseryId",
+        "sort": "desc",
+        "aggregator": "or",
+        "filters": [
+            {
+                "tableName": "nurseries",
+                "fieldName": "isDeleted",
+                "operator": "=",
+                "fieldValue": false
+            },
+            {
+                "tableName": "nurseries",
+                "fieldName": "nurseryName",
+                "operator": "like",
+                "fieldValue": ""
+            },
+            {
+                "tableName": "nurseries",
+                "fieldName": "owner",
+                "operator": "like",
+                "fieldValue": ""
+            }
+        ]
+      }
+
+      const totalData = await this.apiService.getNurseryList(payload);
+      let nurseryValue = totalData.nurseriesList;      
+      nurseryValue.forEach((data:any)=>{
+        const city = data.city || ''; 
+        const district = data.district || '';
+        const sub = `${city && district ? city + ', ' : city}${district}`;
+        const newObj: nursery = {
+          nursery_name: data.nurseryName || '-',
+          subText: sub || '-',
+          owner: data.owner || '-',
+          mobile_number: data.mobileNumber || '-',
+          is_active: data.isActive,
+          actionIcon: "i-[hm--dotshorizontal]",
+        }
+        this.dataList.push(newObj);
+      })      
+    }
+    catch(error){
+      console.log(error,'error');
+    }
+  }
 
   addressChange(event: any) {
     this.totalData.address_line1 = event.target.value

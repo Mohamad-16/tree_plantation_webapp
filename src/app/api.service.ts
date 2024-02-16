@@ -22,7 +22,6 @@ export class ApiService {
   private apiUrl = "https://tsserver.hakunamatatatech.io/";
   public token =
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbl9pZCI6IjMzIiwiaWF0IjoxNzA3MTI0MjU1fQ.lQcnOKpf8Wzyeu0tn03Q4qdLwSXh6M36Tkk8Mz4bXVM"
-  // "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbl9pZCI6IjE5IiwiaWF0IjoxNzA1NTYyODUxfQ.hnmWQPjjGkoapvF1llo4f0X9h1TxHjXVet16sZxg-f8";
 
   constructor(private http: HttpClient) { }
 
@@ -206,6 +205,47 @@ export class ApiService {
     }
   }
 
+  // delete api user management in user
+
+  async updateUser(id: number, body: any): Promise<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+  
+    const url = `${this.apiUrl}users/${id}`;
+  
+    try {
+      const response = await this.http.put<any>(url, body, {
+        headers: headers,
+      }).toPromise();
+      
+      // You can modify the response here if needed
+      return response;
+    } catch (error) {
+      throw error; // Rethrow the error to be handled by the calling code
+    }
+  }  
+
+  // nursery management api
+
+  async getNurseryList(body: any): Promise<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.post<any>(this.apiUrl + 'nurseries/list', body, {
+        headers: headers,
+      }).toPromise();
+      
+      // You can modify the response here if needed
+      return response;
+    } catch (error) {
+      throw error; // Rethrow the error to be handled by the calling code
+    }
+  }
 
   
   getPincodes(pincode: string): Observable<any> {
