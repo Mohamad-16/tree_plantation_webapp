@@ -1,10 +1,13 @@
-import { Component } from "@angular/core";
+import { Component, ElementRef, ViewChild } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { Subscription, tap } from "rxjs";
+import { Subject, Subscription, debounceTime, tap } from "rxjs";
 import { HttpClient } from "@angular/common/http";
 import { ApiService } from "@app/api.service";
 import { QueryParam } from "@app/Interface/query-param";
 import { SchemesTableResponse } from "@app/Interface/schemes-table-response";
+import { SaplingsTableResponse } from "@app/Interface/saplings-table-response";
+import { PincodeResponse } from "@app/Interface/pincode-response";
+import { SchemesSaplingsTableList, SchemesSaplingsTableListSelect } from "@app/Interface/schemes-saplings-table-list";
 
 @Component({
   selector: "schemes-component, SchemesComponent",
@@ -12,17 +15,32 @@ import { SchemesTableResponse } from "@app/Interface/schemes-table-response";
   styleUrls: ['./Schemes.component.css']
 })
 export class SchemesComponent {
-autoCompleteDataList: any[] =[];
-isCreated: boolean = false;
-buttonText: string ='';
+
+
+  districtlList: any[] = [];
+  areaList: any[] = [];
+
+  autoCompleteDataList: any[] = [];
+  isCreated: boolean = false;
+  buttonText: string = '';
 
   public schemeDetails: any;
   isSlideOverVisible: boolean = false;
   isEditScenario: boolean = false
-  isImageUpload :boolean = false
+  isImageUpload: boolean = false
   fileData: any = [];
 
+  eventStartDate: any;
+  eventEndDate: any;
+
+  // selectedSapling: SchemesSaplingsTableList ;
+  schemsSaplingDataList: SchemesSaplingsTableList[] = []; // Assuming you have the sapling data list
+  selectedSapling: SchemesSaplingsTableListSelect | null = null;
+  quantity: number | null = null;
+
+
   dataList: any;
+  saplingDataList: any
   columnList = [
     {
       type: "checkbox",
@@ -152,10 +170,10 @@ buttonText: string ='';
   //   },
   // ];
   columnList2 = [
-   
+
     {
       columnName: "Name",
-      dataField: "name",
+      dataField: "saplingName",
       subStatus: "avatar",
       subImageDataField: "imageData",
       cellClassKey: "cellClass",
@@ -165,7 +183,7 @@ buttonText: string ='';
     },
     {
       columnName: "Saplings Quantity",
-      dataField: "saplingsQuantity",
+      dataField: "quantity",
       type: "number",
       isSorting: false,
     },
@@ -210,14 +228,14 @@ buttonText: string ='';
       action: "i-[hm--trash01]",
     },
   ];
- 
+
   pageList = [25, 50, 75, 100];
-  total : number = 0;
+  total: number = 0;
 
   isSelected: boolean = false
   selectedRowIds: any = []
 
-  queryOptions: QueryParam = {
+  queryOptionsSchemes: QueryParam = {
     index: 0,
     limit: 10,
     orderByTable: 'schemes',
@@ -239,8 +257,24 @@ buttonText: string ='';
       }
     ]
   };
+  queryOptionsSaplings: QueryParam = {
+    "index": 0,
+    "limit": 10,
+    "orderByTable": "saplings",
+    "orderByField": "saplingId",
+    "sort": "asc",
+    "aggregator": "and",
+    "filters": [
+      {
+        "tableName": "saplings",
+        "fieldName": "isActive",
+        "operator": "=",
+        "fieldValue": true
+      }
+    ]
+  }
 
-   
+
   totalData = {
     scheme_name: "", // mandatory
     description: "",
@@ -264,22 +298,50 @@ buttonText: string ='';
 
   // private subscription: Subscription = new Subscription;
 
+  private debouncer: Subject<any> = new Subject<any>();
+  private debouncerSubscription: Subscription = new Subscription();
 
+  imageSrc: string = '../../assets/forest1.png';
+
+
+
+
+  ngOnDestroy(): void {
+    // Clean up subscriptions
+    this.debouncerSubscription.unsubscribe();
+  }
+
+  onKeyup(event: any): void {
+    // Emit the event to the debouncer subject
+    this.debouncer.next(event);
+  }
 
   constructor(public apiService: ApiService) {
-
+    // this.selectedSapling = { saplingId: 0, saplingName: '', quantity: 0 };
   }
 
   ngOnInit(): void {
-    this.getTableData(this.queryOptions)
+    this.getSchemeTableData(this.queryOptionsSchemes)
+    this.getSaplingList(this.queryOptionsSaplings)
     this.isImageUpload = true
+    this.getDistrictArea(625001)
+
+
+    this.debouncerSubscription = this.debouncer.pipe(
+      debounceTime(300) // Debounce for 300 milliseconds
+    ).subscribe(event => {
+      this.quantityChange(event); // Call your event handler function
+    });
+
   }
 
 
   // loat the table data for schemes
-  async getTableData(payload: QueryParam) {
+  async getSchemeTableData(payload: QueryParam) {
     try {
       const response = await this.apiService.getSchemesTableList(payload);
+      console.log("Response", response);
+
       // Check if response is defined and contains schemesList
       if (response && 'schemesList' in response) {
         this.dataList = (response as SchemesTableResponse).schemesList;
@@ -294,10 +356,61 @@ buttonText: string ='';
     }
   }
 
+  // load the sapling data for suggestion
+  async getSaplingList(payload: QueryParam) {
+    try {
+      const response = await this.apiService.getSablingsList(payload);
+      // Check if response is defined and contains saplinglist
+      if (response && 'saplingsList' in response) {
+        this.saplingDataList = (response as SaplingsTableResponse).saplingsList;
+        console.log("saplingList", this.saplingDataList)
+
+      } else {
+        // Handle the case when response is undefined or saplinglist is not present
+        console.error('Invalid response format');
+      }
+    } catch (error) {
+      // Handle error here
+      console.error('Error fetching sapling table list:', error);
+    }
+  }
+
+
+  // load the district & area list
+  async getDistrictArea(pincode: number) {
+    try {
+      const response = await this.apiService.getPincodeDistrictAreaList(pincode);
+      // Check if response is defined and contains saplinglist
+      if (response && 'pincodesDetail' in response) {
+        this.districtlList = (response as PincodeResponse).pincodesDetail.districtList;
+        this.areaList = (response as PincodeResponse).pincodesDetail.areaList;
+
+        console.log("Area & district", this.districtlList, this.areaList)
+
+      } else {
+        // Handle the case when response is undefined or saplinglist is not present
+        console.error('Invalid response format');
+      }
+    } catch (error) {
+      // Handle error here
+      console.error('Error fetching sapling table list:', error);
+    }
+  }
+
 
   addOnClick(event: any) {
     this.isSlideOverVisible = !this.isSlideOverVisible;
   }
+
+  openDetailedView(event: any) {
+    console.log("Detail_view", event)
+  }
+
+  closeSlideover(event: any) {
+    this.isSlideOverVisible = false;
+    console.log("closeSlideover", event)
+  }
+
 
   uploadFile($event: Event) {
     console.log("fileUploadddddd");
@@ -328,12 +441,130 @@ buttonText: string ='';
   }
 
 
-  autoCompleteEvent($event: Event) {
+  eventEndDay(event: any) {
+    console.log("eventEndDay", event);
+
+  }
+  eventStartDay(event: any) {
+    console.log("quanteventStartDay", event);
+
+  }
+
+  // For scheme sapling list
+  saplingNameChange(event: any) {
+    console.log("saplingNameChange  ", event, this.selectedSapling, "ss")
+    //   {
+    //     "saplingId": "1",
+    //     "saplingName": "Maple",
+    //     "saplingNameTamil": "மேபிள்",
+    //     "saplingImage": null,
+    //     "description": "A deciduous tree with colorful autumn leaves.",
+    //     "shortDetails": "Deciduous, colorful leaves",
+    //     "isActive": true
+    // }
+    if (event && event.saplingName != null) {
+      this.selectedSapling = {
+        saplingId: event.saplingId,
+        saplingName: event.saplingName,
+
+      };
+      this.updateAddButtonState();
     }
 
-  saplingChange(event: any) { }
 
-  quantityChange(event: any) { }
+
+
+
+
+  }
+
+  quantityChange(event: any) {
+    console.log("quantityChange", event);
+
+    // Check if the event is a KeyboardEvent
+    if (!(event instanceof KeyboardEvent)) {
+      // Parse the event value to an integer and update the quantity
+      this.quantity = parseInt(event, 10);
+      console.log("Qty", this.quantity);
+
+      // Update button state when quantity changes
+      this.updateAddButtonState();
+    }
+  }
+
+
+
+
+  addSapling($event: any) {
+    console.log("quantityChange  ", event)
+    if (this.selectedSapling && this.quantity !== null && this.quantity > 0) {
+      // Add your logic to add the sapling and quantity to the list
+      const newSapling = {
+        saplingId: this.selectedSapling.saplingId,
+        saplingName: this.selectedSapling.saplingName,
+        quantity: this.quantity
+      };
+
+      this.schemsSaplingDataList.push(newSapling);
+
+      console.log('Adding sapling:', this.selectedSapling, 'Quantity:', this.quantity);
+      // Clear inputs after adding
+      this.selectedSapling = null;
+      this.quantity = null;
+
+      this.updateAddButtonState();
+    }
+    console.log("Scehme list", this.schemsSaplingDataList)
+  }
+
+  private updateAddButtonState(): void {
+    // Update the disabled state of the "Add" button
+    const addButton = document.querySelector('.add-button') as HTMLButtonElement;
+    if (addButton) {
+      addButton.disabled = !this.isValid();
+    }
+  }
+  isValid(): boolean {
+    return !!this.selectedSapling && this.quantity !== null && this.quantity > 0;
+  }
+  isExisting(): boolean {
+    // Check if the selected sapling is already present in the scheme sapling list
+    const existingSapling = this.schemsSaplingDataList.find(item =>
+      item.saplingId === this.selectedSapling?.saplingId &&
+      item.saplingName === this.selectedSapling?.saplingName
+    );
+
+    // Return true if the sapling already exists, otherwise return false
+    return !!existingSapling;
+  }
+
+
+
+
+
+  deleteButtonClick(event: any) {
+    console.log("Selected Row IDs:", this.selectedRowIds, "Delete event", event);
+
+    if (event.type === 'delete') {
+      const { saplingId, saplingName, quantity } = event.data;
+
+      // Filter out the item that matches the provided saplingId, saplingName, and quantity
+      const updatedList = this.schemsSaplingDataList.filter(item =>
+        item.saplingId !== saplingId ||
+        item.saplingName !== saplingName ||
+        item.quantity !== quantity
+      );
+
+      // Update the original list with the filtered list
+      this.schemsSaplingDataList = updatedList;
+    }
+
+
+  }
+
+
+
+  // for organizer input
 
   nameChange(event: any) {
     this.totalData.organizer_name = event.target.value
@@ -343,15 +574,52 @@ buttonText: string ='';
     this.totalData.organizer_mobile_number = event.target.value
   }
 
-  locationChange(event: any) {
-    this.totalData.area = event.target.value
+  // for location input
+
+  venuChange(event: any) {
+    console.log("venuChange", event)
+
+  }
+  pincodeChange(event: any) {
+    console.log("pincodeChange", event)
+
   }
 
+  districtChange(event: Event) {
+    console.log("districtChange", event)
+
+  }
+  areaChange(event: Event) {
+    console.log("areaChange", event)
+
+  }
   addressChange(event: any) {
     this.totalData.address_line1 = event.target.value
   }
 
-  
+
+  onStatusToggleChange(event: any) {
+    console.log("venuonStatusToggleChange", event)
+
+  }
+
+
+  // bottom button
+  cancelOnClick(event: any) {
+
+    this.isSlideOverVisible = false;
+    console.log("cancelOnClick", event)
+
+  }
+
+  addSchemesOnClick(event: any) {
+
+    this.isSlideOverVisible = false;
+    console.log("addSchemesOnClick", event)
+
+  }
+
+
   pageOnChange(event: any) { }
 
 
@@ -385,17 +653,9 @@ buttonText: string ='';
   //   this.totalData.quantity = ''; // Clear quantity
   // }
 
-  cancelOnClick(event: any) {
 
-    this.isSlideOverVisible = false;
 
-  }
 
-  addSchemesOnClick(event: any) { }
-
-  deleteButtonClick(event: any) {
-    console.log("Selected Row IDs:", this.selectedRowIds, "Delete event");
-  }
 
   multiIconClick(event: any) {
     console.log("Delete", event);
@@ -405,9 +665,8 @@ buttonText: string ='';
     }
   }
 
-  addSapling($event: any) {
-  }
-  
+
+
   handleRowCheckboxChange(selectedRowIds: any[], checked: boolean) {
     console.log("Selected Row IDs:", selectedRowIds);
     this.isSelected = true;
@@ -415,9 +674,10 @@ buttonText: string ='';
 
   }
 
-  openDetailedView(event: any) {
-    console.log("Detail_view", event)
-  }
+
+
+
+
 
 }
 
