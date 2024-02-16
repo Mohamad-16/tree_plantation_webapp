@@ -7,6 +7,9 @@ import { ActivatedRoute, Router } from "@angular/router";
   selector: "sapling-management-component, SaplingManagementComponent",
   templateUrl:'./SaplingManagement.component.html',styleUrls: ['./SaplingManagement.component.css']})
 export class SaplingManagementComponent implements OnInit {
+tranferToROClick($event: any) {
+throw new Error('Method not implemented.');
+}
 
   public saplingDetails =[];
   formDisabled: boolean = false;
@@ -47,9 +50,9 @@ export class SaplingManagementComponent implements OnInit {
   // Details page redirect function
   
   openDetailedView(event:any) {
-    // console.log(event,'details event');
+  
     
-    // this.router.navigate(['saplingsdetailview']);
+     this.router.navigate(['Advancesaplingsdetailview']);
   }
 
   // Edit and Delete button click event function
@@ -129,7 +132,7 @@ AddSaplingsClick($event: any) {
       subText: {
         type: "subText",
         subDataField: "subText",
-        rowCellClass: "text-gray-400 ",
+        rowCellClass: "text-gray-400 text-xs",
       },
     },
     {
@@ -151,15 +154,17 @@ AddSaplingsClick($event: any) {
       isSorting: false,
     },
     {
+      type: "badge",
       columnName: "Approval Status",
-      dataField: "executedBy",
-      type: "select",
-      isSorting: false,
+      dataField: "is_active",
+      columnIcon: "",
+      isSorting: true,
+      isAction: true,
     },
     {
-      type: "multiActionIcon",
+      type: "Action",
       columnName: "Action",
-      dataField: "multiIcon",
+      dataField: "Action",
       isSorting: true,
       isAction: true,
       subStatus: "icon",
@@ -174,6 +179,7 @@ AddSaplingsClick($event: any) {
       nurseryName: "Tamil Nadu Government...",
       executedBy: "Pending",
       multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      is_active : true
     },
     {
       eventName: "200 Tree Planting Event",
@@ -183,6 +189,7 @@ AddSaplingsClick($event: any) {
       nurseryName: "Kaivalya Garden Center",
       executedBy: "Pending",
       multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      is_active : true
     },
     {
       eventName: "200 Tree Planting Event",
@@ -192,6 +199,7 @@ AddSaplingsClick($event: any) {
       nurseryName: "Gaja Nursery & Garden",
       executedBy: "Pending",
       multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      is_active : true
     },
     {
       eventName: "200 Tree Planting Event",
@@ -201,6 +209,7 @@ AddSaplingsClick($event: any) {
       nurseryName: "Chennai Nursery Garden",
       executedBy: "Pending",
       multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      is_active : true
     },
     {
       eventName: "200 Tree Planting Event",
@@ -210,6 +219,8 @@ AddSaplingsClick($event: any) {
       nurseryName: "Anand Nursery & Garden",
       executedBy: "Pending",
       multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+       is_active : true
+
     },
     {
       eventName: "200 Tree Planting Event",
@@ -219,6 +230,7 @@ AddSaplingsClick($event: any) {
       nurseryName: "Anand Nursery & Garden",
       executedBy: "Pending",
       multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      is_active : true
     },
     {
       eventName: "200 Tree Planting Event",
@@ -228,6 +240,7 @@ AddSaplingsClick($event: any) {
       nurseryName: "Tamil Nadu Government...",
       executedBy: "Pending",
       multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      is_active : true
     },
     {
       eventName: "200 Tree Planting Event",
@@ -237,6 +250,7 @@ AddSaplingsClick($event: any) {
       nurseryName: "Kaivalya Garden Center",
       executedBy: "Pending",
       multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      is_active : true
     },
     {
       eventName: "200 Tree Planting Event",
@@ -246,6 +260,7 @@ AddSaplingsClick($event: any) {
       nurseryName: "Gaja Nursery & Garden",
       executedBy: "Pending",
       multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+      is_active : true
     },
   ];
   approvedDataList = [ {
@@ -256,6 +271,7 @@ AddSaplingsClick($event: any) {
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Approved",
     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+    is_active : true
   },
   {
     eventName: "200 Tree Planting Event",
@@ -265,6 +281,7 @@ AddSaplingsClick($event: any) {
     nurseryName: "Gaja Nursery & Garden",
     executedBy: "Approved",
     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+    is_active : true
   },
   {
     eventName: "200 Tree Planting Event",

@@ -10,12 +10,11 @@ import { ActivatedRoute, Router } from "@angular/router";
 })
 
 export class AdvanceRequestComponent implements OnInit{
+tranferToROClick($event: any) {
+throw new Error('Method not implemented.');
+}
  
-  // @Component({
-  //   selector: "sapling-management-component, SaplingManagementComponent",
-  //   templateUrl:'./SaplingManagement.component.html',styleUrls: ['./SaplingManagement.component.css']})
-  // export class SaplingManagementComponent implements OnInit {
-  
+
     public AdvanceRequestDetails =[];
     formDisabled: boolean = false;
     formEditable: boolean = false;
@@ -23,6 +22,7 @@ export class AdvanceRequestComponent implements OnInit{
      id: string = '';
     selectedItem: any;
     data:any;
+    selectedRowIds : any = []
   
     constructor(public apiService: ApiService, private route: ActivatedRoute, private router: Router){
       this.apiService.getAdvanceRequestDetails().subscribe((data: never[])=>{
@@ -52,6 +52,16 @@ export class AdvanceRequestComponent implements OnInit{
     openDetailedView() {
       this.router.navigate(['saplingsdetailview']);
     }
+
+  iconClickView(event:any){
+    if(event.type === 'edit'){
+      // console.log('event edit',event);
+    }
+    else{
+      // console.log('event delete',event);
+    }
+  }
+
   
   cancelButtonClick($event: any) {
    this.isModalVisible = false;
@@ -115,7 +125,7 @@ export class AdvanceRequestComponent implements OnInit{
         subText: {
           type: "subText",
           subDataField: "subText",
-          rowCellClass: "text-grey-900 font-bold",
+          rowCellClass: "text-gray-400 text-xs",
         },
       },
       {
@@ -137,10 +147,12 @@ export class AdvanceRequestComponent implements OnInit{
         isSorting: false,
       },
       {
-        columnName: "Executed By",
-        dataField: "executedBy",
-        type: "select",
-        isSorting: false,
+        type: "badge",
+        columnName: "Approval Status",
+        dataField: "is_active",
+        columnIcon: "",
+        isSorting: true,
+        isAction: true,
       },
       {
         type: "Action",
@@ -161,6 +173,8 @@ export class AdvanceRequestComponent implements OnInit{
         nurseryName: "Tamil Nadu Government...",
         executedBy: "Pending",
         Action: "i-[hm--trash01]",
+         is_active : true
+
       },
       {
         eventName: "200 Tree Planting Event",
@@ -170,6 +184,7 @@ export class AdvanceRequestComponent implements OnInit{
         nurseryName: "Kaivalya Garden Center",
         executedBy: "Pending",
         Action: "i-[hm--trash01]",
+        is_active : true
       },
       {
         eventName: "200 Tree Planting Event",
@@ -179,6 +194,7 @@ export class AdvanceRequestComponent implements OnInit{
         nurseryName: "Gaja Nursery & Garden",
         executedBy: "Pending",
         Action: "i-[hm--trash01]",
+        is_active : true
       },
       {
         eventName: "200 Tree Planting Event",
@@ -188,6 +204,7 @@ export class AdvanceRequestComponent implements OnInit{
         nurseryName: "Chennai Nursery Garden",
         executedBy: "Pending",
         Action: "i-[hm--trash01]",
+        is_active : true
       },
       {
         eventName: "200 Tree Planting Event",
@@ -197,6 +214,7 @@ export class AdvanceRequestComponent implements OnInit{
         nurseryName: "Anand Nursery & Garden",
         executedBy: "Pending",
         Action: "i-[hm--trash01]",
+        is_active : true
       },
       {
         eventName: "200 Tree Planting Event",
@@ -206,6 +224,7 @@ export class AdvanceRequestComponent implements OnInit{
         nurseryName: "Anand Nursery & Garden",
         executedBy: "Pending",
         Action: "i-[hm--trash01]",
+        is_active : true
       },
       {
         eventName: "200 Tree Planting Event",
@@ -215,6 +234,7 @@ export class AdvanceRequestComponent implements OnInit{
         nurseryName: "Tamil Nadu Government...",
         executedBy: "Pending",
         Action: "i-[hm--trash01]",
+        is_active : true
       },
       {
         eventName: "200 Tree Planting Event",
@@ -224,6 +244,7 @@ export class AdvanceRequestComponent implements OnInit{
         nurseryName: "Kaivalya Garden Center",
         executedBy: "Pending",
         Action: "i-[hm--trash01]",
+        is_active : true
       },
       {
         eventName: "200 Tree Planting Event",
@@ -233,6 +254,7 @@ export class AdvanceRequestComponent implements OnInit{
         nurseryName: "Gaja Nursery & Garden",
         executedBy: "Pending",
         Action: "i-[hm--trash01]",
+        is_active : true
       },
     ];
     approvedDataList = [ {
@@ -440,6 +462,11 @@ export class AdvanceRequestComponent implements OnInit{
     }
     showDetailView(item: any) {
       this.selectedItem = item;
+    }
+    handleRowCheckboxChange(selectedRowIds: any[],checked : boolean) {
+      console.log("Selected Row IDs:", selectedRowIds);
+      // this.isSelected = true;
+      this.selectedRowIds=selectedRowIds
     }
   
   

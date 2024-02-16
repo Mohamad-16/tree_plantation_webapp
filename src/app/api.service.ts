@@ -67,7 +67,7 @@ export class ApiService {
     });
 
     try {
-      const response = await this.http.get<any>(this.apiUrl + 'webAdmin/monthSchemeList?district', {
+      const response = await this.http.get<any>(this.apiUrl + 'webAdmin/monthRequestList?district', {
         headers: headers,
       }).toPromise();
       
@@ -131,6 +131,82 @@ export class ApiService {
       throw error; // Rethrow the error to be handled by the calling code
     }
   }
+
+  // user management api 
+
+  async getActiveFarmer(): Promise<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.get<any>(this.apiUrl + 'webAdmin/activeUserCount?userTypeId=3', {
+        headers: headers,
+      }).toPromise();
+      
+      // You can modify the response here if needed
+      return response;
+    } catch (error) {
+      throw error; // Rethrow the error to be handled by the calling code
+    }
+  }
+
+  async getActiveNGO(): Promise<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.get<any>(this.apiUrl + 'webAdmin/activeUserCount?userTypeId=2', {
+        headers: headers,
+      }).toPromise();
+      
+      // You can modify the response here if needed
+      return response;
+    } catch (error) {
+      throw error; // Rethrow the error to be handled by the calling code
+    }
+  }
+
+  async getActiveInd(): Promise<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.get<any>(this.apiUrl + 'webAdmin/activeUserCount?userTypeId=1', {
+        headers: headers,
+      }).toPromise();
+      
+      // You can modify the response here if needed
+      return response;
+    } catch (error) {
+      throw error; // Rethrow the error to be handled by the calling code
+    }
+  }
+
+  async getUsersList(body: any): Promise<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.post<any>(this.apiUrl + 'users/list', body, {
+        headers: headers,
+      }).toPromise();
+      
+      // You can modify the response here if needed
+      return response;
+    } catch (error) {
+      throw error; // Rethrow the error to be handled by the calling code
+    }
+  }
+
+
   
   getPincodes(pincode: string): Observable<any> {
     const headers = new HttpHeaders({

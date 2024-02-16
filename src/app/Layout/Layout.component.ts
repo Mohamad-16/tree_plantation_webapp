@@ -47,7 +47,7 @@ public logoutPage : boolean = false;
     },
     {
       name: "Sapling Management",
-      icon: "i-[hm--grid01]",
+      icon: "i-[hm--saplingmanagement]",
       expanded: false,
       routerLink: '/saplingmanagement',
       children: [],
@@ -75,7 +75,7 @@ public logoutPage : boolean = false;
     },
     {
       name: "Advance Request",
-      icon: "i-[hm--beziercurve01]",
+      icon: "i-[hm--advancerequest]",
       routerLink: '/advancerequest',
       expanded: false,
       children: [],

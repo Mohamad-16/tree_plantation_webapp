@@ -1,22 +1,34 @@
-import { Component, EventEmitter, Output } from "@angular/core";
+import { Component, EventEmitter, OnInit, Output } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { Router, NavigationEnd } from '@angular/router';
 import { HttpClient } from "@angular/common/http";
 import { ApiService } from "@app/api.service";
 import { Subscription, tap } from "rxjs";
 
-
+interface User {
+  id: any;
+  name: any;
+  location: any;
+  mobileNo: any;
+  email: any;
+  type: any;
+  multiIcon: string;
+  is_active: any;
+}
 
 @Component({
   selector: "user-management-user-component, UserManagementUserComponent",
   templateUrl: './UserManagementUser.component.html', styleUrls: ['./UserManagementUser.component.css']
 })
-export class UserManagementUserComponent {
-
+export class UserManagementUserComponent implements OnInit{
+  activeFarmerCount:Number=0;
+  activeVolunteerCount:Number=0;
+  activeIndividualsCount:Number=0;
+  getUsers: User[]=[];
 
   @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
   public userManagementUserDetails: any;
-  // dataList: any;
+  dataList: any;
   totalCount: number = 0;
   search_user_type_id : number | undefined
   search_by : string | undefined
@@ -44,21 +56,88 @@ export class UserManagementUserComponent {
     // }));
   }
 
+  ngOnInit(): void {
+    this.getData();
+  }
+
+  async getData() {
+    try {
+      let active = await this.apiService.getActiveFarmer();
+      this.activeFarmerCount = active.total;
+    } catch (error) {
+      // console.error('Error activeFarmerCount data:', error);
+    }
+
+    try {
+      let active = await this.apiService.getActiveNGO();
+      this.activeVolunteerCount = active.total;
+    } catch (error) {
+      // console.error('Error activeVolunteerCount:', error);
+    }
+
+    try {
+      let active = await this.apiService.getActiveInd();
+      this.activeIndividualsCount = active.total;
+    } catch (error) {
+      // console.error('Error activeIndividualsCount:', error);
+    }
+    
+
+    try {
+      const userData = {
+        "index": 0,
+        "limit": 10,
+        "orderByTable": "users",
+        "orderByField": "userId",
+        "sort": "DESC",
+        "aggregator": "and",
+        "filters": [
+            
+            {
+                "tableName": "users",
+                "fieldName": "is_deleted",
+                "operator": "=",
+                "fieldValue": false
+            }
+        ]
+    }
+      const totalDtata = await this.apiService.getUsersList(userData);
+      let userValue = totalDtata.usersList;
+      userValue.forEach((data:any)=>{
+        const newObj: User = {
+          id: data.userId,
+          name: data.fullName,
+          location: data.area,
+          mobileNo: data.mobileNumber,
+          email: data.emailId,
+          type: data.userType,
+          multiIcon: "i-[hm--trash01]]",
+          is_active : data.isActive
+    
+        }
+        this.getUsers.push(newObj);
+      })
+      // console.log('get Total users', this.getUsers);
+    } catch (error) {
+      // console.error('Error fetching tatal user data:', error);
+    }
+  }
+
   tableOnSearch(event: any) {
     this.search_by= event;
-    console.log("Table_on_search_user", this.search_by);
+    // console.log("Table_on_search_user", this.search_by);
     this.subscription.add(this.apiService.getFliterUser(event.target.value).subscribe((data) => {
       this.userManagementUserDetails = data;
-      this.dataList = this.userManagementUserDetails.userList.data;
-      this.totalCount = data.userList.totalCount
-      console.log("UsermanagementUserDetails", this.dataList);
+      // this.dataList = this.userManagementUserDetails.userList.data;
+      // this.totalCount = data.userList.totalCount
+      // console.log("UsermanagementUserDetails", this.dataList);
     }));
 
 
   }
   editIconClick(event: any) { }
   rowCheck(event: any) {
-    console.log("table row check box clicked ");
+    // console.log("table row check box clicked ");
 
   }
   deleteIconClick(event: any) { }
@@ -66,9 +145,9 @@ export class UserManagementUserComponent {
     this.pageNo =  event
     this.subscription.add(this.apiService.getUserManagementDetails(4, this.pageSize,this.pageNo,this.search_by,this.search_user_type_id).subscribe((data) => {
       this.userManagementUserDetails = data;
-      this.dataList = this.userManagementUserDetails.userList.data;
-      this.totalCount = data.userList.totalCount
-      console.log("UsermanagementUserDetails", this.dataList);
+      // this.dataList = this.userManagementUserDetails.userList.data;
+      // this.totalCount = data.userList.totalCount
+      // console.log("UsermanagementUserDetails", this.dataList);
     }));
   }
 
@@ -89,13 +168,7 @@ export class UserManagementUserComponent {
       current: false,
     },
   ];
-  // id: "CU01",
-    // name: "Denise Adams",
-    // location:"chennai",
-    // mobileNo: "+91 - 98765 43210",
-    // email: "Deniseadams@gmail.com",
-    // type: "Farmer",
-    // multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
+
     columnList = [
     
       {
@@ -152,152 +225,6 @@ export class UserManagementUserComponent {
         isSorting: true,
       },
     ];
-  // columnList = [
-    
-  //   {
-  //     type: "checkbox",
-  //     columnName: "Checkbox",
-  //     dataField: "checkbox",
-  //     isSorting: true,
-  //   },
-    
-  //   {
-  //     columnName: "UserId",
-  //     dataField: "user_id",
-  //     type: "text",
-  //     isSorting: false,
-  //   },
-  //   {
-  //     columnName: "User Name",
-  //     dataField: "full_name",
-  //     type: "text",
-  //     isSorting: false,
-  //   },
-
-  //   {
-  //     columnName: "Mobile No",
-  //     dataField: "mobile_number",
-  //     type: "number",
-  //     isSorting: false,
-  //   },
-  //   {
-  //     type: "email",
-  //     columnName: "Email",
-  //     dataField: "email_id",
-  //     isSorting: true,
-  //   },
-  //   {
-  //     columnName: "Type",
-  //     dataField: "user_type",
-  //     type: "text",
-  //     isSorting: false,
-  //   },
-  //   {
-  //     type: "badge",
-  //     columnName: "Approval Status",
-  //     dataField: "is_active",
-  //     columnIcon: "",
-  //     isSorting: true,
-  //     isAction: true,
-  //   },
-  //   {
-  //     type: "Action",
-  //     columnName: "Action",
-  //     dataField: "multiIcon",
-  //     columnIcon: "",
-  //     isSorting: true,
-  //   },
-  // ];
-  dataList = [
-    {
-      id: "CU01",
-      name: "Denise Adams",
-      location:"chennai",
-      mobileNo: "+91 - 98765 43210",
-      email: "Deniseadams@gmail.com",
-      type: "Farmer",
-      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
-      is_active : true
-    },
-    {
-      id: "CU02",
-      name: "Nick Pierce",
-      location:"chennai",
-      mobileNo: "+91 - 98765 43210",
-      email: "Nickpierce@gmail.com",
-      type: "Individual",
-      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
-      is_active : true
-
-    },
-    {
-      id: "CU03",
-      name: "Brandon Baker",
-      location:"chennai",
-      mobileNo: "+91 - 98765 43210",
-      email: "Brandonbaker@gmail.com",
-      type: "Farmer",
-      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
-      is_active : true
-
-    },
-    {
-      id: "CU04",
-      name: "Craig Wood",
-      location:"chennai",
-      mobileNo: "+91 - 98765 43210",
-      email: "Craigwood@gmail.com",
-      type: "Individual",
-      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
-      is_active : true
-
-    },
-    {
-      id: "CU05",
-      name: "Ethan Lawson",
-      location:"chennai",
-      mobileNo: "+91 - 98765 43210",
-      email: "Ethanlawson@gmail.com",
-      type: "Individual",
-      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
-      is_active : true
-
-    },
-    {
-      id: "CU06",
-      name: "Carol Guerrero",
-      location:"chennai",
-      mobileNo: "+91 - 98765 43210",
-      email: "Carolguerrero@gmail.com",
-      type: "Volunteer",
-      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
-      is_active : true
-
-    },
-    {
-      id: "CU07",
-      name: "Bruce Valdez",
-      location:"chennai",
-      mobileNo: "+91 - 98765 43210",
-      email: "Brucevaldez@gmail.com",
-      type: "Individual",
-      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
-      is_active : true
-
-    },
-    {
-      id: "CU08",
-      name: "Rachel Hayes",
-      location:"chennai",
-      mobileNo: "+91 - 98765 43210",
-      email: "Rachelhayes@gmail.com",
-      type: "Volunteer",
-      multiIcon: "[i-[hm--edit05], i-[hm--trash01]]",
-      is_active : true
-
-    },
-  ];
-
 
   isSelectOrMultiSelect: boolean = false
 
@@ -305,7 +232,7 @@ export class UserManagementUserComponent {
   total = 10;
 
   tabChange(event: any) {
-    console.log("event", event);
+    // console.log("event", event);
     this.onSelectTabs.emit(event);
     this.router.navigate([event.routerLink])
   }

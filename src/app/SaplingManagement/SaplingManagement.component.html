@@ -118,6 +118,16 @@
           class="flex-row shrink-0 justify-center items-center"
           (onClick)="rejectOnClick($event)"
         ></HmButton>
+
+        <HmButton
+        text="Tranfer_To_RO"
+        size="md"
+        variant="transfertoro"
+        class="flex-row shrink-0 justify-center items-center "
+        iconLeading="i-[hm--usercheck01]"
+        (onClick)="tranferToROClick($event)"
+      ></HmButton>
+
         <HmButton
           text="Approved"
           size="lg"
@@ -129,78 +139,11 @@
       </div>
     </div>
   </div>
-  <HmSlideOver *ngIf="isModalVisible" open="open">
-    <div
-      class="flex flex-col w-[771px] min-h-[600px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]"
-    >
-      <div
-        class="gap-[8px] flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#f6fffaff]"
-      >
-        <span
-          class="w-[707px] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start text-base-black text-xl text-left font-semibold font-'Inter' text-[20px] leading-[24.204544067382812px]"
-        >
-          Add Saplings
-        </span>
-      </div>
-      <div
-        class="gap-[24px] flex flex-col w-[100%] min-h-[480px] lt-sm:h-fit shrink-0 justify-start items-end self-stretch"
-      >
-        <div
-          class="gap-[24px] flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-        >
-          <div
-            class="gap-[16px] flex flex-col pl-8 pt-4 w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0"
-          >
-            <HmInputBox
-              label="Sapling Name"
-              placeHolder="The Agri Horticultural Society Gardens"
-              class="flex-col shrink-0 justify-start items-start self-stretch"
-            ></HmInputBox>
-          </div>
-        </div>
-        <div
-          class="gap-[24px] pl-8 pt-4 flex flex-row w-[100%] min-h-[63px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-        >
-          <HmDropdown
-            label="Sapling Image"
-            placeHolder="Image1"
-            class="flex-col shrink-0 w-[695px] justify-start items-start "
-          ></HmDropdown>
-        </div>
-        <div
-          class="gap-[24px] pl-8 pt-4 flex flex-row w-[100%] min-h-[63px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-        >
-          <HmDropdown
-            label="Status"
-            placeHolder="Inactive"
-            class="flex-col shrink-0 w-[695px] justify-start items-start"
-          ></HmDropdown>
-        </div>
-       
-      </div>
-      <div
-      class="gap-[639px] pl-8 flex flex-row w-[100%] min-h-[73px] lt-sm:h-fit shrink-0 justify-end items-center self-stretch pl-[32px] pr-[32px] pt-[20px] pb-[20px] bg-base-white bg-[#ffffffff] border-gray-300 border-t-[1px]"
-    >
-      <div
-        class="gap-[20px] pl-4 flex flex-row w-[100%] min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center grow basis-0"
-      >
-        <HmButton
-          text="Cancel"
-          size="sm"
-          variant="link_lightgray"
-          textSize="sm"
-          (onClick)="cancelButtonClick($event)"
-          class="flex-row shrink-0 justify-center items-center"
-        ></HmButton>
-        <HmButton
-          text="Add"
-          size="xl"
-          variant="success"
-          textSize="sm"
-          class="flex-row shrink-0 justify-center items-center"
-        ></HmButton>
-      </div>
-    </div>
-    </div>
-  </HmSlideOver>
-</div>
+
+
+
+
+
+
+  
+  
