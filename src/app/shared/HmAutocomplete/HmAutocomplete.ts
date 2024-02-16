@@ -85,7 +85,7 @@ export class HmAutocomplete implements OnInit,OnChanges {
       dropdownRoot: 'bg-white ring-black dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:ring-white',
       dropdownValue: {
         default: 'text-gray-900 dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:hover:bg-darkhmc-300 dark:hover:text-darkhmc-800',
-        active: 'bg-gray-200 dark:bg-darkhmc-400 dark:text-darkhmc-100 dark:border dark:hover:border-darkhmc-800 dark:hover:text-darkhmc-900',
+        active: '  dark:bg-darkhmc-400 dark:text-darkhmc-100 dark:border dark:hover:border-darkhmc-800 dark:hover:text-darkhmc-900',
       },
       valueSelectIcon: {
         active: 'text-black dark:text-darkhmc-100',

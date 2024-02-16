@@ -3,6 +3,7 @@
 import { Injectable } from "@angular/core";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { BehaviorSubject, Observable } from "rxjs";
+import { QueryParam } from "./Interface/query-param";
 
 @Injectable({
   providedIn: "root",
@@ -311,7 +312,11 @@ export class ApiService {
       headers: headers,
     });
   }
-  async getSchemesTableList(payload: any) {
+
+
+
+  // Schemes Module
+  async getSchemesTableList(payload: QueryParam) {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
@@ -328,7 +333,44 @@ export class ApiService {
       throw error; // Rethrow the error to be handled by the caller
     }
   }
+
+  async getSablingsList(payload: QueryParam) {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
   
+    try {
+      const response = await this.http.post(this.apiUrl + `saplings/list`, payload, {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      // Handle error here if needed
+      console.error('Error adding nursery:', error);
+      throw error; // Rethrow the error to be handled by the caller
+    }
+  }
+
+
+   async getPincodeDistrictAreaList(value: number) {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+  
+    try {
+      const response = await this.http.get(this.apiUrl + `pincodes/${value}`, {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      // Handle error here if needed
+      console.error('Error adding nursery:', error);
+      throw error; // Rethrow the error to be handled by the caller
+    }
+  }
+
 
   
   // getUserManagementUserDetails(): Observable<any> {
