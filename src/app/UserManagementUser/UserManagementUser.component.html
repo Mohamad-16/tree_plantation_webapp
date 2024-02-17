@@ -17,11 +17,11 @@
       <div
         class="gap-[134px] flex flex-row w-[100%] h-[128px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-center grow basis-0 pl-[20px] pr-[20px] pt-[15px] pb-[15px] bg-[#ffffffff] shadow-[0px_1px_2px_0px_#1018280c] border-gray-200 border-[1px]"
       >
-        <div
-          class="gap-[15px] flex flex-row w-[99px] h-[98px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start pt-[10px] pb-[10px]"
+      <div
+          class="gap-[15px] flex flex-col w-[100%] min-h-[98px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 pt-[10px] pb-[10px]"
         >
           <span
-            class="min-w-[97px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-md text-left font-medium font-'Inter' text-[16px] leading-[19.363636016845703px]"
+            class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-md text-left font-medium font-'Inter' text-[16px] leading-[19.363636016845703px]"
           >
             Active Farmers
           </span>
@@ -29,16 +29,16 @@
             class="min-w-[70px] min-h-[44px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-4xl text-left font-semibold font-'Inter' text-[36px] leading-[43.568180084228516px]"
           >
           <!-- {{userManagementUserDetails?.userCount?.farmerCount?.count}} -->
-          {{2}}
+          {{activeFarmerCount}}
         </span>
         </div>
         <div
-          class="gap-[14px] flex flex-col w-[48px] h-[82px] lt-sm:h-fit shrink-0 justify-end items-center"
+          class="gap-[14px] flex flex-col w-[48px] h-[82px] lt-sm:h-fit shrink-0 justify-center items-center"
         >
           <HmFeaturedIcon
             class="shrink-0 justify-start items-start"
             icon="i-[hm--userscheck]"
-            size="md"
+            size="lg"
             variant="Success"
           ></HmFeaturedIcon>
         </div>
@@ -47,10 +47,10 @@
         class="gap-[134px] flex flex-row w-[100%] h-[128px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-center grow basis-0 pl-[20px] pr-[20px] pt-[15px] pb-[15px] bg-[#ffffffff] shadow-[0px_1px_2px_0px_#1018280c] border-gray-200 border-[1px]"
       >
         <div
-          class="gap-[15px] flex flex-col w-[99px] h-[98px] lt-sm:h-fit shrink-0 justify-start items-start pt-[10px] pb-[10px]"
+          class="gap-[15px] flex flex-col w-[100%] min-h-[98px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 pt-[10px] pb-[10px]"
         >
           <span
-            class="min-w-[135px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-md text-left font-medium font-'Inter' text-[16px] leading-[19.363636016845703px]"
+            class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-md text-left font-medium font-'Inter' text-[16px] leading-[19.363636016845703px]"
           >
             Active Volunteers
           </span>
@@ -58,17 +58,17 @@
             class="min-w-[69px] min-h-[44px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-4xl text-left font-semibold font-'Inter' text-[36px] leading-[43.568180084228516px]"
           >
           <!-- {{userManagementUserDetails?.userCount?.ngoCount?.count}}   -->
-          {{2}}
+          {{activeVolunteerCount}}
 
           </span>
         </div>
         <div
-          class="gap-[14px] flex flex-col w-[48px] h-[82px] lt-sm:h-fit shrink-0 justify-end items-center"
+          class="gap-[14px] flex flex-col w-[48px] h-[82px] lt-sm:h-fit shrink-0 justify-center items-center"
         >
           <HmFeaturedIcon
           class="shrink-0 justify-start items-start"
           icon="i-[hm--userscheck]"
-          size="md"
+          size="lg"
           variant="Warning"
           ></HmFeaturedIcon>
         </div>
@@ -77,10 +77,10 @@
         class="gap-[104px] flex flex-row w-[100%] h-[128px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-center grow basis-0 pl-[20px] pr-[20px] pt-[15px] pb-[15px] bg-[#ffffffff] shadow-[0px_1px_2px_0px_#1018280c] border-gray-200 border-[1px]"
       >
         <div
-          class="gap-[15px] flex flex-col min-w-[135px] h-[98px] lt-sm:h-fit shrink-0 justify-start items-start pt-[10px] pb-[10px]"
+          class="gap-[15px] flex flex-col w-[100%] min-h-[98px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 pt-[10px] pb-[10px]"
         >
           <span
-            class="min-w-[135px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-md text-left font-medium font-'Inter' text-[16px] leading-[19.363636016845703px]"
+            class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-md text-left font-medium font-'Inter' text-[16px] leading-[19.363636016845703px]"
           >
             Active Individuals
           </span>
@@ -88,20 +88,18 @@
             class="min-w-[69px] min-h-[44px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-4xl text-left font-semibold font-'Inter' text-[36px] leading-[43.568180084228516px]"
           >
           <!-- {{userManagementUserDetails?.userCount?.individualCount?.count}} -->
-          {{4}}
+          {{activeIndividualsCount}}
 
           </span>
         </div>
         <div
-          class="gap-[14px] flex flex-col w-[48px] min-h-[82px] lt-sm:h-fit shrink-0 justify-start items-center"
+          class="gap-[14px] flex flex-col w-[48px] min-h-[82px] lt-sm:h-fit shrink-0 justify-center items-center"
         >
-          <div
-            class="flex flex-col w-[20px] h-[20px] lt-sm:h-fit shrink-0 justify-start items-end"
-          ></div>
+         
           <HmFeaturedIcon
           class="shrink-0 justify-start items-start"
           icon="i-[hm--userscheck]"
-          size="md"
+          size="lg"
           variant="Primary"
           ></HmFeaturedIcon>
         </div>
@@ -124,8 +122,10 @@
         class="flex flex-col w-[100%]  lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]"
       >
         <HmTable
-        [columnList]="columnList" [dataList]="dataList"
+        [columnList]="columnList" [dataList]="getUsers"
         (onRowCheckboxChange)="rowCheck($event)"
+        (iconActionClick)="actionDelete($event)"
+        (onActionRowClick)="detailsPageLoad($event)"
           class="flex-row shrink-0 justify-start items-start self-stretch"
         ></HmTable>
 
@@ -164,7 +164,7 @@
       </span>
     </div>
     <div
-      class="gap-[20px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-end items-start grow basis-0"
+      class="gap-[20px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-center items-start grow basis-0"
     >
     <HmButton
     text="Delete"

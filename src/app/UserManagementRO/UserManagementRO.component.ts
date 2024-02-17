@@ -367,6 +367,18 @@ export class UserManagementROComponent {
 
   }
 
+  openDetailedView(event: any) {
+    console.log("Detail_view", event)
+  }
+
+  multiIconClick(event: any) {
+    console.log("Delete", event);
+    if (event.type == 'edit') {
+      this.isSlideOverVisible = true;
+      this.isEditScenario = true
+    }
+  }
+
   deleteOnClick(event: any) { }
   pageOnChange(event: any) {
     this.pageNo = event;
