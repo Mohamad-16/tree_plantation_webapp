@@ -151,7 +151,7 @@
                             <ng-template [ngIf]="table.type === 'date'">
                               <div class="group">
                                 <span
-                                  class="rounded invisible absolute group-hover:visible group-hover:z-50 shadow-lg p-1 bg-gray-100 text-red-500 -mt-8">{{
+                                  class="rounded invisible absolute  shadow-lg p-1 bg-gray-100 -mt-8">{{
                                   data[table.dataField] | date : 'full'
                                   }}</span>
                                 {{ data[table.dataField] | date : 'short' }}

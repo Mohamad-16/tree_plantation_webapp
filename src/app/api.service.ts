@@ -215,17 +215,35 @@ export class ApiService {
     );
   }
 
-  getSaplingDetails(): Observable<any> {
+  // getSaplingDetails(): Observable<any> {
+  //   const headers = new HttpHeaders({
+  //     "content-type": "application/json",
+  //     Authorization: `Bearer ${this.token}`,
+  //   });
+  //   return this.http.get<any>(
+  //     this.apiUrl +
+  //     "apiserver/web/saplingManagement?limit=10&offset=0&executed_status=Approved",
+  //     { headers: headers }
+  //   );
+  // }
+  async getSaplingsTableList(payload: any) {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
-    return this.http.get<any>(
-      this.apiUrl +
-      "apiserver/web/saplingManagement?limit=10&offset=0&executed_status=Approved",
-      { headers: headers }
-    );
+  
+    try {
+      const response = await this.http.post(this.apiUrl + `saplingRequests/list`, payload, {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      // Handle error here if needed
+      console.error('Error adding nursery:', error);
+      throw error; // Rethrow the error to be handled by the caller
+    }
   }
+  
   getNurseryManagementDetails(): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",

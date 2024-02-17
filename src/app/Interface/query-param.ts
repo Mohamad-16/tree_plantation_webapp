@@ -5,7 +5,8 @@ export interface QueryParam {
     limit: number;
     orderByTable: string;
     orderByField: string;
-    sort: 'asc' | 'desc';
+    sort: 'asc' | 'desc' | 'DESC';
+
     aggregator: 'and' | 'or';
     filters: Filter[];
 }

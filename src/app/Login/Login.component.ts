@@ -11,6 +11,8 @@ import { FormGroup, FormBuilder, FormControl,Validators, AbstractControl } from 
 })
 export class LoginComponent {
   @Output() dashBoard = new EventEmitter<boolean>();
+  forgotPasswordMode = false;
+
 public submitted = false;
   form : FormGroup = new FormGroup({
     username: new FormControl(""),
@@ -23,15 +25,22 @@ public submitted = false;
       description: ''
     }
   ] ;
+
   constructor(public router: Router,private http:HttpClient, public apiService: ApiService, public formBuilder: FormBuilder){
 
   }
   ngOnInit():void{
 this.form = this.formBuilder.group({
   username: [ "", [Validators.required,Validators.email]],
-  password: [ "", [Validators.required,Validators.minLength(6),Validators.maxLength(20)]]
-})
-  }
+  password: [ "", [Validators.required,Validators.minLength(6),Validators.maxLength(20)]],
+  confirmPassword: ["", Validators.required]
+}, {
+  // Custom validator to check if passwords match
+  validator: this.passwordsMatchValidator
+});
+}
+
+
   login(){
     
   }
@@ -39,7 +48,7 @@ this.form = this.formBuilder.group({
   EmailOnCLick(event: any) {}
   passwordOnClick(event: any) {}
   rememberOnChange(event: any) {}
-  forgotOnClick(event: any) {}
+ 
   loginOnClick(event: any) {
 
   
@@ -64,11 +73,37 @@ this.router.navigate(['/dashboard']);
     this.dashBoard.emit(false);
 console.log(this.form.value)
   }
+  passwordsMatchValidator(form: FormGroup) {
+    const password = form.get('password');
+    const confirmPassword = form.get('confirmPassword');
+
+    // Use optional chaining to safely access confirmPassword control
+    if (password?.value !== confirmPassword?.value) {
+      confirmPassword?.setErrors({ mismatch: true });
+    } else {
+      confirmPassword?.setErrors(null);
+    }
+  }
+
+
 
   get f ():{[key : string]: AbstractControl}{
     return this.form.controls;
   }
   privacyOnClick(event: any) {}
   troubleOnClick(event: any) {}
-
+  forgotOnClick(event:any) {
+    this.forgotPasswordMode = true; // Switch to forgot password mode
+  }
+  toggleLoginMode() {
+    this.forgotPasswordMode = false;
+  }
+  toggleForgotPasswordMode(): void {
+    this.forgotPasswordMode = !this.forgotPasswordMode;
+  }
+  goToForgotPasswordPage() {
+    // Navigate to the Forgot Password page
+    this.router.navigate(['/forgot-password']);
+  }
+  
 }
