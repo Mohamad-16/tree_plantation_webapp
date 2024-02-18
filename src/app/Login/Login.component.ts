@@ -25,6 +25,7 @@ public submitted = false;
       description: ''
     }
   ] ;
+  errorMessage: any;
 
   constructor(public router: Router,private http:HttpClient, public apiService: ApiService, public formBuilder: FormBuilder){
 
@@ -69,9 +70,8 @@ let value  = {
 //   console.log('verification',data)
 // })
 
-this.router.navigate(['/dashboard']);
-    this.dashBoard.emit(false);
-console.log(this.form.value)
+
+
   }
   passwordsMatchValidator(form: FormGroup) {
     const password = form.get('password');

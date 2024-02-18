@@ -409,6 +409,37 @@ export class ApiService {
       throw error; // Rethrow the error to be handled by the caller
     }
   }
+  async getlogin(payload: any) {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.post(this.apiUrl + 'webAdmin/adminlogin', payload, { headers }).toPromise();
+      return response;
+    } catch (error) {
+      console.error('Error logging in:', error);
+      throw error;
+    }
+  }
+  // app.get('/api/resource', (req, res) => {
+  //   // Check if the user is authenticated
+  //   if (!req.user) {
+  //     return res.status(401).json({ error: 'Unauthorized' });
+  //   }
+  
+  //   // Check if the user is an admin
+  //   if (!req.user.isAdmin) {
+  //     return res.status(403).json({ error: 'Forbidden' });
+  //   }
+  
+  //   // Proceed with the action since the user is authenticated and is an admin
+  //   // Your logic to retrieve resource details goes here
+  //   // Example:
+  //   // res.json({ resource: resourceDetails });
+  // });
+  
 
 
    async getPincodeDistrictAreaList(value: number) {
