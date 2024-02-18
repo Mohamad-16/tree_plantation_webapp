@@ -4,6 +4,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { LoginComponent } from './Login/Login.component';
 import { AdvanceRequestComponent } from './advance-request/advance-request.component';
 
+
 const routes: Routes = [
 {path: "layout",
 component:LayoutComponent,
@@ -49,6 +50,9 @@ children:[
 component:LoginComponent,
 },
 { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+{path:"login",component:LoginComponent},
+{ path: '', component: LoginComponent },
+{ path: '**', redirectTo: '' } 
 ]
 
 @NgModule({

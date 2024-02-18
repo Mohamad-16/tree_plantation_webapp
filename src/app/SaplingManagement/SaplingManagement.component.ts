@@ -2,11 +2,15 @@ import { Component, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { ApiService } from "@app/api.service";
 import { ActivatedRoute, Router } from "@angular/router";
+import { QueryParam } from "@app/Interface/query-param";
+import {  SaplingsTableResponse } from "@app/Interface/schemes-table-response";
  
 @Component({
   selector: "sapling-management-component, SaplingManagementComponent",
   templateUrl:'./SaplingManagement.component.html',styleUrls: ['./SaplingManagement.component.css']})
 export class SaplingManagementComponent implements OnInit {
+    total : number = 0;
+  router: any;
 tranferToROClick($event: any) {
 throw new Error('Method not implemented.');
 }
@@ -19,33 +23,100 @@ throw new Error('Method not implemented.');
   selectedItem: any;
   selectedRowIds : any = []
   dataList:any[] = [];
+  queryOptions: QueryParam ={
+    index: 0,
+    limit: 100,
+    orderByTable: "saplingRequests",
+    orderByField: "saplingRequestId",
+    sort: "DESC",
+    aggregator: "and",
+    filters: [
 
-  constructor(public apiService: ApiService, private route: ActivatedRoute, private router: Router){
-    this.apiService.getSaplingDetails().subscribe(data=>{
-      this.saplingDetails = data;
-      // this.dataList = this.schemeDetails.schemeList.data.map((item:any) => ({ ...item, isChecked: false }));
+        {
+            tableName: "saplingRequests",
+            fieldName: "executedStatus",
+            operator: "=",
+            fieldValue: "Pending"
+        },        {
+            tableName: "saplingRequests",
+            fieldName: "currentBooking",
+            operator: "=",
+            fieldValue: true
+        },
+        {
+            tableName: "saplingRequests",
+            fieldName: "autoApproved",
+            operator: "=",
+            fieldValue: false
+        },
+        {
+            tableName: "users",
+            fieldName: "isActive",
+            operator: "=",
+            fieldValue: true
+        },
+        {
+            tableName: "users",
+            fieldName: "isDeleted",
+            operator: "=",
+            fieldValue: false
+        }
+    ]
+}
 
-      console.log('saplingDataVerification',data)
-    })
-    this.route.params.subscribe((params: { [x: string]: string; }) => {
 
-      this.tableName = params['TableName'];
-      this.id = params['id'] ? params['id'].toString() : '';
+ 
+    constructor(public apiService: ApiService) {
 
-      if (params['action'] == 'view') {
-        this.formDisabled = true
-        this.formEditable = false
+    }
+  
+    ngOnInit(): void {
+      this.getTableData(this.queryOptions)
+   
+    }
+
+  
+    // loat the table data for schemes
+    async getTableData(payload: QueryParam) {
+      try {
+        const response = await this.apiService.getSaplingsTableList(payload);
+        // Check if response is defined and contains schemesList
+        if (response && 'saplingRequestsList' in response) {
+          this.dataList = (response as SaplingsTableResponse).saplingRequestsList;
+          this.total = (response as SaplingsTableResponse).total;
+          console.log("data",this.dataList);
+          console.log("total",this.total);
+          
+          
+        } else {
+          // Handle the case when response is undefined or schemesList is not present
+          console.error('Invalid response format');
+        }
+      } catch (error) {
+        // Handle error here
+        console.error('Error fetching schemes table list:', error);
       }
-      else if (params['action'] == 'edit') {
-        this.formDisabled = false;
-        this.formEditable = true;
-      }
-      else if (params['action'] == 'create') {
-        this.formDisabled = false;
-        this.formEditable = false;
-      }
-    })
-  }
+    }
+  
+  //   this.route.params.subscribe((params: { [x: string]: string; }) => {
+
+  //     this.tableName = params['TableName'];
+  //     this.id = params['id'] ? params['id'].toString() : '';
+
+  //     if (params['action'] == 'view') {
+  //       this.formDisabled = true
+  //       this.formEditable = false
+  //     }
+  //     else if (params['action'] == 'edit') {
+  //       this.formDisabled = false;
+  //       this.formEditable = true;
+  //     }
+  //     else if (params['action'] == 'create') {
+  //       this.formDisabled = false;
+  //       this.formEditable = false;
+  //     }
+  //   })
+  // }
 
   // Details page redirect function
   
@@ -73,10 +144,10 @@ cancelButtonClick($event: any) {
 AddSaplingsClick($event: any) {
     this.isModalVisible=!this.isModalVisible
 }
-  ngOnInit(): void {
-    this.dataList = this.RequestDataList
+  // ngOnInit(): void {
+  //   this.dataList = this.RequestDataList
     
-      // this.route.params.subscribe(params => {
+  //     // this.route.params.subscribe(params => {
       //   this.tableName = params['TableName'];
       //   this.id = params['id'] ? params['id'].toString() : '';
       //   if (this.tableName && this.id) {
@@ -93,7 +164,7 @@ AddSaplingsClick($event: any) {
       // this.form = this.formBuilder.group({});
   
   
-    }
+    
   
   tabList = [
     {
@@ -557,7 +628,7 @@ AddSaplingsClick($event: any) {
   },
 ];
   pageList = [25, 50, 75, 100];
-  total=10;
+  
   excutedName = ''
   tabChange(event: any) {
     console.log(event ,'event tabbb');

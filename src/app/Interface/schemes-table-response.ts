@@ -4,4 +4,7 @@ export interface SchemesTableResponse {
 }
 
 
- 
+ export interface SaplingsTableResponse{
+    saplingRequestsList:any[];
+    total:number
+ }
