@@ -38,6 +38,10 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   dataList:any[] = [];
   areaValue:any;
   pincodeVal = 6;
+  required_nursery:boolean = false;
+  required_pincode:boolean = false;
+  required_district:boolean = false;
+  required_area:boolean =false;
   rangeOfficerList:any[]=[];
   private subscription: Subscription = new Subscription;
   isEditScenario: boolean = false;
@@ -106,15 +110,21 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
 
   statusChange(event: any) {
     const name = this.myForm.get('status');
-        name?.setValue(event);
+        name?.setValue(event.value);        
   }
   districtChange(event: any) {
+    if(event.value != ''){
+      this.required_district = false;
+    }
   }
 
   areaChange(event: any, subName:any) {
     if(subName == 'internal'){
-      this.areaValue = event.value;
-      this.rangeOfficer();
+      if(event.value != ''){
+        this.required_area = false;
+        this.areaValue = event.value;
+        this.rangeOfficer();
+      }
       return;
     }
     this.areaValue = event;
@@ -124,15 +134,15 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   ngOnInit(): void {
 
     this.myForm = this.fb.group({
-      nurseryName: ['', Validators.required],
-      status: ['', Validators.required],
-      ownerName: ['', [Validators.required]],
-      mobileNumber: ['',Validators.required],
-      email:['', [Validators.required,Validators.email]],
-      pinCode:['',Validators.required],
+      nurseryName: [''],
+      status: [''],
+      ownerName: [''],
+      mobileNumber: [''],
+      email:[''],
+      pinCode:[''],
       district:[''],
       area:[''],
-      address:['',Validators.required],
+      address:[''],
       rangeOfficer:['']
     });
 
@@ -143,15 +153,15 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     ];
     const name = this.myForm.get('status');
         name?.setValue(this.activeStatus?.[0]);
-  }
+    }
 
   async getList(){
-    
+    this.dataList = [];
     try{
 
       const payload = {
         "index": 0,
-        "limit": 10,
+        "limit": 100,
         "orderByTable": "nurseries",
         "orderByField": "nurseryId",
         "sort": "desc",
@@ -179,20 +189,35 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       }
 
       const totalData = await this.apiService.getNurseryList(payload);
-      let nurseryValue = totalData.nurseriesList;      
+      let nurseryValue = totalData.nurseriesList;    
       nurseryValue.forEach((data:any)=>{
         const city = data.city || ''; 
         const district = data.district || '';
         const sub = `${city && district ? city + ', ' : city}${district}`;
-        const newObj: nursery = {
+        const newObj = {
           nursery_name: data.nurseryName || '-',
           subText: sub || '-',
           owner: data.owner || '-',
           mobile_number: data.mobileNumber || '-',
           is_active: data.isActive,
-          actionIcon: "i-[hm--dotshorizontal]",
+          addressLine1: data.addressLine1,
+          addressLine2: data.addressLine2,
+          adminId: data.adminId,
+          area: data.area,
+          createdBy: data.createdBy,
+          district: data.district,
+          email: data.emailId,
+          fullName: `${data.firstName} ${data.lastName}`,
+          latitude: data.latitude,
+          longtitude: data.longtitude,
+          nurseryId: data.nurseryId,
+          pincode: data.pincode,
+          rangeOfficerId: data.rangeOfficerId,
+          updatedBy: data.updatedBy,
+          nurseryNameTamil: data.nurseryNameTamil,
+          workLocationPincode: data.workLocationPincode
         }
-        this.dataList.push(newObj);
+        this.dataList.push(newObj);       
       })      
     }
     catch(error){
@@ -200,10 +225,56 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     }
   }
 
-  buttonClick(event:any){
-    // console.log(event, 'button click');
+  async buttonClick(event:any){
+
+    // edit senario
+
+    if(event.type === "edit"){
+      const id = event.data.nurseryId;
+      let payload = {
+        "nursery_name": event.data.nursery_name,   // m
+        "nursery_name_tamil": event.data.nurseryNameTamil,
+        "owner": event.data.owner,
+        "email_id": event.data.email,
+        "mobile_number": event.data.mobile_number,
+        "address_line1": event.data.addressLine1,
+        "address_line2": event.data.addressLine2,
+        "work_location_pincode": event.data.workLocationPincode,   // m
+        "area": event.data.area, // m
+        "district": event.data.district, // m
+        "range_officer_id": event.data.rangeOfficerId , // m
+        "updated_by": event.data.updatedBy  // get from admin details  - admin id
+      }
+      // let editFunction = await this.apiService.nurseryDelete(id,payload);
+      // console.log(editFunction,'edit the data');
+    }
+
+    //delete senario
+
+    if(event.type === "delete"){
+      const id = event.data.nurseryId;
+      let payload = {
+        "nursery_name": event.data.nursery_name,   // m
+        "nursery_name_tamil": event.data.nurseryNameTamil,
+        "owner": event.data.owner,
+        "email_id": event.data.email,
+        "mobile_number": event.data.mobile_number,
+        "address_line1": event.data.addressLine1,
+        "address_line2": event.data.addressLine2,
+        "work_location_pincode": event.data.workLocationPincode,   // m
+        "area": event.data.area, // m
+        "district": event.data.district, // m
+        "range_officer_id": event.data.rangeOfficerId , // m
+        "updated_by": event.data.updatedBy  // get from admin details  - admin id
+      }
+      let deleteFunction = await this.apiService.nurseryDelete(id,payload);
+      // console.log(deleteFunction,'deleted the data');
+      await this.getList();
+    }
     
   }
+
+  pageOnChange(event: any) { }
 
   // addressChange(event: any) {
   //   this.totalData.address_line1 = event.target.value
@@ -265,6 +336,26 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   //   }))
   // }
   async onSubmit() {
+    const district = this.myForm.get('district')?.value;
+    const area = this.myForm.get('area')?.value;
+    const nurseryName = this.myForm.get('nurseryName')?.value;
+    const pincode = this.myForm.get('pinCode')?.value;
+    if(nurseryName === '' || nurseryName === null || nurseryName === undefined){
+        this.required_nursery = true;
+        return;
+    }
+    if(pincode === '' || pincode === null || pincode === undefined){
+        this.required_pincode = true;
+        return;
+    }
+    if(district === '' || district === null || district === undefined){
+        this.required_district = true;
+        return;
+    }
+    if(area === '' || area === null || area === undefined){
+        this.required_area = true;
+        return;
+    }
     if (this.myForm.valid) {
       let payload = {
         "nursery_name":this.myForm.get('nurseryName')?.value,   // m
@@ -283,14 +374,18 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       let addNew = await this.apiService.addNursery(payload);
       this.myForm.reset();
       this.isSlideOverVisible = false;
-      this.getList();
+      await this.getList();
     } else {
       this.myForm.markAllAsTouched();
     }
   }
 
   async pincode(event: any) {
-
+    if(event === '' || event === null || event === undefined){
+      this.required_pincode = true;
+      return;
+    }
+    this.required_pincode = false;
     if(event.length === 6){
       try{
         let getPin = await this.apiService.getPincodes(event);
@@ -314,8 +409,15 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   dataInput(event:any, type: String){
     if (event && event.target) {
       if(type === 'nurseryName'){
-        const name = this.myForm.get('nurseryName');
-        name?.setValue(event.target.value);
+        const checkname = event.target.value;
+        // debugger;
+        if(checkname === null || checkname === undefined || checkname === ''){
+          this.required_nursery = true;
+        }else{
+          this.required_nursery = false;
+          const name = this.myForm.get('nurseryName');
+          name?.setValue(checkname);
+        }
       }
       if(type === 'ownerName'){
         const name = this.myForm.get('ownerName');

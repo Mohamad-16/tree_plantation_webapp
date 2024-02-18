@@ -32,7 +32,7 @@
       [ngClass]="{
           'pl-10': leadingIcon,
           'pr-10': trailingIcon,
-          'border-0 border-b border-red-500':isRequired,
+          'border-1 border-red-500':isRequired,
 
         }"
       autocomplete="off"
@@ -54,5 +54,5 @@
   </ng-template>
 
   <ng-template [ngIf]="isRequired && requiredMsg">
-    <p class="text-sm text-red-500 w-full">{{ requiredMsg }}</p>
+    <p class="text-sm p-2 text-red-500 w-full">{{ requiredMsg }}</p>
   </ng-template>

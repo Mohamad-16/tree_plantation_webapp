@@ -63,6 +63,7 @@
       leftText="Previous"
       rightText="Next"
       paginationVariant="primary"
+      (onPageChange)="pageOnChange($event)"
       variant="plain"></HmPagination>
     </div>
   </div>
@@ -104,6 +105,8 @@
               name="nurseryName"
               formControlName="nurseryName"
               (onKeyInput)="dataInput($event, 'nurseryName')"
+              [isRequired]="required_nursery" 
+              requiredMsg="The Nursery Name is required"
               class="flex-col shrink-0 w-80 justify-start items-start"
             ></HmInputBox>
             <HmDropdown
@@ -187,6 +190,8 @@
                 name="pinCode"
                 formControlName="pinCode"
                 [maxLength]="pincodeVal"
+                [isRequired]="required_pincode" 
+                requiredMsg="The Pincode is required"
                 (onKeychange)="pincode($event)"
               ></HmInputBox>
             <HmDropdown
@@ -195,6 +200,8 @@
               class="flex-col shrink-0 justify-start items-start"
               formControlName="district"
               (onSelect)="districtChange($event)"
+              [isRequired]="required_district" 
+              requiredMsg="The District is required"
               [dataList]="pincodeData?.districtList || []"
             ></HmDropdown>
             
@@ -209,6 +216,8 @@
             formControlName="area"
             name="area"
             (onSelect)="areaChange($event, 'internal')"
+            [isRequired]="required_area" 
+            requiredMsg="The Area is required"
             [dataList]="pincodeData?.areaList || []"
           ></HmDropdown>
           </div>

@@ -29,6 +29,8 @@ export class HmDropdown implements OnInit,ControlValueAccessor {
   @Input() dataList: Array<any> = []; // getting datalist array value
   @Input() listValueKey: string = '';
   @Input() listDisplayKey: string = '';
+  @Input() isRequired: boolean =false;
+  @Input() requiredMsg: any = ''
   @Input() disable: boolean = false;
   @Input() value:string='';
   @Output() onSelect: EventEmitter<any> = new EventEmitter(); // emit the onselected event

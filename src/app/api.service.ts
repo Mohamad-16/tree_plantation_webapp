@@ -302,6 +302,25 @@ export class ApiService {
     }
   }
 
+  async nurseryDelete(id: string, body: any): Promise<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.delete<any>(this.apiUrl + 'nurseries/'+ id, {
+        headers: headers,
+        body: body 
+      }).toPromise();
+      
+      return response;
+    } catch (error) {
+      throw error; 
+    }
+}
+
+
 
   getDistricts(): Observable<any> {
     const headers = new HttpHeaders({
