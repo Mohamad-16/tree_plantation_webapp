@@ -246,20 +246,82 @@ export class ApiService {
       throw error; // Rethrow the error to be handled by the calling code
     }
   }
-
   
-  getPincodes(pincode: string): Observable<any> {
+  async getPincodes(pincode: string): Promise<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
-    return this.http.get<any>(
-      this.apiUrl + `crud/public/pincodes?jsonapi=true&fields[pincodes]=pincode,area_list,district_list,is_active&timezone=Asia/kolkata&filters={"field":"pincode","operator":"equal","value":${pincode}}`,
-      {
+
+    try {
+      const response = await this.http.get<any>(this.apiUrl + 'pincodes/'+ pincode, {
         headers: headers,
-      }
-    );
+      }).toPromise();
+      
+      // You can modify the response here if needed
+      return response;
+    } catch (error) {
+      throw error; // Rethrow the error to be handled by the calling code
+    }
+
   }
+
+  async getFieldOfficer(body: any): Promise<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.post<any>(this.apiUrl + 'officerAreas/list', body, {
+        headers: headers,
+      }).toPromise();
+      
+      // You can modify the response here if needed
+      return response;
+    } catch (error) {
+      throw error; // Rethrow the error to be handled by the calling code
+    }
+  }
+
+  async addNursery(body: any): Promise<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.post<any>(this.apiUrl + 'nurseries', body, {
+        headers: headers,
+      }).toPromise();
+      
+      // You can modify the response here if needed
+      return response;
+    } catch (error) {
+      throw error; // Rethrow the error to be handled by the calling code
+    }
+  }
+
+  async nurseryDelete(id: string, body: any): Promise<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.delete<any>(this.apiUrl + 'nurseries/'+ id, {
+        headers: headers,
+        body: body 
+      }).toPromise();
+      
+      return response;
+    } catch (error) {
+      throw error; 
+    }
+}
+
+
+
   getDistricts(): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
@@ -274,7 +336,6 @@ export class ApiService {
   }
 
   getFliterUser(value: any): Observable<any> {
-    console.log("value_for_Filter", value);
 
     const headers = new HttpHeaders({
       "content-type": "application/json",
@@ -289,7 +350,6 @@ export class ApiService {
 
   }
   getFliterRO(value: any): Observable<any> {
-    console.log("value_for_Filter", value);
 
     const headers = new HttpHeaders({
       "content-type": "application/json",
@@ -305,7 +365,6 @@ export class ApiService {
   }
 
   getFliterAdmin(role_type_id: number, limit: number, offset: number, search_by: any, search_role_type_id: number): Observable<any> {
-    console.log("value_for_Filter", search_by);
 
     const headers = new HttpHeaders({
       "content-type": "application/json",
@@ -478,7 +537,6 @@ export class ApiService {
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
-    console.log("Get_User_list_BY,Roleid", role_type_id, limit, offset);
     return this.http.get<any>(this.apiUrl + `apiserver/web/userManagement?role_type_id=${role_type_id}&limit=${limit}&offset=${offset}&search_by=${search_by ? search_by : ""}&search_role_type_id=${search_role_type_id ? search_role_type_id : ""}`, {
       headers: headers,
     });
@@ -500,7 +558,6 @@ export class ApiService {
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
-    console.log(area, 'aresssss');
 
     return this.http.get(this.apiUrl + `crud/public/officer_areas?fields[officer_areas]=officer_area_id,pincode,area,district&timezone=Asia/kolkata&fields[admins]=user_name&filters={"aggregator": "and","conditions": [{"field": "officer_areas.pincode","operator": "equal","value": 626001},{"field": "officer_areas.area","operator": "equal","value":${area} },{"field": "admins.is_active","operator": "equal","value":true },{"field": "admins.is_deleted","operator": "equal","value":false}]}`, {
       headers: headers,
@@ -508,15 +565,6 @@ export class ApiService {
   }
 
 
-  addNursery(payload: any) {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-    return this.http.post(this.apiUrl + `crud/public/nurseries`, payload, {
-      headers: headers,
-    })
-  }
   addAdmin(payload: any) {
     const headers = new HttpHeaders({
       "content-type": "application/json",

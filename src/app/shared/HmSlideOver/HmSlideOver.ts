@@ -25,7 +25,7 @@ import { HmIcon } from '../HmIcon/HmIcon';
   template: `
     <div class="w-full z-20 relative h-full flex items-center justify-center">
       <div #helloc id="slideover-container " [ngClass]="{ 'fixed right-0 top-0 h-full': !customClass }">
-          <div class="duration-100 top-0 sm:duration-200  ease-out transform transition h-full pointer-events-auto w-screen max-w-[59%]"
+          <div class="duration-100 top-0 sm:duration-200  ease-out transform transition h-full pointer-events-auto w-screen max-w-[43%]"
               [ngClass]="{'translate-x-full': !customClass,'right-0 fixed': customClass === true}">
               <div class="flex h-full flex-col overflow-y-scroll bg-white shadow-xl dark:bg-darkhmc-800 dark:text-darkhmc-300">
                   <div >
@@ -74,7 +74,6 @@ export class HmSlideOver implements OnInit {
     // setTimeout(() => {
     //   this.customClass = true;
     // }, 5000);
-    console.log('customClass', this.customClass)
   }
 
   /**
@@ -82,7 +81,6 @@ export class HmSlideOver implements OnInit {
    */
   toggleSlideover() {
     this.customClass=!this.customClass
-    console.log('toggle', this.customClass)
   }
   closeSlideover(){
     this.closeSlide.emit({slide:"close"})

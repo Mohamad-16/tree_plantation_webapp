@@ -28,7 +28,6 @@ export class DashboardComponent implements OnInit {
   async getList(){
     try {
       this.dashBoardDetails = await this.apiService.getUpcomingschemes();
-      console.log('dashboardDataVerification', this.dashBoardDetails);
     } catch (error) {
       console.error('Error fetching dashboard data:', error);
       // Handle error if needed
@@ -36,7 +35,6 @@ export class DashboardComponent implements OnInit {
 
     try {
       this.schemesList = await this.apiService.getSaplingRequest();
-      console.log('SchemesListData', this.schemesList);
     } catch (error) {
       console.error('Error fetching schemes list:', error);
       // Handle error if needed
@@ -70,7 +68,6 @@ export class DashboardComponent implements OnInit {
       } 
       const totalDtata = await this.apiService.getTotalUsers(totalUserData);
       this.totalUsers = totalDtata.total;
-      console.log('get Total users', this.totalUsers);
     } catch (error) {
       console.error('Error fetching tatal user data:', error);
     }
@@ -103,7 +100,6 @@ export class DashboardComponent implements OnInit {
       }  //  get data at total 
       const schemeTotal = await this.apiService.getTotalSchemes(totalScheme);
       this.totalSchemes = schemeTotal.total;
-      console.log('total schemes', this.totalSchemes);
     } catch (error) {
       console.error('Error total schemes list:', error);
     }
@@ -115,7 +111,6 @@ export class DashboardComponent implements OnInit {
       } 
       const saplingCount = await this.apiService.getSaplingPlanted(saplingData);
       this.saplingsPlating = saplingCount.total;
-      console.log('sapling plantings', this.saplingsPlating);
     } catch (error) {
       console.error('Error fetching sapling planting list:', error);
     }

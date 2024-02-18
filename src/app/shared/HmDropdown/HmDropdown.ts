@@ -5,7 +5,7 @@
  * @author COE
  */
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output, forwardRef } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, forwardRef } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule, SelectControlValueAccessor } from '@angular/forms';
 import { HmLabel } from '@app/shared/HmLabel/HmLabel';
 import { HmModal } from '@app/shared/HmModal/HmModal';
@@ -29,6 +29,8 @@ export class HmDropdown implements OnInit,ControlValueAccessor {
   @Input() dataList: Array<any> = []; // getting datalist array value
   @Input() listValueKey: string = '';
   @Input() listDisplayKey: string = '';
+  @Input() isRequired: boolean =false;
+  @Input() requiredMsg: any = ''
   @Input() disable: boolean = false;
   @Input() value:string='';
   @Output() onSelect: EventEmitter<any> = new EventEmitter(); // emit the onselected event
@@ -36,6 +38,8 @@ export class HmDropdown implements OnInit,ControlValueAccessor {
 
   onChange: (newValue: Object | string) => void = () => { };
   onTouch: (newValue: Object | string) => void = () => { };
+
+  constructor(private cdr: ChangeDetectorRef){}
 
   ngOnInit(): void {
   }
@@ -80,6 +84,7 @@ export class HmDropdown implements OnInit,ControlValueAccessor {
     this.onChange(selectedValue);
     this.value = selectedValue;
     this.onSelect.emit({ value: selectedValue, displayKey: selectedDisplayKey, listValueKey: this.listValueKey });
+    this.cdr.detectChanges();
   }
   
 
