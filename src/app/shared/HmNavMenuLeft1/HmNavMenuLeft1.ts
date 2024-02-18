@@ -156,11 +156,8 @@ export class HmNavMenuLeft1 implements OnInit {
     this.apiService.setCurrentTitle(this.currentTitle);
     this.firstData = true;
     this.constMenuList = JSON.parse(JSON.stringify(Array.from(this.menuList)));
-    console.log(this.constMenuList);
     this.currentMenuDataNarrow = this.menuListVary[0];
-    console.log(this.menuList);
 
-    console.log(this.currentMenuDataNarrow);
   }
 
   /**
@@ -184,9 +181,6 @@ export class HmNavMenuLeft1 implements OnInit {
   }
 
   menuOpen(menu: any) {
-    console.log(menu);
-    console.log(this.menuList);
-    console.log(this.constMenuList);
     if (menu.name == this.currentMenuDataNarrow.name) {
       if (this.currentMenuDataNarrowShow == true) {
         this.currentMenuDataNarrowShow=false;
@@ -201,11 +195,7 @@ export class HmNavMenuLeft1 implements OnInit {
     this.menuListVary = this.constMenuList;
     this.currentTitle = menu["name"];
 
-    console.log(this.currentMenuDataNarrow);
-    console.log(menu);
-
     if (menu.name == this.currentMenuDataNarrow.name) {
-      console.log(this.firstData);
       if (this.firstData == true) {
         this.currentMenuDataNarrowShow = true;
         this.firstData = false;
@@ -220,31 +210,23 @@ export class HmNavMenuLeft1 implements OnInit {
       this.currentMenuDataNarrowShow = true;
       this.firstData = false;
     }
-    console.log(this.currentMenuDataNarrowShow);
-    
-    
-    console.log(menu);
+
     
     if (menu.children.length == 0) {
       this.currentMenuDataNarrow = menu;
 
-      console.log(menu.href);
 
       this.router.navigateByUrl(menu.href);
     } else {
       this.currentMenuDataNarrow = menu;
 
-      console.log(menu.children[0].href);
 
       this.router.navigateByUrl(menu.children[0].href);
     }
 
-    console.log(this.menuList);
   }
 
   subMenuClick(children: any) {
-    console.log(children);
-    console.log(this.constMenuList);
 
     const latestChildren = this.currentMenuDataNarrow.children.map(
       (data: any) => {
@@ -256,9 +238,7 @@ export class HmNavMenuLeft1 implements OnInit {
       }
     );
     this.currentMenuDataNarrow.children = latestChildren;
-    console.log(this.currentMenuDataNarrow.children[0].href);
 
     this.router.navigateByUrl(children.href);
-    console.log(this.menuList);
   }
 }

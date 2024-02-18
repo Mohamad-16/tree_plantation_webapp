@@ -33,7 +33,6 @@ export class HmProgressStepper implements OnInit {
   stepperDetails: any;
   constructor() {}
   ngOnInit(): void {
-    console.log(this.stepperData);
     this.stepperDetails = this.stepperData;
   }
 }

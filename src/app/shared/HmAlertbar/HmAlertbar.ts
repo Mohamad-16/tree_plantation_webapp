@@ -52,7 +52,6 @@ export class HmAlertbar implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
-    console.log(this.message);
   }
 
   alertTypes: IalertType = {
