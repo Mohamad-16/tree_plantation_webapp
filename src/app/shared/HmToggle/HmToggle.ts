@@ -39,7 +39,6 @@ export class HmToggle implements OnInit {
 
   onToggle() {
     this.isChecked = !this.isChecked;
-    console.log('this.isChecked', this.isChecked);
     this.onToggleChange.emit(this.isChecked);
     this.onChange(this.isChecked); // Update ngModel value
   }

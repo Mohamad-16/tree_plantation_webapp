@@ -175,27 +175,21 @@ export class HmAdvancedFilter implements OnInit {
 
   ngOnInit(): void {
     this.constantColData=this.columnList;
-    console.log(this.constantColData);
     
     this.colData=this.columnList;
   }
 
   searchColumn(event:any){
-    console.log(event);
     this.colData=this.constantColData.filter((data:any)=>{
-      console.log(data);
-      console.log(event.target.value);
       
       if (data.columnName.toLowerCase().includes(event.target.value.toLowerCase())) {
         return data
       }
     })
-    console.log(this.colData);
     
   }
 
   clickCol(col:any){
-    console.log(col);
     let obj
     switch (col.type) {
       case "text" || "email":
@@ -266,9 +260,7 @@ export class HmAdvancedFilter implements OnInit {
       if (data.columnName != col.columnName) {
         return data
       }
-    })
-    console.log(this.selectedColumn);
-    
+    })    
     this.showParentFilter=!this.showParentFilter
   }
 
@@ -299,7 +291,6 @@ export class HmAdvancedFilter implements OnInit {
   }
 
   removeCol(removeCol:any){
-    console.log(1);
     this.filterSelectData='';
     this.selectedColumn=this.selectedColumn.filter((data:any)=>{
       if (removeCol.columnName != data.columnName) {
@@ -307,23 +298,18 @@ export class HmAdvancedFilter implements OnInit {
       }
     })
     const currentObj=this.constantColData.filter((data:any)=>{
-      console.log(data);
-      console.log(removeCol);
+
       
       
       if (data.columnName == removeCol.columnName) {
         return data
       }
     })
-    console.log(currentObj);
     
     this.colData.push(currentObj[0])
-    console.log(this.selectedColumn);
   }
 
   clickFilter(selectCol:any,selectColData:any){
-    console.log(selectCol);
-    console.log(selectColData);
     
     this.selectedColumn=this.selectedColumn.map((data:any)=>{
       if (data.columnName == selectCol.columnName) {
@@ -346,8 +332,7 @@ export class HmAdvancedFilter implements OnInit {
   }
 
   removeFieldValue(selectCol:any){
-    console.log(selectCol);
-    console.log(this.selectedColumn);
+
     
     this.selectedColumn=this.selectedColumn.map((data:any)=>{
       if (data.columnName == selectCol.columnName) {
@@ -355,7 +340,6 @@ export class HmAdvancedFilter implements OnInit {
       }
       else return data
     })
-    console.log(this.selectedColumn);
     
   }
   clear(){

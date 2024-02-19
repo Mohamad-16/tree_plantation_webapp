@@ -59,14 +59,11 @@ export class HmInlineTable implements OnInit,OnChanges {
     this.dataTableList = this.dataListArr;
     this.dataTableConstantData = this.dataTableList;
     this.columnListArr = this.columnList;
-    console.log(this.columnList);
 
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log("----inline table simple change")
     if (changes['dataList']) {
-      console.log("----data list change")
       this.dataListArr = this.dataList;
       this.dataTableList = this.dataListArr;
       this.dataTableConstantData = this.dataTableList;

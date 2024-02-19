@@ -100,13 +100,9 @@ export class HmAvatar {
     bottom: 'bottom-0',
   };
   ngOnInit(): void {
-    console.log(this.sourceImage);
-    console.log('isSourceImage:', this.isSourceImage);
-    console.log("hameed");
     
    }
    ngOnChanges(changes: SimpleChanges): void {
-    console.log(this.sourceImage);
    }
    
   /**

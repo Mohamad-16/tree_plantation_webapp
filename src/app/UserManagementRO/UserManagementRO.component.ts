@@ -331,22 +331,18 @@ export class UserManagementROComponent {
     this.isSlideOverVisible = !this.isSlideOverVisible;
   };
   ngOnInit(): void {
-    console.log('UserManagementRoComponent initialized');
   }
 
   tabChange(event: any) {
-    console.log(event, 'event roooo');
     this.onSelectTabs.emit(event);
     this.router.navigate([event.routerLink])
   }
   tableOnSearch(event: any) {
     this.search_by = event;
-    console.log("Table_on_search", this.search_by);
     this.subscription.add(this.apiService.getUserManagementDetails(2, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
       this.userManagementRoDetails = data;
       this.dataList = this.userManagementRoDetails.userList.data;
       this.totalCount = data.userList.totalCount
-      console.log("UsermanagementRODetails", this.dataList);
     }));
   }
 
@@ -356,23 +352,22 @@ export class UserManagementROComponent {
   }
 
   pincodeChange(event: any) {
-    console.log("Changed_Pincode", event.target.value);
 
-    this.subscription.add(this.apiService.getPincodes(event.target.value).subscribe((data) => {
-      console.log("district list and area list", data['data'][0]['attributes']['district_list'], data['data'][0]['attributes']['area_list'])
-      this.districtList = data['data'][0]['attributes']['district_list']
-      this.areaList = data['data'][0]['attributes']['area_list']
-    })
-    )
+    // this.subscription.add(this.apiService.getPincodes(event.target.value).subscribe((data) => {
+    //   console.log("district list and area list", data['data'][0]['attributes']['district_list'], data['data'][0]['attributes']['area_list'])
+    //   this.districtList = data['data'][0]['attributes']['district_list']
+    //   this.areaList = data['data'][0]['attributes']['area_list']
+    // })
+    // )
 
   }
 
   openDetailedView(event: any) {
-    console.log("Detail_view", event)
+   // console.log("Detail_view", event)
   }
 
   multiIconClick(event: any) {
-    console.log("Delete", event);
+   // console.log("Delete", event);
     if (event.type == 'edit') {
       this.isSlideOverVisible = true;
       this.isEditScenario = true
@@ -382,12 +377,10 @@ export class UserManagementROComponent {
   deleteOnClick(event: any) { }
   pageOnChange(event: any) {
     this.pageNo = event;
-    console.log("pageNo", this.pageNo);
     this.subscription.add(this.apiService.getUserManagementDetails(2, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
       this.userManagementRoDetails = data;
       this.dataList = this.userManagementRoDetails.userList.data;
       this.totalCount = data.userList.totalCount
-      console.log("Ro Data", data);
     }));
   }
   editButtonClick(event: any) { }

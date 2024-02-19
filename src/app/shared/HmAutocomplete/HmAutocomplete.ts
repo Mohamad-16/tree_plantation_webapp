@@ -106,7 +106,6 @@ export class HmAutocomplete implements OnInit,OnChanges {
     if (changes['selectedValue']) {
       // if(this.selectedValue != ''){
         this.selectedItem = this.selectedValue;
-        console.log("------selectedItem",this.selectedItem);
       // }
     }
   }
@@ -122,7 +121,6 @@ export class HmAutocomplete implements OnInit,OnChanges {
     });
     if(this.selectedValue != ''){
       this.selectedItem = this.selectedValue;
-      console.log("------selectedItem",this.selectedItem);
     }
   }
   onChange: (newValue: Object | string) => void = () => { };
@@ -165,7 +163,6 @@ export class HmAutocomplete implements OnInit,OnChanges {
   }
 
   eventData(event:any){
-    console.log(1);
     this.filteredData=this.dataList
     this.onClearInput.emit(event);
   }
@@ -185,7 +182,6 @@ export class HmAutocomplete implements OnInit,OnChanges {
    * @param event Input Event
    */
   onInputChanges(event: any): void {
-    console.log(11111);
     
     this.query = event.target.value;
     
@@ -224,7 +220,6 @@ export class HmAutocomplete implements OnInit,OnChanges {
   }
 
   onKeyupEvent(event:any){
-    console.log(event);
     
     this.onKeyup.emit(event)
   }

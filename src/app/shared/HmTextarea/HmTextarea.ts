@@ -67,7 +67,6 @@ export class HmTextarea implements OnInit,ControlValueAccessor  {
 
   ngOnInit(): void {
     this.onEmittedFormControl.emit(this.control);
-    console.log();
 
   }
 

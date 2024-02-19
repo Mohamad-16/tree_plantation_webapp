@@ -43,9 +43,7 @@ export class HmButtonGroup implements OnInit {
   private unsubscribe$ = new Subject();
 
   ngOnInit(): void {    
-    console.log('isRtl',this.isRtl)    
-    
-    console.log(this.buttonGroupData);
+
   }
 
   /**

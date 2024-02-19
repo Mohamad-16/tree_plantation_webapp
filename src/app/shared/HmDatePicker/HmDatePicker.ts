@@ -107,7 +107,6 @@ export class HmDatePicker implements OnInit {
     if (this.customDate && this.customDate.length == 10) {   
             this.currentMonth = dayjs(this.customDate);
       // console.clear();
-      // console.log(this.currentMonth)
       if (this.placeHolder.toLowerCase() == 'yyyy-mm-dd') {
         let arr1 = this.customDate.split('-');
         this.custObj = {

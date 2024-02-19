@@ -61,7 +61,6 @@ export class HmFileUpload implements OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
     this.fileData = this.fileData
-    console.log(this.fileData, "fileData")
   }
   /**
    * selected the data using data object param from selectedData
@@ -70,7 +69,6 @@ export class HmFileUpload implements OnChanges {
    */
   uploadFileByClick(event: any) {
     let files = event.target.files;
-    console.log(files);
     
     let error=[]
     files=Array.from(files).filter((element:any,index:any) => {
@@ -121,7 +119,6 @@ export class HmFileUpload implements OnChanges {
    * @param event 
    */
   removeFile(item: any) {
-    console.log(item)
     this.fileList.splice(this.fileList.findIndex((element: any) => element.name === item.fileName), 1);
     this.fileData.splice(this.fileData.findIndex((element: any) => element.fileName === item.fileName), 1);
     this.onUpload.emit(this.fileList);
@@ -132,7 +129,7 @@ export class HmFileUpload implements OnChanges {
     if (fileInput)
       fileInput.click();
     else
-      console.log('ERROR: cannot find file input');
+      console.error('ERROR: cannot find file input');
   }
 
   /**
@@ -176,7 +173,6 @@ export class HmFileUpload implements OnChanges {
   }
 
   moreMenuClickEvent(e: any) {
-    console.log(e);
     this.onMoreMenuOption.emit(e)
   }
 

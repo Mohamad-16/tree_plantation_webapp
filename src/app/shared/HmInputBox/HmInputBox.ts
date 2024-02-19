@@ -5,7 +5,7 @@
  * @author COE
  */
 import { CommonModule } from '@angular/common';
-import { Component, forwardRef } from '@angular/core';
+import { ChangeDetectorRef, Component, forwardRef } from '@angular/core';
 import {
   EventEmitter,
   Input,
@@ -58,13 +58,16 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
   @Input() maxLength!: any;
   @Input() disable: boolean = false;
   @Output() onKeyup = new EventEmitter();
+  @Output() onKeychange = new EventEmitter();
   @Output() onFocus = new EventEmitter();
   @Output() onBlur = new EventEmitter();
-  @Output() onInputChange= new EventEmitter();
+  @Output() onInputvalueChange= new EventEmitter();
 
 
   onChange: (newValue: Object | string) => void = () => { };
   onTouch: (newValue: Object | string) => void = () => { };
+
+  constructor(private cdr: ChangeDetectorRef) {}
 
 
   ngOnInit() {
@@ -81,11 +84,12 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
     } else if (newValue.length <= 6) {
       this.onChange(newValue);
       this.value = newValue;
-      this.onInputChange.emit(newValue);
+      this.onInputvalueChange.emit(newValue);
     }
   }
   onKeyupChange(events: any) {
-    this.onKeyup.emit(events);
+      this.onKeyup.emit(events);
+      this.cdr.detectChanges();
   }
   onBlurChange(events: any) {
     this.onBlur.emit(events);
@@ -93,4 +97,5 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
   onFocusChange(events: any) {
     this.onFocus.emit(events)
   }
+  
 }
