@@ -61,6 +61,7 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
   @Output() onKeychange = new EventEmitter();
   @Output() onFocus = new EventEmitter();
   @Output() onBlur = new EventEmitter();
+  @Output() onKeyInput = new EventEmitter();
   @Output() onInputvalueChange= new EventEmitter();
 
 
@@ -97,5 +98,7 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
   onFocusChange(events: any) {
     this.onFocus.emit(events)
   }
-  
+  onInputChange(event:any){
+    this.onKeyInput.emit(event);
+  }
 }

@@ -38,6 +38,8 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   dataList:any[] = [];
   areaValue:any;
   pincodeVal = 6;
+  getIndex:number=0;
+  editSenario:boolean= false;
   required_nursery:boolean = false;
   required_pincode:boolean = false;
   required_district:boolean = false;
@@ -52,12 +54,6 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     this.isSlideOverVisible = !this.isSlideOverVisible;
   }
   columnList = [
-    {
-      type: "checkbox",
-      columnName: "Checkbox",
-      dataField: "checkbox",
-      isSorting: true,
-    },
     {
       columnName: "Name",
       dataField: "nursery_name",
@@ -101,8 +97,8 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     
   ];
 
-  pageList = [25, 50, 75, 100];
-  total = 15;
+  pageList = [10, 25, 50, 75, 100];
+  total = 0;
   tableOnSearch(event: any) { }
 
   moreIconClick(event: any) { }
@@ -160,8 +156,8 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     try{
 
       const payload = {
-        "index": 0,
-        "limit": 100,
+        "index": this.getIndex,
+        "limit": 10,
         "orderByTable": "nurseries",
         "orderByField": "nurseryId",
         "sort": "desc",
@@ -189,7 +185,8 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       }
 
       const totalData = await this.apiService.getNurseryList(payload);
-      let nurseryValue = totalData.nurseriesList;    
+      let nurseryValue = totalData.nurseriesList;  
+      this.total = totalData.total;  
       nurseryValue.forEach((data:any)=>{
         const city = data.city || ''; 
         const district = data.district || '';
@@ -230,6 +227,19 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     // edit senario
 
     if(event.type === "edit"){
+      this.editSenario = true;
+      this.isSlideOverVisible = true;
+      // console.log(event.data,'event edit');
+      const eventKeys = Object.keys(event.data);
+      const formControls = this.myForm.controls;
+
+      eventKeys.forEach(key => {
+        if (formControls[key]) {
+          this.myForm.get(key)?.setValue(event[key]);
+        }
+      });
+      // console.log(this.myForm.value,'myform');
+      
       const id = event.data.nurseryId;
       let payload = {
         "nursery_name": event.data.nursery_name,   // m
@@ -274,11 +284,11 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     
   }
 
-  pageOnChange(event: any) { }
+  async pageOnChange(event: any) { 
+    this.getIndex = (event.activePage - 1) * event.listPerPage;
+    await this.getList();    
+  }
 
-  // addressChange(event: any) {
-  //   this.totalData.address_line1 = event.target.value
-  // }rangeOfficer
   async rangeOfficer() {
     let payload = {  
       "index": 0,
@@ -325,16 +335,11 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     }
     
   }
-  // this.totalData.range_officer_id = event.target.value
+  
   cancelOnClick(event: any) {
     this.isSlideOverVisible = false;
   }
-  // updateOnClick(event: any) {
-  //   this.subscription.add(this.apiService.addNursery(this.totalData).subscribe(res => {
-  //     console.log(res, 'res added');
 
-  //   }))
-  // }
   async onSubmit() {
     const district = this.myForm.get('district')?.value;
     const area = this.myForm.get('area')?.value;
@@ -387,6 +392,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     }
     this.required_pincode = false;
     if(event.length === 6){
+      this.required_pincode = false;
       try{
         let getPin = await this.apiService.getPincodes(event);
         this.pincodeData = getPin.pincodesDetail;
@@ -401,6 +407,10 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       }
     }
    
+  }
+
+  closeSlideover(event: any) {
+    this.isSlideOverVisible = false;
   }
 
   ngOnDestroy(): void {
