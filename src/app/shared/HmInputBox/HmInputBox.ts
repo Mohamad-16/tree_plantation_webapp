@@ -30,7 +30,7 @@ import { HmDropdown } from '../HmDropdown/HmDropdown';
     }
   ]
 })
-export class HmInputBox implements OnInit ,ControlValueAccessor{
+export class HmInputBox implements OnInit, ControlValueAccessor {
 
   writeValue(value: any) {
     this.value = value;
@@ -52,14 +52,15 @@ export class HmInputBox implements OnInit ,ControlValueAccessor{
   @Input() leadingIcon: string = ''; // It contains a icon
   @Input() trailingIcon: string = ''; // It contains a icon
   @Input() value: any;
-  @Input() isRequired: boolean =false;
+  @Input() isRequired: boolean = false;
   @Input() requiredMsg: any = ''
   @Input() minLength!: any;
   @Input() maxLength!: any;
-  @Input() disable:boolean = false;
+  @Input() disable: boolean = false;
   @Output() onKeyup = new EventEmitter();
   @Output() onFocus = new EventEmitter();
   @Output() onBlur = new EventEmitter();
+  @Output() onInputChange= new EventEmitter();
 
 
   onChange: (newValue: Object | string) => void = () => { };
@@ -74,14 +75,14 @@ export class HmInputBox implements OnInit ,ControlValueAccessor{
    * @param [newValue] 
    */
   onValueChange(newValue: any) {
-   
+
     if (newValue === undefined) {
       this.onChange(this.value);
-    } else if(newValue.length <= 6 ) {
+    } else if (newValue.length <= 6) {
       this.onChange(newValue);
       this.value = newValue;
+      this.onInputChange.emit(newValue);
     }
-    this.onKeyup.emit(newValue);
   }
   onKeyupChange(events: any) {
     this.onKeyup.emit(events);

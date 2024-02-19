@@ -22,14 +22,17 @@ export class HmIcon implements OnInit {
 
   isIconify:boolean = true;
 
+  
   ngOnInit() {
     console.log(this.icon);
-    let iconIdentify = this.icon.substring(3,5);
-    if(iconIdentify == 'hm'){
-      this.isIconify = false
+    if (typeof this.icon === 'string' && this.icon.length >= 5) {
+      let iconIdentify = this.icon.substring(3, 5);
+      if (iconIdentify === 'hm') {
+        this.isIconify = false;
+      }
     }
   }
-
+  
   /**
    * Icon list of hm icon component
    */

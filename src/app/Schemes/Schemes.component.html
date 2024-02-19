@@ -4,7 +4,7 @@
     <div
       class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch">
       <HmInputBox placeHolder="Search for Scheme Name,Owner" leadingIcon="i-[hm--searchlg]"
-        class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="tableOnSearch($event)"></HmInputBox>
+        class="flex-col shrink-0 w-80 justify-start items-start" (onInputChange)="tableOnSearch($event)"></HmInputBox>
       <div class="gap-[12px] flex flex-row min-w-[154px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center">
         <HmButton class="flex-row shrink-0 justify-center items-center text-white" text="Add Schemes" size="sm" variant="success"
           iconLeading="i-[hm--plus]" (onClick)="addOnClick($event)"></HmButton>
@@ -91,7 +91,7 @@
 
         </div>
       </div>
-      <div
+      <form action="" [formGroup]="createSchemesForm"><div
         class="gap-[40px] flex flex-col w-[100%] min-h-[1478px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[34px] pr-[34px] pt-[34px] pb-[34px]">
         <div
           class="gap-[24px] flex flex-col w-[100%] min-h-[438px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
@@ -131,8 +131,8 @@
             <!-- Scheme name input -->
             <div
               class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-              <HmInputBox label="Scheme Name" placeHolder="The Agri Horticultural Society Gardens"
-                class="flex-col shrink-0  justify-start items-start w-full" (onKeyup)="schemeChange($event)">
+              <HmInputBox label="Scheme Name" placeHolder="The Agri Horticultural Society Gardens"  formControlName="schemeName" [isRequired]="isFormControlInvalid('schemeName')"
+                class="flex-col shrink-0  justify-start items-start w-full" (onInputChange)="schemeChange($event)">
               </HmInputBox>
             </div>
 
@@ -152,8 +152,8 @@
                 </div>
               </div>
               <HmTextarea label="Description" placeHolder="Enter your Description"
-                class="flex-col shrink-0 w-[340px] h-32  justify-start items-start"
-                (onKeyup)="descriptionChange($event)"></HmTextarea>
+                class="flex-col shrink-0 w-[340px] h-32  justify-start items-start" formControlName="description"
+                (onTextChange)="descriptionChange($event)"></HmTextarea>
             </div>
 
             <!-- date input -->
@@ -161,10 +161,10 @@
               class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
 
-              <HmDatePicker label="Start Date" placeHolder="Selete Date"
+              <HmDatePicker label="Start Date" placeHolder="Selete Date" formControlName="schemeStartDate"
                 class="flex-col strink-0 justify-start items-start w-[48.5%]" [customDate]="eventStartDate"
                 (onSelectedDay)="eventStartDay($event)"></HmDatePicker>
-              <HmDatePicker label="End Date" placeHolder="Selete Date"
+              <HmDatePicker label="End Date" placeHolder="Selete Date" formControlName="schemeEndDate"
                 class="flex-col strink-0 justify-start items-start w-[48.5%]" [customDate]="eventEndDate"
                 (onSelectedDay)="eventEndDay($event)"></HmDatePicker>
 
@@ -211,7 +211,7 @@
               </HmAutocomplete>
 
               <HmInputBox label="Quantity" placeHolder="Enter the quantity" inputType="number" [value]="this.quantity"
-                class="flex-col shrink-0 w-72 justify-end items-start" (onKeyup)="quantityChange($event)"></HmInputBox>
+                class="flex-col shrink-0 w-72 justify-end items-start" (onInputChange)="quantityChange($event)"></HmInputBox>
 
 
               <HmButton text="Add" size="md" variant="success" textSize="md"
@@ -247,10 +247,10 @@
           <!-- name and contact number input -->
           <div
             class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-            <HmInputBox label="Name" placeHolder="Santhosh Kumar"
-              class="flex-col shrink-0 w-[48.5%] justify-start items-start" (onKeyup)="nameChange($event)"></HmInputBox>
-            <HmInputBox label="Contact Number" placeHolder="+91 - 98765 43210"
-              class="flex-col shrink-0 w-[48.5%] justify-start items-start" (onKeyup)="contactChange($event)">
+            <HmInputBox label="Name" placeHolder="Santhosh Kumar" formControlName="organizerName"
+              class="flex-col shrink-0 w-[48.5%] justify-start items-start" (onInputChange)="nameChange($event)"></HmInputBox>
+            <HmInputBox label="Contact Number" placeHolder="+91 - 98765 43210" formControlName="organizerMobileNumber"
+              class="flex-col shrink-0 w-[48.5%] justify-start items-start" (onInputChange)="contactChange($event)">
             </HmInputBox>
           </div>
         </div>
@@ -269,23 +269,23 @@
           <div
             class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
-            <HmInputBox label="Venu" placeHolder="Adyar, Chennai"
-              class="flex-col shrink-0 w-[48.5%] justify-start items-start" (onKeyup)="venuChange($event)"></HmInputBox>
-            <HmInputBox label="Pincode" placeHolder="632312"
-              class="flex-col shrink-0 w-[48.5%] justify-start items-start" (onKeyup)="pincodeChange($event)">
+            <HmInputBox label="Venue" placeHolder="Adyar, Chennai" formControlName="venue" [isRequired]="isFormControlInvalid('venue')"
+              class="flex-col shrink-0 w-[48.5%] justify-start items-start" (onInputChange)="venuChange($event)"></HmInputBox>
+            <HmInputBox label="Pincode" placeHolder="632312" formControlName="pincode"
+              class="flex-col shrink-0 w-[48.5%] justify-start items-start" (onInputChange)="pincodeChange($event)">
             </HmInputBox>
 
           </div>
           <div
             class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
-            <HmDropdown placeHolder="Select District" label="District" [dataList]="districtlList" [listDisplayKey]="''"
-              [listValueKey]="''" [value]="''"
+            <HmDropdown placeHolder="Select District" label="District" [dataList]="districtlList" [listDisplayKey]="'districts'"
+              [listValueKey]="'districts'" [value]="''" formControlName="district"
               class="flex-col shrink-0 w-[48.5%] justify-start items-start self-stretch"
               (onChange)="districtChange($event)"></HmDropdown>
 
-            <HmDropdown placeHolder="Select Area" label="Area" [dataList]="areaList" [listDisplayKey]="''"
-              [listValueKey]="''" [value]="''"
+            <HmDropdown placeHolder="Select Area" label="Area" [dataList]="areaList" [listDisplayKey]="'areas'" 
+              [listValueKey]="'areas'" [value]="''" formControlName="area"
               class="flex-col shrink-0 w-[48.5%] justify-start items-start self-stretch"
               (onChange)="areaChange($event)"></HmDropdown>
           </div>
@@ -293,8 +293,8 @@
             class="gap-[24px] flex flex-row w-[100%] min-h-[135px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
             <HmTextarea label="Address" placeHolder="35/1, 3/1, Padmanabha Nagar, Adyar, Chennai, Tamil Nadu 600020"
-              class="flex-col shrink-0 justify-start w-[100%] items-start self-stretch"
-              (onKeyup)="addressChange($event)">
+              class="flex-col shrink-0 justify-start w-[100%] items-start self-stretch" formControlName="addressLine1"
+              (onTextChange)="addressChange($event)"> 
             </HmTextarea>
 
           </div>
@@ -328,14 +328,15 @@
           <div
             class="gap-[24px] flex flex-row w-[100%] min-h-[32px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
-            <HmToggle [isChecked]="true" variant="secondary" (onClick)="onStatusToggleChange($event)"></HmToggle>
+            <HmToggle [isChecked]="true" variant="secondary" [isChecked]="createSchemesForm.get('isActive')?.value" formControlName="isActive" (onClick)="onStatusToggleChange($event)"></HmToggle>
           </div>
 
 
 
         </div>
 
-      </div>
+      </div></form>
+      
       <div
         class="gap-[639px] flex flex-row w-[100%] min-h-[73px] lt-sm:h-fit shrink-0 justify-end items-center self-stretch pl-[32px] pr-[32px] pt-[20px] pb-[20px] bg-base-white bg-[#ffffffff] border-gray-300 border-t-[1px]">
         <div
@@ -343,7 +344,7 @@
           <HmButton text="Cancel" size="sm" variant="link_lightgray" textSize="sm"
             class="flex-row shrink-0 justify-center items-center" (onClick)="cancelOnClick($event)"></HmButton>
           <HmButton text="{{ isEditScenario ? 'Update' : 'Add' }}" size="xl" variant="success" textSize="sm"
-            class="flex-row shrink-0 justify-center items-center" (onClick)="addSchemesOnClick($event)"></HmButton>
+            class="flex-row shrink-0 justify-center items-center" (onClick)="addSchemesOnClick(createSchemesForm)"></HmButton>
         </div>
       </div>
     </div>

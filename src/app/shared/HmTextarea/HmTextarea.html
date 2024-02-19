@@ -1,7 +1,7 @@
 <div>
   <HmLabel *ngIf="label" [text]="label"></HmLabel>
   <div class="mt-1">
-    <textarea name="" id="" (keyup)="onKeyupChange($event)" (blur)="onBlurChange($event)"
+    <textarea name="" id="" (keyup)="onKeyupChange($event)" (blur)="onBlurChange($event)"  [(ngModel)]="value"  (ngModelChange)="onValueChange($event)"
       (focus)="onFocusChange($event)" [cols]="column"
       [rows]="rows ? rows : '3'" [placeholder]="placeHolder ? placeHolder : ''" [formControl]="control"
       class="block w-full h-28 rounded-md border-gray-300 shadow-sm focus:border-hmc-500 focus:ring-hmc-500 sm:text-sm dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:focus:border-slate-500 dark:focus:ring-gray-500"></textarea>

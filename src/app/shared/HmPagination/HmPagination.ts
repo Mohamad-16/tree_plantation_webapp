@@ -105,7 +105,9 @@ export class HmPagination implements OnInit,OnChanges {
     }
     
     console.log(response);
-    this.onPageEvent.emit(response);
+    // this.onPageEvent.emit(response);
+    this.onPageChange.emit(response);
+    
   }
 
   /**
@@ -157,7 +159,9 @@ export class HmPagination implements OnInit,OnChanges {
       
     }
     console.log(response);
-    this.onPageEvent.emit(response);
+    // this.onPageEvent.emit(response);
+    this.onPageChange.emit(response);
+
   }
 
   counter(i: number) {
