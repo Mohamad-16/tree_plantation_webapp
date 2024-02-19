@@ -195,15 +195,7 @@ export class UserManagementUserComponent implements OnInit{
     },
   ];
 
-    columnList = [
-    
-      {
-        type: "checkbox",
-        columnName: "Checkbox",
-        dataField: "checkbox",
-        isSorting: true,
-      },
-      
+    columnList = [      
       {
         columnName: "UserId",
         dataField: "id",

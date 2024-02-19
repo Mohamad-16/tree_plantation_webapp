@@ -63,7 +63,7 @@
       leftText="Previous"
       rightText="Next"
       paginationVariant="primary"
-      (onPageChange)="pageOnChange($event)"
+      (onPageEvent)="pageOnChange($event)"
       variant="plain"></HmPagination>
     </div>
   </div>
@@ -72,13 +72,17 @@
     class="flex flex-col w-[771px] min-h-[1004px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]"
   >
     <div
-      class="gap-[8px] flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#f6fffaff]"
+      class="gap-[8px] flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#f6fffaff]"
     >
       <span
-        class="w-[707px] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start text-base-black text-xl text-left font-semibold font-'Inter' text-[20px] leading-[24.204544067382812px]"
+      class="flex w-[80%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-base-black text-xl text-left font-semibold font-'Inter' text-[20px] leading-[24.204544067382812px]"
       >
-        Nursery Details
+      {{ editSenario ? 'Edit Nursery Details' : 'Add Nursery Details'}}
+        <!-- Nursery Details -->
       </span>
+      <HmButton (click)="closeSlideover($event); $event.preventDefault()" variant="transparent" class="w-20% flex"
+            [isRoundButton]="false" size="xs" iconTrailing="i-[hm--xclose]">
+      </HmButton>
     </div>
     <form [formGroup]="myForm">
       <div
