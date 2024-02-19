@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { ApiService } from '@app/api.service';
 import { dataTool } from 'echarts';
 import { FormGroup, FormBuilder, FormControl,Validators, AbstractControl } from '@angular/forms';
+import { QueryParam1 } from '@app/Interface/query-param';
 @Component({
   selector: 'app-Login',
   templateUrl: './Login.component.html',
@@ -18,6 +19,13 @@ public submitted = false;
     username: new FormControl(""),
     password: new FormControl("")
   })
+
+  form1 : FormGroup = new FormGroup({
+    username: new FormControl(""),
+    password: new FormControl(""),
+    confirmPassword: new FormControl("")
+  })
+ 
   
   inputData= [
     {
@@ -25,6 +33,8 @@ public submitted = false;
       description: ''
     }
   ] ;
+  errorMessage: any;
+  getlogin: any;
 
   constructor(public router: Router,private http:HttpClient, public apiService: ApiService, public formBuilder: FormBuilder){
 
@@ -33,11 +43,10 @@ public submitted = false;
 this.form = this.formBuilder.group({
   username: [ "", [Validators.required,Validators.email]],
   password: [ "", [Validators.required,Validators.minLength(6),Validators.maxLength(20)]],
-  confirmPassword: ["", Validators.required]
-}, {
-  // Custom validator to check if passwords match
-  validator: this.passwordsMatchValidator
-});
+  // confirmPassword: ["", Validators.required]
+}, 
+
+);
 }
 
 
@@ -55,24 +64,54 @@ this.form = this.formBuilder.group({
 
     
   }
-  onSubmit(){
-this.submitted =true;
-if(this.form.invalid){
-  return
-}
-this.form.value;
-let value  = {
-  "email_id": this.form.value.username,
-  "password": this.form.value.password
-}
-// this.apiService.signUp(value).subscribe(data =>{
-//   console.log('verification',data)
-// })
+//   onSubmit(){
+// this.submitted =true;
+// if(this.form.invalid){
+//   return
+// }
+// this.form.value;
+// let value  = {
+//   "email_id": this.form.value.username,
+//   "password": this.form.value.password
+// }
+// // this.apiService.signUp(value).subscribe(data =>{
+// //   console.log('verification',data)
+// // })
 
-this.router.navigate(['/dashboard']);
-    this.dashBoard.emit(false);
-console.log(this.form.value)
+// this.router.navigate(['dashboard']);
+
+//   }
+
+  // Retrieve the entered username and password from the form
+
+
+  // Prepare payload for login
+  async onSubmit() {
+    if (this.form.valid) {
+      const enteredEmail = this.form.value.username;
+      const enteredPassword = this.form.value.password;
+      const payload1 = { emailId: enteredEmail, password: enteredPassword };
+  
+      try {
+        const response = await this.apiService.getlogin(payload1).toPromise();
+        // handle successful response
+        console.log('Credentials matched. Navigating to dashboard...');
+        this.router.navigate(['/layout/dashboard']); // Example navigation
+      } catch (error) {
+        console.error('An error occurred while logging in:', error);
+        // handle error
+      }
+    } else {
+      console.error('Form is invalid. Please enter valid credentials.');
+      console.log('Form Errors:', this.form.errors);
+    }
   }
+  
+
+
+
+
+
   passwordsMatchValidator(form: FormGroup) {
     const password = form.get('password');
     const confirmPassword = form.get('confirmPassword');

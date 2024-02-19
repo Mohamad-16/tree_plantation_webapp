@@ -118,7 +118,7 @@ throw new Error('Method not implemented.');
         isSorting: true,
       },
       {
-        columnName: "Event Name",
+        columnName: "Sapling Name",
         dataField: "eventName",
         type: "text",
         isSorting: false,
@@ -135,7 +135,7 @@ throw new Error('Method not implemented.');
         isSorting: false,
       },
       {
-        columnName: "Organizer Name",
+        columnName: "Requested Name",
         dataField: "organizerName",
         type: "text",
         isSorting: false,

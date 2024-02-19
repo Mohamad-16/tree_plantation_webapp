@@ -470,6 +470,27 @@ export class ApiService {
       throw error; // Rethrow the error to be handled by the caller
     }
   }
+  getlogin(payload1: any): Observable<any> {
+    return this.http.post<any>(this.apiUrl + 'webAdmin/adminlogin', payload1);
+  }
+
+  // app.get('/api/resource', (req, res) => {
+  //   // Check if the user is authenticated
+  //   if (!req.user) {
+  //     return res.status(401).json({ error: 'Unauthorized' });
+  //   }
+  
+  //   // Check if the user is an admin
+  //   if (!req.user.isAdmin) {
+  //     return res.status(403).json({ error: 'Forbidden' });
+  //   }
+  
+  //   // Proceed with the action since the user is authenticated and is an admin
+  //   // Your logic to retrieve resource details goes here
+  //   // Example:
+  //   // res.json({ resource: resourceDetails });
+  // });
+  
 
 
    async getPincodeDistrictAreaList(value: number): Promise<any>  {

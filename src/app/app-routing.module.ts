@@ -6,53 +6,40 @@ import { AdvanceRequestComponent } from './advance-request/advance-request.compo
 
 
 const routes: Routes = [
-{path: "layout",
-component:LayoutComponent,
-children:[
-]},
-{path: "dashboard",
-component:DashboardComponent,
-children:[
-]},
-{path: "editprofile",
-component:EditprofileComponent,
-children:[
-]},
-{path: "nurserymanagement",
-component:NurseryManagementComponent,
-children:[
-]},
-{path: "usermanagementuser",
-component:UserManagementUserComponent,
-children:[
-]},
-{path: "usermanagementro",
-component:UserManagementROComponent,
-children:[
-]},
-{path: "usermanagementadmin",
-component:UserManagementAdminComponent,
-children:[
-]},
-{path: "schemes",
-component:SchemesComponent,
-children:[
-]},
-{path: "advancerequest",
-component:AdvanceRequestComponent,
-children:[
-]},
-{path: "saplingmanagement",
-component:SaplingManagementComponent,
-children:[
-]},
 {path:"login",
 component:LoginComponent,
 },
-{ path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-{path:"login",component:LoginComponent},
-{ path: '', component: LoginComponent },
-{ path: '**', redirectTo: '' } 
+{path: "layout",
+component:LayoutComponent,
+children: [
+    { path: '', redirectTo: 'dashboard', pathMatch: 'full' }, // Default to dashboard
+    { path: 'dashboard', component: DashboardComponent },
+    {path: "nurserymanagement",component:NurseryManagementComponent},
+    {path: "usermanagementuser",component:UserManagementUserComponent},
+    {path: "usermanagementro",component:UserManagementROComponent},
+    {path: "usermanagementadmin",component:UserManagementAdminComponent,
+children:[
+]},
+     {path: "schemes",component:SchemesComponent,
+children:[
+]},
+     {path: "advancerequest",component:AdvanceRequestComponent,
+children:[
+]},
+     {path: "saplingmanagement",component:SaplingManagementComponent,
+children:[
+]},
+{path: "editprofile",component:EditprofileComponent,
+children:[
+]},
+
+    // Add other child routes here
+  ]
+},
+
+{ path: '', redirectTo: 'login', pathMatch: 'full' },
+// { path: '', component: LoginComponent },
+{ path: '**', redirectTo: 'login' } 
 ]
 
 @NgModule({

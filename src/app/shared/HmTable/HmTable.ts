@@ -70,7 +70,8 @@ data: any;
   dataListArr: any; // datalist array
   columnListArr: any; //column lists array
 
-
+  @Input() maxHeight: string = '400px';  
+  @Input() minHeight: string = '300px';  
   /**
    * Btn text of hm table
    */
