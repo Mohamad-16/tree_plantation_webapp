@@ -37,11 +37,12 @@ import { HmDatePicker } from "@app/shared/HmDatePicker/HmDatePicker";
 import { HmModal } from "@app/shared/HmModal/HmModal";
 import { HmSlideOver } from "@app/shared/HmSlideOver/HmSlideOver";
 import { HmPopover } from "./HmPopover/HmPopover";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 
 @NgModule({
   declarations: [],
   imports: [
-    
+    FormsModule,ReactiveFormsModule,
     CommonModule,
     HmAdvancedFilter,
     HmAutocomplete,

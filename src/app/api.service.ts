@@ -4,6 +4,8 @@ import { Injectable } from "@angular/core";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { BehaviorSubject, Observable } from "rxjs";
 import { QueryParam } from "./Interface/query-param";
+import { CreateSchemes } from "./Interface/create-schemes";
+import { QueryDeleteParam } from "./Interface/query-delete-param";
 
 @Injectable({
   providedIn: "root",
@@ -433,14 +435,14 @@ export class ApiService {
 
 
   // Schemes Module
-  async getSchemesTableList(payload: QueryParam) {
+  async getSchemesTableList(payload: QueryParam): Promise<any>  {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
   
     try {
-      const response = await this.http.post(this.apiUrl + `schemes/list`, payload, {
+      const response = await this.http.post<any>(this.apiUrl + `schemes/list`, payload, {
         headers: headers,
       }).toPromise();
       return response;
@@ -451,14 +453,14 @@ export class ApiService {
     }
   }
 
-  async getSablingsList(payload: QueryParam) {
+  async getSablingsList(payload: QueryParam) : Promise<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
   
     try {
-      const response = await this.http.post(this.apiUrl + `saplings/list`, payload, {
+      const response = await this.http.post<any>(this.apiUrl + `saplings/list`, payload, {
         headers: headers,
       }).toPromise();
       return response;
@@ -491,14 +493,105 @@ export class ApiService {
   
 
 
-   async getPincodeDistrictAreaList(value: number) {
+   async getPincodeDistrictAreaList(value: number): Promise<any>  {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
   
     try {
-      const response = await this.http.get(this.apiUrl + `pincodes/${value}`, {
+      const response = await this.http.get<any>(this.apiUrl + `pincodes/${value}`, {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      // Handle error here if needed
+      console.error('Error adding nursery:', error);
+      throw error; // Rethrow the error to be handled by the caller
+    }
+  }
+
+  async creatScheme(payload: CreateSchemes) {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+  
+    try {
+      const response = await this.http.post<any>(this.apiUrl + `webAdmin/schemeAdd`, payload, {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      // Handle error here if needed
+      console.error('Error adding nursery:', error);
+      throw error; // Rethrow the error to be handled by the caller
+    }
+  }
+
+  async updateScheme(payload: CreateSchemes,id:number) {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+  
+    try {
+      const response = await this.http.put<any>(this.apiUrl + `webAdmin/schemeEdit/${id}`, payload, {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      // Handle error here if needed
+      console.error('Error adding nursery:', error);
+      throw error; // Rethrow the error to be handled by the caller
+    }
+  }
+
+
+  async getSchemeById(value: number): Promise<any>  {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+  
+    try {
+      const response = await this.http.get<any>(this.apiUrl + `schemes/${value}`, {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      // Handle error here if needed
+      console.error('Error adding nursery:', error);
+      throw error; // Rethrow the error to be handled by the caller
+    }
+  }
+
+  async getSchemesSablingList(payload: QueryParam): Promise<any>  {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+  
+    try {
+      const response = await this.http.post<any>(this.apiUrl + `schemeSaplings/list`, payload, {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      // Handle error here if needed
+      console.error('Error adding nursery:', error);
+      throw error; // Rethrow the error to be handled by the caller
+    }
+  }
+
+  async deleteSchemes(payload: QueryDeleteParam,id:number): Promise<any>  {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+  
+    try {
+      const response = await this.http.put<any>(this.apiUrl + `schemes/${id}`, payload, {
         headers: headers,
       }).toPromise();
       return response;

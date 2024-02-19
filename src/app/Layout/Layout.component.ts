@@ -1,4 +1,4 @@
-import { Component,ElementRef, HostListener, OnInit } from "@angular/core";
+import { ChangeDetectorRef, Component,ElementRef, HostListener, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { Router } from "@angular/router";
 import { ApiService } from "@app/api.service";
@@ -28,13 +28,15 @@ iconEvent($event: Event) {
 this.ispopoveropen=!this.ispopoveropen;
 }
 public logoutPage : boolean = false;
-  constructor(public router:Router,private elRef: ElementRef, public apiService: ApiService){}
+  constructor(public router:Router,private elRef: ElementRef, public apiService: ApiService, private cdr: ChangeDetectorRef){}
   currentTitle:any;
   selectedNavItem: string = '';
 
   ngOnInit(): void {
     this.apiService.getCurrentTitle().subscribe(title => {
       this.currentTitle = title;
+      this.cdr.detectChanges();
+
     });
   }
   navList = [
