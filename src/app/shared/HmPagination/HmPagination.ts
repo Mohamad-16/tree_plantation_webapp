@@ -102,14 +102,7 @@ export class HmPagination implements OnInit,OnChanges {
       "activePage":this.pageNumber
     }
     
-<<<<<<< HEAD
-    console.log(response);
-    // this.onPageEvent.emit(response);
-    this.onPageChange.emit(response);
-    
-=======
     this.onPageEvent.emit(response);
->>>>>>> 271ec3e7e4b8ad79046e12cec93c507239d325ac
   }
 
   /**
