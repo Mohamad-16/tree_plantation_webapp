@@ -1,7 +1,6 @@
-<div class="flex max-hight">
+<div class="flex">
  
-  <div class="w-[40%] h-screen bg-cover bg-no-repeat relative" style="background-image: url('/assets/login-image.png');background-position: center;
-  background-size: cover;">
+  <div class="w-1/2 h-screen bg-cover bg-no-repeat" style="background-image: url('/assets/login-image.png');">
    
     <div class="h-full flex flex-col justify-center items-center">
      
@@ -10,7 +9,7 @@
   
   <!-- Right half section -->
 
-<div class="w-[60%] h-screen bg-cover bg-no-repeat relative" style="background-image: url('/assets/MicrosoftTeams-image.png');background-position: center">
+<div class="w-1/2 h-screen bg-cover bg-no-repeat relative" style="background-image: url('/assets/MicrosoftTeams-image.png');">
  
  
   
@@ -18,7 +17,7 @@
   <div class="h-full flex flex-col justify-center items-center ">
     <!-- Login screen content -->
     <!-- <div class="absolute top-0 left-0 w-full h-full bg-black opacity-50"></div> -->
-  
+
 
 
     <div class="p-6 rounded-[25px] bg-green-950 bg-opacity-50 shadow-md flex flex-row justify-center items-center">
@@ -33,7 +32,7 @@
             class="gap-[20px] flex flex-col min-w-[450px] min-h-[206px] lt-sm:h-fit shrink-0 justify-centre items-start">
         <div
             class="gap-[24px] flex flex-col w-[450px] min-h-[168px] lt-sm:h-fit shrink-0 justify-centre items-center self-stretch">
-            <ng-container *ngIf="!forgotPasswordMode; else forgotPasswordTemplate">
+            <div *ngIf="!forgotPasswordMode">
               <form [formGroup]="form">
   <div class="from-group">
           <HmLabel
@@ -41,7 +40,7 @@
           fontSize="xxxl"
           fontWeight="900"
           fontStyle="inter"
-          class="flex-row shrink-0 justify-start items-start text-white "
+          class="flex-row shrink-0 justify-start items-start text-white"
           ></HmLabel>
     
           <HmLabel
@@ -54,7 +53,7 @@
 
         <label class="flex flex-col text-white justify-start items-start self-stretch mt-2">Email</label>
 
-        <input class="w-[100%] p-2 h-[34px] border-gray-400 rounded test-white border-radius: 4px;"
+        <input class="w-[100%] p-2 h-[34px] border-gray-400 rounded test-white"
         type="text"
         formControlName="username"
         placeholder="ghgghj@gmail.com"
@@ -160,16 +159,13 @@
 
   </div>
   </form>
-  </ng-container>
+ </div>
+ <div *ngIf="forgotPasswordMode">
 
-  <div class=" rounded-[25px] bg-green-950 bg-opacity-50 shadow-md flex flex-row justify-center items-center">
-
-
-  <ng-template #forgotPasswordTemplate>
     <form [formGroup]="form1">
     <div class="from-group">
             <HmLabel
-            text="Forget Password"
+            text="Forget Password   "
             fontSize="xxl"
             fontWeight="800"
             fontStyle="inter"
@@ -177,9 +173,9 @@
             ></HmLabel>
       
   
-          <label class="flex flex-col  text-white justify-start items-start self-stretch mt-2">Email</label>
+          <label class="flex flex-col text-white justify-start items-start self-stretch mt-2">Email</label>
   
-          <input class="w-[130%] p-2 h-[34px] border-gray-400 rounded"
+          <input class="w-[100%] p-2 h-[34px] border-gray-400 rounded"
           type="text"
           formControlName="username"
           placeholder="ghgghj@gmail.com"
@@ -201,10 +197,10 @@
          
           <label class="flex flex-col text-white justify-start items-start self-stretch mt-2">Password</label>
   
-          <input class="w-[130%] p-2 h-[34px] border-gray-400 rounded"
+          <input class="w-[100%] p-2 h-[34px] border-gray-400 rounded"
   
           type="password"
-          formControlName="New password"
+          formControlName="Newpassword"
           placeholder="xxxxxxxxx"
           [ngClass]="{'is-invalid': submitted && f['password'].errors}"/>
   
@@ -229,7 +225,7 @@
       </div>
       <label class="flex flex-col text-white justify-start items-start self-stretch mt-2">Confirm Password</label>
 
-<input class="w-[130%] p-2 h-[34px] border-gray-400 rounded"
+<input class="w-[100%] p-2 h-[34px] border-gray-400 rounded"
         type="password"
         formControlName="confirmPassword"
         placeholder="Confirm Password"
@@ -245,18 +241,19 @@
 
     
   
-      <div class="flex flex-col justify-center items-center">
+      <div class="flex flex-col py-2 justify-center items-center">
         <button
           type="submit"
-          class=" w-[130%] flex-row shrink-0 pb-1 pt-1 pr-4 pl-4 rounded  text-gray-900 bg-green-500 justify-center items-center self-stretch mt-2">
+          class="flex-row shrink-0 pb-1 pt-1 pr-4 pl-4 rounded  text-gray-900 bg-green-500 justify-center items-center self-stretch mt-2">
           Confirm
         </button>
       </div>
-  
+      
+
   
     </div>
     </form>
-  </ng-template>
+ </div>
   </div>
   </div>
   </div>
@@ -264,7 +261,6 @@
   </div>
   </div>
   </div>
-</div>
   </div>
   
 

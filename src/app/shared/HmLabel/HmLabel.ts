@@ -4,7 +4,7 @@
  *
  * @author COE
  */
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -13,7 +13,7 @@ import { CommonModule } from '@angular/common';
   imports: [CommonModule],
   templateUrl: './HmLabel.html',
 })
-export class HmLabel {
+export class HmLabel implements OnInit{
   @Input() text: string = ''; // Label text
   @Input() transform: string = 'normal'; // Textstyle of Label => capitalize | uppercase | lowercase | normal
   @Input() fontSize: string = 'sm'; // Fontsize of the Lable => xs | sm | base | lg | xl | xxl | xxxl | xxxxl | xxxxxl | xxxxxxl | xxxxxxxl | xxxxxxxxl | xxxxxxxxxl
@@ -22,6 +22,15 @@ export class HmLabel {
   @Input() fontWeight: string = '500'; // 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900
   @Output() onClick: EventEmitter<any> = new EventEmitter();
 
+
+constructor (){
+
+  
+}
+ngOnInit(): void {
+  console.log(this.text,'text');
+  
+}
   /**
    * Transform types of hm label
    */

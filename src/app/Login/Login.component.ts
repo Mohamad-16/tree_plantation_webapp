@@ -22,7 +22,7 @@ public submitted = false;
 
   form1 : FormGroup = new FormGroup({
     username: new FormControl(""),
-    password: new FormControl(""),
+    Newpassword: new FormControl(""),
     confirmPassword: new FormControl("")
   })
  
@@ -35,6 +35,7 @@ public submitted = false;
   ] ;
   errorMessage: any;
   getlogin: any;
+forgotPasswordTemplate: any;
 
   constructor(public router: Router,private http:HttpClient, public apiService: ApiService, public formBuilder: FormBuilder){
 
@@ -45,8 +46,12 @@ this.form = this.formBuilder.group({
   password: [ "", [Validators.required,Validators.minLength(6),Validators.maxLength(20)]],
   // confirmPassword: ["", Validators.required]
 }, 
-
 );
+this.form1 = this.formBuilder.group({
+  username: [ "", [Validators.required,Validators.email]],
+  Newpassword: [ "", [Validators.required,Validators.minLength(6),Validators.maxLength(20)]],
+  confirmPassword: ["", Validators.required]
+});
 }
 
 
@@ -113,7 +118,7 @@ this.form = this.formBuilder.group({
 
 
   passwordsMatchValidator(form: FormGroup) {
-    const password = form.get('password');
+    const password = form.get('newpassword');
     const confirmPassword = form.get('confirmPassword');
 
     // Use optional chaining to safely access confirmPassword control

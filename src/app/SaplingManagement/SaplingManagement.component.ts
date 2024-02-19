@@ -63,6 +63,86 @@ throw new Error('Method not implemented.');
         }
     ]
 }
+queryOptions1: QueryParam ={
+  index: 0,
+  limit: 100,
+  orderByTable: "saplingRequests",
+  orderByField: "saplingRequestId",
+  sort: "DESC",
+  aggregator: "and",
+  filters: [
+
+      {
+          tableName: "saplingRequests",
+          fieldName: "executedStatus",
+          operator: "=",
+          fieldValue: "Approved"
+      },        {
+          tableName: "saplingRequests",
+          fieldName: "currentBooking",
+          operator: "=",
+          fieldValue: true
+      },
+      {
+          tableName: "saplingRequests",
+          fieldName: "autoApproved",
+          operator: "=",
+          fieldValue: false
+      },
+      {
+          tableName: "users",
+          fieldName: "isActive",
+          operator: "=",
+          fieldValue: true
+      },
+      {
+          tableName: "users",
+          fieldName: "isDeleted",
+          operator: "=",
+          fieldValue: false
+      }
+  ]
+}
+queryOptions2: QueryParam ={
+  index: 0,
+  limit: 100,
+  orderByTable: "saplingRequests",
+  orderByField: "saplingRequestId",
+  sort: "DESC",
+  aggregator: "and",
+  filters: [
+
+      {
+          tableName: "saplingRequests",
+          fieldName: "executedStatus",
+          operator: "=",
+          fieldValue: "Approved"
+      },        {
+          tableName: "saplingRequests",
+          fieldName: "currentBooking",
+          operator: "=",
+          fieldValue: true
+      },
+      {
+          tableName: "saplingRequests",
+          fieldName: "autoApproved",
+          operator: "=",
+          fieldValue: false
+      },
+      {
+          tableName: "users",
+          fieldName: "isActive",
+          operator: "=",
+          fieldValue: true
+      },
+      {
+          tableName: "users",
+          fieldName: "isDeleted",
+          operator: "=",
+          fieldValue: false
+      }
+  ]
+}
 
 
  
@@ -202,7 +282,7 @@ AddSaplingsClick($event: any) {
       isSorting: false,
       subText: {
         type: "subText",
-        subDataField: "subText",
+        subDataField: "district",
         rowCellClass: "text-gray-400 text-xs",
       },
     },
@@ -637,13 +717,13 @@ AddSaplingsClick($event: any) {
         this.getTableData(this.queryOptions); 
         break;
         case "Transfer to Ro":
-          this.dataList = this.TRODataList
+          this.getTableData(this.queryOptions); 
           break;
           case "Approved":
-            this.dataList = this.approvedDataList
+            this.getTableData(this.queryOptions1); 
             break;
         case "Rejected":
-          this.dataList = this.rejectedDataList
+          this.getTableData(this.queryOptions2); 
           break;
       default:
         break;
