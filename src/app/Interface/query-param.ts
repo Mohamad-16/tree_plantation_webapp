@@ -10,3 +10,11 @@ export interface QueryParam {
     aggregator: 'and' | 'or';
     filters: Filter[];
 }
+
+export interface QueryParam1
+    {
+        emailId: string,
+        password: string
+    }
+
+

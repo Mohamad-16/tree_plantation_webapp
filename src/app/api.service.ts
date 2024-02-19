@@ -468,20 +468,10 @@ export class ApiService {
       throw error; // Rethrow the error to be handled by the caller
     }
   }
-  async getlogin(payload: any) {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http.post(this.apiUrl + 'webAdmin/adminlogin', payload, { headers }).toPromise();
-      return response;
-    } catch (error) {
-      console.error('Error logging in:', error);
-      throw error;
-    }
+  getlogin(payload1: any): Observable<any> {
+    return this.http.post<any>(this.apiUrl + 'webAdmin/adminlogin', payload1);
   }
+
   // app.get('/api/resource', (req, res) => {
   //   // Check if the user is authenticated
   //   if (!req.user) {

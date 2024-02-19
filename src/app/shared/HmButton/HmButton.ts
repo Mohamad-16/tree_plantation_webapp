@@ -56,6 +56,7 @@ export class HmButton implements OnInit {
     success:"text-grey-900 bg-green-500",
     transfertoro:"text-blue-600 bg-error-300 border border-blue-700",
     
+    
   };
   /**
    * Prefix icon placement of hm button component

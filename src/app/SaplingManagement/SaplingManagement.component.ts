@@ -213,7 +213,7 @@ AddSaplingsClick($event: any) {
       isSorting: false,
     },
     {
-      columnName: "Organizer Name",
+      columnName: "Requested Name",
       dataField: "fullName",
       type: "text",
       isSorting: false,
