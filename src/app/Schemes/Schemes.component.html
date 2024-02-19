@@ -32,7 +32,7 @@
         class="flex-row shrink-0 justify-start items-start self-stretch"></HmTable>
       <HmPagination [total]="total" [pageList]="pageList"
         class="flex-row shrink-0 justify-between items-center self-stretch" leftText="Previous" rightText="Next"
-        paginationVariant="primary" variant="secondary" (onPageChange)="pageOnChange($event)"></HmPagination>
+        paginationVariant="primary" variant="secondary" (onPageEvent)="pageOnChange($event)"></HmPagination>
     </div>
     <!-- For multi select  -->
 
@@ -189,7 +189,7 @@
 
         <!-- sapling details entry -->
         <div
-          class="gap-[24px] flex flex-col w-[100%] min-h-[400px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+          class="gap-[24px] flex flex-col w-[100%] min-h-auto lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
           <div
             class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch">
             <span
@@ -199,7 +199,7 @@
           </div>
 
           <div
-            class="gap-[24px] flex flex-col w-[100%] min-h-[400px] lt-sm:h-fit shrink-0 rounded-[4px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff]">
+            class="gap-[24px] flex flex-col w-[100%] min-h-auto lt-sm:h-fit shrink-0 rounded-[4px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff]">
             <div
               class="flex flex-row w-[100%] gap-[20px] min-h-[61px] lt-sm:h-fit shrink-0 justify-start items-end self-stretch">
 
@@ -222,7 +222,7 @@
             </div>
 
 
-            <HmTable [columnList]="columnList2" [dataList]="schemsSaplingDataList" idColumnName=""
+            <HmTable [columnList]="columnList2" [dataList]="schemsSaplingDataList" idColumnName="" minHeight="100px"
               (iconActionClick)="deleteButtonClick($event)"
               class="flex-row flex-wrap shrink-0 justify-start items-start h-400 self-stretch"></HmTable>
 

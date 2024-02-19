@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, ViewChild } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { Subject, Subscription, } from "rxjs";
 import { HttpClient } from "@angular/common/http";
@@ -19,7 +19,7 @@ import { CommonService } from "@app/Services/common.service";
   styleUrls: ['./Schemes.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class SchemesComponent {
+export class SchemesComponent implements OnInit {
 
 
   districtlList: any[] = [];
@@ -240,7 +240,7 @@ export class SchemesComponent {
     },
   ];
 
-  pageList = [25, 50, 75, 100];
+  pageList = [10,25, 50, 75, 100];
   total: number = 0;
 
   isSelected: boolean = false
@@ -303,7 +303,7 @@ export class SchemesComponent {
   }
 
 
- 
+
 
   totalData = {
     scheme_name: "", // mandatory
@@ -330,29 +330,24 @@ export class SchemesComponent {
 
   // private subscription: Subscription = new Subscription;
 
-  private debouncer: Subject<any> = new Subject<any>();
-  private debouncerSubscription: Subscription = new Subscription();
 
   imageSrc: string = '../../assets/forest1.png';
 
 
 
 
-  constructor(public apiService: ApiService,public commonservice : CommonService) {
+  constructor(public apiService: ApiService, public commonservice: CommonService, private cdr: ChangeDetectorRef) {
     // this.selectedSapling = { saplingId: 0, saplingName: '', quantity: 0 };
-    this.getSchemeTableData(this.queryOptionsSchemes)
-    this.getSaplingList(this.queryOptionsSaplings)
+    // this.cdr.detectChanges()
   }
 
   ngOnInit(): void {
 
     this.isImageUpload = true
-
-
-
-
+    this.getSchemeTableData(this.queryOptionsSchemes)
+    this.getSaplingList(this.queryOptionsSaplings)
     this.initCreatSchmeForm()
-
+    // this.cdr.detectChanges()
   }
 
 
@@ -367,6 +362,7 @@ export class SchemesComponent {
         this.dataList = []
         this.dataList = response.schemesList;
         this.total = response.total;
+        this.cdr.detectChanges()
       } else {
         // Handle the case when response is undefined or schemesList is not present
         console.error('Invalid response format');
@@ -387,6 +383,7 @@ export class SchemesComponent {
         this.saplingDataList = response.saplingsList;
         console.log("saplingList", this.saplingDataList)
 
+        this.cdr.detectChanges()
       } else {
         // Handle the case when response is undefined or saplinglist is not present
         console.error('Invalid response format');
@@ -408,10 +405,12 @@ export class SchemesComponent {
       if (response && response.pincodesDetail) {
         this.districtlList = response.pincodesDetail.districtList.map((district: any) => ({ districts: district }));
         this.areaList = response.pincodesDetail.areaList.map((area: any) => ({ areas: area }));
+
+        this.cdr.detectChanges()
       } else {
         console.error('Invalid or missing pincodesDetail property in API response');
       }
-      
+
     } catch (error) {
       // Handle error here
       console.error('Error fetching sapling table list:', error);
@@ -519,9 +518,9 @@ export class SchemesComponent {
 
     this.getDistrictArea(obj.pincode)
 
-    console.log("aa", obj);
+    console.log("assign values in formdata", obj);
 
-    this.createSchemesForm.patchValue({
+    this.createSchemesForm.setValue({
       schemeId: obj.schemeId,
       schemeName: obj.schemeName,
       description: obj.description,
@@ -537,11 +536,16 @@ export class SchemesComponent {
       schemeEndDate: obj.schemeEndDate,
 
     });
+
+    this.cdr.detectChanges()
+
+    console.log("assign values in formdata", this.createSchemesForm.value);
   }
 
   addOnClick(event: any) {
     this.isSlideOverVisible = !this.isSlideOverVisible;
     this.initCreatSchmeForm()
+    this.schemsSaplingDataList = []
     this.isEditScenario = false
   }
 
@@ -752,45 +756,45 @@ export class SchemesComponent {
     console.log("addSchemesOnClick", data);
 
     this.schemeTime = {
-        schemeStartTime: '10:00:00',
-        schemeEndTime: '12:00:00'
+      schemeStartTime: '10:00:00',
+      schemeEndTime: '12:00:00'
     };
 
     let schemeDataWithSaplingDetails = {
-        ...data.value,
-        saplingDetails: this.schemsSaplingDataList.map(({ saplingName, ...rest }) => rest),
-        ...this.schemeTime,
-        ...this.schemeAttachments
+      ...data.value,
+      saplingDetails: this.schemsSaplingDataList.map(({ saplingName, ...rest }) => rest),
+      ...this.schemeTime,
+      ...this.schemeAttachments
     };
 
     console.log("add_scheme", schemeDataWithSaplingDetails);
 
     if (!this.isEditScenario) {
-        // Add scenario
-        delete schemeDataWithSaplingDetails.schemeId;  
-        this.addScheme(schemeDataWithSaplingDetails);
+      // Add scenario
+      delete schemeDataWithSaplingDetails.schemeId;
+      this.addScheme(schemeDataWithSaplingDetails);
     } else {
-        // Edit scenario
-        const id = schemeDataWithSaplingDetails.schemeId;
-        console.log("edit11111", schemeDataWithSaplingDetails);
-        delete schemeDataWithSaplingDetails.schemeId; 
+      // Edit scenario
+      const id = schemeDataWithSaplingDetails.schemeId;
+      console.log("edit11111", schemeDataWithSaplingDetails);
+      delete schemeDataWithSaplingDetails.schemeId;
 
-        this.editScheme(schemeDataWithSaplingDetails, id);
+      this.editScheme(schemeDataWithSaplingDetails, id);
     }
 
     this.isSlideOverVisible = !this.isSlideOverVisible;
-}
+  }
 
 
   pageOnChange(event: any) {
 
-    console.log("Pangeonchange",event);
-    this.queryOptionsSchemes.index=event.activePage
-    console.log("queryoption",this.queryOptionsSchemes);
-    
+    console.log("Pangeonchange", event);
+    this.queryOptionsSchemes.index = (event.activePage - 1) * 10;
+    console.log("queryoption", this.queryOptionsSchemes);
+
     this.getSchemeTableData(this.queryOptionsSchemes)
 
-   }
+  }
 
 
 
@@ -811,22 +815,28 @@ export class SchemesComponent {
 
       console.log("single data", this.getSchemeById(id));
       this.querySchemeSaplingList.filters[0].fieldValue = id
+
+
       // load the scheme sapling list
       this.getSchemeSablingList(this.querySchemeSaplingList)
       this.assignValuesToObject(this.getSchemeById(id));
+
+
     }
-    else if(event.type == 'delete'){
-      
-     const queryDeleteParams:QueryDeleteParam= {
-        updated_by:33,
-        updated_on :this.commonservice.getCurrentDateTime(),
+    else if (event.type == 'delete') {
+
+      const queryDeleteParams: QueryDeleteParam = {
+        updated_by: 33,
+        updated_on: this.commonservice.getCurrentDateTime(),
         is_deleted: true
       }
       const id = event.data.schemeId
-      this.apiService.deleteSchemes(queryDeleteParams,id)
+      this.apiService.deleteSchemes(queryDeleteParams, id)
 
       this.getSchemeTableData(this.queryOptionsSchemes)
       this.getSaplingList(this.queryOptionsSaplings)
+
+
 
     }
   }
