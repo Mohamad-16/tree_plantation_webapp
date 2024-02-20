@@ -79,16 +79,19 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
    * Determines whether value change on
    * @param [newValue] 
    */
+ 
   onValueChange(newValue: any) {
-
+ 
     if (newValue === undefined) {
       this.onChange(this.value);
-    } else if (newValue.length <= 6) {
+    } else {
       this.onChange(newValue);
       this.value = newValue;
-      this.onInputvalueChange.emit(newValue);
     }
+    this.onInputvalueChange.emit(newValue);
   }
+
+
   onKeyupChange(events: any) {
       this.onKeyup.emit(events);
       this.cdr.detectChanges();

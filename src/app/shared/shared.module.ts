@@ -38,6 +38,7 @@ import { HmModal } from "@app/shared/HmModal/HmModal";
 import { HmSlideOver } from "@app/shared/HmSlideOver/HmSlideOver";
 import { HmPopover } from "./HmPopover/HmPopover";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { HmDatePickerN } from "./HmDatePickerN/HmDatePickerN";
 
 @NgModule({
   declarations: [],
@@ -79,6 +80,8 @@ import { FormsModule, ReactiveFormsModule } from "@angular/forms";
     HmModal,
     HmSlideOver,
     HmPopover,
+    HmDatePickerN
+  
   ],
   exports: [
     HmAdvancedFilter,
@@ -116,6 +119,7 @@ import { FormsModule, ReactiveFormsModule } from "@angular/forms";
     HmModal,
     HmSlideOver,
     HmPopover,
+   HmDatePickerN
   ],
 })
 export class SharedModule {}

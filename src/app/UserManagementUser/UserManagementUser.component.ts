@@ -180,17 +180,17 @@ export class UserManagementUserComponent implements OnInit{
   tablist = [
     {
       name: "User",
-      routerLink: "/usermanagementuser",
+      routerLink: "layout/usermanagementuser",
       current: true,
     },
     {
       name: "Range Officer",
-      routerLink: "/usermanagementro",
+      routerLink: "layout/usermanagementro",
       current: false,
     },
     {
       name: "DFO",
-      routerLink: "/usermanagementadmin",
+      routerLink: "layout/usermanagementadmin",
       current: false,
     },
   ];

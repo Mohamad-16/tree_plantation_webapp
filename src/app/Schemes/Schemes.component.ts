@@ -302,6 +302,59 @@ export class SchemesComponent implements OnInit {
     ]
   }
 
+  customErrorMessages :any= {
+    schemeStartDate: {
+      required: 'Scheme start date is required.'
+    },
+    schemeEndDate: {
+      // No custom error message for scheme end date
+    },
+    schemeEndTime: {
+      required: 'Scheme end time is required.'
+    },
+    schemeStartTime: {
+      required: 'Scheme start time is required.'
+    },
+    schemeId: {
+      // No custom error message for scheme ID
+    },
+    schemeName: {
+      required: 'Scheme name is required.',
+      minlength: 'Scheme name must be at least 5 characters long.',
+      maxlength: 'Scheme name cannot exceed 350 characters.'
+    },
+    description: {
+      // No custom error message for description
+    },
+    venue: {
+      required: 'Venue is required.',
+      minlength: 'Venue must be at least 5 characters long.',
+      maxlength: 'Venue cannot exceed 350 characters.'
+    },
+    addressLine1: {
+      // No custom error message for address line 1
+    },
+    pincode: {
+      required: 'Pincode is required.',
+      pattern: 'Pincode must be a 6-digit number.'
+    },
+    area: {
+      required: 'Area is required.'
+    },
+    district: {
+      required: 'District is required.'
+    },
+    organizerName: {
+      // No custom error message for organizer name
+    },
+    organizerMobileNumber: {
+      required: 'Organizer mobile number is required.',
+      pattern: 'Organizer mobile number must be a 10-digit number.'
+    },
+    isActive: {
+      // No custom error message for isActive
+    }
+  };
 
 
 
@@ -473,12 +526,14 @@ export class SchemesComponent implements OnInit {
   initCreatSchmeForm() {
 
     this.createSchemesForm = this.fb.group({
-      schemeStartDate: ['' || null, Validators.required],
-      schemeEndDate: ['' || null, Validators.required],
+      schemeStartDate: ['', Validators.required],
+      schemeEndDate: ['' || null],
+      schemeEndTime:['',Validators.required],
+      schemeStartTime:['',Validators.required],
       schemeId: [''],
-      schemeName: ['', Validators.required],
-      description: ['' || null, Validators.required],
-      venue: ['', Validators.required],
+      schemeName: ['', Validators.required, Validators.minLength(5), Validators.maxLength(350),],
+      description: ['' || null],
+      venue: ['', Validators.required,Validators.minLength(5), Validators.maxLength(350)],
       addressLine1: ['' || null],
       pincode: ['' || null, [Validators.required, Validators.pattern('^[1-9][0-9]{5}$')]], // Pincode validation with 6 digits
       area: ['', Validators.required],
@@ -851,8 +906,21 @@ export class SchemesComponent implements OnInit {
   }
 
 
-
-
+  getErrorMessage(formControlName: string): string {
+    const formControl = this.createSchemesForm.get(formControlName);
+    if (formControl && (formControl.dirty || formControl.touched) && formControl.errors) {
+      const errorKey = Object.keys(formControl.errors)[0];
+      console.log("Message",this.customErrorMessages[formControlName][errorKey]);
+      
+      return   this.customErrorMessages[formControlName][errorKey] 
+    }
+    return '';
+  }
+//   getIsRequired(formControlName: string): boolean {
+//     const formControl = this.createSchemesForm.get(formControlName);
+//     console.log("Messager",!!formControl && (formControl.dirty || formControl.touched) && !!formControl.errors);
+// if(formControl){}
+//   }
 
 
 }
