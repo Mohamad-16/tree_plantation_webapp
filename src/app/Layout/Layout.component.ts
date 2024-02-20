@@ -170,13 +170,11 @@ public logoutPage : boolean = false;
     }
     if (event.label === "Logout") {
 
-      this.logoutPage = true;
-      // window.location.reload();
+      this.router.navigateByUrl('/login');
+     
     }
   }
-  showDashboard(value: boolean){
-this.logoutPage = value;
-  }
+
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent) {
