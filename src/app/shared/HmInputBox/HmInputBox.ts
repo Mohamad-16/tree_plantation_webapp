@@ -45,7 +45,8 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
   }
 
   @Input() inputType = "text"; // text | date | number | email | password -its defines input type
-  @Input() label: string = ''; // It contains a lable text
+  @Input() label: string = ''; 
+  @Input() color:string='text-gray-700';// It contains a lable text
   @Input() borderColor: string = ''; // Border color
   @Input() placeHolder: string = ''; // It contains a placeholder text
   @Input() helpText: string = ''; // It contains extra details about onKeyup

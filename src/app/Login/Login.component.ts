@@ -11,12 +11,19 @@ import { QueryParam1 } from '@app/Interface/query-param';
   styleUrls: ['./Login.component.css']
 })
 export class LoginComponent {
+ValidationForConfirmPassword($event: Event) {
+throw new Error('Method not implemented.');
+}
+ValidationForNewPassword($event: Event) {
+throw new Error('Method not implemented.');
+}
+
   @Output() dashBoard = new EventEmitter<boolean>();
   forgotPasswordMode = false;
 
 public submitted = false;
   form : FormGroup = new FormGroup({
-    username: new FormControl(""),
+    usernameLogin: new FormControl(""),
     password: new FormControl("")
   })
 
@@ -25,8 +32,8 @@ public submitted = false;
     Newpassword: new FormControl(""),
     confirmPassword: new FormControl("")
   })
- 
-  
+  showPassword: boolean = false;
+  required_email:boolean = false;
   inputData= [
     {
       title: 'Remember Me',
@@ -42,7 +49,7 @@ forgotPasswordTemplate: any;
   }
   ngOnInit():void{
 this.form = this.formBuilder.group({
-  username: [ "", [Validators.required,Validators.email]],
+  usernameLogin: [ "", [Validators.required,Validators.email]],
   password: [ "", [Validators.required,Validators.minLength(6),Validators.maxLength(20)]],
   // confirmPassword: ["", Validators.required]
 }, 
@@ -57,6 +64,10 @@ this.form1 = this.formBuilder.group({
 
   login(){
     
+  }
+  onToggleShowPassword(){
+    this.showPassword = !this.showPassword;
+ 
   }
   signUp(event: any) {}
   EmailOnCLick(event: any) {}
@@ -91,12 +102,14 @@ this.form1 = this.formBuilder.group({
 
 
   // Prepare payload for login
-  async onSubmit() {
-    if (this.form.valid) {
-      const enteredEmail = this.form.value.username;
-      const enteredPassword = this.form.value.password;
+  async onSubmit(data:FormGroup) {
+    console.log(data,'form',this.form.value,'form valuee');
+    
+    debugger
+    if (data.valid) {
+      const enteredEmail = data.value.usernameLogin;
+      const enteredPassword = data.value.password;
       const payload1 = { emailId: enteredEmail, password: enteredPassword };
-  
       try {
         const response = await this.apiService.getlogin(payload1).toPromise();
         // handle successful response
@@ -111,8 +124,17 @@ this.form1 = this.formBuilder.group({
       console.log('Form Errors:', this.form.errors);
     }
   }
-  
+  ValidationForEmail(event: Event) {
+    const email = this.form.get('username');
+    if (email?.errors && (email.errors['required'] || email.errors['email'])) {
+      return true;
+    }
+    return false;
+  }
 
+    passwordValidate(){
+
+    }
 
 
 
@@ -131,9 +153,13 @@ this.form1 = this.formBuilder.group({
 
 
 
-  get f ():{[key : string]: AbstractControl}{
+  // get f ():{[key : string]: AbstractControl}{
+  //   return this.form.controls;
+  // }
+  get f() {
     return this.form.controls;
   }
+
   privacyOnClick(event: any) {}
   troubleOnClick(event: any) {}
   forgotOnClick(event:any) {

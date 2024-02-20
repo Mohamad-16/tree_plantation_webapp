@@ -36,7 +36,7 @@ throw new Error('Method not implemented.');
             tableName: "saplingRequests",
             fieldName: "executedStatus",
             operator: "=",
-            fieldValue: "Pending"
+            fieldValue: ""
         },        {
             tableName: "saplingRequests",
             fieldName: "currentBooking",
@@ -63,86 +63,8 @@ throw new Error('Method not implemented.');
         }
     ]
 }
-queryOptions1: QueryParam ={
-  index: 0,
-  limit: 100,
-  orderByTable: "saplingRequests",
-  orderByField: "saplingRequestId",
-  sort: "DESC",
-  aggregator: "and",
-  filters: [
 
-      {
-          tableName: "saplingRequests",
-          fieldName: "executedStatus",
-          operator: "=",
-          fieldValue: "Approved"
-      },        {
-          tableName: "saplingRequests",
-          fieldName: "currentBooking",
-          operator: "=",
-          fieldValue: true
-      },
-      {
-          tableName: "saplingRequests",
-          fieldName: "autoApproved",
-          operator: "=",
-          fieldValue: false
-      },
-      {
-          tableName: "users",
-          fieldName: "isActive",
-          operator: "=",
-          fieldValue: true
-      },
-      {
-          tableName: "users",
-          fieldName: "isDeleted",
-          operator: "=",
-          fieldValue: false
-      }
-  ]
-}
-queryOptions2: QueryParam ={
-  index: 0,
-  limit: 100,
-  orderByTable: "saplingRequests",
-  orderByField: "saplingRequestId",
-  sort: "DESC",
-  aggregator: "and",
-  filters: [
 
-      {
-          tableName: "saplingRequests",
-          fieldName: "executedStatus",
-          operator: "=",
-          fieldValue: "Approved"
-      },        {
-          tableName: "saplingRequests",
-          fieldName: "currentBooking",
-          operator: "=",
-          fieldValue: true
-      },
-      {
-          tableName: "saplingRequests",
-          fieldName: "autoApproved",
-          operator: "=",
-          fieldValue: false
-      },
-      {
-          tableName: "users",
-          fieldName: "isActive",
-          operator: "=",
-          fieldValue: true
-      },
-      {
-          tableName: "users",
-          fieldName: "isDeleted",
-          operator: "=",
-          fieldValue: false
-      }
-  ]
-}
 
 
  
@@ -714,20 +636,25 @@ AddSaplingsClick($event: any) {
     console.log(event ,'event tabbb');
     switch (event.name) {
       case "Request":
+        this.queryOptions.filters[0].fieldValue = "Pending";
         this.getTableData(this.queryOptions); 
         break;
         case "Transfer to Ro":
+          // this.queryOptions.filters[0].fieldValue = "Pending";
           this.getTableData(this.queryOptions); 
           break;
           case "Approved":
-            this.getTableData(this.queryOptions1); 
+            this.queryOptions.filters[0].fieldValue = "Approved";
+            this.getTableData(this.queryOptions); 
             break;
         case "Rejected":
-          this.getTableData(this.queryOptions2); 
+          this.queryOptions.filters[0].fieldValue = "Rejected";
+          this.getTableData(this.queryOptions); 
           break;
       default:
         break;
     }
+
     
   }
   showDetailView(item: any) {
