@@ -140,12 +140,7 @@ throw new Error('Method not implemented.');
         type: "text",
         isSorting: false,
       },
-      {
-        columnName: "Nursery Name",
-        dataField: "nurseryName",
-        type: "text",
-        isSorting: false,
-      },
+      
       {
         type: "badge",
         columnName: "Approval Status",

@@ -28,7 +28,7 @@
         class="flex flex-col w-[100%] min-h-[548px] lt-sm:h-fit shrink-0 rounded-[8px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]">
         <!-- Table Data -->
 
-        <HmTable [columnList]="columnlist" [dataList]="dataList" (onActionRowClick)="openDetailedView($event) " (iconMultiActionClick)="multiIconClick($event)"
+        <HmTable [columnList]="columnlist" [dataList]="adminsList" (onActionRowClick)="openDetailedView($event) " (iconMultiActionClick)="multiIconClick($event)"
           class="flex-row shrink-0 justify-start items-start self-stretch"></HmTable>
         <!-- Pagination for the table data -->
 
@@ -213,7 +213,7 @@
                   class="flex-row shrink-0 justify-center items-end" iconLeading="i-[hm--plus]"
                   (onClick)="addROAreas($event)"></HmButton>
               </div>
-              <HmTable [columnList]="columnList2" [dataList]="dataList2"
+              <HmTable [columnList]="columnList2" [dataList]="adminsList"
                 class="flex-row flex-wrap shrink-0 justify-start items-start self-stretch"></HmTable>
             </div>
 
