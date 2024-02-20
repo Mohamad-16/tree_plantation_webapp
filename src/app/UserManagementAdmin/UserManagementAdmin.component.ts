@@ -20,17 +20,17 @@ detailview(data: any) {
   tabList = [
     {
       name: "User",
-      routerLink: "/usermanagementuser",
+      routerLink: "layout/usermanagementuser",
       current: false,
     },
     {
       name: "Range Officer",
-      routerLink: "/usermanagementro",
+      routerLink: "layout/usermanagementro",
       current: false,
     },
     {
       name: "DFO",
-      routerLink: "/usermanagementadmin",
+      routerLink: "layout/usermanagementadmin",
       current: true,
     },
   ];

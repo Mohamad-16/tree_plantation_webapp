@@ -24,17 +24,17 @@ export class UserManagementROComponent {
   tabList = [
     {
       name: "User",
-      routerLink: "/usermanagementuser",
+      routerLink: "layout/usermanagementuser",
       current: false,
     },
     {
       name: "Range Officer",
-      routerLink: "/usermanagementro",
+      routerLink: "layout/usermanagementro",
       current: true,
     },
     {
       name: "DFO",
-      routerLink: "/usermanagementadmin",
+      routerLink: "layout/usermanagementadmin",
       current: false,
     },
   ];

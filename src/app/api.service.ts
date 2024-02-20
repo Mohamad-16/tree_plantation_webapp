@@ -701,4 +701,34 @@ export class ApiService {
 
     return this.http.get<any>(getUrl)
   }
+
+
+
+  // Image upload
+  async uploadImage(imageFile: File): Promise<any> {
+    try {
+      const formData = new FormData();
+      formData.append('files', imageFile);
+      
+      const response = await this.http.post<any>(this.apiUrl + 'webAdmin/imageUpload', formData).toPromise();
+      return response;
+    } catch (error) {
+      console.error('Error uploading image:', error);
+      throw error; // Propagate the error back to the caller
+    }
+  }
+
+  // Multiple image upload
+  async uploadImages(imageFiles: FileList): Promise<any> {
+    const formData = new FormData();
+    for (let i = 0; i < imageFiles.length; i++) {
+      formData.append('files', imageFiles[i]);
+    }
+    try { 
+      const response = await this.http.post<any>(this.apiUrl + 'webAdmin/multiImageUpload', formData).toPromise();
+      return response;
+    } catch (error) {
+      throw error;
+    }
+  }
 }
