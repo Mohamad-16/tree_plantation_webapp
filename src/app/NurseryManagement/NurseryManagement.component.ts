@@ -38,16 +38,35 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   dataList:any[] = [];
   areaValue:any;
   pincodeVal = 6;
+  mobileLength = 10;
   getIndex:number=0;
   editSenario:boolean= false;
-  required_nursery:boolean = false;
+  // required_nursery:boolean = false;
   required_pincode:boolean = false;
   required_district:boolean = false;
   required_area:boolean =false;
+  requiredMsg: any='';
+  requiredMsgPincode: any='';
+  requiredMsgDistrict:any='';
+  requiredMsgArea:any='';
+  requiredMsgRangeOfficer: string = '';
   rangeOfficerList:any[]=[];
   private subscription: Subscription = new Subscription;
   isEditScenario: boolean = false;
+  submitted: boolean =false;
   constructor(private http: HttpClient, private apiService: ApiService, private fb: FormBuilder) {
+    this.myForm = this.fb.group({
+      nurseryName: ['', Validators.required],
+      status: [''],
+      ownerName: [''],
+      mobileNumber: ['', Validators.compose([Validators.minLength(10), Validators.maxLength(10)])],
+      email: ['', Validators.compose([Validators.email, Validators.required])],
+      pinCode: ['', Validators.compose([Validators.required, Validators.minLength(6), Validators.maxLength(6)])],
+      district: ['', Validators.required],
+      area: ['', Validators.required],
+      address: [''],
+      rangeOfficer: ['', Validators.required]
+    });
   }
 
   AddNurseryClick(event: any) {
@@ -128,19 +147,6 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   } 
 
   ngOnInit(): void {
-
-    this.myForm = this.fb.group({
-      nurseryName: [''],
-      status: [''],
-      ownerName: [''],
-      mobileNumber: [''],
-      email:[''],
-      pinCode:[''],
-      district:[''],
-      area:[''],
-      address:[''],
-      rangeOfficer:['']
-    });
 
     this.getList();
     this.activeStatus = [
@@ -337,77 +343,124 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   }
   
   cancelOnClick(event: any) {
+    this.myForm.get('nurseryName')?.setValue('');
+    this.myForm.get('status')?.setValue('');
+    this.myForm.get('ownerName')?.setValue('');
+    this.myForm.get('mobileNumber')?.setValue('');
+    this.myForm.get('email')?.setValue('');
+    this.myForm.get('pinCode')?.setValue('');
+    this.myForm.get('district')?.setValue('');
+    this.myForm.get('area')?.setValue('');
+    this.myForm.get('address')?.setValue('');
+    this.myForm.get('rangeOfficer')?.setValue('');
+    this.myForm.markAsPristine();
+    this.myForm.markAsUntouched();
+    this.submitted = false; 
+    this.requiredMsg = '';
+    this.requiredMsgPincode = '';
+    this.requiredMsgDistrict = '';
+    this.requiredMsgArea = '';
+    this.requiredMsgRangeOfficer = '';
     this.isSlideOverVisible = false;
   }
 
   async onSubmit() {
-    const district = this.myForm.get('district')?.value;
-    const area = this.myForm.get('area')?.value;
-    const nurseryName = this.myForm.get('nurseryName')?.value;
-    const pincode = this.myForm.get('pinCode')?.value;
-    if(nurseryName === '' || nurseryName === null || nurseryName === undefined){
-        this.required_nursery = true;
-        return;
-    }
-    if(pincode === '' || pincode === null || pincode === undefined){
-        this.required_pincode = true;
-        return;
-    }
-    if(district === '' || district === null || district === undefined){
-        this.required_district = true;
-        return;
-    }
-    if(area === '' || area === null || area === undefined){
-        this.required_area = true;
-        return;
-    }
+    this.submitted = true;
     if (this.myForm.valid) {
       let payload = {
-        "nursery_name":this.myForm.get('nurseryName')?.value,   // m
+        "nursery_name": this.myForm.get('nurseryName')?.value,
         "nursery_name_tamil": "",
         "owner": this.myForm.get('ownerName')?.value,
         "email_id": this.myForm.get('email')?.value,
         "mobile_number": this.myForm.get('mobileNumber')?.value,
-        "address_line1":this.myForm.get('address')?.value,
-        "address_line2":"",
-        "work_location_pincode":this.myForm.get('pinCode')?.value,   // m
-       "area":this.myForm.get('area')?.value, // m
-        "district": this.myForm.get('district')?.value, // m
-        "range_officer_id":40 , // m
-        "updated_by":33  // get from admin details  - admin id
+        "address_line1": this.myForm.get('address')?.value,
+        "address_line2": "",
+        "work_location_pincode": this.myForm.get('pinCode')?.value,
+        "area": this.myForm.get('area')?.value,
+        "district": this.myForm.get('district')?.value,
+        "range_officer_id": 40,
+        "updated_by": 33
+      };
+      try {
+        let addNew = await this.apiService.addNursery(payload);
+        this.myForm.reset();
+        this.isSlideOverVisible = false;
+        this.cancelOnClick(addNew);
+        await this.getList();
+      } catch (error) {
+        console.error(error);
       }
-      let addNew = await this.apiService.addNursery(payload);
-      this.myForm.reset();
-      this.isSlideOverVisible = false;
-      await this.getList();
-    } else {
-      this.myForm.markAllAsTouched();
     }
   }
 
-  async pincode(event: any) {
-    if(event === '' || event === null || event === undefined){
-      this.required_pincode = true;
-      return;
+  isFormControlCheck(key: string, name: string): boolean {
+    const control = this.myForm.get(key);
+    if (control?.invalid && (control.touched || control.dirty || this.submitted)) {
+      switch (key) {
+        case 'nurseryName':
+          this.requiredMsg = `The ${name} is required`;
+          break;
+        case 'mobileNumber':
+          this.requiredMsg = `Please enter a valid 10-digit mobile number`;
+          break;
+        case 'email':
+          if (control.errors?.["required"]) {
+            this.requiredMsg = `The ${name} is required`;
+          } else if (control.errors?.["email"]) {
+            this.requiredMsg = `Please enter a valid email address`;
+          }
+          break;
+        case 'pinCode':
+          if (control.errors?.["required"]) {
+            this.requiredMsgPincode = `The ${name} is required`;
+          } else if (control.errors?.["minlength"] || control.errors?.["maxlength"]) {
+            this.requiredMsgPincode = `Please enter a 6-digit pincode`;
+          }
+          break;
+        case 'district':
+          this.requiredMsgDistrict = `The ${name} is required`;
+          break;
+        case 'area':
+          this.requiredMsgArea = `The ${name} is required`;
+          break;
+        case 'rangeOfficer':
+          this.requiredMsgRangeOfficer = `The ${name} is required`;
+          break;
+        default:
+          break;
+      }
+      return true;
     }
-    this.required_pincode = false;
-    if(event.length === 6){
-      this.required_pincode = false;
-      try{
+    return false;
+  }
+
+  async pincode(event: any) {
+    this.requiredMsgPincode = '';
+    const pinCodeControl = this.myForm.get('pinCode');
+    if (pinCodeControl?.touched || pinCodeControl?.dirty) {
+      if (event === '' || event === null || event === undefined) {
+        this.required_pincode = true;
+        this.requiredMsgPincode = "The Pincode is required";
+        return;
+      }
+      if (event.length !== 6) {
+        this.required_pincode = true;
+        this.requiredMsgPincode = "Please enter a 6-digit pincode";
+        return;
+      }
+      try {
         let getPin = await this.apiService.getPincodes(event);
         this.pincodeData = getPin.pincodesDetail;
         const area = this.myForm.get('area');
         const areaValue = this.pincodeData?.areaList[0];
         const newValue = this.pincodeData?.areaList.find(value => value === area?.value) || ''
-        this.areaChange(newValue ? newValue: areaValue, 'external')
-      }
-      catch(error){
+        this.areaChange(newValue ? newValue : areaValue, 'external');
+      } catch (error) {
         console.error(error);
-        
       }
     }
-   
   }
+
 
   closeSlideover(event: any) {
     this.isSlideOverVisible = false;
@@ -417,14 +470,14 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     this.subscription.unsubscribe();
   }
   dataInput(event:any, type: String){
-    if (event && event.target) {
+        if (event && event.target) {
       if(type === 'nurseryName'){
-        const checkname = event.target.value;
-        // debugger;
+          const checkname = event.target.value;
+          // debugger;
         if(checkname === null || checkname === undefined || checkname === ''){
-          this.required_nursery = true;
-        }else{
-          this.required_nursery = false;
+            // this.required_nursery = true;
+            }else{
+          // this.required_nursery = false;
           const name = this.myForm.get('nurseryName');
           name?.setValue(checkname);
         }
@@ -437,7 +490,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
         const name = this.myForm.get('mobileNumber');
         name?.setValue(event.target.value);
       }
-      if(type === 'email'){
+          if(type === 'email'){
         const name = this.myForm.get('email');
         name?.setValue(event.target.value);
       }
