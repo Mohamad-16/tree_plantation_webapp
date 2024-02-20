@@ -86,6 +86,7 @@ throw new Error('Method not implemented.');
         if (response && 'saplingRequestsList' in response) {
           this.dataList = (response as SaplingsTableResponse).saplingRequestsList;
           this.total = (response as SaplingsTableResponse).total;
+
           console.log("data",this.dataList);
           console.log("total",this.total);
           
@@ -186,6 +187,11 @@ AddSaplingsClick($event: any) {
     },
     {
       name: "Rejected",
+      routerLink: "",
+      current: false,
+    },
+    {
+      name: "Auto Approved",
       routerLink: "",
       current: false,
     },
@@ -640,7 +646,7 @@ AddSaplingsClick($event: any) {
         this.getTableData(this.queryOptions); 
         break;
         case "Transfer to Ro":
-          // this.queryOptions.filters[0].fieldValue = "Pending";
+          this.queryOptions.filters[0].fieldValue = "Transferred to RO";
           this.getTableData(this.queryOptions); 
           break;
           case "Approved":
@@ -649,6 +655,10 @@ AddSaplingsClick($event: any) {
             break;
         case "Rejected":
           this.queryOptions.filters[0].fieldValue = "Rejected";
+          this.getTableData(this.queryOptions); 
+          break;
+          case "Auto Approved":
+          this.queryOptions.filters[3].fieldValue = "true";
           this.getTableData(this.queryOptions); 
           break;
       default:

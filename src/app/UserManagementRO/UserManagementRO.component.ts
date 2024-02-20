@@ -10,6 +10,9 @@ import { Subscription } from "rxjs";
   templateUrl: './UserManagementRO.component.html', styleUrls: ['./UserManagementRO.component.css']
 })
 export class UserManagementROComponent {
+  
+  getUserManagementRO: any;
+adminsList: any;
 
   addROAreas($event: any) {
     throw new Error('Method not implemented.');
@@ -56,7 +59,7 @@ export class UserManagementROComponent {
 
     {
       columnName: "UserId",
-      dataField: "id",
+      dataField: "departmentId",
       type: "text",
       isSorting: false,
     },
@@ -69,25 +72,25 @@ export class UserManagementROComponent {
 
     {
       columnName: "Mobile No",
-      dataField: "mobileNo",
+      dataField: "mobileNumber",
       type: "number",
       isSorting: false,
     },
     {
       type: "email",
       columnName: "Email",
-      dataField: "email",
+      dataField: "emailId",
       isSorting: true,
     }, {
       columnName: "Location",
-      dataField: "location",
+      dataField: "workLocationDistrict",
       type: "text",
       isSorting: false,
     },
     {
       type: "badge",
       columnName: "Approval Status",
-      dataField: "is_active",
+      dataField: "isActive",
       columnIcon: "",
       isSorting: true,
       isAction: true,
@@ -224,69 +227,69 @@ export class UserManagementROComponent {
 
 
 
-  dataList = [
-    {
-      id: "CU01",
-      userName: "Ramesh",
-      location: "Yelagiri",
-      mobileNo: "+91 - 9876543210",
-      email: "oliviaRihye@gmail.com",
-      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-      is_active:true
+  // dataList = [
+  //   {
+  //     id: "CU01",
+  //     userName: "Ramesh",
+  //     location: "Yelagiri",
+  //     mobileNo: "+91 - 9876543210",
+  //     email: "oliviaRihye@gmail.com",
+  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+  //     is_active:true
 
 
-    },
-    {
-      id: "CU02",
-      userName: "Suresh",
-      location: "Pallikonda",
-      mobileNo: "+91 - 9876543210",
-      email: "oliviaRihye@gmail.com",
-      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-      is_active:true
+  //   },
+  //   {
+  //     id: "CU02",
+  //     userName: "Suresh",
+  //     location: "Pallikonda",
+  //     mobileNo: "+91 - 9876543210",
+  //     email: "oliviaRihye@gmail.com",
+  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+  //     is_active:true
 
-    },
-    {
-      id: "CU02",
-      userName: "LingeshWar",
-      location: "KolliHill",
-      mobileNo: "+91 - 9876543210",
-      email: "oliviaRihye@gmail.com",
-      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-      is_active:true
+  //   },
+  //   {
+  //     id: "CU02",
+  //     userName: "LingeshWar",
+  //     location: "KolliHill",
+  //     mobileNo: "+91 - 9876543210",
+  //     email: "oliviaRihye@gmail.com",
+  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+  //     is_active:true
 
-    },
-    {
-      id: "CU06",
-      userName: "Natali",
-      location: "Pichavaram",
-      mobileNo: "+91 - 9876543210",
-      email: "oliviaRihye@gmail.com",
-      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-      is_active:true
+  //   },
+  //   {
+  //     id: "CU06",
+  //     userName: "Natali",
+  //     location: "Pichavaram",
+  //     mobileNo: "+91 - 9876543210",
+  //     email: "oliviaRihye@gmail.com",
+  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+  //     is_active:true
 
-    },
-    {
-      id: "CU04",
-      userName: "Mathew",
-      location: "Vinayagapuram",
-      mobileNo: "+91 - 9876543210",
-      email: "oliviaRihye@gmail.com",
-      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-      is_active:true
+  //   },
+  //   {
+  //     id: "CU04",
+  //     userName: "Mathew",
+  //     location: "Vinayagapuram",
+  //     mobileNo: "+91 - 9876543210",
+  //     email: "oliviaRihye@gmail.com",
+  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+  //     is_active:true
 
-    },
-    {
-      id: "CU05",
-      userName: "Candice",
-      location: "Mudhumalai",
-      mobileNo: "+91 - 9876543210",
-      email: "oliviaRihye@gmail.com",
-      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-      is_active:true
+  //   },
+  //   {
+  //     id: "CU05",
+  //     userName: "Candice",
+  //     location: "Mudhumalai",
+  //     mobileNo: "+91 - 9876543210",
+  //     email: "oliviaRihye@gmail.com",
+  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
+  //     is_active:true
 
-    },
-  ];
+  //   },
+  // ];
 
 
 
@@ -324,24 +327,35 @@ export class UserManagementROComponent {
 
   }
 
+ngOnInit(){
+  this.getList()
+}
 
+  
+  async getList(){
+    try {
+      this.adminsList = await this.apiService.getUserManagementRO();
+
+      console.error("data",this.adminsList);
+    } catch (error) {
+      console.error('Error fetching dashboard data:', error);
+      // Handle error if needed
+    }
+  }
 
   addOnClick(event: any) {
     this.isEditScenario = false;
     this.isSlideOverVisible = !this.isSlideOverVisible;
   };
-  ngOnInit(): void {
-  }
-
   tabChange(event: any) {
     this.onSelectTabs.emit(event);
     this.router.navigate([event.routerLink])
   }
   tableOnSearch(event: any) {
     this.search_by = event;
-    this.subscription.add(this.apiService.getUserManagementDetails(2, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
+    this.subscription.add(this.apiService.getUserManagementRO().subscribe((data) => {
       this.userManagementRoDetails = data;
-      this.dataList = this.userManagementRoDetails.userList.data;
+      this.adminsList = this.getUserManagementRO.userList.data;
       this.totalCount = data.userList.totalCount
     }));
   }
@@ -375,14 +389,15 @@ export class UserManagementROComponent {
   }
 
   deleteOnClick(event: any) { }
-  pageOnChange(event: any) {
-    this.pageNo = event;
-    this.subscription.add(this.apiService.getUserManagementDetails(2, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
-      this.userManagementRoDetails = data;
-      this.dataList = this.userManagementRoDetails.userList.data;
-      this.totalCount = data.userList.totalCount
-    }));
-  }
+  // pageOnChange(event: any) {
+  //   this.pageNo = event;
+  //   this.subscription.add(this.apiService.getUserManagementDetails(2, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
+  //     this.userManagementRoDetails = data;
+  //     this.adminsList = this.userManagementRoDetails.userList.data;
+  //     this.totalCount = data.userList.totalCount
+  //   }));
+  // }
+  pageOnChange(event:any){}
   editButtonClick(event: any) { }
   firstNameChange(event: any) { }
   lastNameChange(event: any) { }

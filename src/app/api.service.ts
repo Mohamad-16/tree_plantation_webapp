@@ -470,6 +470,36 @@ export class ApiService {
       throw error; // Rethrow the error to be handled by the caller
     }
   }
+  // async getUserManagementRO(): Promise<any> {
+  //   const headers = new HttpHeaders({
+  //     'content-type': 'application/json',
+  //     Authorization: `Bearer ${this.token}`,
+  //   });
+
+  //   try {
+  //     const response = await this.http.get<any>(this.apiUrl + 'webAdmin/listAdmin?roleTypeId=2&index=0&limit=10&search', {
+  //       headers: headers,
+  //     }).toPromise();
+      
+  //     // You can modify the response here if needed
+  //     return response;
+  //   } catch (error) {
+  //     console.log("error in this");
+      
+  //     throw error; // Rethrow the error to be handled by the calling code
+  //   }
+  // }
+  getUserManagementRO(): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    return this.http.get<any>(this.apiUrl + "getUserManagementRO", {
+      headers: headers,
+    });
+  }
+
+
   getlogin(payload1: any): Observable<any> {
     return this.http.post<any>(this.apiUrl + 'webAdmin/adminlogin', payload1);
   }
@@ -620,7 +650,7 @@ export class ApiService {
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
-    return this.http.get<any>(this.apiUrl + `apiserver/web/userManagement?role_type_id=${role_type_id}&limit=${limit}&offset=${offset}&search_by=${search_by ? search_by : ""}&search_role_type_id=${search_role_type_id ? search_role_type_id : ""}`, {
+    return this.http.get<any>(this.apiUrl + `webAdmin/listAdmin?roleTypeId=2&index=0&limit=10&searchBy`, {
       headers: headers,
     });
   }
@@ -718,6 +748,7 @@ export class ApiService {
     }
   }
 
+  
   // Multiple image upload
   async uploadImages(imageFiles: FileList): Promise<any> {
     const formData = new FormData();

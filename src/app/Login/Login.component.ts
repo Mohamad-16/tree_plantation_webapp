@@ -11,6 +11,8 @@ import { QueryParam1 } from '@app/Interface/query-param';
   styleUrls: ['./Login.component.css']
 })
 export class LoginComponent {
+  emailError: string=""
+  passwordError: string=""
 ValidationForConfirmPassword($event: Event) {
 throw new Error('Method not implemented.');
 }
@@ -112,18 +114,63 @@ this.form1 = this.formBuilder.group({
       const payload1 = { emailId: enteredEmail, password: enteredPassword };
       try {
         const response = await this.apiService.getlogin(payload1).toPromise();
+        if(response){
         // handle successful response
         console.log('Credentials matched. Navigating to dashboard...');
         this.router.navigate(['/layout/dashboard']); // Example navigation
-      } catch (error) {
+      } 
+       else {
+        this.errorMessage = 'Invalid email or password. Please try again.';
+      }
+    }
+      catch (error) {
         console.error('An error occurred while logging in:', error);
         // handle error
       }
     } else {
       console.error('Form is invalid. Please enter valid credentials.');
-      console.log('Form Errors:', this.form.errors);
+      this.checkEmailError();
+      this.checkPasswordError();
+    }
+
+
+  }
+  checkEmailError() {
+    const emailControl = this.form.get('usernameLogin');
+    if (emailControl?.hasError('required')) {
+      this.emailError = 'Email is required';
+    } else if (emailControl?.hasError('email')) {
+      this.emailError = 'Invalid email format';
+    } else {
+      this.emailError = 'Please enter the valid email';
     }
   }
+  validateConfirmPassword() {
+    const newPassword = this.form1.get('Newpassword')?.value;
+    const confirmPassword = this.form1.get('confirmPassword')?.value;
+    if (newPassword !== confirmPassword) {
+      this.form1.get('confirmPassword')?.setErrors({ 'mismatch': true });
+    } else {
+      this.form1.get('confirmPassword')?.setErrors(null);
+    }
+  }
+  
+  
+
+  checkPasswordError() {
+    const passwordControl = this.form.get('password');
+    if (passwordControl?.hasError('required')) {
+      this.passwordError = 'Password is required';
+    } else if (passwordControl?.hasError('minlength')) {
+      this.passwordError = 'Password must be at least 6 characters';
+    } else if (passwordControl?.hasError('maxlength')) {
+      this.passwordError = 'Password must not exceed 20 characters';
+    } else {
+      this.passwordError = 'Please enter the password';
+    }
+  }
+
+
   ValidationForEmail(event: Event) {
     const email = this.form.get('username');
     if (email?.errors && (email.errors['required'] || email.errors['email'])) {
