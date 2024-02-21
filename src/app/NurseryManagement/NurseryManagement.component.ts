@@ -50,7 +50,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   requiredMsgDistrict:any='';
   requiredMsgArea:any='';
   requiredMsgRangeOfficer: string = '';
-  rangeOfficerList:any[]=[];
+  rangeOfficerList:any;
   private subscription: Subscription = new Subscription;
   isEditScenario: boolean = false;
   submitted: boolean =false;
@@ -244,7 +244,6 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
           this.myForm.get(key)?.setValue(event[key]);
         }
       });
-      // console.log(this.myForm.value,'myform');
       
       const id = event.data.nurseryId;
       let payload = {
@@ -334,8 +333,9 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     try{
       let getFO = await this.apiService.getFieldOfficer(payload);
       let fieldofficerData = getFO.officerAreasList;
-      const concatenatedNames = fieldofficerData.map((data:any) => `${data.firstName} ${data.lastName}`);
-      this.rangeOfficerList = concatenatedNames;      
+      this.rangeOfficerList = fieldofficerData.map((data:any) => {
+        return { key: Number(data.officerAreaId), value: `${data.firstName} ${data.lastName}` };
+      });            
     }catch(error){
       console.error(error,'error');
     }
@@ -378,7 +378,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
         "work_location_pincode": this.myForm.get('pinCode')?.value,
         "area": this.myForm.get('area')?.value,
         "district": this.myForm.get('district')?.value,
-        "range_officer_id": 40,
+        "range_officer_id": this.rangeOfficerList[0].key,
         "updated_by": 33
       };
       try {
@@ -469,39 +469,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   ngOnDestroy(): void {
     this.subscription.unsubscribe();
   }
-  dataInput(event:any, type: String){
-        if (event && event.target) {
-      if(type === 'nurseryName'){
-          const checkname = event.target.value;
-          // debugger;
-        if(checkname === null || checkname === undefined || checkname === ''){
-            // this.required_nursery = true;
-            }else{
-          // this.required_nursery = false;
-          const name = this.myForm.get('nurseryName');
-          name?.setValue(checkname);
-        }
-      }
-      if(type === 'ownerName'){
-        const name = this.myForm.get('ownerName');
-        name?.setValue(event.target.value);
-      }
-      if(type === 'mobileNumber'){
-        const name = this.myForm.get('mobileNumber');
-        name?.setValue(event.target.value);
-      }
-          if(type === 'email'){
-        const name = this.myForm.get('email');
-        name?.setValue(event.target.value);
-      }
-      if(type === 'address'){
-        const name = this.myForm.get('address');
-        name?.setValue(event.target.value);
-      }
-    } else {
-        console.error('Event or event.target is undefined');
-    }
-  }
+
 
   
 
