@@ -180,8 +180,6 @@ public logoutPage : boolean = false;
   onDocumentClick(event: MouseEvent) {
     if (!this.elRef.nativeElement.contains(event.target)) {
       this.closePopover();
-      console.log("close");
-      
     }
   }
   

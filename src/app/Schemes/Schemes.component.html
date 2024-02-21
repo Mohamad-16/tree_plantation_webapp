@@ -27,7 +27,7 @@
       </div>
 
       <HmTable (onActionRowClick)="openDetailedView($event) " (iconMultiActionClick)="multiIconClick($event)"
-        [columnList]="columnList" [dataList]="dataList" idColumnName="scheme_id"
+        [columnList]="columnList" [dataList]="dataList" idColumnName="scheme_id" minHeight="400px"
         (onHeadOrRowCheckboxChange)="handleRowCheckboxChange($event.data,$event.isChecked)"
         class="flex-row shrink-0 justify-start items-start self-stretch"></HmTable>
       <HmPagination [total]="total" [pageList]="pageList"
@@ -77,7 +77,7 @@
   </div>
   <HmSlideOver *ngIf="isSlideOverVisible">
     <div
-      class="flex flex-col w-[782px] min-h-[1550px] lt-sm:h-fit shrink-0 rounded-[8px] justify-start items-start bg-base-white bg-[#ffffffff] border-gray-300 border-[1px]">
+      class="flex flex-col w-[788px] min-h-[1550px] lt-sm:h-fit shrink-0 rounded-[8px] justify-start items-start bg-base-white bg-[#ffffffff] border-gray-300 border-[1px]">
       <div
         class="gap-[8px] flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#f6fffaff]">
         <div class="gap-[324px] flex flex-row w-[707px] min-h-[24px] lt-sm:h-fit shrink-0 justify-between items-center">
