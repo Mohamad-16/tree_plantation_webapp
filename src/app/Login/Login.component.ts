@@ -107,7 +107,6 @@ this.form1 = this.formBuilder.group({
   async onSubmit(data:FormGroup) {
     console.log(data,'form',this.form.value,'form valuee');
     
-    debugger
     if (data.valid) {
       const enteredEmail = data.value.usernameLogin;
       const enteredPassword = data.value.password;
@@ -166,7 +165,7 @@ this.form1 = this.formBuilder.group({
     } else if (passwordControl?.hasError('maxlength')) {
       this.passwordError = 'Password must not exceed 20 characters';
     } else {
-      this.passwordError = 'Please enter the password';
+      this.passwordError = 'Please enter the valid password';
     }
   }
 

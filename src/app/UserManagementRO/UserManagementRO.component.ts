@@ -328,13 +328,13 @@ adminsList: any;
   }
 
 ngOnInit(){
-  this.getList()
+  this.getList(10,0,null)
 }
 
   
-  async getList(){
+  async getList(limit:number,index:number,search:string|null){
     try {
-      this.adminsList = await this.apiService.getUserManagementRO();
+      this.adminsList = await this.apiService.getUserManagementRO(limit,index,search);
 
       console.error("data",this.adminsList);
     } catch (error) {
@@ -353,11 +353,11 @@ ngOnInit(){
   }
   tableOnSearch(event: any) {
     this.search_by = event;
-    this.subscription.add(this.apiService.getUserManagementRO().subscribe((data) => {
-      this.userManagementRoDetails = data;
-      this.adminsList = this.getUserManagementRO.userList.data;
-      this.totalCount = data.userList.totalCount
-    }));
+    // this.subscription.add(this.apiService.getUserManagementRO().subscribe((data) => {
+    //   this.userManagementRoDetails = data;
+    //   this.adminsList = this.getUserManagementRO.userList.data;
+    //   this.totalCount = data.userList.totalCount
+    // }));
   }
 
   editIconClick(event: any) {
@@ -397,7 +397,12 @@ ngOnInit(){
   //     this.totalCount = data.userList.totalCount
   //   }));
   // }
-  pageOnChange(event:any){}
+  pageOnChange(event:any){
+
+  const index =  (event.activePage -1)*10
+  const limit = event.listPerPage;
+  this.getList(limit,index,null)
+  }
   editButtonClick(event: any) { }
   firstNameChange(event: any) { }
   lastNameChange(event: any) { }

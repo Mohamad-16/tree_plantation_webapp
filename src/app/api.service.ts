@@ -229,6 +229,25 @@ export class ApiService {
     }
   }  
 
+// Usermanagement ro module
+  async getUserManagementRO(limit: number,index:number,searchBy: string|null|undefined):  Promise<any> {                  
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+      
+    try {
+      const response = await this.http.get<any>(this.apiUrl + `webAdmin/listAdmin?roleTypeId=2&index=${index}&limit=${limit}&searchBy=${searchBy?searchBy:''}` , {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      // Handle error here if needed
+      console.error('Error adding nursery:', error);
+      throw error; // Rethrow the error to be handled by the caller
+    }
+  }
+
   // nursery management api
 
   async getNurseryList(body: any): Promise<any> {
@@ -489,15 +508,7 @@ export class ApiService {
   //     throw error; // Rethrow the error to be handled by the calling code
   //   }
   // }
-  getUserManagementRO(): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-    return this.http.get<any>(this.apiUrl + "getUserManagementRO", {
-      headers: headers,
-    });
-  }
+ 
 
 
   getlogin(payload1: any): Observable<any> {

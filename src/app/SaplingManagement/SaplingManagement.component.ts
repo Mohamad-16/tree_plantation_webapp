@@ -635,7 +635,7 @@ AddSaplingsClick($event: any) {
     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
 ];
-  pageList = [25, 50, 75, 100];
+pageList = [10, 25, 50, 75, 100];
   
   excutedName = ''
   tabChange(event: any) {
@@ -658,7 +658,7 @@ AddSaplingsClick($event: any) {
           this.getTableData(this.queryOptions); 
           break;
           case "Auto Approved":
-          this.queryOptions.filters[3].fieldValue = "true";
+            this.queryOptions.filters[2].fieldValue = "true";
           this.getTableData(this.queryOptions); 
           break;
       default:

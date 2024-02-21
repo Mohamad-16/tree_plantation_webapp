@@ -63,7 +63,6 @@
                         (onIconClick)="onToggleShowPassword()"></HmInputBox>
                       <div *ngIf="passwordError" class="text-red-500">{{ passwordError }}</div>
                         </div>
-                        <div *ngIf="errorMessage" class="text-red-500">{{ errorMessage }}</div>
                       <!-- <label class="flex flex-col text-white justify-start items-start self-stretch mt-2">Email</label>
 
         <input class="w-[100%] p-2 h-[34px] border-gray-400 rounded test-white"
@@ -178,11 +177,8 @@
 
                     <div class="py-2">
                       <HmInputBox label="Email" color="text-white" placeHolder="Enter the email" inputType="string"
-    formControlName="usernameLogin" class="flex-row shrink-0 py-2 justify-start items-start"
-    (onKeychange)="checkEmailError()"></HmInputBox>
-  <div *ngIf="emailError" class="text-red-500">{{ emailError }}</div>
-                  </div>
-              
+                        formControlName="username" class="flex-row shrink-0 py-2 justify-start items-start"
+                        (onKeyInput)="ValidationForEmail($event)"></HmInputBox>
                       </div>
                       <!-- <label class="flex flex-col text-white justify-start items-start self-stretch mt-2">Email</label>
   
@@ -207,14 +203,10 @@
                   
           </div> -->
                      <div class="py-2">
-                      <HmInputBox label="New Password" color="text-white" placeHolder="Enter the password" inputType="string"
-                      formControlName="Newpassword" class="flex-row shrink-0 py-2 w-[100%] justify-start items-start"
-                      (onKeychange)="checkPasswordError()"></HmInputBox>
-                    <!-- Validation for New Password -->
-                    <div *ngIf="form1.get('Newpassword')?.invalid && (form1.get('Newpassword')?.dirty || form1.get('Newpassword')?.touched)"
-                      class="text-red-500">Please enter a valid password (at least 6 characters long).</div>
-              
-              
+                      <HmInputBox label="New Password" color="text-white" placeHolder="Enter the password"
+                        inputType="string" formControlName="Newpassword"
+                        class="flex-row shrink-0 py-2 w-[100%] justify-start items-start"
+                        (onKeyInput)="ValidationForNewPassword($event)"></HmInputBox>
                         </div>
 
                       <!-- <label class="flex flex-col text-white justify-start items-start self-stretch mt-2">Password</label>
@@ -244,13 +236,10 @@
           </div>
    -->
                        <div class="py-2">
-                        <HmInputBox label="Confirm Password" color="text-white" placeHolder="Enter the Confirm password"
-                        inputType="password" formControlName="confirmPassword"
+                      <HmInputBox label="Confirm Password" color="text-white" placeHolder="Enter the Confirmpassword"
+                        inputType="string" formControlName="Newpassword"
                         class="flex-row shrink-0 py-2 justify-start items-start"
-                        (onKeychange)="validateConfirmPassword()"></HmInputBox>
-                      <!-- Validation for Confirm Password -->
-                      <div *ngIf="form1.get('confirmPassword')?.invalid && (form1.get('confirmPassword')?.dirty || form1.get('confirmPassword')?.touched)"
-                        class="text-red-500">Passwords do not match.</div>
+                        (onKeyInput)="ValidationForConfirmPassword($event)"></HmInputBox>
                         </div>
                       <!-- </div>
       <label class="flex flex-col text-white justify-start items-start self-stretch mt-2">Confirm Password</label>
@@ -287,7 +276,7 @@
                       </div>
 
 
-                    
+                    </div>
                   </form>
                 </div>
               </div>
