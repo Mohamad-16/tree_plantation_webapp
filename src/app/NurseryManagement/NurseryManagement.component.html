@@ -51,7 +51,7 @@
         ></div>
       </div>
       <HmTable
-      [columnList]="columnList" [dataList]="dataList" (iconMultiActionClick)="buttonClick($event)"
+      [columnList]="columnList" [dataList]="dataList" (iconMultiActionClick)="buttonClick($event)"  minHeight="400px"
         class="flex-row shrink-0 justify-start items-start self-stretch"
       ></HmTable>
       <HmPagination 
@@ -69,7 +69,7 @@
   </div>
   <HmSlideOver *ngIf="isSlideOverVisible">
   <div
-    class="flex flex-col w-[771px] min-h-[1004px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]"
+    class="flex flex-col w-[788px] min-h-[1004px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]"
   >
     <div
       class="gap-[8px] flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#f6fffaff]"

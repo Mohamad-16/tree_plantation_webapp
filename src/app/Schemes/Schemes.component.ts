@@ -842,13 +842,9 @@ export class SchemesComponent implements OnInit {
 
 
   pageOnChange(event: any) {
-
-    console.log("Pangeonchange", event);
+    this.queryOptionsSchemes.limit = event.listPerPage;
     this.queryOptionsSchemes.index = (event.activePage - 1) * 10;
-    console.log("queryoption", this.queryOptionsSchemes);
-
     this.getSchemeTableData(this.queryOptionsSchemes)
-
   }
 
 

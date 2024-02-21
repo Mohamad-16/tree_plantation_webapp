@@ -1,10 +1,14 @@
-import { Component, EventEmitter, Output } from "@angular/core";
+import { ChangeDetectorRef, Component, EventEmitter, Output } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { Router } from "@angular/router";
 import { HttpClient } from '@angular/common/http';
 import { ApiService } from "@app/api.service";
 import { Subscription } from "rxjs";
 import { ValidateService } from "@app/validate.service";
+import { QueryParam } from "@app/Interface/query-param";
+import { addDFO } from "@app/Interface/add-dfo";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { AuthService } from "@app/Services/auth.service";
 
 
 @Component({
@@ -13,9 +17,8 @@ import { ValidateService } from "@app/validate.service";
   styleUrls: ['./UserManagementAdmin.component.css']
 })
 export class UserManagementAdminComponent {
-detailview(data: any) {
-  console.log("Detail_View",data)
-}
+  dataList: any
+  total: any
 
   tabList = [
     {
@@ -34,68 +37,7 @@ detailview(data: any) {
       current: true,
     },
   ];
-  // columnList = [
-  //   {
-  //     type: "checkbox",
-  //     columnName: "Checkbox",
-  //     dataField: "checkbox",
-  //     isSorting: true,
-  //   },
-  //   {
-  //     columnName: "UserId",
-  //     dataField: "admin_id",
-  //     type: "text",
-  //     isSorting: false,
-  //   },
-  //   {
-  //     columnName: "User Name",
-  //     dataField: "user_name",
-  //     type: "text",
-  //     isSorting: false,
-  //   },
 
-  //   {
-  //     columnName: "Mobile No",
-  //     dataField: "mobile_number",
-  //     type: "number",
-  //     isSorting: false,
-  //   },
-  //   {
-  //     type: "text",
-  //     columnName: "Email",
-  //     dataField: "email_id",
-  //     isSorting: true,
-  //   },
-  //   {
-  //     columnName: "Location",
-  //     dataField: "work_location_district",
-  //     type: "text",
-  //     isSorting: false,
-  //   },
-  //   {
-  //     type: "badge",
-  //     columnName: "Approval Status",
-  //     dataField: "is_active",
-  //     columnIcon: "",
-  //     isSorting: true,
-  //     isAction: true,
-  //   },
-  //   {
-  //     type: "multiActionIcon",
-  //     columnName: "Action",
-  //     dataField: "multiIcon",
-  //     columnIcon: "",
-  //     isSorting: true,
-  //   },
-  // ];
-
-
-  //     userName: "Olivia Rhye",
-  //     userId: "TNF102",
-  //     role: "Admin",
-  //     mobileNo: "+91 - 98765 43210",
-  //     email: "Oliviarhye@gmail.com",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   columnList = [
     {
       type: "checkbox",
@@ -118,26 +60,26 @@ detailview(data: any) {
 
     {
       columnName: "Mobile No",
-      dataField: "mobileNo",
+      dataField: "mobileNumber",
       type: "number",
       isSorting: false,
     },
     {
       type: "text",
       columnName: "Email",
-      dataField: "email",
+      dataField: "emailId",
       isSorting: true,
     },
     {
       columnName: "Location",
-      dataField: "location",
+      dataField: "workLocationDistrict",
       type: "text",
       isSorting: false,
     },
     {
       type: "badge",
-      columnName: "Approval Status",
-      dataField: "is_active",
+      columnName: "Status",
+      dataField: "isActive",
       columnIcon: "",
       isSorting: true,
       isAction: true,
@@ -150,89 +92,45 @@ detailview(data: any) {
       isSorting: true,
     },
   ];
-  dataList = [
-    {
-      userName: "Olivia Rhye",
-      userId: "TNF102",
-      role: "Admin",
-      mobileNo: "+91 - 98765 43210",
-      email: "Oliviarhye@gmail.com",
-      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-      location : "Tiruvannamalai",
-      is_active : true
-    },
-    {
-      userName: "Phoenix Baker",
-      userId: "TNF103",
-      role: "Sub Admin",
-      mobileNo: "+91 - 98765 43210",
-      email: "Phoenixbaker@gmail.com",
-      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-      location : "Vellore",
-      is_active : true
-      ,
 
-    },
-    {
-      userName: "Lana Steiner",
-      userId: "TNF104",
-      role: "Sub Admin",
-      mobileNo: "+91 - 98765 43210",
-      email: "Lanasteiner@gmail.com",
-      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-      location : "chennai",
-      is_active : true
+  // role drop down
+  roleList: any = [{
+    roleId: 1,
+    roleName: "Admin ( DFO )"
+  }]
+  // district drop down
+  // districtList : any 
 
+  queryParamExistMailId: QueryParam = {
+    "aggregator": "and",
+    "filters": [
+      {
+        "tableName": "admins",
+        "fieldName": "emailId",
+        "operator": "=",
+        "fieldValue": ""
+      },
+      {
+        "tableName": "admins",
+        "fieldName": "isDeleted",
+        "operator": "=",
+        "fieldValue": false
+      }
+    ]
+  }
 
-    },
-    {
-      userName: "Demi Wilkinson",
-      userId: "TNF105",
-      role: "Admin",
-      mobileNo: "+91 - 98765 43210",
-      email: "Demiwilkinson@gmail.com",
-      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-      location : "Madurai",
-      is_active : true
+  // add/edit form 
 
-
-    },
-    {
-      userName: "Candice Wu",
-      userId: "TNF106",
-      role: "Admin",
-      mobileNo: "+91 - 98765 43210",
-      email: "Candicewu@gmail.com",
-      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-      location : "Ariyalur",
-      is_active : true
-
-
-    },
-    {
-      userName: "Natali Craig",
-      userId: "TNF107",
-      role: "Admin",
-      mobileNo: "+91 - 98765 43210",
-      email: "Natalicraig@gmail.com",
-      multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-      location : "Chengalpattu",
-      is_active : true
+  dfoForm!: FormGroup
+  fb: FormBuilder = new FormBuilder();
 
 
 
-    },
-  ];
 
 
 
-  // public dataList: any;
-  totalCount: any
 
   public userManagementAdminDetails: any;
-  // public dataList: any
-  // public districtList: any;
-  public roleList: any;
   private subscription: Subscription = new Subscription;
 
 
@@ -252,49 +150,48 @@ detailview(data: any) {
 
   }
 
-  districtList: string[] = [
-    "Ariyalur",
-    "Chengalpattu",
-    "Chennai",
-    "Coimbatore",
-    "Cuddalore",
-    "Dharmapuri",
-    "Dindigul",
-    "Erode",
-    "Kallakurichi",
-    "Kancheepuram",
-    "Kanyakumari",
-    "Karur",
-    "Krishnagiri",
-    "Madurai",
-    "Nagapattinam",
-    "Namakkal",
-    "Nilgiris",
-    "Perambalur",
-    "Pudukkottai",
-    "Ramanathapuram",
-    "Ranipet",
-    "Salem",
-    "Sivaganga",
-    "Tenkasi",
-    "Thanjavur",
-    "Theni",
-    "Thoothukudi",
-    "Tiruchirappalli",
-    "Tirunelveli",
-    "Tirupathur",
-    "Tiruppur",
-    "Tiruvallur",
-    "Tiruvannamalai",
-    "Tiruvarur",
-    "Vellore",
-    "Viluppuram",
-    "Virudhunagar"
+  districtList: { key: string, value: string }[] = [
+    { key: "Ariyalur", value: "Ariyalur" },
+    { key: "Chengalpattu", value: "Chengalpattu" },
+    { key: "Chennai", value: "Chennai" },
+    { key: "Coimbatore", value: "Coimbatore" },
+    { key: "Cuddalore", value: "Cuddalore" },
+    { key: "Dharmapuri", value: "Dharmapuri" },
+    { key: "Dindigul", value: "Dindigul" },
+    { key: "Erode", value: "Erode" },
+    { key: "Kallakurichi", value: "Kallakurichi" },
+    { key: "Kancheepuram", value: "Kancheepuram" },
+    { key: "Kanyakumari", value: "Kanyakumari" },
+    { key: "Karur", value: "Karur" },
+    { key: "Krishnagiri", value: "Krishnagiri" },
+    { key: "Madurai", value: "Madurai" },
+    { key: "Nagapattinam", value: "Nagapattinam" },
+    { key: "Namakkal", value: "Namakkal" },
+    { key: "Nilgiris", value: "Nilgiris" },
+    { key: "Perambalur", value: "Perambalur" },
+    { key: "Pudukkottai", value: "Pudukkottai" },
+    { key: "Ramanathapuram", value: "Ramanathapuram" },
+    { key: "Ranipet", value: "Ranipet" },
+    { key: "Salem", value: "Salem" },
+    { key: "Sivaganga", value: "Sivaganga" },
+    { key: "Tenkasi", value: "Tenkasi" },
+    { key: "Thanjavur", value: "Thanjavur" },
+    { key: "Theni", value: "Theni" },
+    { key: "Thoothukudi", value: "Thoothukudi" },
+    { key: "Tiruchirappalli", value: "Tiruchirappalli" },
+    { key: "Tirunelveli", value: "Tirunelveli" },
+    { key: "Tirupathur", value: "Tirupathur" },
+    { key: "Tiruppur", value: "Tiruppur" },
+    { key: "Tiruvallur", value: "Tiruvallur" },
+    { key: "Tiruvannamalai", value: "Tiruvannamalai" },
+    { key: "Tiruvarur", value: "Tiruvarur" },
+    { key: "Vellore", value: "Vellore" },
+    { key: "Viluppuram", value: "Viluppuram" },
+    { key: "Virudhunagar", value: "Virudhunagar" }
   ];
   
 
 
-  // tabledata: any;
 
 
   isSlideOverVisible = false;
@@ -304,7 +201,7 @@ detailview(data: any) {
   @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
 
 
-  pageList = [25, 50, 75, 100];
+  pageList = [10, 25, 50, 75, 100];
   isFirstNameInvalid: boolean = false;
   isMobileNumberInvalid: boolean = false;
   isEmailInvalid: boolean = false;
@@ -317,7 +214,7 @@ detailview(data: any) {
   icon: string = 'i-[hm--eyeoff]'
   isChangepwdNotClick: boolean = false
 
-  errorMessage : string = '';
+  errorMessage: string = '';
 
 
 
@@ -328,43 +225,117 @@ detailview(data: any) {
 
 
 
-  constructor(private router: Router, private http: HttpClient, public apiService: ApiService, private validService: ValidateService) {
-    this.newOrExistData.role = "Admin ( DFO )"
-  
+  constructor(private router: Router, private http: HttpClient, public apiService: ApiService, private cdr: ChangeDetectorRef, private validService: ValidateService, private authservice: AuthService) {
 
-    // fill the table with data 
-    // this.subscription.add(this.apiService.getUserManagementDetails(1, 10, 0).subscribe((data) => {
-    //   this.userManagementAdminDetails = data;
-    //   this.dataList = this.userManagementAdminDetails.userList.data;
-    //   this.totalCount = this.userManagementAdminDetails.userList.totalCount;
-    //   console.log("UserManageMentAdmin_Data", data);
-    // }));
-  //  this.onChange();
 
-  //   this.subscription.add(this.apiService.getDistricts().subscribe((data) => {
-  //     console.log("District", data)
-  //     this.districtList = data.districts.map((district: any) => ({ districts: district }));
-  //     console.log("District", this.districtList, this.subscription)
-  //   }))
-
-  //   this.subscription.add(this.apiService.getRole().subscribe((role) => {
-  //     console.log("Role", role)
-  //     this.roleList = role.data
-  //     //  this.districtList = data.districts.map((district: any) => ({ districts: district }));
-  //     console.log("Role_List", this.roleList, this.subscription)
-  //   }))
 
   }
 
 
 
   ngOnInit(): void {
-    this.getTableData();
+    this.getDFOTableData(10, 0, null);
+    this.initDFOFrom()
+    console.log("d", this.roleList);
+
   }
 
-  getTableData() {
-
+  // loat the table data for schemes
+  async getDFOTableData(limit: number, index: number, search_by: any | null | undefined) {
+    try {
+      const response = await this.apiService.getDFOList(limit, index, search_by);
+      console.log("Response", response);
+      if (response) {
+        this.dataList = []
+        this.dataList = response.adminsList;
+        this.total = response.total;
+        this.cdr.detectChanges()
+      } else {
+        console.error('Invalid response format');
+      }
+    } catch (error) {
+      console.error('Error fetching schemes table list:', error);
+    }
   }
+
+  // exist mail id or not
+  async mailIdExist(value: string): Promise<boolean> {
+    try {
+      this.queryParamExistMailId.filters[0].fieldValue = value;
+      const payload = this.queryParamExistMailId;
+
+      const response = await this.apiService.isMailIdExistOrNot(payload);
+      console.log("Response", response);
+
+      return response && response.total > 0;
+    } catch (error) {
+      console.error('Error checking if email exists:', error);
+      return false;
+    }
+  }
+
+  // add new DFO 
+
+  async createDFO(payload: addDFO): Promise<boolean> {
+    try {
+      const response = await this.apiService.addDFO(payload)
+      console.log("Response", response);
+
+      return response && response.total > 0;
+    } catch (error) {
+      console.error('Error checking if email exists:', error);
+      return false;
+    }
+  }
+
+
+
+
+
+
+
+  // Forms
+  initDFOFrom() {
+    const adminId = this.authservice.getWebUserDetails().adminId;
+
+    const currentDate = new Date();
+
+    // date time with time zone : 2024-02-20T17:37:40.016Z
+    const formattedDate = currentDate.toISOString();
+
+    // date only : 2024-02-20
+    const currentDate1 = new Date().toISOString().split('T')[0];
+
+    // date with time : 2024-02-20 17:37:40  
+    const formattedDate1 = currentDate.toISOString().slice(0, 19).replace('T', ' ');
+
+
+
+    this.dfoForm = this.fb.group({
+      roleId: [1, Validators.required],
+      firstName: ['', Validators.required],
+      lastName: [''],
+      mobileNumber: ['', [Validators.required, Validators.pattern("^[0-9]*$")]],
+      emailId: ['', [Validators.required, Validators.email]],
+      department: ['Tamil Nadu Forest Department'],
+      workLocationDistrict: ['Chennai', Validators.required],
+      workLocationAddress: [''],
+      userId: [''],
+      updated_on: [formattedDate],
+
+      updated_by: [adminId]
+    });
+    console.log("formdata", this.dfoForm, formattedDate1, currentDate1, formattedDate)
+  }
+
+
+
+
+
+
+
+
+
 
   tabChange(event: any) {
     this.onSelectTabs.emit(event);
@@ -378,7 +349,7 @@ detailview(data: any) {
       this.userManagementAdminDetails = data;
 
       this.dataList = this.userManagementAdminDetails.userList.data;
-      this.totalCount = data.userList.totalCount
+      this.total = data.userList.totalCount
       console.log("UsermanagementDetails", this.dataList);
     }));
   }
@@ -392,6 +363,7 @@ detailview(data: any) {
   }
 
   addOnClick(event: any) {
+    console.log("Formdata", this.dfoForm);
 
     this.newOrExistData = {
       role_id: 0,
@@ -406,7 +378,7 @@ detailview(data: any) {
       work_location_district: "",    // mandatory
       work_location_address: "",
       is_active: true
-  
+
     }
     this.isEditScenario = false;
     console.log("IsEditScenario is equal to ", this.isEditScenario)
@@ -419,39 +391,39 @@ detailview(data: any) {
 
 
   editIconClick(event: any) {
-    console.log("Editiconclick",event)
-   if(event.event=='add'){
-    this.isEditScenario = true;
-    console.log("Edit_Button_is_Clicked", event, event.data.admin_id);
-    this.isSlideOverVisible = !this.isSlideOverVisible;
+    console.log("Editiconclick", event)
+    if (event.event == 'add') {
+      this.isEditScenario = true;
+      console.log("Edit_Button_is_Clicked", event, event.data.admin_id);
+      this.isSlideOverVisible = !this.isSlideOverVisible;
 
-    this.apiService.getAdminDetailsById(event.data.admin_id).subscribe(
-      (Data: any) => {
-        console.log("Admin_Data_for_Edit_Window", Data, typeof Data);
+      this.apiService.getAdminDetailsById(event.data.admin_id).subscribe(
+        (Data: any) => {
+          console.log("Admin_Data_for_Edit_Window", Data, typeof Data);
 
-        // Mapping values from data to totalData
-        this.newOrExistData.first_name = Data.first_name || "";
-        this.newOrExistData.last_name = Data.last_name || "";
-        this.newOrExistData.mobile_number = Data.mobile_number || "";
-        this.newOrExistData.email_id = Data.email_id || "";
-        this.newOrExistData.department = Data.department || "";
-        this.newOrExistData.department_id = Data.department_id || "";
-        this.newOrExistData.work_location_district = this.formatString(Data.work_location_district) || "";
-        this.newOrExistData.work_location_address = Data.work_location_address || "";
-        // this.newOrExistData.created_by = Data.created_by || 1;
-        this.newOrExistData.department_id = Data.admin_id || 0
-        this.newOrExistData.role = Data.role_id.role || ""
+          // Mapping values from data to totalData
+          this.newOrExistData.first_name = Data.first_name || "";
+          this.newOrExistData.last_name = Data.last_name || "";
+          this.newOrExistData.mobile_number = Data.mobile_number || "";
+          this.newOrExistData.email_id = Data.email_id || "";
+          this.newOrExistData.department = Data.department || "";
+          this.newOrExistData.department_id = Data.department_id || "";
+          this.newOrExistData.work_location_district = this.formatString(Data.work_location_district) || "";
+          this.newOrExistData.work_location_address = Data.work_location_address || "";
+          // this.newOrExistData.created_by = Data.created_by || 1;
+          this.newOrExistData.department_id = Data.admin_id || 0
+          this.newOrExistData.role = Data.role_id.role || ""
 
-        console.log("Altered_Table_data", this.newOrExistData);
-      },
-      (error) => {
-        console.error("Error fetching admin data", error);
-      }
-    );
-   }
-   else if(event.event=='delete'){
-    console.log("DeleteAction")
-   }
+          console.log("Altered_Table_data", this.newOrExistData);
+        },
+        (error) => {
+          console.error("Error fetching admin data", error);
+        }
+      );
+    }
+    else if (event.event == 'delete') {
+      console.log("DeleteAction")
+    }
   }
 
   formatString(input: string): string {
@@ -459,18 +431,7 @@ detailview(data: any) {
   }
   deleteIconClick(event: any) { }
 
-  onPageChange(event: any) {
 
-    this.subscription.add(this.apiService.getUserManagementDetails(1, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
-      this.userManagementAdminDetails = data;
-
-      this.dataList = this.userManagementAdminDetails.userList.data;
-      this.totalCount = data.userList.totalCount
-      console.log("UsermanagementDetails", this.dataList);
-    }));
-
-
-  }
 
   userIdChange(event: any) {
 
@@ -584,9 +545,9 @@ detailview(data: any) {
 
       this.subscription.add(this.apiService.addAdmin(addAdmin).subscribe(res => {
         console.log(res, 'res added _ admin successfully');
-        this.isSlideOverVisible= false
+        this.isSlideOverVisible = false
         this.onChange()
-      
+
       }, (error: any) => {
         console.error('Error occurred:', error);
         this.errorMessage = error.error.message
@@ -646,43 +607,43 @@ detailview(data: any) {
     //   }))
     // }
   }
-  openDetailedView(event:any) {
+  openDetailedView(event: any) {
     // console.log(event,'details event');
-    
+
     // this.router.navigate(['saplingsdetailview']);
   }
-  iconClickView(event:any){
-    if(event.type === 'edit'){
-      console.log('event edit',event);
-      this.isSlideOverVisible= true
+  iconClickView(event: any) {
+    if (event.type === 'edit') {
+      console.log('event edit', event);
+      this.isSlideOverVisible = true
       this.isEditScenario = true
 
-       this.newOrExistData.first_name= event.data.userName
-     this.newOrExistData.mobile_number  = event.data.mobileNo
-       this.newOrExistData.email_id = event.data.email
-       this.newOrExistData.work_location_district = event.data.location
-       this.newOrExistData.is_active = event.data.is_active
+      this.newOrExistData.first_name = event.data.userName
+      this.newOrExistData.mobile_number = event.data.mobileNo
+      this.newOrExistData.email_id = event.data.email
+      this.newOrExistData.work_location_district = event.data.location
+      this.newOrExistData.is_active = event.data.is_active
 
       console.log("edit view", this.newOrExistData)
 
 
 
     }
-    else{
+    else {
       // console.log('event delete',event);
     }
   }
 
   areaChange($event: any) { }
 
-  onChange(){
+  onChange() {
     this.subscription.add(this.apiService.getUserManagementDetails(1, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
       this.userManagementAdminDetails = data;
       this.search_user_type_id = 1;
       this.dataList = this.userManagementAdminDetails.userList.data;
-      this.totalCount = data.userList.totalCount
-      console.log("UsermanagementDetails", this.dataList,"dtat",data);
-  
+      this.total = data.userList.totalCount
+      console.log("UsermanagementDetails", this.dataList, "dtat", data);
+
       this.newOrExistData.role_id = 1
       this.newOrExistData.role = "Admin ( DFO )"
     }));
@@ -690,7 +651,32 @@ detailview(data: any) {
 
 
 
+
+
+
+  detailview(data: any) {
+    console.log("Detail_View", data)
+  }
+
+  closeSlideover(event: any) {
+    this.isSlideOverVisible = false;
+    console.log("closeSlideover", event)
+  }
+
+  onPageChange(event: any) {
+    const index = (event.activePage - 1) * 10;
+    this.getDFOTableData(event.listPerPage, index, null);
+  }
+
+
 }
+
+
+
+
+
+
+
 interface NewOrExistData {
   role_id: number;
   role: string
@@ -719,6 +705,8 @@ interface editStatus {
   "updated by": number  // admin id ( get from admin details)
 
 }
+
+
 
 interface addNewadmin {
   "role_id": number, // here role-id = 1 only  1-> (Admin - DFO ) // mandatory

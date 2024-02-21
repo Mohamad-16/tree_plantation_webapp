@@ -28,7 +28,6 @@ constructor (){
   
 }
 ngOnInit(): void {
-  console.log(this.text,'text');
   
 }
   /**
