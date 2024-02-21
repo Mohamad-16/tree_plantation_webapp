@@ -21,8 +21,8 @@
         class="gap-[12px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-end items-start grow basis-0">
 
         <!-- Add new DFO -->
-        <HmButton class="flex-row shrink-0 justify-center items-center text-white" text="Add Admin" size="md" variant="success"
-          iconLeading="i-[hm--plus]" (onClick)="addOnClick($event)"></HmButton>
+        <HmButton class="flex-row shrink-0 justify-center items-center text-white" text="Add Admin" size="md"
+          variant="success" iconLeading="i-[hm--plus]" (onClick)="addOnClick($event)"></HmButton>
 
       </div>
     </div>
@@ -31,19 +31,19 @@
 
       <!-- Table Data -->
       <HmTable [columnList]="columnList" [dataList]="dataList" (onActionRowClick)="openDetailedView($event) "
-      (iconMultiActionClick)="iconClickView($event)"
+        minHeight="400px" (iconMultiActionClick)="iconClickView($event)"
         class="flex-row shrink-0 justify-start items-start self-stretch"></HmTable>
 
       <!-- Pagination for the table data -->
-      <HmPagination class="flex-row shrink-0 justify-between items-center self-stretch" [total]="totalCount"
+      <HmPagination class="flex-row shrink-0 justify-between items-center self-stretch" [total]="total"
         [pageList]="pageList" leftText="Previous" rightText="Next" paginationVariant="primary" variant="secondary"
-        (onPageChange)="onPageChange($event)"></HmPagination>
+        (onPageEvent)="onPageChange($event)"></HmPagination>
 
     </div>
 
     <HmSlideOver *ngIf="isSlideOverVisible">
       <div
-        class="flex flex-col w-[773px] min-h-[1033px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]">
+        class="flex flex-col w-[788px] min-h-[1033px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]">
         <div
           class="gap-[8px]  flex flex-col w-[100%] min-h-[84px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#f6fffaff]">
           <div
@@ -52,6 +52,9 @@
               class="w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-base-black text-xl text-left font-semibold font-'Inter' text-[20px] leading-[24.204544067382812px]">
               {{ !isEditScenario ? "Add Admin" : "Edit Admin" }}
             </span>
+            <HmButton (click)="closeSlideover($event); $event.preventDefault()" variant="transparent"
+              [isRoundButton]="false" size="xs" iconTrailing="i-[hm--xclose]">
+            </HmButton>
             <!-- <HmButton
               text="Edit"
               size="md"
@@ -63,7 +66,8 @@
             ></HmButton> -->
           </div>
         </div>
-        <div
+        <form action="" [formGroup]="dfoForm">
+          <div
           class="gap-[8px] flex flex-col w-[100%] min-h-[876px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[32px] pb-[32px]">
 
           <div
@@ -84,47 +88,46 @@
               <!-- input for first and last name -->
               <div
                 class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-                <!-- <HmInputBox label="First Name" [value]="newOrExistData.first_name"  placeHolder="{{ isEditScenario ? (newOrExistData.first_name ? newOrExistData.first_name : 'Enter First Name') : 'Enter First Name' }}"
 
-                  class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="firstNameChange($event)">
-                </HmInputBox> -->
-
-                <HmInputBox label="First Name" [value]="newOrExistData.first_name"
-                  placeHolder="{{ isEditScenario ? (newOrExistData.first_name ? newOrExistData.first_name : 'Enter First Name') : 'Enter First Name' }}"
-                  class="flex-col shrink-0 w-80 justify-start items-start" [isRequired]="isFirstNameInvalid"
-                  (onKeyup)="firstNameChange($event)">
+                <HmInputBox label="First Name" inputType="text" placeHolder="Enter First Name"
+                  formControlName="firstName" class="flex-col shrink-0 w-[48.5%] justify-start items-start"
+                  [isRequired]="isFirstNameInvalid" (onKeyup)="firstNameChange($event)">
                 </HmInputBox>
 
-
-                <HmInputBox label="Last Name" [value]="newOrExistData.last_name"
-                  placeHolder="{{ isEditScenario ? (newOrExistData.last_name? newOrExistData.last_name : 'Enter Last Name') :'Enter Last Name'}}"
-                  class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="lastNameChange($event)">
+                <HmInputBox label="Last Name" inputType="text" placeHolder=" Enter Last Name" formControlName="lastName"
+                  class="flex-col shrink-0  w-[48.5%]  justify-start items-start" (onKeyup)="lastNameChange($event)">
                 </HmInputBox>
+
               </div>
               <!-- input for mobile number and email -->
               <div
                 class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-                <HmInputBox label=" Mobile Number" [isRequired]="isMobileNumberInvalid"
-                  [value]="newOrExistData.mobile_number" [inputType]="'number'"
-                  placeHolder="{{ isEditScenario ? (newOrExistData.mobile_number? newOrExistData.mobile_number : '+91 - 98765 43210') :'+91 - 98765 43210'}}"
-                  class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="mobileChange($event)">
+
+                <HmInputBox label=" Mobile Number" [isRequired]="isMobileNumberInvalid" [inputType]="'number'"
+                  placeHolder="+91 - 98765 43210" formControlName="mobileNumber"
+                  class="flex-col shrink-0 w-[48.5%] justify-start items-start" (onKeyup)="mobileChange($event)">
                 </HmInputBox>
-                <HmInputBox label="Email ID" [isRequired]="isEmailInvalid" [value]="newOrExistData.email_id"
-                  inputType="email"
-                  placeHolder="{{ isEditScenario ? (newOrExistData.email_id?newOrExistData.email_id : 'Enter Users Email Id') : 'Enter Users Email Id' }}"
-                  class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="emailChange($event)"></HmInputBox>
+
+                <HmInputBox label="Email ID" [isRequired]="isEmailInvalid" inputType="email"
+                  placeHolder="Enter Users Email Id" formControlName="emailId"
+                  class="flex-col shrink-0 w-[48.5%] justify-start items-start" (onKeyup)="emailChange($event)">
+                </HmInputBox>
+
               </div>
               <!-- input for password & change password-->
               <div *ngIf="isEditScenario"
-                class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+                class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"> 
+
                 <HmInputBox label="Password" [disable]="isEditScenario && !isChangepwdNotClick"
                   [value]="newOrExistData.password"
                   placeHolder="{{ isEditScenario ? (newOrExistData.password? newOrExistData.password: 'Create Password for User') : 'Create Password for User'}}"
-                  [trailingIcon]="icon" class="flex-col shrink-0 w-80 justify-start items-start"
+                  [trailingIcon]="icon" class="flex-col shrink-0 w-[48.5%]justify-start items-start"
                   (onKeyup)="passwordChange($event)"></HmInputBox>
+
                 <HmButton *ngIf="isEditScenario" text="Change Password" size="sm" variant="link_gray" textSize="sm"
                   class="flex-row shrink-0 pt-7 justify-start items-start" (onClick)="changePswdOnClick($event)">
                 </HmButton>
+
               </div>
 
             </div>
@@ -142,24 +145,28 @@
               <!-- Input for organization and user Id -->
               <div
                 class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-                <HmInputBox label="Organization" [value]="newOrExistData.department" [disable]="true"
-                  placeHolder="{{ isEditScenario ? 'Tamil Nadu Forest Department' : '' }}"
-                  class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="orgChange($event)"></HmInputBox>
+
+                <HmInputBox label="Organization" [disable]="true" inputType="text"
+                  placeHolder="Tamil Nadu Forest Department" formControlName="department"
+                  class="flex-col shrink-0 w-[48.5%] justify-start items-start" (onKeyup)="orgChange($event)"></HmInputBox>
+
                 <HmInputBox label="User ID" *ngIf="isEditScenario" [disable]="true"
-                  [value]="newOrExistData.department_id" placeHolder="{{ isEditScenario ? 'TNF-102' : '' }}"
-                  class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="userIdChange($event)">
+                  placeHolder="DFO-00001" formControlName="userId"
+                  class="flex-col shrink-0 w-[48.5%] justify-start items-start" (onKeyup)="userIdChange($event)">
                 </HmInputBox>
+
               </div>
               <!-- Input for Role -->
               <div
                 class="gap-[24px] flex flex-row w-[100%] min-h-[54px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
-                <!-- <HmDropdown label="Role" [dataList]="roleList" [disable]="true" placeHolder="Select the Role"
-                  class="flex-col shrink-0 justify-start w-80 items-start" listDisplayKey="role" listValueKey="role_id"
-                  value="'DFO'"></HmDropdown> -->
+                <HmDropdown label="Role" [dataList]="roleList" [disable]="false" placeHolder="Select the Role" formControlName="roleId"
+                  class="flex-col shrink-0 justify-start w-80 items-start" listDisplayKey="roleName" listValueKey="roleId"
+                  value="'DFO'"></HmDropdown>
 
-                <HmInputBox label="Role" [value]="'Admin ( DFO )'" [disable]="true"  placeHolder="{{ isEditScenario ? 'Forest Ranger' : '' }}"
-                  class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="roleChange($event)"></HmInputBox>
+                <!-- <HmInputBox label="Role" [value]="'Admin ( DFO )'" [disable]="true"
+                  placeHolder="{{ isEditScenario ? 'Forest Ranger' : '' }}"
+                  class="flex-col shrink-0 w-[48.5%] justify-start items-start" (onKeyup)="roleChange($event)"></HmInputBox> -->
 
 
                 <!-- <div
@@ -188,8 +195,8 @@
               (onKeyup)="pincodeChange($event)"
             ></HmInputBox> -->
                 <HmDropdown label="District" [dataList]="districtList" placeHolder="Select the District"
-                  class="flex-col shrink-0 justify-start items-start w-80" listDisplayKey="districts"
-                  listValueKey="districts" [value]="newOrExistData.work_location_district"
+                  class="flex-col shrink-0 justify-start items-start w-80" listDisplayKey="value"
+                  listValueKey="key"  formControlName="workLocationDistrict"
                   (onSelect)="districtChange($event)"></HmDropdown>
               </div>
 
@@ -227,21 +234,23 @@
               <div
                 class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
-                <HmToggle  [isChecked]="newOrExistData.is_active" variant="secondary"  (onClick)="onStatusToggleChange($event)"></HmToggle>
+                <HmToggle [isChecked]="newOrExistData.is_active" variant="secondary"
+                  (onClick)="onStatusToggleChange($event)"></HmToggle>
               </div>
 
 
 
             </div>
-            
+
 
             <div *ngIf="errorMessage!= ''"
-            class="gap-[8px] flex flex-col w-[707px] min-h-[36px] lt-sm:h-fit shrink-0 justify-start items-start text-red-600">
-          {{errorMessage}}
-          </div>
+              class="gap-[8px] flex flex-col w-[707px] min-h-[36px] lt-sm:h-fit shrink-0 justify-start items-start text-red-600">
+              {{errorMessage}}
+            </div>
           </div>
 
         </div>
+        </form>
         <!-- Button for clear and add or update -->
         <div
           class="gap-[639px] flex flex-row w-[100%] min-h-[73px] lt-sm:h-fit shrink-0 justify-end items-start self-stretch pl-[32px] pr-[32px] pt-[20px] pb-[20px] bg-base-white bg-[#ffffffff] border-gray-300 border-t-[1px]">

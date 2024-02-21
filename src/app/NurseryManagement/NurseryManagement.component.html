@@ -51,7 +51,7 @@
         ></div>
       </div>
       <HmTable
-      [columnList]="columnList" [dataList]="dataList" (iconMultiActionClick)="buttonClick($event)"
+      [columnList]="columnList" [dataList]="dataList" (iconMultiActionClick)="buttonClick($event)"  minHeight="400px"
         class="flex-row shrink-0 justify-start items-start self-stretch"
       ></HmTable>
       <HmPagination 
@@ -69,7 +69,7 @@
   </div>
   <HmSlideOver *ngIf="isSlideOverVisible">
   <div
-    class="flex flex-col w-[771px] min-h-[1004px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]"
+    class="flex flex-col w-[788px] min-h-[1004px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]"
   >
     <div
       class="gap-[8px] flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#f6fffaff]"
@@ -80,7 +80,7 @@
       {{ editSenario ? 'Edit Nursery Details' : 'Add Nursery Details'}}
         <!-- Nursery Details -->
       </span>
-      <HmButton (click)="closeSlideover($event); $event.preventDefault()" variant="transparent" class="w-20% flex"
+      <HmButton (click)="cancelOnClick($event); $event.preventDefault()" variant="transparent" class="w-20% flex"
             [isRoundButton]="false" size="xs" iconTrailing="i-[hm--xclose]">
       </HmButton>
     </div>
@@ -108,11 +108,10 @@
               placeHolder="The Agri Horticultural Society Gardens"
               name="nurseryName"
               formControlName="nurseryName"
-              (onKeyInput)="dataInput($event, 'nurseryName')"
-              [isRequired]="required_nursery" 
-              requiredMsg="The Nursery Name is required"
+              [isRequired]="isFormControlCheck('nurseryName', 'Nursery name')" 
+              [requiredMsg]="requiredMsg"
               class="flex-col shrink-0 w-80 justify-start items-start"
-            ></HmInputBox>
+              ></HmInputBox>
             <HmDropdown
               label="Status"
               placeHolder="Active"
@@ -146,7 +145,6 @@
                 placeHolder="Santhosh Kumar"
                 name="ownerName"
                 formControlName="ownerName"
-                (onKeyInput)="dataInput($event, 'ownerName')"
                 class="flex-col shrink-0 justify-start w-11/12 items-start self-stretch"
               ></HmInputBox>
             </div>
@@ -158,6 +156,9 @@
                 placeHolder="+91 - 98765 43210"
                 name="mobileNumber"
                 formControlName="mobileNumber"
+                [maxLength]="mobileLength"
+                [isRequired]="isFormControlCheck('mobileNumber', 'Mobile number')" 
+                [requiredMsg]="requiredMsg"
                 (onKeyInput)="dataInput($event, 'mobileNumber')"
                 class="flex-col shrink-0 w-80 justify-start items-start"
               ></HmInputBox>
@@ -166,6 +167,8 @@
                 placeHolder="Santhoshorg@gmail.com"
                 name="email"
                 formControlName="email"
+                [isRequired]="isFormControlCheck('email', 'Email')" 
+                [requiredMsg]="requiredMsg"
                 (onKeyInput)="dataInput($event, 'email')"
                 class="flex-col shrink-0 w-80 justify-start items-start"
               ></HmInputBox>
@@ -194,9 +197,10 @@
                 name="pinCode"
                 formControlName="pinCode"
                 [maxLength]="pincodeVal"
-                [isRequired]="required_pincode" 
-                requiredMsg="The Pincode is required"
-                (onKeychange)="pincode($event)"
+                [minlength]="pincodeVal"
+                [isRequired]="isFormControlCheck('pinCode', 'Pincode')" 
+                [requiredMsg] = "requiredMsgPincode"
+                (onInputvalueChange)="pincode($event)"
               ></HmInputBox>
             <HmDropdown
               label="District"
@@ -204,8 +208,8 @@
               class="flex-col shrink-0 justify-start items-start"
               formControlName="district"
               (onSelect)="districtChange($event)"
-              [isRequired]="required_district" 
-              requiredMsg="The District is required"
+              [isRequired]="isFormControlCheck('district', 'District')" 
+              [requiredMsg]="requiredMsgDistrict"
               [dataList]="pincodeData?.districtList || []"
             ></HmDropdown>
             
@@ -220,8 +224,8 @@
             formControlName="area"
             name="area"
             (onSelect)="areaChange($event, 'internal')"
-            [isRequired]="required_area" 
-            requiredMsg="The Area is required"
+            [isRequired]="isFormControlCheck('area', 'Area')" 
+            [requiredMsg]="requiredMsgArea"
             [dataList]="pincodeData?.areaList || []"
           ></HmDropdown>
           </div>
@@ -234,7 +238,6 @@
               class="flex-col shrink-0 justify-start w-11/12 items-start self-stretch"
               name="address"
               formControlName="address"
-              (onKeyInput)="dataInput($event, 'address')"
             ></HmInputBox>
           </div>
         </div>
@@ -258,6 +261,8 @@
               placeHolder="Select the Range Officer"
               class="flex-col shrink-0 justify-start items-start"
               formControlName="rangeOfficer"
+              [isRequired]="isFormControlCheck('rangeOfficer', 'Range Officer')" 
+              [requiredMsg]="requiredMsgRangeOfficer"
               name="rangeOfficer"
               [dataList]="rangeOfficerList"
             ></HmDropdown>
