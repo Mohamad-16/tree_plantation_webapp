@@ -159,7 +159,6 @@
                 [maxLength]="mobileLength"
                 [isRequired]="isFormControlCheck('mobileNumber', 'Mobile number')" 
                 [requiredMsg]="requiredMsg"
-                (onKeyInput)="dataInput($event, 'mobileNumber')"
                 class="flex-col shrink-0 w-80 justify-start items-start"
               ></HmInputBox>
               <HmInputBox
@@ -169,7 +168,6 @@
                 formControlName="email"
                 [isRequired]="isFormControlCheck('email', 'Email')" 
                 [requiredMsg]="requiredMsg"
-                (onKeyInput)="dataInput($event, 'email')"
                 class="flex-col shrink-0 w-80 justify-start items-start"
               ></HmInputBox>
             </div>
@@ -264,6 +262,8 @@
               [isRequired]="isFormControlCheck('rangeOfficer', 'Range Officer')" 
               [requiredMsg]="requiredMsgRangeOfficer"
               name="rangeOfficer"
+              listValueKey="key"
+              listDisplayKey="value"
               [dataList]="rangeOfficerList"
             ></HmDropdown>
             <!-- <div
