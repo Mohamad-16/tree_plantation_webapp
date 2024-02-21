@@ -26,6 +26,9 @@ export class ApiService {
   currentTitle$: Observable<string> = this.currentTitleSubject.asObservable();
 
 
+  getApiUrl(){
+    return this.apiUrl
+  }
 
 
   // active header name
@@ -277,6 +280,28 @@ export class ApiService {
       throw error;
     }
   }
+
+  // async getGetDetails()
+  async getDFODetails(id: number): Promise<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.get<any>(this.apiUrl + `admins/${id}`, {
+        headers: headers,
+        
+      }).toPromise();
+      console.log("DFO response",response);
+      
+      return response;
+    } catch (error) {
+      throw error;
+    }
+  }
+
+
   async editDFO(payload: addDFO, id: number): Promise<any> {
     const headers = new HttpHeaders({
       'content-type': 'application/json',
@@ -285,6 +310,22 @@ export class ApiService {
 
     try {
       const response = await this.http.post<any>(this.apiUrl + `editDFO/${id}`, payload, {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  async deleteDFO(id: number): Promise<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.delete<any>(this.apiUrl + `deleteAdmin/${id}`,  {
         headers: headers,
       }).toPromise();
       return response;
@@ -525,25 +566,7 @@ export class ApiService {
       throw error; // Rethrow the error to be handled by the caller
     }
   }
-  // async getUserManagementRO(): Promise<any> {
-  //   const headers = new HttpHeaders({
-  //     'content-type': 'application/json',
-  //     Authorization: `Bearer ${this.token}`,
-  //   });
-
-  //   try {
-  //     const response = await this.http.get<any>(this.apiUrl + 'webAdmin/listAdmin?roleTypeId=2&index=0&limit=10&search', {
-  //       headers: headers,
-  //     }).toPromise();
-      
-  //     // You can modify the response here if needed
-  //     return response;
-  //   } catch (error) {
-  //     console.log("error in this");
-      
-  //     throw error; // Rethrow the error to be handled by the calling code
-  //   }
-  // }
+ 
   getUserManagementRO(): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
@@ -559,22 +582,6 @@ export class ApiService {
     return this.http.post<any>(this.apiUrl + 'webAdmin/adminlogin', payload1);
   }
 
-  // app.get('/api/resource', (req, res) => {
-  //   // Check if the user is authenticated
-  //   if (!req.user) {
-  //     return res.status(401).json({ error: 'Unauthorized' });
-  //   }
-
-  //   // Check if the user is an admin
-  //   if (!req.user.isAdmin) {
-  //     return res.status(403).json({ error: 'Forbidden' });
-  //   }
-
-  //   // Proceed with the action since the user is authenticated and is an admin
-  //   // Your logic to retrieve resource details goes here
-  //   // Example:
-  //   // res.json({ resource: resourceDetails });
-  // });
 
 
 
@@ -798,7 +805,7 @@ export class ApiService {
       formData.append('files', imageFiles[i]);
     }
     try {
-      const response = await this.http.post<any>(this.apiUrl + 'webAdmin/multiImageUpload', formData).toPromise();
+      const response = await this.http.post<any>(this.apiUrl + '/multiImageUplowebAdminad', formData).toPromise();
       return response;
     } catch (error) {
       throw error;

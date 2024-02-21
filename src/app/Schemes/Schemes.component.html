@@ -175,9 +175,9 @@
               class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
 
-              <HmDatePicker label="Start Date" placeHolder="Selete Date"
-                class="flex-col strink-0 justify-start items-start w-[48.5%]" [customDate]="eventStartDate"
-                (onSelectedDay)="eventStartDay($event)"></HmDatePicker>
+              <HmDatePickerN label="Start Date" placeHolder="Selete Date" formControlName="schemeStartDate"
+                class="flex-col strink-0 justify-start items-start w-[48.5%]"  
+                (onSelectedDay)="eventStartDay($event)"></HmDatePickerN>
               <HmDatePicker label="End Date" placeHolder="Selete Date"
                 class="flex-col strink-0 justify-start items-start w-[48.5%]" [customDate]="eventEndDate"
                 (onSelectedDay)="eventEndDay($event)"></HmDatePicker>
@@ -279,18 +279,19 @@
           <div
             class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
-            <HmDropdown placeHolder="Select District" label="District" [dataList]="districtlList" [listDisplayKey]="'districts'"
-              [listValueKey]="'districts'" [value]="''" formControlName="district"
+            <HmDropdown placeHolder="Select District" label="District" [dataList]="districtList" [listDisplayKey]="'value'"
+              [listValueKey]="'key'" [value]="''" formControlName="district"
               class="flex-col shrink-0 w-[48.5%] justify-start items-start self-stretch"
               (onChange)="districtChange($event)"></HmDropdown>
 
-            <HmDropdown placeHolder="Select Area" label="Area" [dataList]="areaList" [listDisplayKey]="'areas'" 
-              [listValueKey]="'areas'" [value]="''" formControlName="area"
+            <HmDropdown placeHolder="Select Area" label="Area" [dataList]="areaList" [listDisplayKey]="'value'" 
+              [listValueKey]="'key'" [value]="''" formControlName="area"
               class="flex-col shrink-0 w-[48.5%] justify-start items-start self-stretch"
               (onChange)="areaChange($event)"></HmDropdown>
-          </div>
-          <div
-            class="gap-[24px] flex flex-row w-[100%] min-h-[135px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+
+            </div>
+          
+          <div  class="gap-[24px] flex flex-row w-[100%] min-h-[135px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
             <HmTextarea label="Address" placeHolder="35/1, 3/1, Padmanabha Nagar, Adyar, Chennai, Tamil Nadu 600020"
               class="flex-col shrink-0 justify-start w-[100%] items-start self-stretch" formControlName="addressLine1"

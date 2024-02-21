@@ -22,7 +22,7 @@ import { CommonService } from "@app/Services/common.service";
 export class SchemesComponent implements OnInit {
 
 
-  districtlList: any[] = [];
+  districtList: any[] = [];
   areaList: any[] = [];
 
   autoCompleteDataList: any[] = [];
@@ -382,9 +382,10 @@ export class SchemesComponent implements OnInit {
 
 
   // private subscription: Subscription = new Subscription;
-
+ apiurl = this.apiService.getApiUrl()
 
   imageSrc: string = '../../assets/forest1.png';
+  // imageSrc: string =this.apiurl+'uploads/d3579c53-0fee-4d60-ac7c-1943af16b784.png'
 
 
 
@@ -453,11 +454,11 @@ export class SchemesComponent implements OnInit {
     try {
       const response = await this.apiService.getPincodeDistrictAreaList(pincode);
       // Check if response is defined and contains saplinglist
-      this.districtlList = []
+      this.districtList = []
       this.areaList = []
       if (response && response.pincodesDetail) {
-        this.districtlList = response.pincodesDetail.districtList.map((district: any) => ({ districts: district }));
-        this.areaList = response.pincodesDetail.areaList.map((area: any) => ({ areas: area }));
+        this.districtList = response.pincodesDetail.districtList.map((district: any) => ({ key: district ,value : district}));
+        this.areaList = response.pincodesDetail.areaList.map((area: any) => ({ key: area,value : area }));
 
         this.cdr.detectChanges()
       } else {
@@ -870,7 +871,8 @@ export class SchemesComponent implements OnInit {
 
       // load the scheme sapling list
       this.getSchemeSablingList(this.querySchemeSaplingList)
-      this.assignValuesToObject(this.getSchemeById(id));
+      // this.assignValuesToObject(this.getSchemeById(id));
+      this.getSchemeById(id)
 
 
     }

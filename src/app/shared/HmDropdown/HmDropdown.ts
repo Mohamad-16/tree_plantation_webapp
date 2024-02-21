@@ -58,6 +58,7 @@ export class HmDropdown implements OnInit, ControlValueAccessor {
   }
   
   
+  
 
   registerOnChange(fn: any): void {
     this.onChange = fn;
@@ -76,8 +77,6 @@ export class HmDropdown implements OnInit, ControlValueAccessor {
   onChangeItems(selectedValue: any) {
     const selectedItem = this.dataList.find(item => item[this.listDisplayKey] === selectedValue);
     const selectedListValueKey = selectedItem ? selectedItem[this.listValueKey] : null;
-    console.log("slectedValue", selectedValue, selectedListValueKey);
-
     this.onChange(selectedListValueKey);
     this.value = selectedValue;
     this.onSelect.emit({ value: selectedValue, valuekey: selectedListValueKey, displaykey: selectedItem[this.listDisplayKey] });
