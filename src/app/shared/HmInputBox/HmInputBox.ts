@@ -32,6 +32,7 @@ import { HmDropdown } from '../HmDropdown/HmDropdown';
 })
 export class HmInputBox implements OnInit, ControlValueAccessor {
 
+
   writeValue(value: any) {
     this.value = value;
   }
@@ -45,8 +46,8 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
   }
 
   @Input() inputType = "text"; // text | date | number | email | password -its defines input type
-  @Input() label: string = ''; 
-  @Input() color:string='text-gray-700';// It contains a lable text
+  @Input() label: string = '';
+  @Input() color: string = 'text-gray-700';// It contains a lable text
   @Input() borderColor: string = ''; // Border color
   @Input() placeHolder: string = ''; // It contains a placeholder text
   @Input() helpText: string = ''; // It contains extra details about onKeyup
@@ -63,13 +64,14 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
   @Output() onFocus = new EventEmitter();
   @Output() onBlur = new EventEmitter();
   @Output() onKeyInput = new EventEmitter();
-  @Output() onInputvalueChange= new EventEmitter();
+  @Output() onInputvalueChange = new EventEmitter();
+  @Output() onIconClicked = new EventEmitter();
 
 
   onChange: (newValue: Object | string) => void = () => { };
   onTouch: (newValue: Object | string) => void = () => { };
 
-  constructor(private cdr: ChangeDetectorRef) {}
+  constructor(private cdr: ChangeDetectorRef) { }
 
 
   ngOnInit() {
@@ -79,22 +81,47 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
    * Determines whether value change on
    * @param [newValue] 
    */
- 
+
+  // onValueChange(newValue: any) {
+
+  //   if (newValue === undefined) {
+  //     this.onChange(this.value);
+  //   } else {
+  //     this.onChange(newValue);
+  //     this.value = newValue;
+  //   }
+  //   this.onInputvalueChange.emit(newValue);
+  // }
+
   onValueChange(newValue: any) {
- 
-    if (newValue === undefined) {
-      this.onChange(this.value);
+    let convertedValue: number | null;
+
+    if (this.inputType === 'number') {
+      if (typeof newValue === 'string' && !isNaN(parseFloat(newValue))) {
+        convertedValue = parseFloat(newValue);
+      } else {
+        convertedValue = null; // Invalid input for number type
+      }
     } else {
-      this.onChange(newValue);
-      this.value = newValue;
+      convertedValue = newValue;
     }
-    this.onInputvalueChange.emit(newValue);
+
+
+    this.onChange(convertedValue as string | Object);
+    this.value = convertedValue;
+    this.onInputvalueChange.emit(convertedValue as string | Object);
+
   }
 
 
+
+
+
+
+
   onKeyupChange(events: any) {
-      this.onKeyup.emit(events);
-      this.cdr.detectChanges();
+    this.onKeyup.emit(events);
+    this.cdr.detectChanges();
   }
   onBlurChange(events: any) {
     this.onBlur.emit(events);
@@ -102,7 +129,12 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
   onFocusChange(events: any) {
     this.onFocus.emit(events)
   }
-  onInputChange(event:any){
+  onInputChange(event: any) {
     this.onKeyInput.emit(event);
+  }
+
+  iconClick(event: Event) {
+    event.stopPropagation()
+    this.onIconClicked.emit(event)
   }
 }

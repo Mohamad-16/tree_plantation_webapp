@@ -44,7 +44,7 @@
 
 <div class="py-2">
   <HmInputBox label="Email" color="text-white" placeHolder="Enter the email" inputType="string"
-    formControlName="usernameLogin" class="flex-row shrink-0 py-2 justify-start items-start"
+    formControlName="username" class="flex-row shrink-0 py-2 justify-start items-start"
     (onKeychange)="checkEmailError()"></HmInputBox>
   <div *ngIf="emailError" class="text-red-500">{{ emailError }}</div>
 </div>
@@ -178,7 +178,7 @@
 
                     <div class="py-2">
                       <HmInputBox label="Email" color="text-white" placeHolder="Enter the email" inputType="string"
-    formControlName="usernameLogin" class="flex-row shrink-0 py-2 justify-start items-start"
+    formControlName="username" class="flex-row shrink-0 py-2 justify-start items-start"
     (onKeychange)="checkEmailError()"></HmInputBox>
   <div *ngIf="emailError" class="text-red-500">{{ emailError }}</div>
                   </div>

@@ -25,7 +25,7 @@ throw new Error('Method not implemented.');
 
 public submitted = false;
   form : FormGroup = new FormGroup({
-    usernameLogin: new FormControl(""),
+    username: new FormControl(""),
     password: new FormControl("")
   })
 
@@ -51,7 +51,7 @@ forgotPasswordTemplate: any;
   }
   ngOnInit():void{
 this.form = this.formBuilder.group({
-  usernameLogin: [ "", [Validators.required,Validators.email]],
+  username: [ "", [Validators.required,Validators.email]],
   password: [ "", [Validators.required,Validators.minLength(6),Validators.maxLength(20)]],
   // confirmPassword: ["", Validators.required]
 }, 

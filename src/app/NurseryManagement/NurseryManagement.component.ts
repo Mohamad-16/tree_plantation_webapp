@@ -41,6 +41,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   mobileLength = 10;
   getIndex:number=0;
   editSenario:boolean= false;
+
   // required_nursery:boolean = false;
   required_pincode:boolean = false;
   required_district:boolean = false;
@@ -192,7 +193,8 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
 
       const totalData = await this.apiService.getNurseryList(payload);
       let nurseryValue = totalData.nurseriesList;  
-      this.total = totalData.total;  
+      this.total = totalData.total; 
+       
       nurseryValue.forEach((data:any)=>{
         const city = data.city || ''; 
         const district = data.district || '';

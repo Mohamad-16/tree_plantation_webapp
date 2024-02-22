@@ -20,15 +20,16 @@
           class="gap-[12px] flex flex-row min-w-[111px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center">
 
           <!-- Add new Range officer -->
-          <HmButton class="flex-row shrink-0 justify-center items-center text-white" text="Add Ro" size="md" variant="success"
-            iconLeading="i-[hm--plus]" (onClick)="addOnClick($event)"></HmButton>
+          <HmButton class="flex-row shrink-0 justify-center items-center text-white" text="Add Ro" size="md"
+            variant="success" iconLeading="i-[hm--plus]" (onClick)="addOnClick($event)"></HmButton>
         </div>
       </div>
       <div
         class="flex flex-col w-[100%] min-h-[452px] lt-sm:h-fit shrink-0 rounded-[8px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]">
         <!-- Table Data -->
 
-        <HmTable [columnList]="columnlist" [dataList]="adminsList" (onActionRowClick)="openDetailedView($event) " (iconMultiActionClick)="multiIconClick($event)" minHeight="400px"
+        <HmTable [columnList]="columnlist" [dataList]="adminsList" (onActionRowClick)="openDetailedView($event) "
+          (iconMultiActionClick)="multiIconClick($event)" minHeight="400px" 
           class="flex-row shrink-0 justify-start items-start self-stretch"></HmTable>
         <!-- Pagination for the table data -->
 
@@ -207,7 +208,7 @@
 
                 <HmDropdown label="Area" placeHolder="Select the area"
                   class="flex-col shrink-0 w-52  justify-start items-start" (onChange)="areaChange($event)">
-                </HmDropdown> 
+                </HmDropdown>
 
                 <HmButton text="Add" size="md" variant="success" textSize="md"
                   class="flex-row shrink-0 justify-center items-end" iconLeading="i-[hm--plus]"
