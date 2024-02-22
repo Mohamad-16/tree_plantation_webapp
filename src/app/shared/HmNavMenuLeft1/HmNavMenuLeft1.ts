@@ -152,7 +152,8 @@ export class HmNavMenuLeft1 implements OnInit {
   constructor(private router: Router, private apiService: ApiService) {}
   ngOnInit(): void {
     this.menuListVary = JSON.parse(JSON.stringify(Array.from(this.menuList)));
-    this.currentTitle = this.menuListVary[0]["name"];
+    const storedTitle = localStorage.getItem('activeMenu');
+    this.currentTitle = storedTitle ? JSON.parse(storedTitle) : this.menuListVary[0]["name"];    
     this.apiService.setCurrentTitle(this.currentTitle);
     this.firstData = true;
     this.constMenuList = JSON.parse(JSON.stringify(Array.from(this.menuList)));

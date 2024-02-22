@@ -200,7 +200,7 @@
     </div>
    
     <div
-      class="overflow-hidden flex flex-col w-[100%] h-[443px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-start grow basis-0 bg-[#ffffffff] border-gray-200 border-[1px]"
+      class="overflow-auto flex flex-col w-[100%] h-[443px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-start grow basis-0 bg-[#ffffffff] border-gray-200 border-[1px]"
     >
       <div
         class="gap-[20px] flex flex-row w-[100%] h-[83px] lt-sm:h-fit rounded-tl-[4px] rounded-tr-[4px] shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] border-gray-200 border-b-[1px] sticky top-0 z-10"
@@ -277,7 +277,7 @@
                       <span
                         class="min-w-[151px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-500 text-sm text-left font-normal font-'Inter' text-[14px] leading-[16.94318199157715px]"
                       >
-                      {{requestEvent.location}}, {{requestEvent.district}}
+                      {{requestEvent.area}}, {{requestEvent.district}}
                       </span>
                       <div
                         class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-gray-300 border-[1px] relative bottom-1"
@@ -289,8 +289,7 @@
                       <span
                         class="min-w-[73px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-600 text-sm text-left font-normal font-'Inter' text-[14px] leading-[16.94318199157715px]"
                       >
-                      Phoenix Baker
-                       <!-- {{requestEvent.full_name}} -->
+                       {{requestEvent.fullName}}
                       </span>
                     </div>
                   </div>

@@ -117,6 +117,8 @@
               placeHolder="Active"
               class="flex-col shrink-0 w-80 justify-start items-start"
               formControlName="status"
+              listValueKey="key"
+              listDisplayKey="value"
               [dataList]="activeStatus"
               (onSelect)="statusChange($event)"
             ></HmDropdown>
@@ -205,10 +207,13 @@
               placeHolder="Select the District"
               class="flex-col shrink-0 justify-start items-start"
               formControlName="district"
-              (onSelect)="districtChange($event)"
+              name="district"
+              (ngModelChange)="districtChange($event)"
               [isRequired]="isFormControlCheck('district', 'District')" 
               [requiredMsg]="requiredMsgDistrict"
-              [dataList]="pincodeData?.districtList || []"
+              listValueKey="key"
+              listDisplayKey="value"
+              [dataList]="districtList"
             ></HmDropdown>
             
           </div>
@@ -221,10 +226,12 @@
             class="flex-col shrink-0 justify-start items-start"
             formControlName="area"
             name="area"
-            (onSelect)="areaChange($event, 'internal')"
+            (ngModelChange)="areaChange($event,'external')"
             [isRequired]="isFormControlCheck('area', 'Area')" 
             [requiredMsg]="requiredMsgArea"
-            [dataList]="pincodeData?.areaList || []"
+            listValueKey="key"
+            listDisplayKey="value"
+            [dataList]="areaList"
           ></HmDropdown>
           </div>
           <div
@@ -288,12 +295,12 @@
             (onClick)="cancelOnClick($event)"
           ></HmButton>
           <HmButton
-            text="{{ isEditScenario ? 'Update' : 'Add' }}"
+            text="{{ editSenario ? 'Update' : 'Add' }}"
             size="xl"
             variant="success"
             textSize="sm"
             class="flex-row shrink-0 justify-center items-center text-white"
-            (click)="onSubmit()"
+            (click)="editSenario ? updateData() : onSubmit()"
           ></HmButton>
         </div>
       </div>
