@@ -2,7 +2,7 @@
   <div
     *ngIf="navVariant == 'sidebar'"
     [ngClass]="[variantData[variant]['root']]"
-    class="flex flex-grow flex-col overflow-y-auto h-screen w-64 border-r pt-5 pb-4 dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:border dark:border-darkhmc-400"
+    class="flex flex-grow flex-col overflow-y-auto h-screen w-64 pt-5 pb-4 dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:border dark:border-darkhmc-400"
   >
     <ng-container *ngIf="brandLogo">
       <div class="flex flex-shrink-0 children-center px-4">
@@ -34,9 +34,9 @@
               aria-expanded="false"
             >
               <span class="mr-3 {{menu.icon}}" [ngClass]="menu.name === currentTitle
-              ? 'text-white': 'text-black'"> </span>
+              ? 'text-white': 'text-white'"> </span>
               <span class="flex-1" [ngClass]="menu.name === currentTitle
-              ? 'text-white': 'text-black'">{{ menu.name }}</span>
+              ? 'text-white': 'text-white'">{{ menu.name }}</span>
               <ng-container *ngIf="menu.badge && menu.badge != ''">
                 <span
                   [ngClass]="menu.name == currentTitle ? variantData[variant]['badge']['active']
