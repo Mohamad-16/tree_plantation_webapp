@@ -67,7 +67,7 @@ export class HmPagination implements OnInit,OnChanges {
       if (changes['total']) {
         const pages=(Math.ceil(this.total / this.activePerPage) * this.activePerPage)/this.activePerPage
         this.pages=[]
-        console.log(pages);
+        // console.log(pages);
         for (let index = 1; index <= pages; index++) {
          this.pages.push(index)
           
@@ -96,7 +96,7 @@ export class HmPagination implements OnInit,OnChanges {
    * method to get the page number
    */
   changePage(pageNumber: number, event: any) {
-    console.log(pageNumber);
+    // console.log(pageNumber);
     this.pageNumber=pageNumber
     const response = {
       "listPerPage": this.activePerPage,
@@ -104,7 +104,7 @@ export class HmPagination implements OnInit,OnChanges {
       "activePage":this.pageNumber
     }
     
-    console.log(response);
+    // console.log(response);
     this.onPageEvent.emit(response);
   }
 
@@ -139,13 +139,13 @@ export class HmPagination implements OnInit,OnChanges {
   }
 
   perPageClick(page:any){
-    console.log(page);
+    // console.log(page);
     this.showPageList=false
     this.activePerPage=page
     this.pages=[]
     const pages=(Math.ceil(this.total / this.activePerPage) * this.activePerPage)/this.activePerPage
         
-    console.log(pages);
+    // console.log(pages);
     for (let index = 1; index <= pages; index++) {
      this.pages.push(index)
       
@@ -156,7 +156,7 @@ export class HmPagination implements OnInit,OnChanges {
       "listPerPage": this.activePerPage,
       
     }
-    console.log(response);
+    // console.log(response);
     this.onPageEvent.emit(response);
   }
 

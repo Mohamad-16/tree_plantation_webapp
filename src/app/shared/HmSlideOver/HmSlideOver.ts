@@ -74,7 +74,7 @@ export class HmSlideOver implements OnInit {
     // setTimeout(() => {
     //   this.customClass = true;
     // }, 5000);
-    console.log('customClass', this.customClass)
+    // console.log('customClass', this.customClass)
   }
 
   /**
@@ -82,7 +82,7 @@ export class HmSlideOver implements OnInit {
    */
   toggleSlideover() {
     this.customClass=!this.customClass
-    console.log('toggle', this.customClass)
+    // console.log('toggle', this.customClass)
   }
   closeSlideover(){
     this.closeSlide.emit({slide:"close"})

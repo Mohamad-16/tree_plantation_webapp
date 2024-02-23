@@ -22,7 +22,7 @@ export class SaplingManagementComponent implements OnInit {
       this.saplingDetails = data;
       // this.dataList = this.schemeDetails.schemeList.data.map((item:any) => ({ ...item, isChecked: false }));
 
-      console.log('saplingDataVerification',data)
+      // console.log('saplingDataVerification',data)
     })
     this.route.params.subscribe((params: { [x: string]: string; }) => {
 
@@ -47,7 +47,7 @@ export class SaplingManagementComponent implements OnInit {
   // Details page redirect function
   
   openDetailedView(event:any) {
-    // console.log(event,'details event');
+    // // console.log(event,'details event');
     
     // this.router.navigate(['saplingsdetailview']);
   }
@@ -56,10 +56,10 @@ export class SaplingManagementComponent implements OnInit {
   
   iconClickView(event:any){
     if(event.type === 'edit'){
-      // console.log('event edit',event);
+      // // console.log('event edit',event);
     }
     else{
-      // console.log('event delete',event);
+      // // console.log('event delete',event);
     }
   }
 
@@ -543,7 +543,7 @@ AddSaplingsClick($event: any) {
   total=10;
   excutedName = ''
   tabChange(event: any) {
-    console.log(event ,'event tabbb');
+    // console.log(event ,'event tabbb');
     switch (event.name) {
       case "Request":
         this.dataList = this.RequestDataList
@@ -567,7 +567,7 @@ AddSaplingsClick($event: any) {
   }
   
   handleRowCheckboxChange(selectedRowIds: any[],checked : boolean) {
-    console.log("Selected Row IDs:", selectedRowIds);
+    // console.log("Selected Row IDs:", selectedRowIds);
     // this.isSelected = true;
     this.selectedRowIds=selectedRowIds
   }

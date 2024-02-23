@@ -69,36 +69,36 @@ export class HmTimePicker implements OnInit {
   }
 
   rangeClicked(e:any){
-    console.log(e);
+    // console.log(e);
     
   }
 
   
 
   afterPickerOpen(){
-    console.log("afterPickerOpen");
+    // console.log("afterPickerOpen");
     this.afterPickerOpenEvent.emit("afterPickerOpen")
   }
   afterPickerClosed(){
-    console.log("afterPickerClosed");
+    // console.log("afterPickerClosed");
     this.afterPickerClosedEvent.emit("afterPickerClosed")
   }
   yearSelected(event:any){
-    console.log(event);
+    // console.log(event);
     this.afterPickerClosedEvent.emit(event)
   }
 
   monthSelected(event:any){
-    console.log(event);
+    // console.log(event);
     this.afterPickerClosedEvent.emit(event)
   }
 
   dateTimeChange(event:any){
-    console.log(event);
+    // console.log(event);
     this.dateTimeChangeEvent.emit(event)
   }
   dateTimeInput(event:any){
-    console.log(event);
+    // console.log(event);
     this.dateTimeInputEvent.emit(event)
   }
  

@@ -94,7 +94,7 @@ export class HmTag implements OnInit {
    */
   removeBadge() {
     this.text = '';
-    console.log('removeActionBtnBatch', this.text);
+    // console.log('removeActionBtnBatch', this.text);
     this.onRemove.emit(this.isRemoved);
   }
 

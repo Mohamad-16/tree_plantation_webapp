@@ -127,10 +127,10 @@ export class HmTable implements OnInit, OnChanges {
     this.dataTableConstantData = this.dataTableList;
     this.columnListArr = this.columnList;
     // this.displayedItems = this.dataListArr.slice(0, this.pageSize);
-    console.log(this.columnList);
-    console.log(this.badgeData);
-    console.log(this.initialTemplate);
-    console.log(this.dataTableList, 'dataTableList')
+    // console.log(this.columnList);
+    // console.log(this.badgeData);
+    // console.log(this.initialTemplate);
+    // console.log(this.dataTableList, 'dataTableList')
 
 
     this.columnListArr.forEach((element: any, index: any) => {
@@ -171,9 +171,9 @@ export class HmTable implements OnInit, OnChanges {
     this.dataTableConstantData = this.dataTableList;
     this.columnListArr = this.columnList;
     // this.displayedItems = this.dataListArr.slice(0, this.pageSize);
-    console.log(this.columnList);
-    console.log(this.badgeData);
-    console.log(this.initialTemplate);
+    // console.log(this.columnList);
+    // console.log(this.badgeData);
+    // console.log(this.initialTemplate);
 
 
     this.columnListArr.forEach((element: any, index: any) => {
@@ -203,7 +203,7 @@ export class HmTable implements OnInit, OnChanges {
    */
 
   cellEvent(event: any, addEdit: any) {
-    console.log("Cellevent", event, addEdit);
+    // console.log("Cellevent", event, addEdit);
 
     const response = {
       data: event,
@@ -326,7 +326,7 @@ export class HmTable implements OnInit, OnChanges {
 
   onOptionClick(option: string) {
 
-    console.log('Selected option:', option);
+    // console.log('Selected option:', option);
     this.selectedOption = option;
     this.isPopoverOpen = false;
   }
@@ -432,11 +432,11 @@ export class HmTable implements OnInit, OnChanges {
     this.onFilterEmit.emit(this.filterShow);
   }
   onClickExpand(event: any, data: any) {
-    console.log(data);
+    // console.log(data);
     this.childEvent.emit(data);
   }
   clickFileAttachement(data: any) {
-    console.log(data);
+    // console.log(data);
     this.fileAttachmentEventEvent.emit(data)
   }
 

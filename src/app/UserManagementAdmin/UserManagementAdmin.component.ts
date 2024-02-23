@@ -14,7 +14,7 @@ import { ValidateService } from "@app/validate.service";
 })
 export class UserManagementAdminComponent {
 detailview(data: any) {
-  console.log("Detail_View",data)
+  // console.log("Detail_View",data)
 }
 
   tabList = [
@@ -337,21 +337,21 @@ detailview(data: any) {
     //   this.userManagementAdminDetails = data;
     //   this.dataList = this.userManagementAdminDetails.userList.data;
     //   this.totalCount = this.userManagementAdminDetails.userList.totalCount;
-    //   console.log("UserManageMentAdmin_Data", data);
+    //   // console.log("UserManageMentAdmin_Data", data);
     // }));
   //  this.onChange();
 
   //   this.subscription.add(this.apiService.getDistricts().subscribe((data) => {
-  //     console.log("District", data)
+  //     // console.log("District", data)
   //     this.districtList = data.districts.map((district: any) => ({ districts: district }));
-  //     console.log("District", this.districtList, this.subscription)
+  //     // console.log("District", this.districtList, this.subscription)
   //   }))
 
   //   this.subscription.add(this.apiService.getRole().subscribe((role) => {
-  //     console.log("Role", role)
+  //     // console.log("Role", role)
   //     this.roleList = role.data
   //     //  this.districtList = data.districts.map((district: any) => ({ districts: district }));
-  //     console.log("Role_List", this.roleList, this.subscription)
+  //     // console.log("Role_List", this.roleList, this.subscription)
   //   }))
 
   }
@@ -373,19 +373,19 @@ detailview(data: any) {
   tableOnSearch(event: any) {
     this.search_by = event.target.value;
 
-    console.log("Table_on_search", this.search_by);
+    // console.log("Table_on_search", this.search_by);
     this.subscription.add(this.apiService.getUserManagementDetails(1, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
       this.userManagementAdminDetails = data;
 
       this.dataList = this.userManagementAdminDetails.userList.data;
       this.totalCount = data.userList.totalCount
-      console.log("UsermanagementDetails", this.dataList);
+      // console.log("UsermanagementDetails", this.dataList);
     }));
   }
 
 
   // roleChangeSideOver(event: any) {
-  //   console.log("Sideover role change", event)
+  //   // console.log("Sideover role change", event)
   //   this.newOrExistData.role_id = event.target.value
   // }
   roleChange(event: any) {
@@ -409,7 +409,7 @@ detailview(data: any) {
   
     }
     this.isEditScenario = false;
-    console.log("IsEditScenario is equal to ", this.isEditScenario)
+    // console.log("IsEditScenario is equal to ", this.isEditScenario)
     this.isSlideOverVisible = !this.isSlideOverVisible;
 
     this.newOrExistData.department = "Tamilnadu Forest Department";
@@ -419,15 +419,15 @@ detailview(data: any) {
 
 
   editIconClick(event: any) {
-    console.log("Editiconclick",event)
+    // console.log("Editiconclick",event)
    if(event.event=='add'){
     this.isEditScenario = true;
-    console.log("Edit_Button_is_Clicked", event, event.data.admin_id);
+    // console.log("Edit_Button_is_Clicked", event, event.data.admin_id);
     this.isSlideOverVisible = !this.isSlideOverVisible;
 
     this.apiService.getAdminDetailsById(event.data.admin_id).subscribe(
       (Data: any) => {
-        console.log("Admin_Data_for_Edit_Window", Data, typeof Data);
+        // console.log("Admin_Data_for_Edit_Window", Data, typeof Data);
 
         // Mapping values from data to totalData
         this.newOrExistData.first_name = Data.first_name || "";
@@ -442,7 +442,7 @@ detailview(data: any) {
         this.newOrExistData.department_id = Data.admin_id || 0
         this.newOrExistData.role = Data.role_id.role || ""
 
-        console.log("Altered_Table_data", this.newOrExistData);
+        // console.log("Altered_Table_data", this.newOrExistData);
       },
       (error) => {
         console.error("Error fetching admin data", error);
@@ -450,7 +450,7 @@ detailview(data: any) {
     );
    }
    else if(event.event=='delete'){
-    console.log("DeleteAction")
+    // console.log("DeleteAction")
    }
   }
 
@@ -466,7 +466,7 @@ detailview(data: any) {
 
       this.dataList = this.userManagementAdminDetails.userList.data;
       this.totalCount = data.userList.totalCount
-      console.log("UsermanagementDetails", this.dataList);
+      // console.log("UsermanagementDetails", this.dataList);
     }));
 
 
@@ -474,7 +474,7 @@ detailview(data: any) {
 
   userIdChange(event: any) {
 
-    console.log("Userid_change", event)
+    // console.log("Userid_change", event)
     this.newOrExistData.department_id = event.target.value
   }
 
@@ -484,9 +484,9 @@ detailview(data: any) {
 
   changePswdOnClick($event: any) {
     this.icon = "i-[hm--eye]"
-    console.log("changclicke", this.isChangepwdNotClick)
+    // console.log("changclicke", this.isChangepwdNotClick)
     this.isChangepwdNotClick = true
-    console.log("changclicke", this.isChangepwdNotClick)
+    // console.log("changclicke", this.isChangepwdNotClick)
 
     this.newOrExistData.password = ''
 
@@ -529,7 +529,7 @@ detailview(data: any) {
 
 
   lastNameChange(event: any) {
-    // console.log("last_name",event)
+    // // console.log("last_name",event)
     this.newOrExistData.last_name = event.target.value
   }
 
@@ -545,7 +545,7 @@ detailview(data: any) {
     this.isFirstNameInvalid = !isValid;
   }
   onStatusToggleChange(event: any) {
-    console.log("Status Change", event);
+    // console.log("Status Change", event);
 
     // this.newOrExistData= 
 
@@ -557,12 +557,12 @@ detailview(data: any) {
 
   updateOnClick($event: any) {
 
-    console.log("formvalid", this.isFormInvalid);
+    // console.log("formvalid", this.isFormInvalid);
 
 
 
     // this.subscription.add(this.apiService.addAdmin(outputObject).subscribe(res => {
-    //   console.log(res, 'res added');
+    //   // console.log(res, 'res added');
     // }))
 
 
@@ -580,10 +580,10 @@ detailview(data: any) {
         work_location_address: this.newOrExistData.work_location_address
       };
 
-      console.log("ADD/UPdate data :", addAdmin)
+      // console.log("ADD/UPdate data :", addAdmin)
 
       this.subscription.add(this.apiService.addAdmin(addAdmin).subscribe(res => {
-        console.log(res, 'res added _ admin successfully');
+        // console.log(res, 'res added _ admin successfully');
         this.isSlideOverVisible= false
         this.onChange()
       
@@ -632,7 +632,7 @@ detailview(data: any) {
   }
 
   districtChange(event: any) {
-    console.log("District_time", event)
+    // console.log("District_time", event)
 
     if (event) {
       this.newOrExistData.work_location_district = event.value
@@ -640,20 +640,20 @@ detailview(data: any) {
 
     // if (event.target && event.target.value) {
 
-    //   console.log("Selected_Value", event.target, event.target.value)
+    //   // console.log("Selected_Value", event.target, event.target.value)
     //   this.newOrExistData.work_location_district = event.target.value
     //   this.subscription.add(this.apiService.getDistricts().subscribe((data) => {
     //   }))
     // }
   }
   openDetailedView(event:any) {
-    // console.log(event,'details event');
+    // // console.log(event,'details event');
     
     // this.router.navigate(['saplingsdetailview']);
   }
   iconClickView(event:any){
     if(event.type === 'edit'){
-      console.log('event edit',event);
+      // console.log('event edit',event);
       this.isSlideOverVisible= true
       this.isEditScenario = true
 
@@ -663,13 +663,13 @@ detailview(data: any) {
        this.newOrExistData.work_location_district = event.data.location
        this.newOrExistData.is_active = event.data.is_active
 
-      console.log("edit view", this.newOrExistData)
+      // console.log("edit view", this.newOrExistData)
 
 
 
     }
     else{
-      // console.log('event delete',event);
+      // // console.log('event delete',event);
     }
   }
 
@@ -681,7 +681,7 @@ detailview(data: any) {
       this.search_user_type_id = 1;
       this.dataList = this.userManagementAdminDetails.userList.data;
       this.totalCount = data.userList.totalCount
-      console.log("UsermanagementDetails", this.dataList,"dtat",data);
+      // console.log("UsermanagementDetails", this.dataList,"dtat",data);
   
       this.newOrExistData.role_id = 1
       this.newOrExistData.role = "Admin ( DFO )"

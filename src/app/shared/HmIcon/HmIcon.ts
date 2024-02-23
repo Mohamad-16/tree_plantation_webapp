@@ -23,7 +23,7 @@ export class HmIcon implements OnInit {
   isIconify:boolean = true;
 
   ngOnInit() {
-    console.log(this.icon);
+    // console.log(this.icon);
     let iconIdentify = this.icon.substring(3,5);
     if(iconIdentify == 'hm'){
       this.isIconify = false

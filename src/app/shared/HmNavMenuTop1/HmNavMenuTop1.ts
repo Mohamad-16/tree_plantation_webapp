@@ -84,7 +84,7 @@ export class HmNavMenuTop1 implements OnInit {
      * @param event 
      */
     getMenuIcon(event: any) {
-        console.log('event', event)
+        // console.log('event', event)
     }
     logoutModal(){
         
