@@ -68,10 +68,10 @@
   </div>
   <HmSlideOver *ngIf="isSlideOverVisible">
   <div
-    class="flex flex-col w-[771px] min-h-[1004px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]"
+    class="flex flex-col w-[771px] min-h-[1004px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#fcfbfb]"
   >
     <div
-      class="gap-[8px] flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#f6fffaff]"
+      class="gap-[8px] flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#bcebbc]"
     >
       <span
         class="w-[707px] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start text-base-black text-xl text-left font-semibold font-'Inter' text-[20px] leading-[24.204544067382812px]"
@@ -166,36 +166,50 @@
             Work Location
           </span>
         </div>
+       
+        
+
+
+        
         <div
-          class="gap-[24px] flex flex-row w-[100%] min-h-[57px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-        >
-        <HmInputBox
-              label=" Pin Code"
-              placeHolder="pincode"
-              class="flex-col shrink-0 w-80 justify-start items-start"
-              (onKeyup)="pincode($event)"
-              [maxLength]="pincodeVal"
-            ></HmInputBox>
-          <HmDropdown
-            label="District"
-            placeHolder="Select the District"
-            class="flex-col shrink-0 justify-start items-start"
-            (onChange)="districtChange($event)"
-            [dataList]="pincodeData[0]?.attributes?.district_list"
-          ></HmDropdown>
-          
-        </div>
+        class="gap-[24px] flex flex-col w-[100%] min-h-[448px] lt-sm:h-fit shrink-0 rounded-[4px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff]">
         <div
-            class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-          >
-          <HmDropdown
-          label="Area"
-          placeHolder="Select the Area"
-          class="flex-col shrink-0 justify-start items-start"
-          (onChange)="areaChange($event)"
-          [dataList]="pincodeData[0]?.attributes?.area_list"
-        ></HmDropdown>
+          class="flex flex-row w-[100%] gap-[4px]  min-h-[61px] lt-sm:h-fit shrink-0 justify-start items-end self-stretch">
+
+          <HmInputBox label="Pincode" placeHolder="Enter the pincode"
+            class="flex-col shrink-0 w-48 justify-end items-start " (onKeyup)="pincodeChange($event)">
+          </HmInputBox>
+
+          <HmDropdown label="District" placeHolder="Select the district"
+            class="flex-col shrink-0 w-52 justify-start items-start" (onChange)="districtChange($event)">
+          </HmDropdown>
+
+          <HmDropdown label="Area" placeHolder="Select the area"
+            class="flex-col shrink-0 w-52  justify-start items-start" (onChange)="areaChange($event)">
+          </HmDropdown> 
+
+          <HmButton text="Add" size="md" variant="success" textSize="md"
+            class="flex-row shrink-0 justify-center items-end" iconLeading="i-[hm--plus]"
+            (onClick)="addROAreas($event)"></HmButton>
         </div>
+        <HmTable [columnList]="columnList2" [dataList]="dataList2"
+          class="flex-row flex-wrap shrink-0 justify-start items-start self-stretch"></HmTable>
+      </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
         <div
           class="gap-[10px] flex flex-col w-[100%] min-h-[122px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
         >

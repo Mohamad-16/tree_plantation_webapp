@@ -120,8 +120,9 @@ columnList = [
         variant: "error",
         type: "status",
       },
-      Status:'Active',
+    
       Action: "i-[hm--dotshorizontal]",
+      is_active: true,
     },
     {
       scheme_name: "Tamil Nadu Government Horticulture",
@@ -133,7 +134,8 @@ columnList = [
         variant: "success",
         type: "status",
       },
-    Status:'Active',
+   
+    is_active: true,
       Action: "i-[hm--dotshorizontal]"
     },
     {
@@ -146,7 +148,8 @@ columnList = [
         variant: "success",
         type: "status",
       },
-      Status:'Active',
+      
+      is_active: true,
       Action: "i-[hm--dotshorizontal]"
     },
     {
@@ -159,7 +162,7 @@ columnList = [
         variant: "error",
         type: "status",
       },
-      Status:'Inactive',
+      is_active: true,
       Action: "i-[hm--dotshorizontal]"
     },
     {
@@ -172,7 +175,7 @@ columnList = [
         variant: "error",
         type: "status",
       },
-      badge:'Active',
+      is_active: true,
       Action: "i-[hm--dotshorizontal]"
     },
     {
@@ -185,7 +188,7 @@ columnList = [
         variant: "success",
         type: "status",
       },
-      badge:'Inactive',
+      is_active: true,
       Action: "i-[hm--dotshorizontal]"
     },
   ];
