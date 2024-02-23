@@ -230,7 +230,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     // edit senario
 
     if(event.type === "edit"){
-      this.editSenario = true;
+            this.editSenario = true;
       this.isSlideOverVisible = true;
       const myFormValue = mapEventToMyForm(event.data);
       this.myForm.setValue(myFormValue);
@@ -269,7 +269,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       }];
 
       this.rangeOfficerList = [{
-        key: event.data.fullName,
+        key: Number(event.data.rangeOfficerId),
         value: event.data.fullName
       }];
 
@@ -287,7 +287,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
 
       const rangeOff = this.myForm.get('rangeOfficer');
       if (rangeOff) {
-        rangeOff.setValue(this.rangeOfficerList?.[0]?.key); // Set the key of the first item in districtList
+        rangeOff.setValue(this.rangeOfficerList?.[0]?.value); // Set the key of the first item in districtList
       }      
       return;
     }
@@ -361,7 +361,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     try{
       let getFO = await this.apiService.getFieldOfficer(payload);
       let fieldofficerData = getFO.officerAreasList;
-      if (fieldofficerData && Array.isArray(fieldofficerData)) {
+            if (fieldofficerData && Array.isArray(fieldofficerData)) {
         this.rangeOfficerList = fieldofficerData.map((data: any) => {
           return { key: Number(data.officerAreaId), value: `${data.firstName} ${data.lastName}` };
         });

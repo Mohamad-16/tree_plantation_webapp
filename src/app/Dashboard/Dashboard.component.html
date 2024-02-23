@@ -171,7 +171,7 @@
                     <span
                       class="min-w-[151px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-500 text-sm text-left font-normal font-'Inter' text-[14px] leading-[16.94318199157715px]"
                     >
-                      {{upcommingEvent.district}}
+                    {{upcommingEvent.area}} {{upcommingEvent.area ? ',': ''}} {{upcommingEvent.district}}
                     </span>
                     <!-- <div
                       class="h-[12px] lt-sm:h-fit shrink-0 justify-start items-start border-gray-300 border-[1px]"
@@ -253,8 +253,7 @@
                   <span
                     class="min-w-[159px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-1000 text-sm text-left font-medium font-'Inter' text-[14px] leading-[16.94318199157715px]"
                   >
-                  100 Tree planting event
-                    <!-- {{requestEvent.schemeName}} -->
+                    {{requestEvent.eventName}}
                   </span>
                   <div
                     class="gap-[14px] flex flex-row min-w-[370px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start"
@@ -277,7 +276,7 @@
                       <span
                         class="min-w-[151px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-500 text-sm text-left font-normal font-'Inter' text-[14px] leading-[16.94318199157715px]"
                       >
-                      {{requestEvent.area}}, {{requestEvent.district}}
+                      {{requestEvent.area}} {{requestEvent.area ? ',': ''}} {{requestEvent.district}}
                       </span>
                       <div
                         class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-gray-300 border-[1px] relative bottom-1"

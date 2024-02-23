@@ -169,7 +169,7 @@ public logoutPage : boolean = false;
       this.router.navigate(['/editprofile']);
     }
     if (event.label === "Logout") {
-
+      localStorage.removeItem("activeMenu");
       this.router.navigateByUrl('/login');
      
     }
