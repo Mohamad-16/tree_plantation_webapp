@@ -8,6 +8,7 @@ import { CreateSchemes } from "./Interface/create-schemes";
 import { QueryDeleteParam } from "./Interface/query-delete-param";
 import { addDFO, addRO } from "./Interface/add-dfo";
 import { AuthService } from "./Services/auth.service";
+import CryptoJS from 'crypto-js';
 
 @Injectable({
   providedIn: "root",
@@ -41,7 +42,8 @@ export class ApiService {
 
   setCurrentTitle(title: string) {
     this.currentTitleSubject.next(title);
-    localStorage.setItem('activeMenu', JSON.stringify(title));
+    const encryptedTitle = CryptoJS.AES.encrypt(title, 'secret passphrase').toString();
+    localStorage.setItem('activeMenu', encryptedTitle);
   }
 
   getCurrentTitle(): Observable<string> {

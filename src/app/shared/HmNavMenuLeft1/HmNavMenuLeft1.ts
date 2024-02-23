@@ -11,7 +11,7 @@ import { Router } from "@angular/router";
 import { HmIcon } from "@app/shared/HmIcon/HmIcon";
 import { HmMoreMenu } from "@app/shared/HmMoreMenu/HmMoreMenu";
 import { ApiService } from "@app/api.service";
-
+import CryptoJS from 'crypto-js';
 interface MenuItem {
   name: string;
   link: string;
@@ -152,13 +152,27 @@ export class HmNavMenuLeft1 implements OnInit {
   constructor(private router: Router, private apiService: ApiService) {}
   ngOnInit(): void {
     this.menuListVary = JSON.parse(JSON.stringify(Array.from(this.menuList)));
-    const storedTitle = localStorage.getItem('activeMenu');
-    this.currentTitle = storedTitle ? JSON.parse(storedTitle) : this.menuListVary[0]["name"];    
+  
+    const encryptedTitle = localStorage.getItem('activeMenu');
+    let decryptedTitle = '';
+  
+    if (encryptedTitle) {
+      const bytes = CryptoJS.AES.decrypt(encryptedTitle, 'secret passphrase');
+      decryptedTitle = bytes.toString(CryptoJS.enc.Utf8);
+    }
+      
+    // If decryptedTitle is not empty and it's a valid menu name, set it as currentTitle
+    this.currentTitle = decryptedTitle && this.menuListVary.some((item:any) => item.name === decryptedTitle) 
+                            ? decryptedTitle 
+                            : this.menuListVary[0]["name"]; 
+  
+    // Set the currentTitle in the ApiService
     this.apiService.setCurrentTitle(this.currentTitle);
+  
+    // Other initialization code
     this.firstData = true;
     this.constMenuList = JSON.parse(JSON.stringify(Array.from(this.menuList)));
     this.currentMenuDataNarrow = this.menuListVary[0];
-
   }
 
   /**

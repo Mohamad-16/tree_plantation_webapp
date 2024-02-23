@@ -25,7 +25,7 @@ export class AuthService {
           "createdBy": 0,
           "createdOn": "2024-02-05T09:10:55.108Z",
           "updatedBy": 33,
-          "updatedOn": "2024-02-21T07:30:05.623Z",
+          "updatedOn": "2024-02-23T05:55:10.246Z",
           "isActive": true,
           "photo": "",
           "isDeleted": false,
@@ -35,7 +35,7 @@ export class AuthService {
           "oraganization": "",
           "userId": ""
       },
-      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbklkIjoiMzMiLCJpYXQiOjE3MDg2MDY4MDR9.eduOjg7TYPZjqWEKDUPkAftDFOByEw0MLDHfoyTfgGk"
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbklkIjoiMzMiLCJpYXQiOjE3MDg2ODAwNjJ9._hcobMHjf2RGyCyjbWIVEvaP6EK6p_mZKGh4yzXL_ys"
   }
     
     // this.storeUserData(data)
