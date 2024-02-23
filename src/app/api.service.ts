@@ -804,26 +804,6 @@ export class ApiService {
   }
 
 
-
-
-
- 
-  getUserManagementRO(): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-    return this.http.get<any>(this.apiUrl + "getUserManagementRO", {
-      headers: headers,
-    });
-  }
-
-
-  getlogin(payload1: any): Observable<any> {
-    return this.http.post<any>(this.apiUrl + 'webAdmin/adminlogin', payload1);
-  }
-
-
   getRoDetails(area: string, pincode: string): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",

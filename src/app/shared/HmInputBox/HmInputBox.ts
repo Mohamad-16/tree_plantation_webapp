@@ -113,17 +113,6 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
 
   }
 
-  onIconClick(){
-    console.log("event emitted");
-    this.onClickIcon.emit();
-  }
-
-
-
-
-
-
-
   onKeyupChange(events: any) {
     this.onKeyup.emit(events);
     this.cdr.detectChanges();
