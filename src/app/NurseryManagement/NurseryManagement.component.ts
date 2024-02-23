@@ -9,12 +9,18 @@ import { Subscription, tap } from "rxjs";
   styleUrls: ["./NurseryManagement.component.css"],
 })
 export class NurseryManagementComponent implements OnDestroy {
+areaChange($event: Event) {
+throw new Error('Method not implemented.');
+}
   isSlideOverVisible = false;
   public nurseryManagementDetails: any;
   pincodeData: any[] = []
   pincodeVal = 6
   private subscription: Subscription = new Subscription;
   isEditScenario: boolean = false;
+  districtList: any;
+  areaList: any;
+  apiService: any;
   constructor(private http: HttpClient) {
     // this.subscription.add(this.apiService.getNurseryManagementDetails().subscribe((data) => {
     //   this.nurseryManagementDetails = data;
@@ -110,7 +116,7 @@ export class NurseryManagementComponent implements OnDestroy {
         variant: "error",
         type: "status",
       },
-      badge: "Active",
+      is_active: true,
       Action: "i-[hm--dotshorizontal]",
     },
     {
@@ -123,7 +129,7 @@ export class NurseryManagementComponent implements OnDestroy {
         variant: "success",
         type: "status",
       },
-      badge: "Active",
+      is_active: true,
       actionIcon: "i-[hm--dotshorizontal]",
     },
     {
@@ -136,7 +142,7 @@ export class NurseryManagementComponent implements OnDestroy {
         variant: "success",
         type: "status",
       },
-      badge: "Inactive",
+      is_active: true,
     },
     {
       nursery_name: "Gaja Nursery & Garden",
@@ -148,7 +154,7 @@ export class NurseryManagementComponent implements OnDestroy {
         variant: "error",
         type: "status",
       },
-      badge: "Inactive",
+      is_active: true,
       actionIcon: "i-[hm--dotshorizontal]",
     },
     {
@@ -161,7 +167,7 @@ export class NurseryManagementComponent implements OnDestroy {
         variant: "error",
         type: "status",
       },
-      badge: "Active",
+      is_active: true,
       actionIcon: "i-[hm--dotshorizontal]",
     },
     {
@@ -174,10 +180,74 @@ export class NurseryManagementComponent implements OnDestroy {
         variant: "success",
         type: "status",
       },
-      badge: "Inactive",
+      is_active: true,
       actionIcon: "i-[hm--dotshorizontal]",
     },
   ];
+  columnList2 = [{
+    columnName: "Pincode",
+    dataField: "pincode",
+    type: "text",
+    isSorting: false,
+  },
+  {
+    columnName: "District",
+    dataField: "district",
+    type: "text",
+    isSorting: false,
+  },
+  {
+    type: "text",
+    columnName: "Area",
+    dataField: "area",
+    isSorting: true,
+  },
+
+  {
+    type: "Action",
+    columnName: "Action",
+    dataField: "multiIcon",
+    columnIcon: "",
+    isSorting: true,
+  },
+  ];
+
+
+  dataList2 = [
+    {
+      "pincode": "632312",
+      "district": "tiruvanamalai",
+      "area": "kilarasampattu",
+      "multiIcon": ",i-[hm--trash01]]"
+      
+    },
+    {
+      "pincode": "123456",
+      "district": "sampledistrict",
+      "area": "samplearea",
+      "multiIcon": ",i-[hm--trash01]]"
+    },
+    {
+      "pincode": "987654",
+      "district": "anotherdistrict",
+      "area": "anotherarea",
+      "multiIcon": ",i-[hm--trash01]]"
+    },
+    {
+      "pincode": "111111",
+      "district": "somedistrict",
+      "area": "somearea",
+      "multiIcon": ",i-[hm--trash01]]"
+    },
+    {
+      "pincode": "444444",
+      "district": "thirddistrict",
+      "area": "thirdarea",
+      "multiIcon": ",i-[hm--trash01]]"
+    }
+  ];
+
+
   pageList = [25, 50, 75, 100];
   total = 15;
   tableOnSearch(event: any) { }
@@ -191,6 +261,17 @@ export class NurseryManagementComponent implements OnDestroy {
   statusChange(event: any) {
 
   }
+  pincodeChange(event: any) {
+    console.log("Changed_Pincode", event.target.value);
+
+    this.subscription.add(this.apiService.getPincodes(event.target.value).subscribe((data: { [x: string]: { [x: string]: { [x: string]: any; }; }[]; }) => {
+      console.log("district list and area list", data['data'][0]['attributes']['district_list'], data['data'][0]['attributes']['area_list'])
+      this.districtList = data['data'][0]['attributes']['district_list']
+      this.areaList = data['data'][0]['attributes']['area_list']
+    })
+    )
+
+  }
   ownerNameChange(event: any) {
     this.totalData.owner = event.target.value
   }
@@ -200,9 +281,9 @@ export class NurseryManagementComponent implements OnDestroy {
   emailChange(event: any) {
     this.totalData.email_id = event.target.value
   }
-  districtChange(event: any) {
-    this.totalData.district = event.target.value
-  }
+  // districtChange(event: any) {
+  //   this.totalData.district = event.target.value
+  // }
   // areaChange(event: any) {
   //   if (event.target && event.target.value) {
   //     this.totalData.area = event.target.value;
@@ -212,12 +293,13 @@ export class NurseryManagementComponent implements OnDestroy {
   //     })
   //   }
   // }
-  areaChange(event: any) {
-    // Simply assign the selected value to totalData.area
-    if (event.target && event.target.value) {
-      this.totalData.area = event.target.value;
-    }
-  } 
+
+  // areaChange(event: any) {
+  //   // Simply assign the selected value to totalData.area
+  //   if (event.target && event.target.value) {
+  //     this.totalData.area = event.target.value;
+  //   }
+  // } 
 
   addressChange(event: any) {
     this.totalData.address_line1 = event.target.value
@@ -228,6 +310,11 @@ export class NurseryManagementComponent implements OnDestroy {
   cancelOnClick(event: any) {
     this.isSlideOverVisible = false;
   }
+  districtChange(event: any) { }
+  addROAreas($event: any) {
+    throw new Error('Method not implemented.');
+  }
+  
   // updateOnClick(event: any) {
   //   this.subscription.add(this.apiService.addNursery(this.totalData).subscribe(res => {
   //     // console.log(res, 'res added');
@@ -258,13 +345,7 @@ export class NurseryManagementComponent implements OnDestroy {
   //     }))
   //   }
   // }
-  pincode(event: any) {
-    if (event.target && event.target.value && event.target.value.length == 6) {
-      // Assign the entered pincode to totalData.work_location_pincode
-      this.totalData.work_location_pincode = event.target.value;
-    }
-  }
-
+ 
 
   ngOnDestroy(): void {
     this.subscription.unsubscribe();

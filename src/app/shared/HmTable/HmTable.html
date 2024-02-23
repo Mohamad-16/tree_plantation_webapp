@@ -16,7 +16,7 @@
                 <ng-container *ngIf="columnListArr && columnListArr.length">
                   <th *ngFor="let table of columnListArr; let i = index" scope="col"
                     (click)="sortData(i, table?.dataField, table?.type)" (mouseenter)="mouseEnter(i)"
-                    class="px-3 whitespace-nowrap py-3.5 text-left text-sm font-medium text-gray-700 lg:table-cell"
+                    class="px-3 whitespace-nowrap py-3.5 text-left text-sm font-medium text-gray-700 lg:table-cell bg-[#bcebbc]"
                     [ngClass]="table.columnHeaderCellClass">
                     <div class="flex">
                       <ng-container *ngIf="table.type != 'checkbox'">

@@ -50,7 +50,7 @@ ngOnInit(): void {
     },
     {
       name: "Sapling Management",
-      icon: "i-[hm--grid01]",
+      icon: "i-[hm--saplingmanagement]",
       expanded: false,
       routerLink: '/saplingmanagement',
       children: [],
@@ -78,7 +78,7 @@ ngOnInit(): void {
     },
     {
       name: "Advance Request",
-      icon: "i-[hm--beziercurve01]",
+      icon: "i-[hm--advancerequest]",
       routerLink: '/advancerequest',
       expanded: false,
       children: [],
