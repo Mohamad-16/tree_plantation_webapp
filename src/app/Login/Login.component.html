@@ -28,8 +28,9 @@
           
               <div
                 class="gap-[24px] flex flex-col w-[400px] min-h-[168px] lt-sm:h-fit shrink-0 justify-centre items-center self-stretch">
+
                 <div *ngIf="!forgotPasswordMode">
-                  <form [formGroup]="form">
+                  <form [formGroup]="form" (ngSubmit)="onSubmit(form)">
       <div class="from-group">
                       <div class="py-2">
                       <HmLabel text="Log in to your account" fontSize="xxxl" fontWeight="600" fontStyle="inter"
@@ -45,9 +46,10 @@
 <div class="py-2">
   <HmInputBox label="Email" color="text-white" placeHolder="Enter the email" inputType="string"
     formControlName="username" class="flex-row shrink-0 py-2 justify-start items-start"
-    (onKeychange)="checkEmailError()"></HmInputBox>
+    (onKeyInput)="checkEmailError()"></HmInputBox>
   <div *ngIf="emailError" class="text-red-500">{{ emailError }}</div>
 </div>
+<!-- <div *ngIf="errorMessage" class="text-red-500">{{ errorMessage }}</div> -->
 
 <!-- [isRequired]="required_email"
                         requiredMsg="The Email is required"
@@ -56,16 +58,15 @@
 
                       <div class ="py-2">
                         <HmInputBox label="Password" color="text-white" placeHolder="Enter the password"
-                        inputType="string" formControlName="password"
+                        [inputType]="showPassword ? 'text' : 'password'" formControlName="password"
                         class="flex-row shrink-0 py-2 w-[100%] justify-start items-start"
-                        (onKeychange)="checkPasswordError()"
+                        (onKeyInput)="checkPasswordError()"
                         [trailingIcon]="showPassword ? 'i-[hm--eye]' : 'i-[hm--eyeoff]'"
                         (onIconClick)="onToggleShowPassword()"></HmInputBox>
                       <div *ngIf="passwordError" class="text-red-500">{{ passwordError }}</div>
                         </div>
-                        <div *ngIf="errorMessage" class="text-red-500">{{ errorMessage }}</div>
                       <!-- <label class="flex flex-col text-white justify-start items-start self-stretch mt-2">Email</label>
-
+(onKeyInput)="checkPasswordError()"
         <input class="w-[100%] p-2 h-[34px] border-gray-400 rounded test-white"
         type="text"
         formControlName="username"
@@ -165,7 +166,6 @@
                   </form>
       </div>
                 <div *ngIf="forgotPasswordMode" class="w-[75%]">
-
                   <form [formGroup]="form1">
 
 
@@ -177,111 +177,44 @@
 
 
                     <div class="py-2">
-                      <HmInputBox label="Email" color="text-white" placeHolder="Enter the email" inputType="string"
-    formControlName="username" class="flex-row shrink-0 py-2 justify-start items-start"
-    (onKeychange)="checkEmailError()"></HmInputBox>
-  <div *ngIf="emailError" class="text-red-500">{{ emailError }}</div>
-                  </div>
-              
+                      
+                            <HmInputBox label="Email" color="text-white" placeHolder="Enter the email" inputType="string"
+                                        formControlName="username" class="flex-row shrink-0 py-2 justify-start items-start"
+                                        (onKeyInput)="checkEmailErrors()"></HmInputBox>
+                            <div *ngIf="emailError" class="text-red-500">{{ emailError }}</div>
+                            <!-- <div *ngIf="errorMessage" class="text-red-500">{{ errorMessage }}</div> -->
+                        </div>
+                        
                       </div>
-                      <!-- <label class="flex flex-col text-white justify-start items-start self-stretch mt-2">Email</label>
-  
-          <input class="w-[100%] p-2 h-[34px] border-gray-400 rounded"
-          type="text"
-          formControlName="username"
-          placeholder="ghgghj@gmail.com"
-          [ngClass]="{'is-invalid': submitted && f['username'].errors }" />
-          <div
-                  *ngIf="submitted && f['username'].errors"
-                  class="invalid-data"
-                  >
-  
-                  <div *ngIf="f['username'].errors['required']">
-                  Email is required
-                  </div>
-  
-                  <div *ngIf="f['username'].errors['email']">
-                  Email is invalid
-                  </div>
-  
-                  
-          </div> -->
+                      
+                    
+   
                      <div class="py-2">
-                      <HmInputBox label="New Password" color="text-white" placeHolder="Enter the password" inputType="string"
-                      formControlName="Newpassword" class="flex-row shrink-0 py-2 w-[100%] justify-start items-start"
-                      (onKeychange)="checkPasswordError()"></HmInputBox>
-                    <!-- Validation for New Password -->
-                    <div *ngIf="form1.get('Newpassword')?.invalid && (form1.get('Newpassword')?.dirty || form1.get('Newpassword')?.touched)"
-                      class="text-red-500">Please enter a valid password (at least 6 characters long).</div>
-              
-              
-                        </div>
+                      <HmInputBox label="New Password" color="text-white" placeHolder="Enter the password"
+                      inputType="string" formControlName="newPassword"
+                      class="flex-row shrink-0 py-2 w-[100%] justify-start items-start"
+                      (onKeyInput)="ValidationForNewPassword()"></HmInputBox>
+                      <div *ngIf="passwordError" class="text-red-500">{{ passwordError }}</div>
 
-                      <!-- <label class="flex flex-col text-white justify-start items-start self-stretch mt-2">Password</label>
-  
-          <input class="w-[100%] p-2 h-[34px] border-gray-400 rounded"
-  
-          type="password"
-          formControlName="Newpassword"
-          placeholder="xxxxxxxxx"
-          [ngClass]="{'is-invalid': submitted && f['password'].errors}"/>
-  
-        <div
-          *ngIf="submitted && f['password'].errors"
-          class="invalid-data"
-          >
-  
-          <div *ngIf="f['password'].errors['required']">
-          Password is required
-          </div>
-  
-          <div *ngIf="f['password'].errors['minlength']">
-          Password must be atleast 6 characters
-          </div>
-  
-          <div *ngIf="f['password'].errors['maxlength']">
-          Password must not exceed 20 characters
-          </div>
-   -->
+                       </div> 
+
                        <div class="py-2">
-                        <HmInputBox label="Confirm Password" color="text-white" placeHolder="Enter the Confirm password"
-                        inputType="password" formControlName="confirmPassword"
+                        <HmInputBox label="Confirm Password" color="text-white" placeHolder="Enter the Confirmpassword"
+                        inputType="string" formControlName="confirmPassword"
                         class="flex-row shrink-0 py-2 justify-start items-start"
-                        (onKeychange)="validateConfirmPassword()"></HmInputBox>
-                      <!-- Validation for Confirm Password -->
-                      <div *ngIf="form1.get('confirmPassword')?.invalid && (form1.get('confirmPassword')?.dirty || form1.get('confirmPassword')?.touched)"
-                        class="text-red-500">Passwords do not match.</div>
+                        (onKeyInput)="ValidationForConfirmPassword()"></HmInputBox>
                         </div>
-                      <!-- </div>
-      <label class="flex flex-col text-white justify-start items-start self-stretch mt-2">Confirm Password</label>
+                        <div *ngIf="confirmPasswordError" class="text-red-500">{{ confirmPasswordError }}</div>
 
-<input class="w-[100%] p-2 h-[34px] border-gray-400 rounded"
-        type="password"
-        formControlName="confirmPassword"
-        placeholder="Confirm Password"
-        [ngClass]="{'is-invalid': submitted && f['confirmPassword'].errors }" />
-<div *ngIf="submitted && f['confirmPassword'].errors" class="invalid-data">
-    <div *ngIf="f['confirmPassword'].errors['required']">
-        Confirm Password is required
-    </div>
-    <div *ngIf="f['confirmPassword'].errors['mismatch']">
-        Passwords do not match
-    </div>
-</div> -->
+                      
 
 
 
                       <div class="flex flex-col py-2 justify-center items-center">
-                        <!-- <button
-          type="submit"
-          class="flex-row shrink-0 pb-1 pt-1 pr-4 pl-4 rounded  text-gray-900 bg-green-500 justify-center items-center self-stretch mt-2">
-          Confirm
-        </button>
-      </div> -->
-
-                        <HmButton text="Confirm" size="xl" variant="success" textSize="xxl"
-                          class="flex-row shrink-0  rounded text-white  bg-lime-800 justify-center items-center self-stretch mt-2">
-                          ></HmButton>
+            
+      <HmButton text="Confirm" (onClick)="onSubmit1(form1)" size="xl" variant="success" textSize="xxl"
+      class="flex-row shrink-0  rounded text-white bg-lime-800 justify-center items-center self-stretch mt-2">
+    </HmButton>
 
 
                       </div>

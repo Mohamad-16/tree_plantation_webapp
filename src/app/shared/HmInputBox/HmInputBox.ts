@@ -79,7 +79,7 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
 
   /**
    * Determines whether value change on
-   * @param [newValue] 
+
    */
 
   // onValueChange(newValue: any) {
@@ -111,6 +111,11 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
     this.value = convertedValue;
     this.onInputvalueChange.emit(convertedValue as string | Object);
 
+  }
+
+  onIconClick(){
+    console.log("event emitted");
+    this.onClickIcon.emit();
   }
 
 

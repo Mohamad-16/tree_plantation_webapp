@@ -8,3 +8,8 @@ export interface SchemesTableResponse {
     saplingRequestsList:any[];
     total:number
  }
+
+ export interface AdvanceSaplingsTableResponse{
+    saplingRequestsList:any[];
+    total:number
+ }

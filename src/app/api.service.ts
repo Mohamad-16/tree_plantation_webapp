@@ -2,17 +2,23 @@
 
 import { Injectable } from "@angular/core";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
-import { BehaviorSubject, Observable } from "rxjs";
+import { BehaviorSubject, Observable, catchError, tap } from "rxjs";
 import { QueryParam } from "./Interface/query-param";
 import { CreateSchemes } from "./Interface/create-schemes";
 import { QueryDeleteParam } from "./Interface/query-delete-param";
-import { addDFO } from "./Interface/add-dfo";
+import { addDFO, addRO } from "./Interface/add-dfo";
 import { AuthService } from "./Services/auth.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class ApiService {
+  deleteUser(id: any, dltData: { is_deleted: boolean; updated_by: number; updated_on: string; }) {
+    throw new Error("Method not implemented.");
+  }
+  resetPassword(payload: { email: any; newPassword: any; }) {
+    throw new Error('Method not implemented.');
+  }
 
   private token: string = ''
   private apiUrl = "https://tsserver.hakunamatatatech.io/";
@@ -43,7 +49,6 @@ export class ApiService {
   }
 
 
-  // Dashboard GET request
 
   async getUpcomingschemes(): Promise<any> {
     const headers = new HttpHeaders({
@@ -358,6 +363,24 @@ export class ApiService {
 
 
 
+// Usermanagement ro module
+  async getUserManagementRO(limit: number,index:number,searchBy: string|null|undefined):  Promise<any> {                  
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+      
+    try {
+      const response = await this.http.get<any>(this.apiUrl + `webAdmin/listAdmin?roleTypeId=2&index=${index}&limit=${limit}&searchBy=${searchBy?searchBy:''}` , {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      // Handle error here if needed
+      console.error('Error adding nursery:', error);
+      throw error; // Rethrow the error to be handled by the caller
+    }
+  }
 
   // nursery management api
 
@@ -563,7 +586,6 @@ export class ApiService {
 
 
 
-
   // Schemes Module
   async getSchemesTableList(payload: QueryParam): Promise<any> {
     const headers = new HttpHeaders({
@@ -599,6 +621,61 @@ export class ApiService {
       throw error; 
     }
   }
+  // async getUserManagementRO(): Promise<any> {
+  //   const headers = new HttpHeaders({
+  //     'content-type': 'application/json',
+  //     Authorization: `Bearer ${this.token}`,
+  //   });
+
+  //   try {
+  //     const response = await this.http.get<any>(this.apiUrl + 'webAdmin/listAdmin?roleTypeId=2&index=0&limit=10&search', {
+  //       headers: headers,
+  //     }).toPromise();
+      
+  //     // You can modify the response here if needed
+  //     return response;
+  //   } catch (error) {
+  //     console.log("error in this");
+      
+  //     throw error; // Rethrow the error to be handled by the calling code
+  //   }
+  // }
+ 
+
+//login .
+  getlogin(payload1: any): Observable<any> {
+    return this.http.post<any>(this.apiUrl + 'webAdmin/adminlogin', payload1);
+  }
+  getforgetpassword(payload1: any): Observable<any> {
+    return this.http.post<any>(this.apiUrl + 'webAdmin/forgotPassword', payload1)
+      .pipe(
+        tap((response: any) => {
+          console.log('API response:', response);
+        }),
+        catchError(error => {
+          console.error('API error:', error);
+          throw error; // Rethrow the error to propagate it to the caller
+        })
+      );
+  }
+  // app.get('/api/resource', (req, res) => {
+  //   // Check if the user is authenticated
+  //   if (!req.user) {
+  //     return res.status(401).json({ error: 'Unauthorized' });
+  //   }
+
+  //   // Check if the user is an admin
+  //   if (!req.user.isAdmin) {
+  //     return res.status(403).json({ error: 'Forbidden' });
+  //   }
+
+  //   // Proceed with the action since the user is authenticated and is an admin
+  //   // Your logic to retrieve resource details goes here
+  //   // Example:
+  //   // res.json({ resource: resourceDetails });
+  // });
+
+
 
   async getPincodeDistrictAreaList(value: number): Promise<any> {
     const headers = new HttpHeaders({
@@ -662,6 +739,8 @@ export class ApiService {
       const response = await this.http.get<any>(this.apiUrl + `schemes/${value}`, {
         headers: headers,
       }).toPromise();
+      console.log(response,"response id scheme");
+      
       return response;
     } catch (error) {
       console.error('Error get scheme by id:', error);
@@ -762,7 +841,7 @@ export class ApiService {
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
-    return this.http.post(this.apiUrl + `apiserver/web/addAdmin`, payload, {
+    return this.http.post(this.apiUrl + `apiserver/web/addAdmin`, {
       headers: headers,
     })
   }
@@ -838,6 +917,21 @@ export class ApiService {
       throw error;
     }
   }
+  async addRO(payload: addRO): Promise<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.post<any>(this.apiUrl + ` webAdmin/addRO`, payload, {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      throw error;
+    }
+  }
 
 
 
@@ -845,16 +939,25 @@ export class ApiService {
 
 
 
-  // addvance request 
-  getAdvanceRequestDetails(): Observable<any> {
+  // advance request 
+  async getadvanceRequest(payload1: QueryParam): Promise<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
-    return this.http.get<any>(this.apiUrl + "apiserver/web/dashboard", {
-      headers: headers,
-    });
-
-
+  
+    try {
+      const response = await this.http.post<any>(this.apiUrl + `saplings/list`, payload1, {
+        headers: headers,
+      }).toPromise();
+  
+        
+      return response;
+    } catch (error) {
+      // Handle error here if needed
+      console.error('Error adding sapling:', error);
+      throw error; // Rethrow the error to be handled by the caller
+    }
   }
+  
 }

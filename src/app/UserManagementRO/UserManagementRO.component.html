@@ -25,24 +25,38 @@
         </div>
       </div>
       <div
-        class="flex flex-col w-[100%] min-h-[452px] lt-sm:h-fit shrink-0 rounded-[8px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]">
+        class="flex flex-col w-[100%] min-h-[548px] lt-sm:h-fit shrink-0 rounded-[8px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]">
         <!-- Table Data -->
 
-        <HmTable [columnList]="columnlist" [dataList]="adminsList" (onActionRowClick)="openDetailedView($event) "
-          (iconMultiActionClick)="multiIconClick($event)" minHeight="400px" 
-          class="flex-row shrink-0 justify-start items-start self-stretch"></HmTable>
+        <HmTable
+        [columnList]="columnlist" [dataList]="adminsList"
+        (onRowCheckboxChange)="rowCheck($event)"
+        (iconActionClick)="actionDelete($event)"
+        (onActionRowClick)="detailsPageLoad($event)"
+        minHeight="400px"
+          class="flex-row shrink-0 justify-start items-start self-stretch"
+        ></HmTable>
+       
         <!-- Pagination for the table data -->
-
-        <HmPagination [total]="totalCount" [pageList]="pageList"
-          class="flex-row shrink-0 justify-between items-center self-stretch" leftText="Previous" rightText="Next"
-          paginationVariant="primary" variant="secondary" (onPageChange)="pageOnChange($event)"></HmPagination>
-
+        <!-- <HmPagination [total]="total" [pageList]="pageList"
+        class="flex-row shrink-0 justify-between items-center self-stretch" leftText="Previous" rightText="Next"
+        paginationVariant="primary" variant="secondary" (onPageEvent)="pageOnChange($event)"></HmPagination> -->
+        <HmPagination
+        [total]="total"
+        [pageList]="pageList"
+          class="flex-row shrink-0 justify-between items-center self-stretch"
+          leftText="Previous"
+          rightText="Next"
+          paginationVariant="primary"
+          variant="secondary"
+          (onPageChange)="pageOnChange($event)"
+        ></HmPagination>
       </div>
     </div>
   </div>
   <HmSlideOver *ngIf="isSlideOverVisible">
     <div
-      class="flex flex-col w-[788px] min-h-[1033px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]">
+      class="flex flex-col w-[773px] min-h-[1033px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]">
       <div
         class="gap-[8px] flex flex-col w-[100%] min-h-[84px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#f6fffaff]">
         <div
@@ -214,8 +228,8 @@
                   class="flex-row shrink-0 justify-center items-end" iconLeading="i-[hm--plus]"
                   (onClick)="addROAreas($event)"></HmButton>
               </div>
-              <HmTable [columnList]="columnList2" [dataList]="adminsList"
-                class="flex-row flex-wrap shrink-0 justify-start items-start self-stretch"></HmTable>
+              <!-- <HmTable [columnList]="columnList2" [dataList]="dataList2"
+                class="flex-row flex-wrap shrink-0 justify-start items-start self-stretch"></HmTable> -->
             </div>
 
             <!-- Input for Work location address -->

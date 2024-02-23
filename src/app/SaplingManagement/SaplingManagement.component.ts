@@ -31,7 +31,7 @@ throw new Error('Method not implemented.');
     sort: "DESC",
     aggregator: "and",
     filters: [
-
+     
         {
             tableName: "saplingRequests",
             fieldName: "executedStatus",
@@ -249,399 +249,15 @@ AddSaplingsClick($event: any) {
       subStatus: "icon",
     },
   ];
-  // RequestDataList = [
-  //   {
-  //     eventName: "200 Tree Planting Event",
-  //     subText: "Gopalapuram, Chennai ",
-  //     eventDate: "24 June 2032",
-  //     organizerName: "Phoenix Baker",
-  //     nurseryName: "Tamil Nadu Government...",
-  //     executedBy: "Pending",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //     is_active : true
-  //   },
-  //   {
-  //     eventName: "200 Tree Planting Event",
-  //     subText: "Arumbakkam, Chennai",
-  //     eventDate: "25 June 2032",
-  //     organizerName: "Lana Steiner",
-  //     nurseryName: "Kaivalya Garden Center",
-  //     executedBy: "Pending",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //     is_active : true
-  //   },
-  //   {
-  //     eventName: "200 Tree Planting Event",
-  //     subText: "Anna Nagar, Chennai",
-  //     eventDate: "25 June 2032",
-  //     organizerName: "Demi Wilkinson",
-  //     nurseryName: "Gaja Nursery & Garden",
-  //     executedBy: "Pending",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //     is_active : true
-  //   },
-  //   {
-  //     eventName: "200 Tree Planting Event",
-  //     subText: "Choolaimedu, Chennai",
-  //     eventDate: "25 June 2032",
-  //     organizerName: "Candice Wu",
-  //     nurseryName: "Chennai Nursery Garden",
-  //     executedBy: "Pending",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //     is_active : true
-  //   },
-  //   {
-  //     eventName: "200 Tree Planting Event",
-  //     subText: "Tharamani, Chennai",
-  //     eventDate: "25 June 2032",
-  //     organizerName: "Natali Craig",
-  //     nurseryName: "Anand Nursery & Garden",
-  //     executedBy: "Pending",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //      is_active : true
-
-  //   },
-  //   {
-  //     eventName: "200 Tree Planting Event",
-  //     subText: "Tharamani, Chennai",
-  //     eventDate: "25 June 2032",
-  //     organizerName: "Natali Craig",
-  //     nurseryName: "Anand Nursery & Garden",
-  //     executedBy: "Pending",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //     is_active : true
-  //   },
-  //   {
-  //     eventName: "200 Tree Planting Event",
-  //     subText: "Gopalapuram, Chennai ",
-  //     eventDate: "24 June 2032",
-  //     organizerName: "Phoenix Baker",
-  //     nurseryName: "Tamil Nadu Government...",
-  //     executedBy: "Pending",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //     is_active : true
-  //   },
-  //   {
-  //     eventName: "200 Tree Planting Event",
-  //     subText: "Arumbakkam, Chennai",
-  //     eventDate: "25 June 2032",
-  //     organizerName: "Lana Steiner",
-  //     nurseryName: "Kaivalya Garden Center",
-  //     executedBy: "Pending",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //     is_active : true
-  //   },
-  //   {
-  //     eventName: "200 Tree Planting Event",
-  //     subText: "Anna Nagar, Chennai",
-  //     eventDate: "25 June 2032",
-  //     organizerName: "Demi Wilkinson",
-  //     nurseryName: "Gaja Nursery & Garden",
-  //     executedBy: "Pending",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //     is_active : true
-  //   },
-  // ];
-  approvedDataList = [ {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Approved",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-    is_active : true
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Approved",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-    is_active : true
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Approved",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Approved",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Approved",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Approved",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Approved",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Approved",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Approved",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Approved",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  }
-];
-  rejectedDataList = [ {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Rejected",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Rejected",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Rejected",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Rejected",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Rejected",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Rejected",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Rejected",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Rejected",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Rejected",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Rejected",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  }
-];
-  TRODataList = [ {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Transfer to RO",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Transfer to RO",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Transfer to RO",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Transfer to RO",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Transfer to RO",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Transfer to RO",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Transfer to RO",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Transfer to RO",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },,
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Transfer to RO",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },,
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Transfer to RO",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },,
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Transfer to RO",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },,
-  {
-    eventName: "200 Tree Planting Event",
-    subText: "Anna Nagar, Chennai",
-    eventDate: "25 June 2032",
-    organizerName: "Demi Wilkinson",
-    nurseryName: "Gaja Nursery & Garden",
-    executedBy: "Transfer to RO",
-    multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  },
-];
-  pageList = [25, 50, 75, 100];
+  
+pageList = [5, 25, 50, 75, 100];
   
   excutedName = ''
   tabChange(event: any) {
     console.log(event ,'event tabbb');
     switch (event.name) {
       case "Request":
+        
         this.queryOptions.filters[0].fieldValue = "Pending";
         this.getTableData(this.queryOptions); 
         break;
@@ -658,7 +274,7 @@ AddSaplingsClick($event: any) {
           this.getTableData(this.queryOptions); 
           break;
           case "Auto Approved":
-          this.queryOptions.filters[3].fieldValue = "true";
+            this.queryOptions.filters[2].fieldValue = "true";
           this.getTableData(this.queryOptions); 
           break;
       default:
@@ -670,6 +286,11 @@ AddSaplingsClick($event: any) {
   showDetailView(item: any) {
     this.selectedItem = item;
   }
+// findrole(){
+//   try{
+//     const response = 
+//   }
+// }
   
   handleRowCheckboxChange(selectedRowIds: any[],checked : boolean) {
     console.log("Selected Row IDs:", selectedRowIds);
@@ -680,7 +301,13 @@ AddSaplingsClick($event: any) {
 
   tableOnSearch(event: any) {}
   deleteIconClick(event: any) {}
-  pageOnChange(event: any) {}
+  pageOnChange(event: any) {
+    this.queryOptions.limit = event.listPerPage;
+    this.queryOptions.index = (event.activePage - 1) * 10; 
+    this.getTableData(this.queryOptions)
+  }
+
+
   deleteButtonClick(event: any) {}
   rejectOnClick(event: any) {}
   approveOnClick(event: any) {}

@@ -94,35 +94,66 @@ export class HmAutocomplete implements OnInit,OnChanges {
     },
   };
 
-  ngOnChanges(changes: SimpleChanges): void {
+  // ngOnChanges(changes: SimpleChanges): void {
     
-    this.filteredData=[]
-    this.dataList.forEach((element: any) => {
-      if (!this.filteredData.includes(element)) {
-        this.filteredData.push(element);
-      }
-    });
+  //   this.filteredData=[]
+  //   this.dataList.forEach((element: any) => {
+  //     if (!this.filteredData.includes(element)) {
+  //       this.filteredData.push(element);
+  //     }
+  //   });
 
+  //   if (changes['selectedValue']) {
+  //     // if(this.selectedValue != ''){
+  //       this.selectedItem = this.selectedValue;
+  //     // }
+  //   }
+  // }
+  ngOnChanges(changes: SimpleChanges): void {
+    if (this.dataList) {
+      this.filteredData = [];
+      this.dataList.forEach((element: any) => {
+        if (!this.filteredData.includes(element)) {
+          this.filteredData.push(element);
+        }
+      });
+    }
+  
     if (changes['selectedValue']) {
-      // if(this.selectedValue != ''){
-        this.selectedItem = this.selectedValue;
-      // }
+      this.selectedItem = this.selectedValue;
     }
   }
+  
 
   /**
    * Init function used to assign Input data
    */
+
   ngOnInit(): void {
-    this.dataList.forEach((element: any) => {
-      if (!this.filteredData.includes(element)) {
-        this.filteredData.push(element);
-      }
-    });
-    if(this.selectedValue != ''){
+    if (this.dataList) {
+      this.filteredData = [];
+      this.dataList.forEach((element: any) => {
+        if (!this.filteredData.includes(element)) {
+          this.filteredData.push(element);
+        }
+      });
+    }
+    
+    if (this.selectedValue !== '') {
       this.selectedItem = this.selectedValue;
     }
   }
+  
+  // ngOnInit(): void {
+  //   this.dataList.forEach((element: any) => {
+  //     if (!this.filteredData.includes(element)) {
+  //       this.filteredData.push(element);
+  //     }
+  //   });
+  //   if(this.selectedValue != ''){
+  //     this.selectedItem = this.selectedValue;
+  //   }
+  // }
   onChange: (newValue: Object | string) => void = () => { };
   onTouch: (newValue: Object | string) => void = () => { };
 

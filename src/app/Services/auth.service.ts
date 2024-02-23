@@ -8,6 +8,7 @@ import * as CryptoJS from 'crypto-js';
 export class AuthService {
 
   private userData: any;
+  emailId: any;
   constructor() { 
     const data = {
       "adminsDetail": {
@@ -59,4 +60,9 @@ export class AuthService {
     // Clear user data from local storage on logout
     localStorage.removeItem('user');
   }
+
+  getUseremail(): any {
+    return this.emailId;
+  }
+
 }
