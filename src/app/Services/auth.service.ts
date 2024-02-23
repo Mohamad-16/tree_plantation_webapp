@@ -38,7 +38,7 @@ export class AuthService {
       "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbklkIjoiMzMiLCJpYXQiOjE3MDg2MDY4MDR9.eduOjg7TYPZjqWEKDUPkAftDFOByEw0MLDHfoyTfgGk"
   }
     
-    this.storeUserData(data)
+    // this.storeUserData(data)
   }
   storeUserData(response: any) {
     // Encrypt and store response in local storage
