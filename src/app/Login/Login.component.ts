@@ -57,12 +57,12 @@ let value  = {
   "password": this.form.value.password
 }
 // this.apiService.signUp(value).subscribe(data =>{
-//   console.log('verification',data)
+//   // console.log('verification',data)
 // })
 
 this.router.navigate(['/dashboard']);
     this.dashBoard.emit(false);
-console.log(this.form.value)
+// console.log(this.form.value)
   }
 
   get f ():{[key : string]: AbstractControl}{

@@ -31,14 +31,14 @@ export class UserManagementUserComponent {
     // this.subscription.add( this.apiService.getUserManagementUserDetails().subscribe((data) => {
     //   this.userManagementUserDetails = data;
     //   this.dataList = this.userManagementUserDetails.userList.data;
-    //   console.log("NurserymanagementDetails", data);
+    //   // console.log("NurserymanagementDetails", data);
     // }));
 
     // this.subscription.add(this.apiService.getUserManagementDetails(4,this.pageSize,this.pageNo,this.search_by,this.search_user_type_id).subscribe((data) => {
     //   this.userManagementUserDetails = data;
     //   this.dataList = this.userManagementUserDetails.userList.data;
     //   this.totalCount = data.userList.totalCount
-    //   console.log("UsermanagementUserDetails", this.dataList);
+    //   // console.log("UsermanagementUserDetails", this.dataList);
 
 
     // }));
@@ -46,19 +46,19 @@ export class UserManagementUserComponent {
 
   tableOnSearch(event: any) {
     this.search_by= event;
-    console.log("Table_on_search_user", this.search_by);
+    // console.log("Table_on_search_user", this.search_by);
     this.subscription.add(this.apiService.getFliterUser(event.target.value).subscribe((data) => {
       this.userManagementUserDetails = data;
       this.dataList = this.userManagementUserDetails.userList.data;
       this.totalCount = data.userList.totalCount
-      console.log("UsermanagementUserDetails", this.dataList);
+      // console.log("UsermanagementUserDetails", this.dataList);
     }));
 
 
   }
   editIconClick(event: any) { }
   rowCheck(event: any) {
-    console.log("table row check box clicked ");
+    // console.log("table row check box clicked ");
 
   }
   deleteIconClick(event: any) { }
@@ -68,7 +68,7 @@ export class UserManagementUserComponent {
       this.userManagementUserDetails = data;
       this.dataList = this.userManagementUserDetails.userList.data;
       this.totalCount = data.userList.totalCount
-      console.log("UsermanagementUserDetails", this.dataList);
+      // console.log("UsermanagementUserDetails", this.dataList);
     }));
   }
 
@@ -305,7 +305,7 @@ export class UserManagementUserComponent {
   total = 10;
 
   tabChange(event: any) {
-    console.log("event", event);
+    // console.log("event", event);
     this.onSelectTabs.emit(event);
     this.router.navigate([event.routerLink])
   }

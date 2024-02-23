@@ -25,7 +25,7 @@ throw new Error('Method not implemented.');
     // this.subscription.add(this.apiService.getNurseryManagementDetails().subscribe((data) => {
     //   this.nurseryManagementDetails = data;
     //   this.dataList = this.nurseryManagementDetails.nuerseryList.data;
-    //   console.log("NurserymanagementDetails", data);
+    //   // console.log("NurserymanagementDetails", data);
     // }));
   }
 
@@ -47,7 +47,7 @@ throw new Error('Method not implemented.');
   AddNurseryClick(event: any) {
     this.isSlideOverVisible = !this.isSlideOverVisible;
     // this.apiService.getPincodes().subscribe((data)=>{
-    //   console.log("pincodeDetails", data);
+    //   // console.log("pincodeDetails", data);
     // })
   }
   columnList = [
@@ -255,7 +255,7 @@ throw new Error('Method not implemented.');
   moreIconClick(event: any) { }
   onPageChange(event: any) { }
   nurseryNameChange(event: any) {
-    console.log('namecheck', event)
+    // console.log('namecheck', event)
     this.totalData.nursery_name = event.target.value
   }
   statusChange(event: any) {
@@ -288,7 +288,7 @@ throw new Error('Method not implemented.');
   //   if (event.target && event.target.value) {
   //     this.totalData.area = event.target.value;
   //     this.apiService.getRoDetails('VIRUDHUNAGAR', this.pincodeData[0]?.id).subscribe(res => {
-  //       console.log(res, 'ressss rooooooo');
+  //       // console.log(res, 'ressss rooooooo');
 
   //     })
   //   }
@@ -317,13 +317,13 @@ throw new Error('Method not implemented.');
   
   // updateOnClick(event: any) {
   //   this.subscription.add(this.apiService.addNursery(this.totalData).subscribe(res => {
-  //     console.log(res, 'res added');
+  //     // console.log(res, 'res added');
 
   //   }))
   // }
   updateOnClick(event: any) {
     // Removed the API service call
-    console.log('Data to be added:', this.totalData);
+    // console.log('Data to be added:', this.totalData);
   }
 
   // pincode(event: any) {
@@ -340,7 +340,7 @@ throw new Error('Method not implemented.');
 
   //   if (event.target && event.target.value) {
   //     this.subscription.add(this.apiService.getRoDetails("VIRUDHUNAGAR", "626001").subscribe(res => {
-  //       console.log(res, 'ressss rooooooo');
+  //       // console.log(res, 'ressss rooooooo');
 
   //     }))
   //   }

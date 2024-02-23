@@ -15,11 +15,11 @@ export class DashboardComponent {
     this.apiService.getDashboardschemes().subscribe(data=>{
       this.dashBoardDetails = data;
       // this.userCount  = this.dashBoardDetails[0].userCount;
-      console.log('dashboardDataVerification',data)
+      // console.log('dashboardDataVerification',data)
     })
     this.apiService.getDashboardRequest().subscribe(data=>{
       this.schemesList = data;
-      console.log('SchemesListData',data)
+      // console.log('SchemesListData',data)
     })
   }
   moreClick(event: any) {}

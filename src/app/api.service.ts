@@ -3,6 +3,8 @@
 import { Injectable } from "@angular/core";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { Observable } from "rxjs";
+import { BehaviorSubject, catchError, tap } from "rxjs";
+import CryptoJS from 'crypto-js';
 
 @Injectable({
   providedIn: "root",
@@ -25,6 +27,8 @@ export class ApiService {
 
   constructor(private http: HttpClient) { }
 
+  private currentTitleSubject = new BehaviorSubject<string>('');
+  currentTitle$: Observable<string> = this.currentTitleSubject.asObservable();
 
 
 // dashboard GET request
@@ -40,7 +44,15 @@ getDashboardUserCount(): Observable<any> {
 }
 
 
+setCurrentTitle(title: string) {
+  this.currentTitleSubject.next(title);
+  const encryptedTitle = CryptoJS.AES.encrypt(title, 'secret passphrase').toString();
+  localStorage.setItem('activeMenu', encryptedTitle);
+}
 
+getCurrentTitle(): Observable<string> {
+  return this.currentTitle$;
+}
 
 
 
@@ -108,7 +120,7 @@ getDashboardUserCount(): Observable<any> {
   }
 
   getFliterUser(value: any): Observable<any> {
-    console.log("value_for_Filter", value);
+    // console.log("value_for_Filter", value);
 
     const headers = new HttpHeaders({
       "content-type": "application/json",
@@ -123,7 +135,7 @@ getDashboardUserCount(): Observable<any> {
 
   }
   getFliterRO(value: any): Observable<any> {
-    console.log("value_for_Filter", value);
+    // console.log("value_for_Filter", value);
 
     const headers = new HttpHeaders({
       "content-type": "application/json",
@@ -139,7 +151,7 @@ getDashboardUserCount(): Observable<any> {
   }
 
   getFliterAdmin(role_type_id: number, limit: number, offset: number, search_by: any, search_role_type_id: number): Observable<any> {
-    console.log("value_for_Filter", search_by);
+    // console.log("value_for_Filter", search_by);
 
     const headers = new HttpHeaders({
       "content-type": "application/json",
@@ -225,7 +237,7 @@ getDashboardUserCount(): Observable<any> {
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
-    console.log("Get_User_list_BY,Roleid", role_type_id, limit, offset);
+    // console.log("Get_User_list_BY,Roleid", role_type_id, limit, offset);
     return this.http.get<any>(this.apiUrl + `apiserver/web/userManagement?role_type_id=${role_type_id}&limit=${limit}&offset=${offset}&search_by=${search_by ? search_by : ""}&search_role_type_id=${search_role_type_id ? search_role_type_id : ""}`, {
       headers: headers,
     });
@@ -247,7 +259,7 @@ getDashboardUserCount(): Observable<any> {
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
-    console.log(area, 'aresssss');
+    // console.log(area, 'aresssss');
 
     return this.http.get(this.apiUrl + `crud/public/officer_areas?fields[officer_areas]=officer_area_id,pincode,area,district&timezone=Asia/kolkata&fields[admins]=user_name&filters={"aggregator": "and","conditions": [{"field": "officer_areas.pincode","operator": "equal","value": 626001},{"field": "officer_areas.area","operator": "equal","value":${area} },{"field": "admins.is_active","operator": "equal","value":true },{"field": "admins.is_deleted","operator": "equal","value":false}]}`, {
       headers: headers,

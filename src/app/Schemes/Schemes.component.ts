@@ -31,7 +31,7 @@ throw new Error('Method not implemented.');
 
       this.dataList = this.schemeDetails.schemeList.data.map((item:any) => ({ ...item, isChecked: false }));
 
-      console.log("schememanagementDetails", data,this.dataList);
+      // console.log("schememanagementDetails", data,this.dataList);
     } catch (error) {
       console.error('Error fetching scheme management details:', error);
       // Handle error, e.g., show an error message to the user
@@ -43,7 +43,7 @@ throw new Error('Method not implemented.');
     this.isSlideOverVisible = !this.isSlideOverVisible;
   }
 uploadFile($event: Event) {
-  console.log("fileUploadddddd");
+  // console.log("fileUploadddddd");
 }
 totalData ={
   scheme_name: "", // mandatory
@@ -202,7 +202,7 @@ columnList = [
     
   }
   schemeChange(event: any) {
-    console.log("nameCheck",event);
+    // console.log("nameCheck",event);
     
     this.totalData.scheme_name = event.target.value
   }
@@ -298,7 +298,7 @@ columnList = [
   //   if (existingSapling) {
   //     // For example, you can update the quantity of the existing sapling
   //     existingSapling.saplingsQuantity += this.totalData.quantity;
-  //     console.log('Sapling quantity updated:', existingSapling);
+  //     // console.log('Sapling quantity updated:', existingSapling);
   //   } else {
   //     // If the sapling does not exist, add it to the dataList2 array
   //     const newSaplingData = {
@@ -307,7 +307,7 @@ columnList = [
   //       action: "i-[hm--trash01]",
   //     };
   //     this.dataList2.push(newSaplingData);
-  //     console.log('New sapling added:', newSaplingData);
+  //     // console.log('New sapling added:', newSaplingData);
   //   }
   
   //   // Clear the sapling data after adding
@@ -327,12 +327,12 @@ columnList = [
   addSchemesOnClick(event: any) {}
 
 deleteButtonClick($event: any) {
-  console.log("Selected Row IDs:", this.selectedRowIds,"Delete event");
+  // console.log("Selected Row IDs:", this.selectedRowIds,"Delete event");
 
   }
 
   handleRowCheckboxChange(selectedRowIds: any[],checked : boolean) {
-    console.log("Selected Row IDs:", selectedRowIds);
+    // console.log("Selected Row IDs:", selectedRowIds);
     this.isSelected = true;
     this.selectedRowIds=selectedRowIds
     // Do whatever you need to do with the selected row IDs

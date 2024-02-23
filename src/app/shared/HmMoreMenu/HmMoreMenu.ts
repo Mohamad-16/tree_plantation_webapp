@@ -96,7 +96,7 @@ export class HmMoreMenu implements OnInit {
 
   constructor(private elementRef: ElementRef) { }
   ngOnInit(): void {
-    console.log(this.iconTrailing);
+    // console.log(this.iconTrailing);
 
   }
   /**

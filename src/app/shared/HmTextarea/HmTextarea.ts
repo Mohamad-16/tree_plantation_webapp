@@ -36,7 +36,7 @@ export class HmTextarea implements OnInit {
 
   ngOnInit(): void {
     this.onEmittedFormControl.emit(this.control);
-    console.log();
+    // console.log();
 
   }
 

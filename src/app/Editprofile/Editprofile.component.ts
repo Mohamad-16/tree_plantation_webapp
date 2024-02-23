@@ -22,7 +22,7 @@ export class EditprofileComponent {
   ];
 
   breadCrumbData(event: Event) {
-    console.log("EDIT_EVENT",event)
+    // console.log("EDIT_EVENT",event)
     this.router.navigate(['/dashboard']);
 
   }
@@ -30,7 +30,7 @@ export class EditprofileComponent {
   ViewDetailsClick(event: any) {}
   settingsClick(event: any) {}
   profileImageClick(event: any) {
-    console.log("EDIT_EVENT",event)
+    // console.log("EDIT_EVENT",event)
 
   }
   firstNameChange(event: any) {}

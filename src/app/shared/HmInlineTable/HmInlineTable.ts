@@ -59,14 +59,14 @@ export class HmInlineTable implements OnInit,OnChanges {
     this.dataTableList = this.dataListArr;
     this.dataTableConstantData = this.dataTableList;
     this.columnListArr = this.columnList;
-    console.log(this.columnList);
+    // console.log(this.columnList);
 
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log("----inline table simple change")
+    // console.log("----inline table simple change")
     if (changes['dataList']) {
-      console.log("----data list change")
+      // console.log("----data list change")
       this.dataListArr = this.dataList;
       this.dataTableList = this.dataListArr;
       this.dataTableConstantData = this.dataTableList;
@@ -94,7 +94,7 @@ export class HmInlineTable implements OnInit,OnChanges {
       row: index,
       column: column
     };
-    console.log(response);
+    // console.log(response);
   }
 
   onValueChange(newValue: any, index: number, column: number) {
@@ -140,7 +140,7 @@ export class HmInlineTable implements OnInit,OnChanges {
       column: column
     };
     this.onSelectAutocompleteItems.emit(response);
-    console.log(response)
+    // console.log(response)
   }
 
   autocompleteClearEvent(event: any, index: number, column: number) {

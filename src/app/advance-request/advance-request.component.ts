@@ -27,7 +27,7 @@ export class AdvanceRequestComponent implements OnInit{
     constructor(public apiService: ApiService, private route: ActivatedRoute, private router: Router){
       this.apiService.getAdvanceRequestDetails().subscribe((data: never[])=>{
         this.AdvanceRequestDetails = data;
-        console.log('saplingDataVerification',data)
+        // console.log('saplingDataVerification',data)
       })
       this.route.params.subscribe((params: { [x: string]: string; }) => {
   
@@ -422,7 +422,7 @@ export class AdvanceRequestComponent implements OnInit{
     total=10;
     excutedName = ''
     tabChange(event: any) {
-      console.log(event ,'event tabbb');
+      // console.log(event ,'event tabbb');
       switch (event.name) {
         case "Request":
           this.dataList = this.RequestDataList

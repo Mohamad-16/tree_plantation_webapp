@@ -24,7 +24,7 @@ export class HmTexteditor{
 
   change(){
     this.onChangeEmit.emit(this.html)
-    console.log(this.html);
+    // console.log(this.html);
     
   }
     

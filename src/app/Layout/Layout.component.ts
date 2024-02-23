@@ -1,12 +1,13 @@
-import { Component,ElementRef, HostListener } from "@angular/core";
+import { ChangeDetectorRef, Component,ElementRef, HostListener, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { Router } from "@angular/router";
+import { ApiService } from "@app/api.service";
 
  
 @Component({
   selector: "layout-component, LayoutComponent",
   templateUrl:'./Layout.component.html',styleUrls: ['./Layout.component.css']})
-export class LayoutComponent {
+export class LayoutComponent implements OnInit{
   saplingManagementIcon = `<svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
   <g clip-path="url(#clip0_45_44192)">
   <path fill-rule="evenodd" clip-rule="evenodd" d="M2.75093 19.4198C2.52537 19.4198 2.375 19.5702 2.375 19.7957V23.6678C2.375 23.8934 2.52537 24.0438 2.75093 24.0438H20.9461C21.1716 24.0438 21.322 23.8934 21.322 23.6678V19.7957C21.322 19.5702 21.1716 19.4198 20.9461 19.4198H12.2244V9.64553L13.1643 9.60793C16.7356 9.49515 19.6303 6.60047 19.7055 3.0667L19.7431 1.75093C19.7431 1.63815 19.7055 1.56297 19.6303 1.48778C19.5551 1.41259 19.4424 1.375 19.3672 1.375L18.0514 1.41259C14.48 1.52537 11.5854 4.42006 11.5102 7.95383L11.4726 9.26959V10.9613C10.3824 8.78088 8.20196 7.27715 5.60802 7.20196L4.29226 7.16437C4.17948 7.16437 4.10429 7.20196 4.02911 7.27715C3.95392 7.35233 3.91633 7.46511 3.91633 7.5403L3.95392 8.85607C4.0667 12.4274 6.96138 15.3221 10.4952 15.3973L11.435 15.4349V19.3822H2.75093V19.4198ZM18.089 2.12687C14.9312 2.23965 12.3748 4.79599 12.262 7.95383L12.2244 8.89366L13.1643 8.85607C16.3221 8.74329 18.8785 6.18694 18.9912 3.02911L19.0288 2.08927L18.089 2.12687ZM10.5327 14.683C7.37491 14.5702 4.81856 12.0139 4.70578 8.85607L4.66819 7.91623L5.60802 7.95383C8.76586 8.06661 11.3222 10.623 11.435 13.7808L11.4726 14.7206L10.5327 14.683ZM3.12687 23.2919H20.5326V20.1716H3.12687V23.2919Z" fill="black"/>
@@ -27,9 +28,18 @@ iconEvent($event: Event) {
 this.ispopoveropen=!this.ispopoveropen;
 }
 public logoutPage : boolean = false;
-  constructor(public router:Router,private elRef: ElementRef){}
+constructor(public router:Router,private elRef: ElementRef, public apiService: ApiService, private cdr: ChangeDetectorRef){}
+currentTitle:any;
+selectedNavItem: string = '';
+
+ngOnInit(): void {
+  this.apiService.getCurrentTitle().subscribe((title:any) => {
+    this.currentTitle = title;
+    this.cdr.detectChanges();
+
+  });
+}
  
-  selectedNavItem: string = '';
   navList = [
     {
       name: "Dashboard",
@@ -148,19 +158,19 @@ public logoutPage : boolean = false;
  
  
   showOptions(ev: any) {
-    console.log(ev);
+    // console.log(ev);
   }
  
   menuOnclick(event:any){
     this.router.navigate([event.routerLink])    
   }
   getMenuData(event: any) {
-    console.log(event,"editttttt");
+    // console.log(event,"editttttt");
     if (event.label === "Edit Profile") {
       this.router.navigate(['/editprofile']);
     }
     if (event.label === "Logout") {
-
+      localStorage.removeItem("activeMenu");
       this.logoutPage = true;
       // window.location.reload();
     }
@@ -173,7 +183,7 @@ this.logoutPage = value;
   onDocumentClick(event: MouseEvent) {
     if (!this.elRef.nativeElement.contains(event.target)) {
       this.closePopover();
-      console.log("close");
+      // console.log("close");
       
     }
   }
