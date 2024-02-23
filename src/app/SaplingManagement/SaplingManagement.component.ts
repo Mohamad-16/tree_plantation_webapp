@@ -87,8 +87,8 @@ throw new Error('Method not implemented.');
           this.dataList = (response as SaplingsTableResponse).saplingRequestsList;
           this.total = (response as SaplingsTableResponse).total;
 
-          console.log("data",this.dataList);
-          console.log("total",this.total);
+          // console.log("data",this.dataList);
+          // console.log("total",this.total);
           
           
         } else {
@@ -254,7 +254,7 @@ pageList = [5, 25, 50, 75, 100];
   
   excutedName = ''
   tabChange(event: any) {
-    console.log(event ,'event tabbb');
+    // console.log(event ,'event tabbb');
     switch (event.name) {
       case "Request":
         
@@ -293,7 +293,7 @@ pageList = [5, 25, 50, 75, 100];
 // }
   
   handleRowCheckboxChange(selectedRowIds: any[],checked : boolean) {
-    console.log("Selected Row IDs:", selectedRowIds);
+    // console.log("Selected Row IDs:", selectedRowIds);
     // this.isSelected = true;
     this.selectedRowIds=selectedRowIds
   }

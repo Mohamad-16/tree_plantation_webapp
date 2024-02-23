@@ -174,19 +174,19 @@ constructor(private router: Router, private apiService: ApiService, private form
       const enterednewPassword = data1.value.newPassword;
       const enteredconfirmPassword = data1.value.confirmPassword;
       const payload1 = { emailId: enteredEmail, password: enterednewPassword};
-      console.log("enteredEmail",enteredEmail);
-      console.log("passworddd",enterednewPassword);
+      // console.log("enteredEmail",enteredEmail);
+      // console.log("passworddd",enterednewPassword);
       
       
       try {
         // debugger;
         const response = await this.apiService.getforgetpassword(payload1).toPromise();
         if (response) {
-          console.log("response",response);
+          // console.log("response",response);
           
           
           // handle successful response
-          console.log('Credentials matched. Navigating to dashboard11...');
+          // console.log('Credentials matched. Navigating to dashboard11...');
           this.router.navigate(['/layout/dashboard']); 
  // Example navigation
         } else {
@@ -216,7 +216,7 @@ constructor(private router: Router, private apiService: ApiService, private form
     if (this.errorMessage) {
       // If there's an error message from the server, display it
       this.emailError = this.errorMessage;
-      console.log("this.emailerror",this.emailError)
+      // console.log("this.emailerror",this.emailError)
 
     } else {
       // Otherwise, check for form validation errors

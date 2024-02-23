@@ -299,7 +299,7 @@ export class ApiService {
         headers: headers,
         
       }).toPromise();
-      console.log("DFO response",response);
+      // console.log("DFO response",response);
       
       return response;
     } catch (error) {
@@ -650,7 +650,7 @@ export class ApiService {
     return this.http.post<any>(this.apiUrl + 'webAdmin/forgotPassword', payload1)
       .pipe(
         tap((response: any) => {
-          console.log('API response:', response);
+          // console.log('API response:', response);
         }),
         catchError(error => {
           console.error('API error:', error);
@@ -739,7 +739,7 @@ export class ApiService {
       const response = await this.http.get<any>(this.apiUrl + `schemes/${value}`, {
         headers: headers,
       }).toPromise();
-      console.log(response,"response id scheme");
+      // console.log(response,"response id scheme");
       
       return response;
     } catch (error) {
@@ -808,20 +808,20 @@ export class ApiService {
 
 
  
-  getUserManagementRO(): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-    return this.http.get<any>(this.apiUrl + "getUserManagementRO", {
-      headers: headers,
-    });
-  }
+  // getUserManagementRO(): Observable<any> {
+  //   const headers = new HttpHeaders({
+  //     "content-type": "application/json",
+  //     Authorization: `Bearer ${this.token}`,
+  //   });
+  //   return this.http.get<any>(this.apiUrl + "getUserManagementRO", {
+  //     headers: headers,
+  //   });
+  // }
 
 
-  getlogin(payload1: any): Observable<any> {
-    return this.http.post<any>(this.apiUrl + 'webAdmin/adminlogin', payload1);
-  }
+  // getlogin(payload1: any): Observable<any> {
+  //   return this.http.post<any>(this.apiUrl + 'webAdmin/adminlogin', payload1);
+  // }
 
 
   getRoDetails(area: string, pincode: string): Observable<any> {

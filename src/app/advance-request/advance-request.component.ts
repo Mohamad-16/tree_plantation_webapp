@@ -216,9 +216,9 @@ throw new Error('Method not implemented.');
         if (response && response.saplingRequestsList) {
           this.dataList = response.saplingRequestsList;
           this.cdr.detectChanges();
-          console.log("payloaddd",payload1);
+          // console.log("payloaddd",payload1);
           
-          console.log("dataList", this.dataList);
+          // console.log("dataList", this.dataList);
         } else {
           console.error('Error: Sapling requests list not found in API response');
         }
@@ -234,7 +234,7 @@ throw new Error('Method not implemented.');
       this.selectedItem = item;
     }
     handleRowCheckboxChange(selectedRowIds: any[],checked : boolean) {
-      console.log("Selected Row IDs:", selectedRowIds);
+      // console.log("Selected Row IDs:", selectedRowIds);
       // this.isSelected = true;
       this.selectedRowIds=selectedRowIds
     }
