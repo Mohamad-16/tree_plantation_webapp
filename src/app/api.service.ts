@@ -35,6 +35,7 @@ export class ApiService {
 
   setCurrentTitle(title: string) {
     this.currentTitleSubject.next(title);
+    localStorage.setItem('activeMenu', JSON.stringify(title));
   }
 
   getCurrentTitle(): Observable<string> {
@@ -430,6 +431,24 @@ export class ApiService {
       return response;
     } catch (error) {
       throw error; // Rethrow the error to be handled by the calling code
+    }
+  }
+
+  async nurseryUpdate(id: any, body: any): Promise<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.put<any>(this.apiUrl + `nurseries/${id}`, {
+        headers: headers,
+        body: body
+      }).toPromise();
+
+      return response;
+    } catch (error) {
+      throw error;
     }
   }
 

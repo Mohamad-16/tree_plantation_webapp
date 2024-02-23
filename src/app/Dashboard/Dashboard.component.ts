@@ -1,23 +1,22 @@
 import { Component, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { ApiService } from "@app/api.service";
+import { QueryParam } from "@app/Interface/query-param";
 
 @Component({
   selector: "dashboard-component, DashboardComponent",
   templateUrl:'./Dashboard.component.html',styleUrls: ['./Dashboard.component.css']})
 export class DashboardComponent implements OnInit {
-  public dashBoardDetails : any;
-  public schemesList:any;
+  dashBoardDetails : any;
+  schemesList:any;
   totalUsers:any;
   totalSchemes:any;
   saplingsPlating:any;
-  districtData:String ="";
-  schemeDistrict:String ="";
+  districtData:string ="";
+  schemeDistrict:string ="";
 
   constructor(public apiService: ApiService){}
   
-  moreClick(event: any) {}
-
   ngOnInit() {
     this.getList();
     this.districtData = "Virudhunagar";
@@ -30,18 +29,16 @@ export class DashboardComponent implements OnInit {
       this.dashBoardDetails = await this.apiService.getUpcomingschemes();
     } catch (error) {
       console.error('Error fetching dashboard data:', error);
-      // Handle error if needed
     }
 
     try {
       this.schemesList = await this.apiService.getSaplingRequest();
     } catch (error) {
       console.error('Error fetching schemes list:', error);
-      // Handle error if needed
     }
 
     try {
-      const totalUserData = {
+      const totalUserData: QueryParam = {
         "index": 0,
         "limit": 1000,
         "aggregator": "and",
@@ -73,7 +70,7 @@ export class DashboardComponent implements OnInit {
     }
 
     try {
-      const totalScheme = {
+      const totalScheme: QueryParam = {
         "index": 0,
         "limit": 1000,
         "aggregator": "and",
