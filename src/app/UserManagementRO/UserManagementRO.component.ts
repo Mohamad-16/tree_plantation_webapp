@@ -365,7 +365,7 @@ adminsList: any;
   async createDFO(payload: addRO): Promise<boolean> {
     try {
       const response = await this.apiService.addRO(payload)
-      console.log("Response", response);
+      // console.log("Response", response);
 
       return response && response.total > 0;
     } catch (error) {
@@ -402,7 +402,7 @@ adminsList: any;
 
       
     });
-    console.log("formdata", this.roForm, formattedDate1, currentDate1, formattedDate)
+    // console.log("formdata", this.roForm, formattedDate1, currentDate1, formattedDate)
   }
 
 
@@ -430,7 +430,7 @@ async actionDelete(event:any){
     // console.log(deleteData,'delete output');
      
   }catch(error){
-    console.log(error,'error');
+    // console.log(error,'error');
     
   }
 
