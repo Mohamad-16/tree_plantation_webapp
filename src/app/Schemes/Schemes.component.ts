@@ -907,6 +907,8 @@ export class SchemesComponent implements OnInit {
 
     if (event.toString().length == 6) {
 
+      this.schemesForm.controls['pincode'].setValue(parseInt(event));
+
       this.getDistrictArea(event)
 
     }

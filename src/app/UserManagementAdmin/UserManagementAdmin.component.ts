@@ -460,10 +460,14 @@ export class UserManagementAdminComponent {
 
 
   pincodeChange(event: any) {
-    if (event > 600000 && event < 700000) {
-      console.log("pincode", event);
+   
+
+    if (event.toString().length == 6) {
+
+      this.dfoForm.controls['workLocationPincode'].setValue(parseInt(event));
 
       this.getDistricts(event)
+
     }
   }
   PasswordIconClick(event: any) {
