@@ -150,7 +150,7 @@
 
                 <HmInputBox label="Scheme Name" placeHolder="The Agri Horticultural Society Gardens"
                   [requiredMsg]="getErrorMessageForControl('schemeName')" [isRequired]="controlHasErrors('schemeName')"
-                  formControlName="schemeName" [isRequired]="isFormControlInvalid('schemeName')"
+                  formControlName="schemeName" [isRequired]="controlHasErrors('schemeName')"
                   class="flex-col shrink-0  justify-start items-start w-full" (onInputChange)="schemeChange($event)">
                 </HmInputBox>
 
@@ -238,8 +238,8 @@
                   (onSelectedItem)="saplingNameChange($event)" [disable]="false">
                 </HmAutocomplete>
 
-                <HmInputBox label="Quantity" placeHolder="Enter the quantity" inputType="number" [value]="this.quantity"
-                  class="flex-col shrink-0 w-72 justify-end items-start" (onInputChange)="quantityChange($event)">
+                <HmInputBox label="Quantity" placeHolder="Enter the quantity" inputType="number" [value]="quantity"
+                  class="flex-col shrink-0 w-72 justify-end items-start" (onInputvalueChange)="quantityChange($event)">
                 </HmInputBox>
 
                 <HmButton text="Add" size="md" variant="success" textSize="md"
@@ -248,12 +248,12 @@
 
               </div>
 
-              <ng-template [ngIf]="">
-                <p class="text-sm p-2 text-red-500 w-full">{{  '1' }}</p>
+              <ng-template [ngIf]="schemesSaplingDataList && schemesSaplingDataList.length==0">
+                <p class="text-sm p-2 text-red-500 w-full">{{  'Minimun you need to add one sapling to scheme' }}</p>
               </ng-template>
 
               <HmTable [columnList]="columnList2" [dataList]="schemesSaplingDataList" idColumnName="" minHeight="100px"
-                (iconActionClick)="deleteButtonClick($event)"
+                (iconMultiActionClick)="deleteButtonClick($event)"
                 class="flex-row flex-wrap shrink-0 justify-start items-start h-400 self-stretch"></HmTable>
 
 
@@ -304,11 +304,11 @@
               class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
               <HmInputBox label="Venue" placeHolder="Adyar, Chennai" formControlName="venue"  [requiredMsg]="getErrorMessageForControl('venue')" [isRequired]="controlHasErrors('venue')"
-                [isRequired]="isFormControlInvalid('venue')"
+                [isRequired]="controlHasErrors('venue')"
                 class="flex-col shrink-0 w-[48.5%] justify-start items-start" (onInputChange)="venuChange($event)">
               </HmInputBox>
               <HmInputBox label="Pincode" placeHolder="632312" formControlName="pincode" inputType="number" [requiredMsg]="getErrorMessageForControl('pincode')" [isRequired]="controlHasErrors('pincode')"
-                class="flex-col shrink-0 w-[48.5%] justify-start items-start" (onInputChange)="pincodeChange($event)">
+                class="flex-col shrink-0 w-[48.5%] justify-start items-start" (onInputvalueChange)="pincodeChange($event)">
               </HmInputBox>
 
             </div>

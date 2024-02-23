@@ -37,8 +37,8 @@ import { HmLabel } from "../HmLabel/HmLabel";
 })
 export class HmDatePickerN implements OnInit {
 
-  onChange: any = () => {};
-  onTouched: any = () => {};
+  onChange: any = () => { };
+  onTouched: any = () => { };
 
   writeValue(value: any): void {
     this.customDate = value;
@@ -84,7 +84,7 @@ export class HmDatePickerN implements OnInit {
   rows: any = [];
   isShow: boolean = false;
   isTimeShow: boolean = false;
-  currentDate: any; 
+  currentDate: any;
   position: any;
   @Input() format: string = 'datePicker'// dateTimePicker | timePicker | datePicker
   @Input() label!: any;
@@ -143,10 +143,10 @@ export class HmDatePickerN implements OnInit {
     }
     this.customDateInput();
   }
-  formats:any={
-    datePicker:'DD-MM-YYYY',
-    timePicker:'hh:mm A',
-    dateTimePicker:'DD-MM-YYYY hh:mm A'
+  formats: any = {
+    datePicker: 'DD-MM-YYYY',
+    timePicker: 'hh:mm A',
+    dateTimePicker: 'DD-MM-YYYY hh:mm A'
   }
   showDatePicker(event?: MouseEvent) {
     this.isShow = !this.isShow;
@@ -398,6 +398,8 @@ export class HmDatePickerN implements OnInit {
       data.push(d);
       let generate = data.join("-");
       this.customDate = generate;
+      this.onChange(this.customDate);
+
     }
     this.customDateInput();
   }
@@ -450,6 +452,9 @@ export class HmDatePickerN implements OnInit {
             `${this.selectedAmPm}`;
           // Now you can use updatedCustomDate wherever you need it
           this.customDate = updatedCustomDate;
+          this.onChange(this.customDate);
+          this.onSelectedDay.emit(1)
+
         } else {
           console.error("Invalid custom date:", this.customDate);
         }
@@ -465,15 +470,19 @@ export class HmDatePickerN implements OnInit {
       if (this.selectedAmPm === undefined) {
         this.selectedAmPm = this.isCurrentAmPm;
       }
-        // Construct the selected time string
-        const formattedTime = `${this.selectedHour}:${this.selectedMinute} ${this.selectedAmPm}`;
+      // Construct the selected time string
+      const formattedTime = `${this.selectedHour}:${this.selectedMinute} ${this.selectedAmPm}`;
 
-        // Construct the updated time string
-        const updatedTime = `${this.selectedHour}:${this.selectedMinute} ${this.selectedAmPm}`;
+      // Construct the updated time string
+      const updatedTime = `${this.selectedHour}:${this.selectedMinute} ${this.selectedAmPm}`;
 
-        // Update the customDate with the updated time
-        this.customDate = updatedTime;
-      }
+      // Update the customDate with the updated time
+      this.customDate = updatedTime;
+      this.onChange(this.customDate);
+      this.onSelectedDay.emit(1)
+
+
     }
-  
+  }
+
 }

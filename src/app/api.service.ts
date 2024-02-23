@@ -643,6 +643,8 @@ export class ApiService {
       const response = await this.http.get<any>(this.apiUrl + `schemes/${value}`, {
         headers: headers,
       }).toPromise();
+      console.log(response,"response id scheme");
+      
       return response;
     } catch (error) {
       console.error('Error get scheme by id:', error);
