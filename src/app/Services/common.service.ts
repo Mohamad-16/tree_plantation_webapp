@@ -7,18 +7,29 @@ export class CommonService {
 
   constructor() { }
 
-  getCurrentDateTime() {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0'); 
-    const day = String(now.getDate()).padStart(2, '0');
-    const hours = String(now.getHours()).padStart(2, '0');
-    const minutes = String(now.getMinutes()).padStart(2, '0');
-    const seconds = String(now.getSeconds()).padStart(2, '0');
-    
-    return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
-}
+  getCurrentDateTime(id: number): string {
+    // id = 1[date with time]/2[date time with timezone]/3[date]
 
- 
+    const currentDate = new Date();
+
+    // date with time : 2024-02-20 17:37:40  
+    const formattedDate1 = currentDate.toISOString().slice(0, 19).replace('T', ' ');
+    // date time with time zone : 2024-02-20T17:37:40.016Z
+    const formattedDate = currentDate.toISOString();
+
+    // date only : 2024-02-20
+    const currentDate1 = new Date().toISOString().split('T')[0];
+    if(id == 1){
+      return formattedDate1
+
+    }else if(id == 2){
+      return formattedDate
+    }
+    else{
+      return currentDate1
+    }
+  }
+
+
 
 }

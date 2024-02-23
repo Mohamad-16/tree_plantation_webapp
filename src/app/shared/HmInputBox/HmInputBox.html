@@ -41,12 +41,10 @@
       style="font-size: 14.5px;"
     />
     <ng-template [ngIf]="trailingIcon">
-      <div
-        class="absolute inset-y-0 right-0 flex items-center pr-3"
-        (click)="onIconClick()"
+      <div (onClick)="iconClick($event)"
+        class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3"
       >
-      <HmIcon [icon]='trailingIcon' size="lg"></HmIcon>
-      
+      <HmIcon   [icon]='trailingIcon' size="lg"></HmIcon>
       </div>
     </ng-template>
   </div>

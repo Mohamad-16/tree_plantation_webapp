@@ -4,11 +4,12 @@ import { Router } from "@angular/router";
 import { HttpClient } from '@angular/common/http';
 import { ApiService } from "@app/api.service";
 import { Subscription } from "rxjs";
-import { ValidateService } from "@app/validate.service";
+import { ValidateService } from "@app/Services/validate.service";
 import { QueryParam } from "@app/Interface/query-param";
 import { addDFO } from "@app/Interface/add-dfo";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators } from "@angular/forms";
 import { AuthService } from "@app/Services/auth.service";
+import { CommonService } from "@app/Services/common.service";
 
 
 @Component({
@@ -17,6 +18,12 @@ import { AuthService } from "@app/Services/auth.service";
   styleUrls: ['./UserManagementAdmin.component.css']
 })
 export class UserManagementAdminComponent {
+
+
+  @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
+
+  // table list
+
   dataList: any
   total: any
 
@@ -47,7 +54,7 @@ export class UserManagementAdminComponent {
     },
     {
       columnName: "UserId",
-      dataField: "userId",
+      dataField: "departmentId",
       type: "text",
       isSorting: false,
     },
@@ -93,13 +100,16 @@ export class UserManagementAdminComponent {
     },
   ];
 
+  pageList = [10, 25, 50, 75, 100];
+
+
   // role drop down
   roleList: any = [{
-    roleId: 1,
+    roleId: 2,
     roleName: "Admin ( DFO )"
   }]
   // district drop down
-  // districtList : any 
+  districtList: any
 
   queryParamExistMailId: QueryParam = {
     "aggregator": "and",
@@ -119,113 +129,42 @@ export class UserManagementAdminComponent {
     ]
   }
 
+
+  isSlideOverVisible = false;
+  isEditScenario = false;
+
+
   // add/edit form 
 
   dfoForm!: FormGroup
+  dfoPassword!: FormGroup<any>;
+
   fb: FormBuilder = new FormBuilder();
-
-
-
-
-
 
 
   public userManagementAdminDetails: any;
   private subscription: Subscription = new Subscription;
 
 
-  newOrExistData: NewOrExistData = {
-    role_id: 0,
-    role: "Admin ( DFO )",
-    first_name: "", // mandatory
-    last_name: "",
-    mobile_number: null,
-    email_id: "",  // mandatory
-    password: "**********",  // mandatory
-    department: "Tamilnadu Forest Department", //organization name  - may be it is default and fixed value 
-    department_id: "", // user_id - how to handle this user id > auto generator or ..
-    work_location_district: "",    // mandatory
-    work_location_address: "",
-    is_active: true
+  // fliter variables
+  limit: number = 10;
+  index: number = 0;
+  search_by: string | null = '';
 
-  }
-
-  districtList: { key: string, value: string }[] = [
-    { key: "Ariyalur", value: "Ariyalur" },
-    { key: "Chengalpattu", value: "Chengalpattu" },
-    { key: "Chennai", value: "Chennai" },
-    { key: "Coimbatore", value: "Coimbatore" },
-    { key: "Cuddalore", value: "Cuddalore" },
-    { key: "Dharmapuri", value: "Dharmapuri" },
-    { key: "Dindigul", value: "Dindigul" },
-    { key: "Erode", value: "Erode" },
-    { key: "Kallakurichi", value: "Kallakurichi" },
-    { key: "Kancheepuram", value: "Kancheepuram" },
-    { key: "Kanyakumari", value: "Kanyakumari" },
-    { key: "Karur", value: "Karur" },
-    { key: "Krishnagiri", value: "Krishnagiri" },
-    { key: "Madurai", value: "Madurai" },
-    { key: "Nagapattinam", value: "Nagapattinam" },
-    { key: "Namakkal", value: "Namakkal" },
-    { key: "Nilgiris", value: "Nilgiris" },
-    { key: "Perambalur", value: "Perambalur" },
-    { key: "Pudukkottai", value: "Pudukkottai" },
-    { key: "Ramanathapuram", value: "Ramanathapuram" },
-    { key: "Ranipet", value: "Ranipet" },
-    { key: "Salem", value: "Salem" },
-    { key: "Sivaganga", value: "Sivaganga" },
-    { key: "Tenkasi", value: "Tenkasi" },
-    { key: "Thanjavur", value: "Thanjavur" },
-    { key: "Theni", value: "Theni" },
-    { key: "Thoothukudi", value: "Thoothukudi" },
-    { key: "Tiruchirappalli", value: "Tiruchirappalli" },
-    { key: "Tirunelveli", value: "Tirunelveli" },
-    { key: "Tirupathur", value: "Tirupathur" },
-    { key: "Tiruppur", value: "Tiruppur" },
-    { key: "Tiruvallur", value: "Tiruvallur" },
-    { key: "Tiruvannamalai", value: "Tiruvannamalai" },
-    { key: "Tiruvarur", value: "Tiruvarur" },
-    { key: "Vellore", value: "Vellore" },
-    { key: "Viluppuram", value: "Viluppuram" },
-    { key: "Virudhunagar", value: "Virudhunagar" }
-  ];
-  
-
-
-
-
-  isSlideOverVisible = false;
-  isEditScenario = false;
-  required = false;
-
-  @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
-
-
-  pageList = [10, 25, 50, 75, 100];
-  isFirstNameInvalid: boolean = false;
-  isMobileNumberInvalid: boolean = false;
-  isEmailInvalid: boolean = false;
-  isPasswordInvalid: boolean = false;
-  search_user_type_id: number | undefined
-  search_by: string | undefined
-  pageNo: number = 0;
-  pageSize: number = 10;
-
+  //  password change
+  isIconOpen: boolean = false
   icon: string = 'i-[hm--eyeoff]'
   isChangepwdNotClick: boolean = false
 
-  errorMessage: string = '';
+
+  submitted: boolean = false;
+  changePasswordBtn: string = 'Change Password';
+  inputtype: string = 'password';
 
 
 
 
-
-
-
-
-
-
-  constructor(private router: Router, private http: HttpClient, public apiService: ApiService, private cdr: ChangeDetectorRef, private validService: ValidateService, private authservice: AuthService) {
+  constructor(private router: Router, private http: HttpClient, public apiService: ApiService, private cdr: ChangeDetectorRef,private commonService: CommonService,  private validService: ValidateService, private authservice: AuthService) {
 
 
 
@@ -249,6 +188,7 @@ export class UserManagementAdminComponent {
         this.dataList = []
         this.dataList = response.adminsList;
         this.total = response.total;
+
         this.cdr.detectChanges()
       } else {
         console.error('Invalid response format');
@@ -274,21 +214,94 @@ export class UserManagementAdminComponent {
     }
   }
 
-  // add new DFO 
-
+  // create dfo
   async createDFO(payload: addDFO): Promise<boolean> {
     try {
-      const response = await this.apiService.addDFO(payload)
+      const response = await this.apiService.addDFO(payload);
       console.log("Response", response);
 
-      return response && response.total > 0;
+      return response && response.error === false;
     } catch (error) {
-      console.error('Error checking if email exists:', error);
+      console.error('Error creating DFO:', error);
+      return false;
+    }
+  }
+  // edit dfo
+  async editDFO(payload: addDFO, id: number): Promise<boolean> {
+    try {
+      const response = await this.apiService.editDFO(payload, id);
+      console.log("Response", response);
+
+      return response && response.error === false;
+    } catch (error) {
+      console.error('Error creating DFO:', error);
       return false;
     }
   }
 
 
+  // change password
+  async changePassword(payload: any, id: number): Promise<boolean> {
+    try {
+      const response = await this.apiService.changePassword(payload, id);
+      console.log("Response", response);
+
+      return response && response.error === false;
+    } catch (error) {
+      console.error('Error creating DFO:', error);
+      return false;
+    }
+  }
+
+  // load the district list
+  async getDistricts(pincode: number) {
+    try {
+      const response = await this.apiService.getPincodeDistrictAreaList(pincode);
+      // Check if response is defined and contains district list
+      if (response && response.pincodesDetail) {
+        this.districtList = []
+        this.districtList = response.pincodesDetail.districtList.map((district: any) => ({ key: district, value: district }));
+        console.log("district list", this.districtList);
+
+        this.cdr.detectChanges()
+      } else {
+        console.error('Invalid or missing pincodesDetail property in API response');
+      }
+
+    } catch (error) {
+      // Handle error here
+      console.error('Error fetching sapling table list:', error);
+    }
+  }
+
+  // get particular dfo data
+  async getDFODetails(id: number) {
+    try {
+      const response = await this.apiService.getDFODetails(id);
+      console.log('DFO Details', response);
+
+      const dfoDetail = response.adminsDetail
+
+
+      this.assignValuesToDfoForm(dfoDetail)
+      this.cdr.detectChanges()
+
+
+    } catch (error) {
+      console.error('Error deleting DFO', error);
+    }
+  }
+
+  // delete DFO
+  async onDeleteDFO(id: number) {
+    try {
+      const response = await this.apiService.deleteDFO(id);
+      this.getDFOTableData(this.limit, 0, null)
+      console.log('Deleted successfully', response);
+    } catch (error) {
+      console.error('Error deleting DFO', error);
+    }
+  }
 
 
 
@@ -296,45 +309,137 @@ export class UserManagementAdminComponent {
 
   // Forms
   initDFOFrom() {
-    const adminId = this.authservice.getWebUserDetails().adminId;
-
-    const currentDate = new Date();
-
-    // date time with time zone : 2024-02-20T17:37:40.016Z
-    const formattedDate = currentDate.toISOString();
-
-    // date only : 2024-02-20
-    const currentDate1 = new Date().toISOString().split('T')[0];
-
+    const adminId = this.authservice.getUserData().adminsDetail.adminId
     // date with time : 2024-02-20 17:37:40  
-    const formattedDate1 = currentDate.toISOString().slice(0, 19).replace('T', ' ');
+    const currentDate = this.commonService.getCurrentDateTime(1)
 
 
 
     this.dfoForm = this.fb.group({
-      roleId: [1, Validators.required],
+      roleId: [2, Validators.required],
+      adminId: [],
       firstName: ['', Validators.required],
       lastName: [''],
-      mobileNumber: ['', [Validators.required, Validators.pattern("^[0-9]*$")]],
-      emailId: ['', [Validators.required, Validators.email]],
+      mobileNumber: ['', [Validators.required, this.validService.indianMobileValidator()]],
+      emailId: ['', [Validators.email, Validators.required]],
       department: ['Tamil Nadu Forest Department'],
-      workLocationDistrict: ['Chennai', Validators.required],
+      workLocationDistrict: ['', Validators.required],
+      workLocationPincode: ['', [Validators.required, this.validService.pincodeValidator()]],
       workLocationAddress: [''],
-      userId: [''],
-      updated_on: [formattedDate],
-
+      departmentId: [''],
+      updated_on: [currentDate],
+      isActive: [false],
       updated_by: [adminId]
     });
-    console.log("formdata", this.dfoForm, formattedDate1, currentDate1, formattedDate)
+
+    this.dfoForm.markAsPristine();
+    this.dfoForm.markAsUntouched();
+
+
+    this.cdr.detectChanges()
+  }
+
+  initDFOPasswordForm() {
+    this.dfoPassword = this.fb.group({
+      password: ['ooo', [Validators.required, this.validService.passwordValidator()]],
+    });
+  }
+
+
+  // Function to assign values to the dfoForm FormGroup
+  assignValuesToDfoForm(obj: any) {
+    const adminId = this.authservice.getUserData().adminsDetail.adminId
+    // date with time : 2024-02-20 17:37:40  
+    const currentDate = this.commonService.getCurrentDateTime(1)
+    console.log("Admin_ID", adminId);
+
+
+    this.dfoForm.setValue({
+      roleId: 2,
+      adminId: obj.adminId,
+      firstName: obj.firstName || '',
+      lastName: obj.lastName || '',
+      mobileNumber: obj.mobileNumber || null,
+      emailId: obj.emailId || '',
+      department: obj.department || 'Tamil Nadu Forest Department',
+      workLocationDistrict: obj.workLocationDistrict || '',
+      workLocationPincode: obj.workLocationPincode || null,
+      workLocationAddress: obj.workLocationAddress || '',
+      departmentId: obj.departmentId || '',
+      isActive: obj.isActive || false,
+      updated_on: currentDate,
+      updated_by: adminId
+    });
+
+    this.cdr.detectChanges();
+
+    console.log("Values assigned to dfoForm:", this.dfoForm.value);
+  }
+
+  // Function to map input data to the post method
+  mapDataToPostFormat(inputData: any): any {
+    return {
+      roleId: inputData.roleId,
+      firstName: inputData.firstName,
+      lastName: inputData.lastName || '',
+      mobileNumber: inputData.mobileNumber,
+      emailId: inputData.emailId,
+      department: inputData.department || '',
+      workLocationDistrict: inputData.workLocationDistrict,
+      workLocationAddress: inputData.workLocationAddress || '',
+      workLocationPincode: inputData.workLocationPincode
+
+    };
   }
 
 
 
+  // Function to check if a control has errors
+  controlHasErrors(controlName: string): boolean {
+    const control = this.dfoForm.get(controlName);
+    return !!control && control.invalid && (control.touched || control.dirty);
+  }
 
+  // Function to get error message for a specific control
+  getErrorMessageForControl(controlName: string): string {
+    const control = this.dfoForm.get(controlName);
+    if (!control || !control.errors) {
+      return '';
+    }
 
+    const errors: ValidationErrors = control.errors;
 
+    if (errors["required"]) {
+      return 'This field is required.';
+    }
 
+    if (errors["email"]) {
+      return 'Invalid email format.';
+    }
 
+    if (errors["minlength"]) {
+      return `Value must be at least ${errors["minlength"].requiredLength} characters long.`;
+    }
+
+    if (errors["maxlength"]) {
+      return `Value cannot exceed ${errors["maxlength"].requiredLength} characters.`;
+    }
+
+    if (errors["pattern"]) {
+      return 'Invalid format.';
+    }
+
+    if (errors["indianMobile"]) {
+      return 'Invalid mobile number or Enter 10 digit.';
+    }
+    if (errors['pincodeInvalid']) {
+      return 'Invalid pincode'
+    }
+    if (errors["invalidPassword"]) {
+      return 'Password must be at least 8 characters long, contain at least one uppercase letter and one digit, and should not contain "s".';
+    }
+    return '';
+  }
 
 
   tabChange(event: any) {
@@ -342,385 +447,191 @@ export class UserManagementAdminComponent {
     this.router.navigate([event.routerLink])
   }
   tableOnSearch(event: any) {
-    this.search_by = event.target.value;
-
-    console.log("Table_on_search", this.search_by);
-    this.subscription.add(this.apiService.getUserManagementDetails(1, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
-      this.userManagementAdminDetails = data;
-
-      this.dataList = this.userManagementAdminDetails.userList.data;
-      this.total = data.userList.totalCount
-      console.log("UsermanagementDetails", this.dataList);
-    }));
-  }
-
-
-  // roleChangeSideOver(event: any) {
-  //   console.log("Sideover role change", event)
-  //   this.newOrExistData.role_id = event.target.value
-  // }
-  roleChange(event: any) {
+    this.search_by = event
+    this.getDFOTableData(this.limit, this.index, this.search_by)
   }
 
   addOnClick(event: any) {
-    console.log("Formdata", this.dfoForm);
-
-    this.newOrExistData = {
-      role_id: 0,
-      role: "Admin ( DFO )",
-      first_name: "", // mandatory
-      last_name: "",
-      mobile_number: null,
-      email_id: "",  // mandatory
-      password: "**********",  // mandatory
-      department: "Tamilnadu Forest Department", //organization name  - may be it is default and fixed value 
-      department_id: "", // user_id - how to handle this user id > auto generator or ..
-      work_location_district: "",    // mandatory
-      work_location_address: "",
-      is_active: true
-
-    }
+    this.initDFOFrom()
     this.isEditScenario = false;
-    console.log("IsEditScenario is equal to ", this.isEditScenario)
-    this.isSlideOverVisible = !this.isSlideOverVisible;
-
-    this.newOrExistData.department = "Tamilnadu Forest Department";
-
+    this.isSlideOverVisible = true
   }
 
 
 
-  editIconClick(event: any) {
-    console.log("Editiconclick", event)
-    if (event.event == 'add') {
-      this.isEditScenario = true;
-      console.log("Edit_Button_is_Clicked", event, event.data.admin_id);
-      this.isSlideOverVisible = !this.isSlideOverVisible;
+  pincodeChange(event: any) {
+   
 
-      this.apiService.getAdminDetailsById(event.data.admin_id).subscribe(
-        (Data: any) => {
-          console.log("Admin_Data_for_Edit_Window", Data, typeof Data);
+    if (event.toString().length == 6) {
 
-          // Mapping values from data to totalData
-          this.newOrExistData.first_name = Data.first_name || "";
-          this.newOrExistData.last_name = Data.last_name || "";
-          this.newOrExistData.mobile_number = Data.mobile_number || "";
-          this.newOrExistData.email_id = Data.email_id || "";
-          this.newOrExistData.department = Data.department || "";
-          this.newOrExistData.department_id = Data.department_id || "";
-          this.newOrExistData.work_location_district = this.formatString(Data.work_location_district) || "";
-          this.newOrExistData.work_location_address = Data.work_location_address || "";
-          // this.newOrExistData.created_by = Data.created_by || 1;
-          this.newOrExistData.department_id = Data.admin_id || 0
-          this.newOrExistData.role = Data.role_id.role || ""
+      this.dfoForm.controls['workLocationPincode'].setValue(parseInt(event));
 
-          console.log("Altered_Table_data", this.newOrExistData);
-        },
-        (error) => {
-          console.error("Error fetching admin data", error);
-        }
-      );
-    }
-    else if (event.event == 'delete') {
-      console.log("DeleteAction")
+      this.getDistricts(event)
+
     }
   }
+  PasswordIconClick(event: any) {
+    this.isIconOpen = !this.isIconOpen
 
-  formatString(input: string): string {
-    return input.charAt(0).toUpperCase() + input.slice(1).toLowerCase();
-  }
-  deleteIconClick(event: any) { }
+    if (this.isIconOpen) {
+      this.icon = 'i-[hm--eyeoff]'
+      this.inputtype = 'password'
+      return
+    }
+    this.icon = "i-[hm--eye]"
+    this.inputtype = 'text'
 
-
-
-  userIdChange(event: any) {
-
-    console.log("Userid_change", event)
-    this.newOrExistData.department_id = event.target.value
-  }
-
-  orgChange(event: any) {
-    this.newOrExistData.department = event.target.value
   }
 
   changePswdOnClick($event: any) {
-    this.icon = "i-[hm--eye]"
-    console.log("changclicke", this.isChangepwdNotClick)
-    this.isChangepwdNotClick = true
-    console.log("changclicke", this.isChangepwdNotClick)
-
-    this.newOrExistData.password = ''
-
-  }
-
-  pincodeChange($event: any) { }
-
-  passwordChange(event: any) {
-    const input = event.target.value;
-    const isValid = this.validService.validateInput(input, 'password');
-
-    if (isValid) {
-      this.newOrExistData.password = input;
+    this.isChangepwdNotClick = !this.isChangepwdNotClick;
+    if (!this.isChangepwdNotClick) {
+      this.dfoPassword.get('password')?.setValue('')
     }
 
-    this.isPasswordInvalid = !isValid; // Update isrequired attribute or any other validation logic
   }
-  emailChange(event: any) {
-    const input = event.target.value;
-    const isValid = this.validService.validateInput(input, 'email')
 
-    if (isValid) {
-      this.newOrExistData.email_id = input;
+  async savePswdOnClick($event: any) {
+    const id = this.dfoForm.value.adminId;
+
+    try {
+      const success = await this.changePassword(this.dfoPassword, id);
+
+      if (success) {
+        this.dfoForm.reset();
+        this.isChangepwdNotClick = !this.isChangepwdNotClick;
+        this.cdr.detectChanges()
+      } else {
+        console.error('Password change operation failed.');
+      }
+    } catch (error) {
+      console.error('Error changing password:', error);
     }
-
-    this.isEmailInvalid = !isValid; // Update isrequired attribute
   }
 
-  mobileChange(event: any) {
-    const input = event.target.value;
-    const isValid = this.validService.validateInput(input, 'mobileNumber')
 
-    if (isValid) {
-      this.newOrExistData.mobile_number = parseInt(input);
+
+
+  
+  async updateOnClick($event: any) {
+    this.dfoForm.markAllAsTouched();
+
+    if (!this.isEditScenario) {
+      console.log("isedit",this.isEditScenario);
+      
+      if (this.dfoForm.valid) {
+        console.log("Form data", this.dfoForm.value);
+        const payload = this.mapDataToPostFormat(this.dfoForm.value);
+        const isSuccess = await this.createDFO(payload);
+
+        if (isSuccess) {
+          this.isSlideOverVisible = false;
+          this.dfoForm.reset();
+          this.getDFOTableData(10, 0, null)
+        }
+      }
     }
-
-    this.isMobileNumberInvalid = !isValid;
-  }
-
-
-
-  lastNameChange(event: any) {
-    // console.log("last_name",event)
-    this.newOrExistData.last_name = event.target.value
-  }
-
-
-  firstNameChange(event: any) {
-    const input = event.target.value;
-    const isValid = this.validService.validateInput(input, 'firstName')
-
-    if (isValid) {
-      this.newOrExistData.first_name = input;
+    console.log("Form value", this.dfoForm.value,this.dfoForm.valid,this.dfoForm);
+    if (this.dfoForm.valid) {
+      const id = this.dfoForm.value.adminId
+      const isSuccess = await this.editDFO(this.dfoForm.value, id)
+      if (isSuccess) {
+        this.isSlideOverVisible = false;
+        this.dfoForm.reset();
+        this.getDFOTableData(10, 0, null)
+      }
     }
-
-    this.isFirstNameInvalid = !isValid;
   }
-  onStatusToggleChange(event: any) {
-    console.log("Status Change", event);
 
-    // this.newOrExistData= 
+  cancelOnClick($event: any) {
+    this.dfoForm.reset()
+    this.isSlideOverVisible = false;
+  }
 
+  detailview(data: any) {
+    console.log("Detail_View", data)
+  }
+  closeSlideover(event: any) {
+    this.isSlideOverVisible = false;
+  }
+  onPageChange(event: any) {
+    this.index = (event.activePage - 1) * 10;
+    this.limit = event.listPerPage
+    this.getDFOTableData(this.limit, this.index, null)
+  }
 
+  onMultiIconClink(event: any) {
+    this.initDFOFrom()
+    this.initDFOPasswordForm()
+    console.log("MultiIconCLiked", event);
+    const dfoId = event.data.admin_id
+    const workLocationPincode = event.data.workLocationPincode
+
+    if (event.type == 'edit') {
+
+      this.isSlideOverVisible = true;
+      this.isEditScenario = true
+      this.getDistricts(workLocationPincode)
+      this.getDFODetails(dfoId)
+
+    }
+    else if (event.type == 'delete') {
+
+      this.onDeleteDFO(dfoId)
+      this.isSlideOverVisible = false
+      this.getDFOTableData(10, 0, null)
+    }
   }
 
 
   editButtonClick($event: any) { }
 
-  updateOnClick($event: any) {
-
-    console.log("formvalid", this.isFormInvalid);
-
-
-
-    // this.subscription.add(this.apiService.addAdmin(outputObject).subscribe(res => {
-    //   console.log(res, 'res added');
-    // }))
-
-
-    // for admin Add
-    if (!this.isEditScenario) {
-      const addAdmin: addNewadmin = {
-
-        role_id: this.newOrExistData.role_id,
-        first_name: this.newOrExistData.first_name,
-        last_name: this.newOrExistData.last_name,
-        mobile_number: this.newOrExistData.mobile_number || 0, // Assuming mobile_number is optional
-        email_id: this.newOrExistData.email_id,
-        department: this.newOrExistData.department,
-        work_location_district: this.newOrExistData.work_location_district,
-        work_location_address: this.newOrExistData.work_location_address
-      };
-
-      console.log("ADD/UPdate data :", addAdmin)
-
-      this.subscription.add(this.apiService.addAdmin(addAdmin).subscribe(res => {
-        console.log(res, 'res added _ admin successfully');
-        this.isSlideOverVisible = false
-        this.onChange()
-
-      }, (error: any) => {
-        console.error('Error occurred:', error);
-        this.errorMessage = error.error.message
-        // You can handle the error here, display a message, or take any appropriate action
-      }
-      ))
-
-
-
-
-
-
-    }
-    else {
-
-    }
-
-
-
-
-
-  }
-
-  // In your component class
-  get isFormInvalid(): boolean {
-    return (
-      this.isFirstNameInvalid ||
-      this.isMobileNumberInvalid ||
-      this.isEmailInvalid ||
-      this.isPasswordInvalid
-    );
-  }
-
-
-  cancelOnClick($event: any) {
-    this.isSlideOverVisible = false;
-  }
-
   deleteOnClick($event: any) { }
 
   addressChange(event: any) {
-    this.newOrExistData.work_location_address = event.target.value
   }
 
   districtChange(event: any) {
-    console.log("District_time", event)
-
-    if (event) {
-      this.newOrExistData.work_location_district = event.value
-    }
-
-    // if (event.target && event.target.value) {
-
-    //   console.log("Selected_Value", event.target, event.target.value)
-    //   this.newOrExistData.work_location_district = event.target.value
-    //   this.subscription.add(this.apiService.getDistricts().subscribe((data) => {
-    //   }))
-    // }
   }
   openDetailedView(event: any) {
-    // console.log(event,'details event');
-
-    // this.router.navigate(['saplingsdetailview']);
   }
-  iconClickView(event: any) {
-    if (event.type === 'edit') {
-      console.log('event edit', event);
-      this.isSlideOverVisible = true
-      this.isEditScenario = true
-
-      this.newOrExistData.first_name = event.data.userName
-      this.newOrExistData.mobile_number = event.data.mobileNo
-      this.newOrExistData.email_id = event.data.email
-      this.newOrExistData.work_location_district = event.data.location
-      this.newOrExistData.is_active = event.data.is_active
-
-      console.log("edit view", this.newOrExistData)
-
-
-
-    }
-    else {
-      // console.log('event delete',event);
-    }
-  }
-
   areaChange($event: any) { }
 
   onChange() {
-    this.subscription.add(this.apiService.getUserManagementDetails(1, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
-      this.userManagementAdminDetails = data;
-      this.search_user_type_id = 1;
-      this.dataList = this.userManagementAdminDetails.userList.data;
-      this.total = data.userList.totalCount
-      console.log("UsermanagementDetails", this.dataList, "dtat", data);
 
-      this.newOrExistData.role_id = 1
-      this.newOrExistData.role = "Admin ( DFO )"
-    }));
   }
 
 
-
-
-
-
-  detailview(data: any) {
-    console.log("Detail_View", data)
+  passwordChange(event: any) {
+  }
+  emailChange(event: any) {
   }
 
-  closeSlideover(event: any) {
-    this.isSlideOverVisible = false;
-    console.log("closeSlideover", event)
+  mobileChange(event: any) {
+  }
+  lastNameChange(event: any) {
+  }
+  firstNameChange(event: any) {
+  }
+  onStatusToggleChange(event: any) {
   }
 
-  onPageChange(event: any) {
-    const index = (event.activePage - 1) * 10;
-    this.getDFOTableData(event.listPerPage, index, null);
+  roleChange(event: any) {
   }
 
 
-}
+  editIconClick(event: any) {
+  }
+
+  deleteIconClick(event: any) { }
 
 
 
+  userIdChange(event: any) {
+  }
 
-
-
-
-interface NewOrExistData {
-  role_id: number;
-  role: string
-
-  first_name: string;
-  last_name: string;
-  mobile_number: number | null;
-  email_id: string;
-  password: string;
-  department: string;
-  department_id: string;
-  work_location_district: string;
-  work_location_address: string;
-  is_active: boolean
+  orgChange(event: any) {
+  }
 
 }
 
-
-
-
-
-interface editStatus {
-
-  "is_active": boolean,   // true or false 
-  "updated_on": string,  // current date and time format   2024-01-18 07:18:49.938
-  "updated by": number  // admin id ( get from admin details)
-
-}
-
-
-
-interface addNewadmin {
-  "role_id": number, // here role-id = 1 only  1-> (Admin - DFO ) // mandatory
-  "first_name": string, // mandatory
-  "last_name": string,
-  "mobile_number": number,  // mandatory
-  "email_id": string,  // mandatory
-  "department": string, //organization name  - may be it is default and fixed value 
-  "work_location_district": string,    // mandatory
-  "work_location_address": string
-}
-
-interface changePassword {
-  "password": string,
-  "updated_on": string, // current date and time format   2024-01-18 07:18:49.938
-  "updated by": number // admin id ( get from admin details)
-}
