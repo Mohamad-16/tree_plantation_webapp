@@ -64,6 +64,7 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
   @Output() onBlur = new EventEmitter();
   @Output() onKeyInput = new EventEmitter();
   @Output() onInputvalueChange= new EventEmitter();
+  @Output() onClickIcon = new EventEmitter();
 
 
   onChange: (newValue: Object | string) => void = () => { };
@@ -77,7 +78,7 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
 
   /**
    * Determines whether value change on
-   * @param [newValue] 
+
    */
  
   onValueChange(newValue: any) {
@@ -89,6 +90,11 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
       this.value = newValue;
     }
     this.onInputvalueChange.emit(newValue);
+  }
+
+  onIconClick(){
+    console.log("event emitted");
+    this.onClickIcon.emit();
   }
 
 

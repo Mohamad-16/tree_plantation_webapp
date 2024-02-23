@@ -1,7 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from "@angular/common";
 import { ApiService } from "@app/api.service";
 import { ActivatedRoute, Router } from "@angular/router";
+import { QueryParam } from '@app/Interface/query-param';
+import { AdvanceSaplingsTableResponse } from '@app/Interface/schemes-table-response';
 
 @Component({
   selector: 'app-advance-request',
@@ -10,6 +12,7 @@ import { ActivatedRoute, Router } from "@angular/router";
 })
 
 export class AdvanceRequestComponent implements OnInit{
+  dataList: any;
 tranferToROClick($event: any) {
 throw new Error('Method not implemented.');
 }
@@ -23,30 +26,60 @@ throw new Error('Method not implemented.');
     selectedItem: any;
     data:any;
     selectedRowIds : any = []
+    queryOptions: QueryParam ={
+      index: 0,
+      limit: 100,
+      orderByTable: "saplingRequests",
+      orderByField: "saplingRequestId",
+      sort: "DESC",
+      aggregator: "and",
+      filters: [
+
+        {
+          tableName: "users",
+          fieldName: "district",
+          operator: "=",
+          fieldValue: "Virudhunagar"
+      },  
+
+          {
+              tableName: "saplingRequests",
+              fieldName: "executedStatus",
+              operator: "=",
+              fieldValue: "Approved"
+          },      
+            {
+              tableName: "saplingRequests",
+              fieldName: "currentBooking",
+              operator: "=",
+              fieldValue: false
+          },
+          // {
+          //     tableName: "saplingRequests",
+          //     fieldName: "autoApproved",
+          //     operator: "=",
+          //     fieldValue: true
+          // },
+          {
+              tableName: "users",
+              fieldName: "isActive",
+              operator: "=",
+              fieldValue: true
+          },
+          {
+              tableName: "users",
+              fieldName: "isDeleted",
+              operator: "=",
+              fieldValue: false
+          }
+      ]
+  }
   
-    constructor(public apiService: ApiService, private route: ActivatedRoute, private router: Router){
-      this.apiService.getAdvanceRequestDetails().subscribe((data: never[])=>{
-        this.AdvanceRequestDetails = data;
-        console.log('saplingDataVerification',data)
-      })
-      this.route.params.subscribe((params: { [x: string]: string; }) => {
   
-        this.tableName = params['TableName'];
-        this.id = params['id'] ? params['id'].toString() : '';
   
-        if (params['action'] == 'view') {
-          this.formDisabled = true
-          this.formEditable = false
-        }
-        else if (params['action'] == 'edit') {
-          this.formDisabled = false;
-          this.formEditable = true;
-        }
-        else if (params['action'] == 'create') {
-          this.formDisabled = false;
-          this.formEditable = false;
-        }
-      })
+  
+    constructor(public apiService: ApiService, private route: ActivatedRoute, private router: Router,private cdr:ChangeDetectorRef){
+    
     }
     
     openDetailedView() {
@@ -71,24 +104,9 @@ throw new Error('Method not implemented.');
       this.isModalVisible=!this.isModalVisible
   }
     ngOnInit(): void {
-      this.dataList = this.RequestDataList
+      this.getList(this.queryOptions)
       
-        // this.route.params.subscribe(params => {
-        //   this.tableName = params['TableName'];
-        //   this.id = params['id'] ? params['id'].toString() : '';
-        //   if (this.tableName && this.id) {
-        //     this.apiService.GetDataById(this.tableName, parseInt(this.id)).subscribe(
-        //       (data:any) => {
-        //         this.fillFormWithData(data);
-        //       },
-        //       (error: any) => {
-        //         console.error('Error fetching data by ID:', error);
-        //       }
-        //     );
-        //   }
-        // });
-        // this.form = this.formBuilder.group({});
-    
+       
     
       }
     
@@ -118,25 +136,25 @@ throw new Error('Method not implemented.');
         isSorting: true,
       },
       {
-        columnName: "Sapling Name",
+        columnName: "Event Name",
         dataField: "eventName",
         type: "text",
         isSorting: false,
         subText: {
           type: "subText",
-          subDataField: "subText",
+          subDataField: "district",
           rowCellClass: "text-gray-400 text-xs",
         },
       },
       {
         columnName: "Event Date",
-        dataField: "eventDate",
+        dataField: "eventStartDate",
         type: "date",
         isSorting: false,
       },
       {
         columnName: "Requested Name",
-        dataField: "organizerName",
+        dataField: "fullName",
         type: "text",
         isSorting: false,
       },
@@ -144,7 +162,7 @@ throw new Error('Method not implemented.');
       {
         type: "badge",
         columnName: "Approval Status",
-        dataField: "is_active",
+        dataField: "isActive",
         columnIcon: "",
         isSorting: true,
         isAction: true,
@@ -158,303 +176,60 @@ throw new Error('Method not implemented.');
         subStatus: "icon",
       },
     ];
-    dataList:any[] = [];
-    RequestDataList = [
-      {
-        eventName: "200 Tree Planting Event",
-        subText: "Gopalapuram, Chennai ",
-        eventDate: "24 June 2032",
-        organizerName: "Phoenix Baker",
-        nurseryName: "Tamil Nadu Government...",
-        executedBy: "Pending",
-        Action: "i-[hm--trash01]",
-         is_active : true
-
-      },
-      {
-        eventName: "200 Tree Planting Event",
-        subText: "Arumbakkam, Chennai",
-        eventDate: "25 June 2032",
-        organizerName: "Lana Steiner",
-        nurseryName: "Kaivalya Garden Center",
-        executedBy: "Pending",
-        Action: "i-[hm--trash01]",
-        is_active : true
-      },
-      {
-        eventName: "200 Tree Planting Event",
-        subText: "Anna Nagar, Chennai",
-        eventDate: "25 June 2032",
-        organizerName: "Demi Wilkinson",
-        nurseryName: "Gaja Nursery & Garden",
-        executedBy: "Pending",
-        Action: "i-[hm--trash01]",
-        is_active : true
-      },
-      {
-        eventName: "200 Tree Planting Event",
-        subText: "Choolaimedu, Chennai",
-        eventDate: "25 June 2032",
-        organizerName: "Candice Wu",
-        nurseryName: "Chennai Nursery Garden",
-        executedBy: "Pending",
-        Action: "i-[hm--trash01]",
-        is_active : true
-      },
-      {
-        eventName: "200 Tree Planting Event",
-        subText: "Tharamani, Chennai",
-        eventDate: "25 June 2032",
-        organizerName: "Natali Craig",
-        nurseryName: "Anand Nursery & Garden",
-        executedBy: "Pending",
-        Action: "i-[hm--trash01]",
-        is_active : true
-      },
-      {
-        eventName: "200 Tree Planting Event",
-        subText: "Tharamani, Chennai",
-        eventDate: "25 June 2032",
-        organizerName: "Natali Craig",
-        nurseryName: "Anand Nursery & Garden",
-        executedBy: "Pending",
-        Action: "i-[hm--trash01]",
-        is_active : true
-      },
-      {
-        eventName: "200 Tree Planting Event",
-        subText: "Gopalapuram, Chennai ",
-        eventDate: "24 June 2032",
-        organizerName: "Phoenix Baker",
-        nurseryName: "Tamil Nadu Government...",
-        executedBy: "Pending",
-        Action: "i-[hm--trash01]",
-        is_active : true
-      },
-      {
-        eventName: "200 Tree Planting Event",
-        subText: "Arumbakkam, Chennai",
-        eventDate: "25 June 2032",
-        organizerName: "Lana Steiner",
-        nurseryName: "Kaivalya Garden Center",
-        executedBy: "Pending",
-        Action: "i-[hm--trash01]",
-        is_active : true
-      },
-      {
-        eventName: "200 Tree Planting Event",
-        subText: "Anna Nagar, Chennai",
-        eventDate: "25 June 2032",
-        organizerName: "Demi Wilkinson",
-        nurseryName: "Gaja Nursery & Garden",
-        executedBy: "Pending",
-        Action: "i-[hm--trash01]",
-        is_active : true
-      },
-    ];
-    approvedDataList = [ {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Approved",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Approved",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Approved",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Approved",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Approved",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Approved",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Approved",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Approved",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Approved",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Approved",
-      Action: "i-[hm--trash01]",
-    }
-  ];
-    rejectedDataList = [ {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Rejected",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Rejected",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Rejected",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Rejected",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Rejected",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Rejected",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Rejected",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Rejected",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Rejected",
-      Action: "i-[hm--trash01]",
-    },
-    {
-      eventName: "200 Tree Planting Event",
-      subText: "Anna Nagar, Chennai",
-      eventDate: "25 June 2032",
-      organizerName: "Demi Wilkinson",
-      nurseryName: "Gaja Nursery & Garden",
-      executedBy: "Rejected",
-      Action: "i-[hm--trash01]",
-    }
-  ];
-   
-    pageList = [25, 50, 75, 100];
+    
+  
+  pageList = [10, 25, 50, 75, 100];
     total=10;
     excutedName = ''
     tabChange(event: any) {
       console.log(event ,'event tabbb');
       switch (event.name) {
         case "Request":
-          this.dataList = this.RequestDataList
+          this.queryOptions.filters[0].fieldValue = "Pending";
+          this.getList(this.queryOptions); 
           break;
+          case "Transfer to Ro":
+            this.queryOptions.filters[0].fieldValue = "Transferred to RO";
+            this.getList(this.queryOptions); 
+            break;
             case "Approved":
-              this.dataList = this.approvedDataList
+              this.queryOptions.filters[0].fieldValue = "Approved";
+              this.getList(this.queryOptions); 
               break;
           case "Rejected":
-            this.dataList = this.rejectedDataList
+            this.queryOptions.filters[0].fieldValue = "Rejected";
+            this.getList(this.queryOptions); 
+            break;
+            case "Auto Approved":
+              this.queryOptions.filters[2].fieldValue = "true";
+            this.getList(this.queryOptions); 
             break;
         default:
           break;
       }
+  
       
     }
+    async getList(payload1: QueryParam) {
+      try {
+        const response = await this.apiService.getadvanceRequest(payload1);
+        if (response && response.saplingRequestsList) {
+          this.dataList = response.saplingRequestsList;
+          this.cdr.detectChanges();
+          console.log("payloaddd",payload1);
+          
+          console.log("dataList", this.dataList);
+        } else {
+          console.error('Error: Sapling requests list not found in API response');
+        }
+      } catch (error) {
+        console.error('Error fetching dashboard data:', error);
+        // Handle error if needed
+      }
+    }
+    
+    
+    
     showDetailView(item: any) {
       this.selectedItem = item;
     }

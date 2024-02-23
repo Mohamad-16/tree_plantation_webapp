@@ -2,17 +2,23 @@
 
 import { Injectable } from "@angular/core";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
-import { BehaviorSubject, Observable } from "rxjs";
+import { BehaviorSubject, Observable, catchError, tap } from "rxjs";
 import { QueryParam } from "./Interface/query-param";
 import { CreateSchemes } from "./Interface/create-schemes";
 import { QueryDeleteParam } from "./Interface/query-delete-param";
-import { addDFO } from "./Interface/add-dfo";
+import { addDFO, addRO } from "./Interface/add-dfo";
 import { AuthService } from "./Services/auth.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class ApiService {
+  deleteUser(id: any, dltData: { is_deleted: boolean; updated_by: number; updated_on: string; }) {
+    throw new Error("Method not implemented.");
+  }
+  resetPassword(payload: { email: any; newPassword: any; }) {
+    throw new Error('Method not implemented.');
+  }
 
   private token: string = ''
   private apiUrl = "https://tsserver.hakunamatatatech.io/";
@@ -39,7 +45,6 @@ export class ApiService {
   }
 
 
-  // Dashboard GET request
 
   async getUpcomingschemes(): Promise<any> {
     const headers = new HttpHeaders({
@@ -293,7 +298,7 @@ export class ApiService {
     }
   }
 
-
+  
 
 
 
@@ -507,7 +512,6 @@ export class ApiService {
 
 
 
-
   // Schemes Module
   async getSchemesTableList(payload: QueryParam): Promise<any> {
     const headers = new HttpHeaders({
@@ -565,11 +569,22 @@ export class ApiService {
   // }
  
 
-
+//login .
   getlogin(payload1: any): Observable<any> {
     return this.http.post<any>(this.apiUrl + 'webAdmin/adminlogin', payload1);
   }
-
+  getforgetpassword(payload1: any): Observable<any> {
+    return this.http.post<any>(this.apiUrl + 'webAdmin/forgotPassword', payload1)
+      .pipe(
+        tap((response: any) => {
+          console.log('API response:', response);
+        }),
+        catchError(error => {
+          console.error('API error:', error);
+          throw error; // Rethrow the error to propagate it to the caller
+        })
+      );
+  }
   // app.get('/api/resource', (req, res) => {
   //   // Check if the user is authenticated
   //   if (!req.user) {
@@ -739,7 +754,7 @@ export class ApiService {
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
-    return this.http.post(this.apiUrl + `apiserver/web/addAdmin`, payload, {
+    return this.http.post(this.apiUrl + `apiserver/web/addAdmin`, {
       headers: headers,
     })
   }
@@ -815,6 +830,21 @@ export class ApiService {
       throw error;
     }
   }
+  async addRO(payload: addRO): Promise<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.post<any>(this.apiUrl + ` webAdmin/addRO`, payload, {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      throw error;
+    }
+  }
 
 
 
@@ -822,16 +852,25 @@ export class ApiService {
 
 
 
-  // addvance request 
-  getAdvanceRequestDetails(): Observable<any> {
+  // advance request 
+  async getadvanceRequest(payload1: QueryParam): Promise<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
-    return this.http.get<any>(this.apiUrl + "apiserver/web/dashboard", {
-      headers: headers,
-    });
-
-
+  
+    try {
+      const response = await this.http.post<any>(this.apiUrl + `saplings/list`, payload1, {
+        headers: headers,
+      }).toPromise();
+  
+        
+      return response;
+    } catch (error) {
+      // Handle error here if needed
+      console.error('Error adding sapling:', error);
+      throw error; // Rethrow the error to be handled by the caller
+    }
   }
+  
 }

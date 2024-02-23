@@ -1,8 +1,11 @@
-import { Component, EventEmitter, Output } from "@angular/core";
+import { ChangeDetectorRef, Component, EventEmitter, Output } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { Router } from "@angular/router";
 import { ApiService } from "@app/api.service";
 import { Subscription } from "rxjs";
+import { addRO } from "@app/Interface/add-dfo";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { number } from "echarts";
 
 
 @Component({
@@ -10,6 +13,14 @@ import { Subscription } from "rxjs";
   templateUrl: './UserManagementRO.component.html', styleUrls: ['./UserManagementRO.component.css']
 })
 export class UserManagementROComponent {
+  authservice: any;
+  newOrExistData: any;
+detailsPageLoad($event: any) {
+throw new Error('Method not implemented.');
+}
+rowCheck($event: Event) {
+throw new Error('Method not implemented.');
+}
   
   getUserManagementRO: any;
 adminsList: any;
@@ -18,10 +29,16 @@ adminsList: any;
     throw new Error('Method not implemented.');
   }
 
-
+  roleList: any = [{
+    roleId: 2,
+    roleName: "RO"
+  }]
 
   isSlideOverVisible = false;
   isEditScenario = false;
+  roForm!: FormGroup
+  fb: FormBuilder = new FormBuilder();
+
 
 
   tabList = [
@@ -297,10 +314,29 @@ adminsList: any;
 
 
   tabVariant = ''
-  pageList = [25, 50, 75, 100];
+  pageList = [5,10,25, 50, 75, 100];
   total = 10;
 
-
+  data: NewOrExistData = {
+    roleId:2,
+    firstName: "", // mandatory
+    lastName: "",
+    mobileNumber: null,
+    emailId: "", // mandatory
+   // mandatory
+    department: "Tamilnadu Forest Department", //organization name  - may be it is default and fixed value 
+    // user_id - how to handle this user id > auto generator or ..
+    areas: [
+      {
+        pincode: "",
+        district: "",
+        area: "",
+      }
+    ],
+    is_active: true,
+    workLocationDistrict: "",
+    workLocationAddress: ""
+  }
   public userManagementRoDetails: any;
   // dataList: any;
   districtList: any;
@@ -315,7 +351,7 @@ adminsList: any;
   private subscription: Subscription = new Subscription;
 
 
-  constructor(private router: Router, private apiService: ApiService) {
+  constructor(private router: Router, private apiService: ApiService, private cdr : ChangeDetectorRef) {
 
     // this.subscription.add(this.apiService.getUserManagementDetails(2, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
     //   this.userManagementRoDetails = data;
@@ -326,17 +362,88 @@ adminsList: any;
 
 
   }
+  async createDFO(payload: addRO): Promise<boolean> {
+    try {
+      const response = await this.apiService.addRO(payload)
+      console.log("Response", response);
+
+      return response && response.total > 0;
+    } catch (error) {
+      console.error('Error checking if email exists:', error);
+      return false;
+    }
+  }
+  initDFOFrom() {
+    
+    const currentDate = new Date();
+
+    // date time with time zone : 2024-02-20T17:37:40.016Z
+    const formattedDate = currentDate.toISOString();
+
+    // date only : 2024-02-20
+    const currentDate1 = new Date().toISOString().split('T')[0];
+
+    // date with time : 2024-02-20 17:37:40  
+    const formattedDate1 = currentDate.toISOString().slice(0, 19).replace('T', ' ');
+
+
+
+    this.roForm = this.fb.group({
+      roleId: [1, Validators.required],
+      firstName: ['', Validators.required],
+      lastName: [''],
+      mobileNumber: ['', [Validators.required, Validators.pattern("^[0-9]*$")]],
+      emailId: ['', [Validators.required, Validators.email]],
+      department: ['Tamil Nadu Forest Department'],
+      workLocationDistrict: ['Chennai', Validators.required],
+      workLocationAddress: [''],
+     
+      updated_on: [formattedDate],
+
+      
+    });
+    console.log("formdata", this.roForm, formattedDate1, currentDate1, formattedDate)
+  }
+
+
+
+
+
+
+
 
 ngOnInit(){
   this.getList(10,0,null)
 }
+async actionDelete(event:any){
+  let date = new Date();
+  let formattedDate = date.toISOString().slice(0, 19).replace('T', ' ');
+  let admin_Id = 3
+  let dltData = {
+    "is_deleted": true, //true
+    "updated_by": admin_Id  , // admin id
+    "updated_on": formattedDate
+  }
+  let id = event.data.id;
+  try{
+    let deleteData = await this.apiService.updateUser(id,dltData);
+    // console.log(deleteData,'delete output');
+     
+  }catch(error){
+    console.log(error,'error');
+    
+  }
+
+}
+
 
   
   async getList(limit:number,index:number,search:string|null){
     try {
-      this.adminsList = await this.apiService.getUserManagementRO(limit,index,search);
-
-      console.error("data",this.adminsList);
+    const res = await this.apiService.getUserManagementRO(limit,index,search);
+    this.adminsList = res.adminsList
+      this.cdr.detectChanges()
+      console.error(res,"res","data",this.adminsList);
     } catch (error) {
       console.error('Error fetching dashboard data:', error);
       // Handle error if needed
@@ -344,8 +451,31 @@ ngOnInit(){
   }
 
   addOnClick(event: any) {
+    this.newOrExistData=
+    {
+      
+        roleId: 0,
+        firstName: "",
+        lastName: "",
+        mobileNumber: null,
+        emailId: "",
+        department:"Tamilnadu Forest Department",
+        workLocationAddress: "",
+        workLocationDistrict: "",
+        areas: [
+            {
+                pincode: "",
+                district: "",
+                area: ""
+            }
+        ]
+    }
+    
+  
     this.isEditScenario = false;
     this.isSlideOverVisible = !this.isSlideOverVisible;
+
+    this.newOrExistData.department = "Tamilnadu Forest Department";
   };
   tabChange(event: any) {
     this.onSelectTabs.emit(event);
@@ -387,6 +517,7 @@ ngOnInit(){
       this.isEditScenario = true
     }
   }
+  
 
   deleteOnClick(event: any) { }
   // pageOnChange(event: any) {
@@ -421,4 +552,23 @@ ngOnInit(){
     this.isSlideOverVisible = false;
   }
   updateOnClick(event: any) { }
+}
+interface NewOrExistData {
+  roleId:number,
+  firstName: string;
+  lastName: string;
+  mobileNumber: number | null;
+  emailId: string;
+  department: string;
+  workLocationDistrict: string;
+  workLocationAddress: string;
+  areas:[
+    {
+      pincode:"",
+      district:"",
+      area:"",
+    }
+  ];
+  is_active: true
+
 }

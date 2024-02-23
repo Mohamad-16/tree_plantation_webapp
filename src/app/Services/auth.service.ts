@@ -6,6 +6,7 @@ import { Injectable } from '@angular/core';
 export class AuthService {
 
   private userData: any;
+  emailId: any;
   constructor() { 
     const data = {
       "adminsDetail": {
@@ -42,4 +43,9 @@ export class AuthService {
   getWebUserDetails(): any {
     return this.userData;
   }
+
+  getUseremail(): any {
+    return this.emailId;
+  }
+
 }

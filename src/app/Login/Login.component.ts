@@ -3,7 +3,7 @@ import { Component,EventEmitter,Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiService } from '@app/api.service';
 import { dataTool } from 'echarts';
-import { FormGroup, FormBuilder, FormControl,Validators, AbstractControl } from '@angular/forms';
+import { FormGroup, FormBuilder, FormControl,Validators, AbstractControl, ValidatorFn } from '@angular/forms';
 import { QueryParam1 } from '@app/Interface/query-param';
 @Component({
   selector: 'app-Login',
@@ -11,27 +11,68 @@ import { QueryParam1 } from '@app/Interface/query-param';
   styleUrls: ['./Login.component.css']
 })
 export class LoginComponent {
+
+emailInputBlur: boolean = false;
+confirmPasswordError: string = ''; 
+
+
+ValidationForNewPassword() {
+  const newPasswordControl = this.form1.get('newPassword');
+  if (newPasswordControl?.hasError('required')) {
+    this.passwordError = 'Password is required';
+  } else if (newPasswordControl?.hasError('minlength')) {
+    this.passwordError = 'Password must be at least 6 characters';
+  } else if (newPasswordControl?.hasError('maxlength')) {
+    this.passwordError = 'Password must not exceed 11 characters';
+  } else {
+    this.passwordError = '';
+  }
+}
+ValidationForConfirmPassword() {
+  const newPasswordControl = this.form1.get('newPassword');
+  const confirmPasswordControl = this.form1.get('confirmPassword');
+
+  if (newPasswordControl && confirmPasswordControl) {
+    const newPassword = newPasswordControl.value;
+    const confirmPassword = confirmPasswordControl.value;
+
+    if (!confirmPassword) {
+      this.confirmPasswordError = 'Confirm Password is required';
+    } else if (confirmPassword !== newPassword) {
+      this.confirmPasswordError = 'Passwords do not match';
+    } else {
+      this.confirmPasswordError = '';
+    }
+  }
+}
+
+
+
+
+passwordsMatchValidator(form1: FormGroup) {
+  const newPassword = form1.get('newPassword')?.value;
+  const confirmPassword = form1.get('confirmPassword')?.value;
+  return newPassword === confirmPassword ? null : { mismatch: true };
+}
+
+
   emailError: string=""
   passwordError: string=""
-ValidationForConfirmPassword($event: Event) {
-throw new Error('Method not implemented.');
-}
-ValidationForNewPassword($event: Event) {
-throw new Error('Method not implemented.');
-}
+
+
 
   @Output() dashBoard = new EventEmitter<boolean>();
   forgotPasswordMode = false;
 
 public submitted = false;
   form : FormGroup = new FormGroup({
-    usernameLogin: new FormControl(""),
+    username: new FormControl(""),
     password: new FormControl("")
   })
 
   form1 : FormGroup = new FormGroup({
     username: new FormControl(""),
-    Newpassword: new FormControl(""),
+    newPassword: new FormControl(""),
     confirmPassword: new FormControl("")
   })
   showPassword: boolean = false;
@@ -46,22 +87,19 @@ public submitted = false;
   getlogin: any;
 forgotPasswordTemplate: any;
 
-  constructor(public router: Router,private http:HttpClient, public apiService: ApiService, public formBuilder: FormBuilder){
+constructor(private router: Router, private apiService: ApiService, private formBuilder: FormBuilder) {
+  this.form = this.formBuilder.group({
+    username: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(11)]]
+  });
 
-  }
-  ngOnInit():void{
-this.form = this.formBuilder.group({
-  usernameLogin: [ "", [Validators.required,Validators.email]],
-  password: [ "", [Validators.required,Validators.minLength(6),Validators.maxLength(20)]],
-  // confirmPassword: ["", Validators.required]
-}, 
-);
-this.form1 = this.formBuilder.group({
-  username: [ "", [Validators.required,Validators.email]],
-  Newpassword: [ "", [Validators.required,Validators.minLength(6),Validators.maxLength(20)]],
-  confirmPassword: ["", Validators.required]
-});
+  this.form1 = this.formBuilder.group({
+    username: ['', [Validators.required, Validators.email]],
+    newPassword: ['', [Validators.required, Validators.minLength(6) as any, Validators.maxLength(11) as any]], // Casting as any to avoid TypeScript error
+    confirmPassword: ['', [Validators.required]]
+  }, { validators: this.passwordsMatchValidator });
 }
+
 
 
   login(){
@@ -82,78 +120,132 @@ this.form1 = this.formBuilder.group({
 
     
   }
-//   onSubmit(){
-// this.submitted =true;
-// if(this.form.invalid){
-//   return
-// }
-// this.form.value;
-// let value  = {
-//   "email_id": this.form.value.username,
-//   "password": this.form.value.password
-// }
-// // this.apiService.signUp(value).subscribe(data =>{
-// //   console.log('verification',data)
-// // })
+  
 
-// this.router.navigate(['dashboard']);
-
-//   }
 
   // Retrieve the entered username and password from the form
+  getError(controlName: string): string {
+    const control = this.form1.get(controlName);
+    if (control && control.errors) {
+      if (control.errors['required']) {
+        return 'This field is required';
+      }
+      // Add other error checks as needed
+    }
+    return '';
+  }
 
 
   // Prepare payload for login
-  async onSubmit(data:FormGroup) {
-    console.log(data,'form',this.form.value,'form valuee');
-    
+  async onSubmit(data: FormGroup) {
     if (data.valid) {
-      const enteredEmail = data.value.usernameLogin;
+      const enteredEmail = data.value.username;
       const enteredPassword = data.value.password;
       const payload1 = { emailId: enteredEmail, password: enteredPassword };
       try {
         const response = await this.apiService.getlogin(payload1).toPromise();
-        if(response){
-        // handle successful response
-        console.log('Credentials matched. Navigating to dashboard...');
-        this.router.navigate(['/layout/dashboard']); // Example navigation
-      } 
-       else {
-        this.errorMessage = 'Invalid email or password. Please try again.';
-      }
-    }
-      catch (error) {
+        if (response) {
+          // handle successful response
+          console.log('Credentials matched. Navigating to dashboard...');
+          this.router.navigate(['/layout/dashboard']); // Example navigation
+        } else {
+          this.errorMessage = 'Invalid email or password. Please try again.';
+        }
+      } catch (error: any) {
         console.error('An error occurred while logging in:', error);
         // handle error
+        if (error.status === 401) {
+          // Unauthorized - Invalid email or password
+          this.errorMessage = 'Invalid email or password. Please try again.';
+        } else {
+          // Other server errors
+          this.emailError = 'please enter the valid email';
+        }
       }
     } else {
       console.error('Form is invalid. Please enter valid credentials.');
       this.checkEmailError();
       this.checkPasswordError();
     }
-
-
   }
+  async onSubmit1(data1: FormGroup) {
+    if (data1.valid) {
+      const enteredEmail = data1.value.username;
+      const enterednewPassword = data1.value.newPassword;
+      const enteredconfirmPassword = data1.value.confirmPassword;
+      const payload1 = { emailId: enteredEmail, password: enterednewPassword};
+      console.log("enteredEmail",enteredEmail);
+      console.log("passworddd",enterednewPassword);
+      
+      
+      try {
+        // debugger;
+        const response = await this.apiService.getforgetpassword(payload1).toPromise();
+        if (response) {
+          console.log("response",response);
+          
+          
+          // handle successful response
+          console.log('Credentials matched. Navigating to dashboard11...');
+          this.router.navigate(['/layout/dashboard']); 
+ // Example navigation
+        } else {
+          this.errorMessage = 'Invalid email or password. Please try again.';
+        }
+      } catch (error: any) {
+         console.error('An error occurred while logging in:', error);
+        // handle error
+        if (error.status === 401) {
+          // Unauthorized - Invalid email or password
+          this.errorMessage = 'Invalid email or password. Please try again.';
+        } else {
+          // Other server errors
+          this.errorMessage = 'please enter the valid emailid';
+        }
+      }
+    } else {
+      console.error('Form is invalid. Please enter valid credentials.');
+      this.checkEmailErrors()
+      this.ValidationForNewPassword() 
+      this.ValidationForConfirmPassword()
+    }
+  }
+  
+  
   checkEmailError() {
-    const emailControl = this.form.get('usernameLogin');
+    if (this.errorMessage) {
+      // If there's an error message from the server, display it
+      this.emailError = this.errorMessage;
+      console.log("this.emailerror",this.emailError)
+
+    } else {
+      // Otherwise, check for form validation errors
+      const emailControl = this.form.get('username');
+      if (emailControl?.hasError('required')) {
+        this.emailError = 'Email is required';
+      } else if (emailControl?.hasError('email')) {
+        this.emailError = 'Invalid email format';
+      } else {
+        this.emailError = '';
+      }
+    }
+  }
+  
+
+  checkEmailErrors() {
+    const emailControl = this.form1.get('username');
     if (emailControl?.hasError('required')) {
       this.emailError = 'Email is required';
     } else if (emailControl?.hasError('email')) {
       this.emailError = 'Invalid email format';
     } else {
-      this.emailError = 'Please enter the valid email';
+      this.emailError = '';
     }
+
   }
-  validateConfirmPassword() {
-    const newPassword = this.form1.get('Newpassword')?.value;
-    const confirmPassword = this.form1.get('confirmPassword')?.value;
-    if (newPassword !== confirmPassword) {
-      this.form1.get('confirmPassword')?.setErrors({ 'mismatch': true });
-    } else {
-      this.form1.get('confirmPassword')?.setErrors(null);
-    }
-  }
-  
+
+
+
   
 
   checkPasswordError() {
@@ -163,45 +255,18 @@ this.form1 = this.formBuilder.group({
     } else if (passwordControl?.hasError('minlength')) {
       this.passwordError = 'Password must be at least 6 characters';
     } else if (passwordControl?.hasError('maxlength')) {
-      this.passwordError = 'Password must not exceed 20 characters';
+      this.passwordError = 'Password must not exceed 10 characters';
     } else {
-      this.passwordError = 'Please enter the valid password';
+      this.passwordError = '';
     }
   }
 
 
-  ValidationForEmail(event: Event) {
-    const email = this.form.get('username');
-    if (email?.errors && (email.errors['required'] || email.errors['email'])) {
-      return true;
-    }
-    return false;
-  }
-
-    passwordValidate(){
-
-    }
-
-
-
-
-  passwordsMatchValidator(form: FormGroup) {
-    const password = form.get('newpassword');
-    const confirmPassword = form.get('confirmPassword');
-
-    // Use optional chaining to safely access confirmPassword control
-    if (password?.value !== confirmPassword?.value) {
-      confirmPassword?.setErrors({ mismatch: true });
-    } else {
-      confirmPassword?.setErrors(null);
-    }
-  }
-
-
+   
 
   // get f ():{[key : string]: AbstractControl}{
   //   return this.form.controls;
-  // }
+
   get f() {
     return this.form.controls;
   }
