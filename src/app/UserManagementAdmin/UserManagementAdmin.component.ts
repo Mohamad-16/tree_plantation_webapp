@@ -137,7 +137,7 @@ export class UserManagementAdminComponent {
   // add/edit form 
 
   dfoForm!: FormGroup
-  dfoPassword!: FormGroup<any>;
+  dfoPassword!: FormGroup;
 
   fb: FormBuilder = new FormBuilder();
 
@@ -471,6 +471,8 @@ export class UserManagementAdminComponent {
     }
   }
   PasswordIconClick(event: any) {
+    console.log("icon");
+    
     this.isIconOpen = !this.isIconOpen
 
     if (this.isIconOpen) {

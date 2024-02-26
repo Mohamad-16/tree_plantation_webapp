@@ -1,35 +1,36 @@
-import { CUSTOM_ELEMENTS_SCHEMA,NgModule } from '@angular/core';
-    import { CommonModule } from '@angular/common';
-    import { SharedModule } from 'app/shared/shared.module';
-    import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-    import { AppComponent } from './app.component';
-    import { BrowserModule } from '@angular/platform-browser';
-    import { HttpClientModule } from '@angular/common/http';
-    import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-     import { LayoutComponent } from './Layout/Layout.component'; 
-     import { DashboardComponent } from './Dashboard/Dashboard.component'; 
-     import { EditprofileComponent } from './Editprofile/Editprofile.component'; 
-     import { NurseryManagementComponent } from './NurseryManagement/NurseryManagement.component'; 
-     import { UserManagementUserComponent } from './UserManagementUser/UserManagementUser.component'; 
-     import { UserManagementROComponent } from './UserManagementRO/UserManagementRO.component'; 
-     import { UserManagementAdminComponent } from './UserManagementAdmin/UserManagementAdmin.component';
-      import { SchemesComponent } from './Schemes/Schemes.component';
-       import { SaplingManagementComponent } from './SaplingManagement/SaplingManagement.component';
-    import { AppRoutingModule } from './app-routing.module';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { SharedModule } from 'app/shared/shared.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { AppComponent } from './app.component';
+import { BrowserModule } from '@angular/platform-browser';
+import { HttpClientModule } from '@angular/common/http';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { LayoutComponent } from './Layout/Layout.component';
+import { DashboardComponent } from './Dashboard/Dashboard.component';
+import { NurseryManagementComponent } from './NurseryManagement/NurseryManagement.component';
+import { UserManagementUserComponent } from './UserManagementUser/UserManagementUser.component';
+import { UserManagementROComponent } from './UserManagementRO/UserManagementRO.component';
+import { UserManagementAdminComponent } from './UserManagementAdmin/UserManagementAdmin.component';
+import { SchemesComponent } from './Schemes/Schemes.component';
+import { SaplingManagementComponent } from './SaplingManagement/SaplingManagement.component';
+import { AppRoutingModule } from './app-routing.module';
 import { LoginComponent } from './Login/Login.component';
 import { ApiService } from '@app/api.service';
 import { AdvanceRequestComponent } from './advance-request/advance-request.component';
+import { ProfileComponent } from './Profile/Profile.component';
+import { SchemesDetailComponent } from './SchemesDetail/SchemesDetail.component';
 
 
 
-   
-    
-    @NgModule({
+
+
+@NgModule({
     declarations: [
         AppComponent,
         LayoutComponent,
         DashboardComponent,
-        EditprofileComponent,
+        ProfileComponent,
         NurseryManagementComponent,
         UserManagementUserComponent,
         UserManagementROComponent,
@@ -37,9 +38,10 @@ import { AdvanceRequestComponent } from './advance-request/advance-request.compo
         SchemesComponent,
         SaplingManagementComponent,
         LoginComponent,
+        SchemesDetailComponent,
         AdvanceRequestComponent,
-     
-      
+
+
     ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
     bootstrap: [AppComponent],
@@ -52,7 +54,7 @@ import { AdvanceRequestComponent } from './advance-request/advance-request.compo
         SharedModule,
         BrowserAnimationsModule,
         HttpClientModule
-       
+
     ]
 })
-    export class AppModule { }
+export class AppModule { }

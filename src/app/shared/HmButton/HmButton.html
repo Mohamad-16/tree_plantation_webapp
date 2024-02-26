@@ -1,4 +1,5 @@
-<button
+<div class="w-full h-full justify-center items-center">
+  <button
   type="button"
   [disabled]="disable"
   *ngIf="text || (iconLeading || iconTrailing)"
@@ -6,7 +7,7 @@
       variants[variant], isFullWidth ? 'w-full justify-center': '',
        isRoundButton ? 'rounded-full' : 'rounded-md',
        variant === ('plain') ? 'hover:bg-gray-50' : '']"
-  class="dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:hover:text-darkhmc-100 dark:border dark:border-darkhmc-600 flex h-full capitalize items-center cursor-pointer font-medium focus:outline-none disabled:opacity-60 disabled:pointer-events-none"
+  class="dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:hover:text-darkhmc-100  flex h-full capitalize items-center cursor-pointer font-medium focus:outline-none disabled:opacity-60 disabled:pointer-events-none text-center"
   (click)="handleClick($event)"
 >
   <div
@@ -22,16 +23,15 @@
     </HmIcon>
   </div>
   
-  <ng-container *ngIf="text" >
+  <ng-container *ngIf="text">
     <p
-    
-    [ngClass]="[fontWeight ? fontWeight : 'font-medium',textSize ? textSize : 'text-base',((iconLeading && iconLeading != '') || (iconTrailing && iconTrailing != '')) ? 'mx-1' : '']"
-  
-  
-  >
-    {{ text }}
-  </p>
+      [ngClass]="[fontWeight ? fontWeight : 'font-medium', textSize ? textSize : 'text-base', iconLeading ? 'mt-[4px]' : '', ((iconLeading && iconLeading != '') || (iconTrailing && iconTrailing != '')) ? 'mx-1' : '']"
+    >
+      {{ text }}
+    </p>
   </ng-container>
+  
+ 
   
   <div
     *ngIf="iconTrailing"
@@ -46,3 +46,5 @@
     </HmIcon>
   </div>
 </button>
+
+</div>

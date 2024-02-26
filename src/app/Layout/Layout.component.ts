@@ -11,45 +11,48 @@ import { filter } from "rxjs";
 })
 export class LayoutComponent implements OnInit {
 
-  dropdownData :any
+  dropdownData: any
 
   ispopoveropen = false;
   public logoutPage: boolean = false;
 
-  constructor(public router: Router, private elRef: ElementRef, public apiService: ApiService, private cdr: ChangeDetectorRef,private route: ActivatedRoute) { 
+  constructor(public router: Router, private elRef: ElementRef, public apiService: ApiService, private cdr: ChangeDetectorRef, private route: ActivatedRoute) {
     this.check()
   }
   currentTitle: any;
   selectedNavItem: string = '';
 
   ngOnInit(): void {
-   
-    this.check()
+
     this.apiService.getCurrentTitle().subscribe(title => {
       this.currentTitle = title;
       this.cdr.detectChanges();
     });
 
+    this.check()
 
   }
 
-  check(){
+  check() {
     this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd)
     ).subscribe((event: NavigationEnd) => {
       const url = event.url;
-      if (url.includes('layout/editprofile')) {
-       this.dropdownData = this.dropdownData1
-       this.cdr.detectChanges()
+      if (url.includes('layout/Profile')) {
+        this.dropdownData = this.dropdownData1
+        this.currentTitle = ""
+        console.log("ss", this.currentTitle);
+
+        this.cdr.detectChanges()
 
       } else {
         this.dropdownData = this.dropdownData2
         this.cdr.detectChanges()
-       
+
       }
     });
   }
- 
+
 
   navList = [
     {
@@ -156,7 +159,7 @@ export class LayoutComponent implements OnInit {
 
   dropdownData2 = ([
     {
-      href: "layout/editprofile",
+      href: "layout/Profile",
       label: "Edit Profile",
       icon: "i-[hm--user01]",
 
@@ -189,7 +192,7 @@ export class LayoutComponent implements OnInit {
     }
     if (event.label === "Logout") {
       localStorage.removeItem("activeMenu");
-      
+
       this.router.navigate([event.href]);
 
 
@@ -208,7 +211,7 @@ export class LayoutComponent implements OnInit {
   profileIconClick(event: any) { }
 
   closePopover() {
-    this.ispopoveropen =false
+    this.ispopoveropen = false
   }
   iconEvent($event: Event) {
     this.ispopoveropen = !this.ispopoveropen;

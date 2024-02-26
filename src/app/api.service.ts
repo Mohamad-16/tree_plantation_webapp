@@ -51,6 +51,23 @@ export class ApiService {
   }
 
 
+  async updateSuperAdmin(payload :any,id : number): Promise<any>{
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.put<any>(this.apiUrl + `admins/${id}` , {
+        headers: headers,
+      }).toPromise();
+
+      return response;
+    } catch (error) {
+      throw error; 
+    }
+  }
+
 
   async getUpcomingschemes(): Promise<any> {
     const headers = new HttpHeaders({

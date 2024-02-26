@@ -86,9 +86,11 @@ export class HmDatePickerN implements OnInit {
   isTimeShow: boolean = false;
   currentDate: any;
   position: any;
+  @Input() isRequired: boolean = true;
+  @Input() requiredMsg: any = ''
   @Input() format: string = 'datePicker'// dateTimePicker | timePicker | datePicker
   @Input() label!: any;
-  @Input() borderColor!: any;
+  @Input() borderColor: string = ''
   @Input() customDate: any = "";
   @Input() disable: boolean = false;
   @Input() type: string = "datePicker"; // dateTimePicker | timePicker | datePicker

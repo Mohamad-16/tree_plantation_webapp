@@ -25,7 +25,7 @@ import { HmLabel } from '../HmLabel/HmLabel';
 
 })
 export class HmTextarea implements OnInit,ControlValueAccessor  {
- 
+  @Input() disable: boolean = true;
   @Input() value: any =''; // input value for textarea
   @Input() rows: string = '3'; // number of rows for text-area
   @Input() column: string = ''; // number of columns for text-area

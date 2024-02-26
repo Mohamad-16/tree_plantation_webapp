@@ -17,13 +17,13 @@ export class HmButton implements OnInit {
   @Input() iconTrailing: string = ''; // icon after text
   @Input() fontWeight: string = '';
   @Input() textSize: string = '';
-  
-  @Input() disable:boolean = false;
+
+  @Input() disable: boolean = false;
   @Input() isRoundButton: Boolean = false;// it's for button shape rounded {ex. true | false}
   @Input() isFullWidth: Boolean = true;// it's for full width button {ex. true | false}
   @Output() onClick: EventEmitter<any> = new EventEmitter(); // for emit the output event
 
-  
+
 
   ngOnInit() {
 
@@ -48,16 +48,17 @@ export class HmButton implements OnInit {
     plain: 'bg-white border-orbis-900 border text-orbis-900',
     secondary_color: 'bg-hmc-100 text-hmc-700 border-transparent',
     link_color: 'text-green-500 border-transparent dark:border-transparent shadow-none',
-    link_gray:'text-blue-700',
-    link_lightgray:'text-gray-500',
-    danger:'text-red-700',
+    link_gray: 'text-blue-700',
+    link_lightgray: 'text-gray-500',
+    danger: 'text-red-700',
     transparent: 'text-gray-900 border-transparent dark:border-transparent shadow-none',
-    error:"text-red-700 bg-error-300 border border-red-800",
-    success:"text-grey-900 bg-green-500",
-    transfertoro:"text-blue-600 bg-error-300 border border-blue-700",
+    error: "text-red-700 bg-error-300 border border-red-800",
+    success: "text-grey-900 bg-green-500",
+    transfertoro: "text-blue-600 bg-error-300 border border-blue-700",
 
-    
-    
+
+    green: 'text-green-500 border border-green-500 dark:border-green-500 shadow-none hover:shadow hover:text-black',
+
   };
   /**
    * Prefix icon placement of hm button component
@@ -87,9 +88,9 @@ export class HmButton implements OnInit {
     secondary: 'text-gray-800',
     plain: 'text-gray-700',
     transparent: 'text-gray-700',
-    error:"text-red-800",
-    danger:'text-red-700',
-    success:"text-grey-900"
+    error: "text-red-800",
+    danger: 'text-red-700',
+    success: "text-grey-900"
   };
 
   /**
@@ -97,10 +98,11 @@ export class HmButton implements OnInit {
    * @param event 
    */
   handleClick(event: any) {
-    this.onClick.emit(event);
+    if (!this.disable)
+      this.onClick.emit(event);
   }
 
-  
+
 
 }
 
@@ -141,7 +143,7 @@ interface iconBg {
   primary: string,
   secondary: string,
   plain: string,
-  danger:string,
+  danger: string,
 }
 
 

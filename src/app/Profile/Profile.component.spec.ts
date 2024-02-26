@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-  import { EditprofileComponent } from './Editprofile.component';
+  import { ProfileComponent } from './Profile.component';
   
   describe('EditprofileComponent', () => {
-    let component: EditprofileComponent;
-    let fixture: ComponentFixture<EditprofileComponent>;
+    let component: ProfileComponent;
+    let fixture: ComponentFixture<ProfileComponent>;
   
     beforeEach(() => {
       TestBed.configureTestingModule({
-        declarations: [EditprofileComponent]
+        declarations: [ProfileComponent]
       });
-      fixture = TestBed.createComponent(EditprofileComponent);
+      fixture = TestBed.createComponent(ProfileComponent);
       component = fixture.componentInstance;
       fixture.detectChanges();
     });

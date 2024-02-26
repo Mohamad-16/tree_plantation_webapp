@@ -34,6 +34,7 @@ export class HmFileUpload implements OnChanges {
   @Output() onMoreMenuOption: EventEmitter<any> = new EventEmitter();
   @Output() errorEvent: EventEmitter<any> = new EventEmitter();
   @Input() isMultiple: boolean = false; // True means supports multiple file upload
+  @Input() maxFileCount: number = 1;
   @Input() accept: string = ''; // File content type: image/* | application/pdf etc
   @Input() maxSize: number = 5; // Maximum size of file in MB
   @Input() fileType: string = '';
@@ -44,6 +45,10 @@ export class HmFileUpload implements OnChanges {
   @Input() fileData: any = []
   @Input() linksData: any = [];
   @Input() allowedTypes: any = [];
+  @Input() maxWidth: number = 400
+  @Input() maxHeight: number = 400
+  @Input() showUploadFile: boolean = true
+
   menuPosition: string = 'bottomRight'
   menuSizes: string = ''
   menuIconSizes: string = ''
@@ -60,36 +65,55 @@ export class HmFileUpload implements OnChanges {
   errorMessage: string = '';
 
   ngOnChanges(changes: SimpleChanges): void {
-    this.fileData = this.fileData
+    this.fileData = this.fileData;
+    console.log(this.fileData, "fileData");
   }
   /**
    * selected the data using data object param from selectedData
    * @param {Event} e
    * @param {object} data
    */
+
+
+
+
   uploadFileByClick(event: any) {
     let files = event.target.files;
-    
-    let error=[]
-    files=Array.from(files).filter((element:any,index:any) => {
-      if (this.allowedTypes.includes(element.type)) {
-        return element
-      }
-      else{
-        error.push(index)
-      }
-      
-    });
-
-    if (error.length != 0) {
-      const error = this.allowedTypes.join(',')
-      let errorMessage = '"Please upload ' + error + ' format only'
-      this.errorEvent.emit(errorMessage)
-    }
-    
-    
     if (files && files.length > 0) {
-      this.handleFiles(files);
+      // Check if the maximum file count has been reached
+      if (this.isMultiple && this.fileData.length + files.length > this.maxFileCount) {
+        this.errorMessage = `Maximum file count (${this.maxFileCount}) exceeded`;
+        this.errorEvent.emit(this.errorMessage);
+        return;
+      }
+
+      // Handle only the first file if isMultiple is false
+      if (!this.isMultiple) {
+        if (this.fileData.length >= 1 || files.length > 1) {
+          this.errorMessage = 'Only one file can be uploaded';
+          this.errorEvent.emit(this.errorMessage);
+          return; // Exit the method early if multiple files are selected or a file is already uploaded
+        }
+      }
+
+      let error = [];
+      files = Array.from(files).filter((element: any, index: any) => {
+        if (this.allowedTypes.includes(element.type)) {
+          return element;
+        } else {
+          error.push(index);
+        }
+      });
+
+      if (error.length != 0) {
+        const errorTypes = this.allowedTypes.join(',');
+        this.errorMessage = `Please upload files with ${errorTypes} format only`;
+        this.errorEvent.emit(this.errorMessage);
+      }
+
+      if (files.length > 0) {
+        this.handleFiles(files);
+      }
     }
   }
 
@@ -110,7 +134,8 @@ export class HmFileUpload implements OnChanges {
     event.preventDefault();
     const files = event.dataTransfer?.files;
     if (files && files.length > 0) {
-      this.handleFiles(files);
+      this.uploadFileByClick({ target: { files } });
+      // this.handleFiles(files);
     }
   }
 
@@ -119,6 +144,7 @@ export class HmFileUpload implements OnChanges {
    * @param event 
    */
   removeFile(item: any) {
+    console.log(item)
     this.fileList.splice(this.fileList.findIndex((element: any) => element.name === item.fileName), 1);
     this.fileData.splice(this.fileData.findIndex((element: any) => element.fileName === item.fileName), 1);
     this.onUpload.emit(this.fileList);
@@ -129,32 +155,89 @@ export class HmFileUpload implements OnChanges {
     if (fileInput)
       fileInput.click();
     else
-      console.error('ERROR: cannot find file input');
+      console.log('ERROR: cannot find file input');
   }
 
   /**
    * Handles files
    * @param files 
    */
+  // handleFiles(files: FileList) {
+  //   this.errorMessage = '';
+
+  //   Array.from(files).forEach(file => {
+  //     if (!this.fileList.some(item => item.name === file.name)) {
+  //       const fileSize = Number((file.size / 1024 ** 2).toFixed(2));
+  //       if (fileSize <= this.maxSize) {
+  //         let fileObj = {
+  //           fileName: file.name,
+  //           fileSize: this.getFileSize(file),
+  //         };
+  //         this.fileData.push(fileObj);
+  //         this.fileList.push(file);
+  //       } else {
+  //         this.errorMessage = this.fileList.length ? `Some files exceed the size limit ${this.maxSize} MB. Please check and re-upload` : `File size must be ${this.maxSize} MB or lower`;
+
+  //       }
+  //     }
+  //   });
+  //   this.onUpload.emit(this.fileList);
+  // }
+
   handleFiles(files: FileList) {
     this.errorMessage = '';
+
     Array.from(files).forEach(file => {
       if (!this.fileList.some(item => item.name === file.name)) {
         const fileSize = Number((file.size / 1024 ** 2).toFixed(2));
-        if (fileSize <= this.maxSize) {
-          let fileObj = {
-            fileName: file.name,
-            fileSize: this.getFileSize(file),
-          };
-          this.fileData.push(fileObj);
-          this.fileList.push(file);
+        if (this.allowedTypes.includes(file.type)) {
+          if (file.type.startsWith('image/')) {
+            // Check maximum width and height for image files
+            const image = new Image();
+            image.onload = () => {
+              if (image.width > this.maxWidth || image.height > this.maxHeight) {
+                this.errorMessage = `Max Image  ${this.maxWidth}px X (${this.maxHeight}px`;
+                return;
+              }
+              this.addFileToList(file, fileSize);
+            };
+            image.src = URL.createObjectURL(file);
+          } else {
+            // For non-image files, simply add to the list
+            this.addFileToList(file, fileSize);
+          }
         } else {
-          this.errorMessage = this.fileList.length ? `Some files exceed the size limit ${this.maxSize} MB. Please check and re-upload` : `File size must be ${this.maxSize} MB or lower`;
+          this.errorMessage = `File type (${file.type}) is not allowed`;
         }
       }
     });
-    this.onUpload.emit(this.fileList);
   }
+
+  addFileToList(file: File, fileSize: number) {
+    
+    console.log("Files",file)
+    const formData = new FormData();
+
+    if (fileSize <= this.maxSize) {
+      let fileObj = {
+        fileName: file.name,
+        fileSize: this.getFileSize(file),
+      };
+      this.fileData.push(fileObj);
+      this.fileList.push(file);
+
+      // Append each file to the FormData object
+      // this.fileList.forEach((file, index) => {
+      //   formData.append(`file_${index}`, file);
+      // });
+
+    } else {
+      this.errorMessage = this.fileList.length ? `Some files exceed the size limit ${this.maxSize} MB. Please check and re-upload` : `File size must be ${this.maxSize} MB or lower`;
+    }
+    this.onUpload.emit(this.fileList);
+    // this.onUpload.emit(formData);
+  }
+
 
   /**
    * To get the file size with unit
@@ -173,6 +256,7 @@ export class HmFileUpload implements OnChanges {
   }
 
   moreMenuClickEvent(e: any) {
+    console.log(e);
     this.onMoreMenuOption.emit(e)
   }
 

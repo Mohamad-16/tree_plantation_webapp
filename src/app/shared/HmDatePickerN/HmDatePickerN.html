@@ -10,7 +10,7 @@
     <div class="w-full relative">
       <input  #inputBox
         type="text"
-        [ngClass]="[borderColor ? borderColor : 'border-gray-300']"
+        [class]="borderColor ? borderColor : 'border-gray-300'"
         class="border w-full rounded px-4 py-2 pr-10 focus:outline-none focus:border-blue-500"
         [placeholder]="formats[format]"
         [(ngModel)]="customDate"
@@ -19,8 +19,13 @@
         (keyPress)="numberOnly($event)"
         maxlength="10"
         [disabled]="disable"
+        [ngClass]="{
+           
+           'border-1 border-red-500': isRequired,
+
+        }"
       />
-      <button (click)="showDatePicker($event)" class="absolute top-2 right-4">
+      <button (click)="showDatePicker($event)" class="absolute top-2 right-4 text-gray-500">
         <HmIcon icon="i-[hm--calendar]" size="xxl"></HmIcon>
       </button>
 
@@ -175,4 +180,8 @@
       </ng-container>
     </div>
   </div>
+
+  <ng-template [ngIf]="isRequired && requiredMsg">
+    <p class="text-sm p-2 text-red-500 w-full">{{ requiredMsg }}</p>
+  </ng-template>
 </div>
