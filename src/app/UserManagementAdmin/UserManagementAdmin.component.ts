@@ -227,7 +227,7 @@ detailview(data: any) {
 
 
   // public dataList: any;
-  totalCount: any
+  totalCount: number =10
 
   public userManagementAdminDetails: any;
   // public dataList: any
@@ -304,7 +304,7 @@ detailview(data: any) {
   @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
 
 
-  pageList = [25, 50, 75, 100];
+  pageList = [5,10,25, 50, 75, 100];
   isFirstNameInvalid: boolean = false;
   isMobileNumberInvalid: boolean = false;
   isEmailInvalid: boolean = false;

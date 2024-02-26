@@ -294,14 +294,14 @@ export class UserManagementROComponent {
 
 
   tabVariant = ''
-  pageList = [25, 50, 75, 100];
+  pageList = [5,10,25, 50, 75, 100];
   total = 10;
 
 
   public userManagementRoDetails: any;
   // dataList: any;
   districtList: any;
-  totalCount: number = 1;
+  totalCount: number = 10;
 
   search_user_type_id: number | undefined
   search_by: string | undefined

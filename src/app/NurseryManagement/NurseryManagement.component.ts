@@ -9,23 +9,19 @@ import { Subscription, tap } from "rxjs";
   styleUrls: ["./NurseryManagement.component.css"],
 })
 export class NurseryManagementComponent implements OnDestroy {
-areaChange($event: Event) {
-throw new Error('Method not implemented.');
-}
   isSlideOverVisible = false;
   public nurseryManagementDetails: any;
   pincodeData: any[] = []
-  pincodeVal = 6
+  pincodeVal = 6;
+  getIndex:number = 0;
+  pageSize: number = 10;
   private subscription: Subscription = new Subscription;
   isEditScenario: boolean = false;
-  districtList: any;
-  areaList: any;
-  apiService: any;
   constructor(private http: HttpClient) {
     // this.subscription.add(this.apiService.getNurseryManagementDetails().subscribe((data) => {
     //   this.nurseryManagementDetails = data;
     //   this.dataList = this.nurseryManagementDetails.nuerseryList.data;
-    //   // console.log("NurserymanagementDetails", data);
+    //   console.log("NurserymanagementDetails", data);
     // }));
   }
 
@@ -47,7 +43,7 @@ throw new Error('Method not implemented.');
   AddNurseryClick(event: any) {
     this.isSlideOverVisible = !this.isSlideOverVisible;
     // this.apiService.getPincodes().subscribe((data)=>{
-    //   // console.log("pincodeDetails", data);
+    //   console.log("pincodeDetails", data);
     // })
   }
   columnList = [
@@ -142,7 +138,7 @@ throw new Error('Method not implemented.');
         variant: "success",
         type: "status",
       },
-      is_active: true,
+      is_active: false,
     },
     {
       nursery_name: "Gaja Nursery & Garden",
@@ -167,7 +163,7 @@ throw new Error('Method not implemented.');
         variant: "error",
         type: "status",
       },
-      is_active: true,
+      is_active: false,
       actionIcon: "i-[hm--dotshorizontal]",
     },
     {
@@ -184,93 +180,21 @@ throw new Error('Method not implemented.');
       actionIcon: "i-[hm--dotshorizontal]",
     },
   ];
-  columnList2 = [{
-    columnName: "Pincode",
-    dataField: "pincode",
-    type: "text",
-    isSorting: false,
-  },
-  {
-    columnName: "District",
-    dataField: "district",
-    type: "text",
-    isSorting: false,
-  },
-  {
-    type: "text",
-    columnName: "Area",
-    dataField: "area",
-    isSorting: true,
-  },
-
-  {
-    type: "Action",
-    columnName: "Action",
-    dataField: "multiIcon",
-    columnIcon: "",
-    isSorting: true,
-  },
-  ];
-
-
-  dataList2 = [
-    {
-      "pincode": "632312",
-      "district": "tiruvanamalai",
-      "area": "kilarasampattu",
-      "multiIcon": ",i-[hm--trash01]]"
-      
-    },
-    {
-      "pincode": "123456",
-      "district": "sampledistrict",
-      "area": "samplearea",
-      "multiIcon": ",i-[hm--trash01]]"
-    },
-    {
-      "pincode": "987654",
-      "district": "anotherdistrict",
-      "area": "anotherarea",
-      "multiIcon": ",i-[hm--trash01]]"
-    },
-    {
-      "pincode": "111111",
-      "district": "somedistrict",
-      "area": "somearea",
-      "multiIcon": ",i-[hm--trash01]]"
-    },
-    {
-      "pincode": "444444",
-      "district": "thirddistrict",
-      "area": "thirdarea",
-      "multiIcon": ",i-[hm--trash01]]"
-    }
-  ];
-
-
-  pageList = [25, 50, 75, 100];
-  total = 15;
+  pageList = [5,10,25, 50, 75, 100];
+  total = 10;
   tableOnSearch(event: any) { }
 
   moreIconClick(event: any) { }
   onPageChange(event: any) { }
   nurseryNameChange(event: any) {
-    // console.log('namecheck', event)
+    console.log('namecheck', event)
     this.totalData.nursery_name = event.target.value
   }
   statusChange(event: any) {
 
   }
-  pincodeChange(event: any) {
-    console.log("Changed_Pincode", event.target.value);
-
-    this.subscription.add(this.apiService.getPincodes(event.target.value).subscribe((data: { [x: string]: { [x: string]: { [x: string]: any; }; }[]; }) => {
-      console.log("district list and area list", data['data'][0]['attributes']['district_list'], data['data'][0]['attributes']['area_list'])
-      this.districtList = data['data'][0]['attributes']['district_list']
-      this.areaList = data['data'][0]['attributes']['area_list']
-    })
-    )
-
+  pageOnChange(event: any) { 
+    this.getIndex = (event.activePage - 1) * event.listPerPage;
   }
   ownerNameChange(event: any) {
     this.totalData.owner = event.target.value
@@ -281,25 +205,24 @@ throw new Error('Method not implemented.');
   emailChange(event: any) {
     this.totalData.email_id = event.target.value
   }
-  // districtChange(event: any) {
-  //   this.totalData.district = event.target.value
-  // }
+  districtChange(event: any) {
+    this.totalData.district = event.target.value
+  }
   // areaChange(event: any) {
   //   if (event.target && event.target.value) {
   //     this.totalData.area = event.target.value;
   //     this.apiService.getRoDetails('VIRUDHUNAGAR', this.pincodeData[0]?.id).subscribe(res => {
-  //       // console.log(res, 'ressss rooooooo');
+  //       console.log(res, 'ressss rooooooo');
 
   //     })
   //   }
   // }
-
-  // areaChange(event: any) {
-  //   // Simply assign the selected value to totalData.area
-  //   if (event.target && event.target.value) {
-  //     this.totalData.area = event.target.value;
-  //   }
-  // } 
+  areaChange(event: any) {
+    // Simply assign the selected value to totalData.area
+    if (event.target && event.target.value) {
+      this.totalData.area = event.target.value;
+    }
+  } 
 
   addressChange(event: any) {
     this.totalData.address_line1 = event.target.value
@@ -310,20 +233,15 @@ throw new Error('Method not implemented.');
   cancelOnClick(event: any) {
     this.isSlideOverVisible = false;
   }
-  districtChange(event: any) { }
-  addROAreas($event: any) {
-    throw new Error('Method not implemented.');
-  }
-  
   // updateOnClick(event: any) {
   //   this.subscription.add(this.apiService.addNursery(this.totalData).subscribe(res => {
-  //     // console.log(res, 'res added');
+  //     console.log(res, 'res added');
 
   //   }))
   // }
   updateOnClick(event: any) {
     // Removed the API service call
-    // console.log('Data to be added:', this.totalData);
+    console.log('Data to be added:', this.totalData);
   }
 
   // pincode(event: any) {
@@ -340,15 +258,111 @@ throw new Error('Method not implemented.');
 
   //   if (event.target && event.target.value) {
   //     this.subscription.add(this.apiService.getRoDetails("VIRUDHUNAGAR", "626001").subscribe(res => {
-  //       // console.log(res, 'ressss rooooooo');
+  //       console.log(res, 'ressss rooooooo');
 
   //     }))
   //   }
   // }
- 
+  pincode(event: any) {
+    if (event.target && event.target.value && event.target.value.length == 6) {
+      // Assign the entered pincode to totalData.work_location_pincode
+      this.totalData.work_location_pincode = event.target.value;
+    }
+  }
+  saplingChange(event: any) {}
+  quantityChange(event: any) {}
 
   ngOnDestroy(): void {
     this.subscription.unsubscribe();
   }
-
+  addSapling($event: any) {
+    throw new Error('Method not implemented.');
+  }
+  columnList2 = [
+    {
+      columnName: "Name",
+      dataField: "name",
+      subStatus: "avatar",
+      subImageDataField: "imageData",
+      cellClassKey: "cellClass",
+      subImagePosition: "right",
+      type: "text",
+      isSorting: false,
+    },
+    {
+      columnName: "Saplings Quantity",
+      dataField: "saplingsQuantity",
+      type: "number",
+      isSorting: false,
+    },
+    {
+      type: "multiActionIcon",
+      columnName: "Action",
+      dataField: "multiIcon",
+      columnIcon: "",
+      isSorting: true,
+      isAction: true,
+    },
+  ];
+  dataList2 = [
+    {
+      name: "Banyan tree",
+      imageData:"assets/IMG00244.png",
+      saplingsQuantity: "100",
+      action: "[i-[hm--edit05],i-[hm--trash01]]",
+    },
+    {
+      name: "Peepal",
+      imageData:"assets/IMG00245.png",
+      saplingsQuantity: "100",
+      action: "[i-[hm--edit05],i-[hm--trash01]]",
+    },
+    {
+      name: "Sandal wood tree",
+      imageData:"assets/IMG00246.png",
+      saplingsQuantity: "100",
+      action: "[i-[hm--edit05],i-[hm--trash01]]",
+    },
+    {
+      name: "Neem tree",
+      imageData:"assets/IMG00247.png",
+      saplingsQuantity: "100",
+      action: "[i-[hm--edit05],i-[hm--trash01]]",
+    },
+    {
+      name: "Bamboo",
+      imageData:"assets/IMG00248.png",
+      saplingsQuantity: "100",
+      action: "[i-[hm--edit05],i-[hm--trash01]]",
+    },
+  ];
+  saplingList = [
+    "Banyan tree",
+    "Peepal",
+    "Sandal wood tree",
+    "Neem tree",
+    "Bamboo"
+  ];
+  districtList =[
+    "chennai",
+    "coimbatore",
+    "erode",
+    "selam",
+    "velur",
+    "virudhunagar",
+    "ooty",
+    "kanniyakumari"
+  ]
+  areaList = [
+    "shollinganallur",
+    "koyambedu",
+    "vada palani",
+    "ashok pillar",
+    "thiruvanmaiyur"
+  ]
+  rangeOfficerList =[
+    "Alen N",
+    "Sugumar K",
+    "Kishor H"
+  ]
 }

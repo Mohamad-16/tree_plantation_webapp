@@ -192,7 +192,7 @@ columnList = [
       Action: "i-[hm--dotshorizontal]"
     },
   ];
-  pageList = [25, 50, 75, 100];
+  pageList = [5,25, 50, 75, 100];
   total=10;
   
   tableOnSearch(event: any) {}

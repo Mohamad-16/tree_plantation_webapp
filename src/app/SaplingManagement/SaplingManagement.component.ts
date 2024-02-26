@@ -539,7 +539,7 @@ AddSaplingsClick($event: any) {
     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
   },
 ];
-  pageList = [25, 50, 75, 100];
+  pageList = [5,25, 50, 75, 100];
   total=10;
   excutedName = ''
   tabChange(event: any) {

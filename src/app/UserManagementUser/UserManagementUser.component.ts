@@ -17,7 +17,7 @@ export class UserManagementUserComponent {
   @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
   public userManagementUserDetails: any;
   // dataList: any;
-  totalCount: number = 0;
+  totalCount: number = 10;
   search_user_type_id : number | undefined
   search_by : string | undefined
 
@@ -301,7 +301,7 @@ export class UserManagementUserComponent {
 
   isSelectOrMultiSelect: boolean = false
 
-  pageList = [25, 50, 75, 100];
+  pageList = [5,25, 50, 75, 100];
   total = 10;
 
   tabChange(event: any) {

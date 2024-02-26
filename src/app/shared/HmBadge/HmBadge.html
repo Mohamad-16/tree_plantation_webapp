@@ -10,7 +10,7 @@
        <ng-container *ngIf="icon">
            <HmIcon [icon]="icon" [size]="''" [color]="''"></HmIcon>
        </ng-container>        
-       <span *ngIf="text && text != ''">{{ text }}</span>
+       <span class="relative top-0.5" *ngIf="text && text != ''">{{ text }}</span>
        
        <ng-template [ngIf]="action">
                <HmIcon [icon]="action" [size]="''" [color]="''"></HmIcon>

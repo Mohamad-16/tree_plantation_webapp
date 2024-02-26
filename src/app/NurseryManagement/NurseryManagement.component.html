@@ -63,15 +63,16 @@
       leftText="Previous"
       rightText="Next"
       paginationVariant="primary"
+      (onPageEvent)="pageOnChange($event)"
       variant="plain"></HmPagination>
     </div>
   </div>
   <HmSlideOver *ngIf="isSlideOverVisible">
   <div
-    class="flex flex-col w-[771px] min-h-[1004px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#fcfbfb]"
+    class="flex flex-col w-[771px] min-h-[1004px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]"
   >
     <div
-      class="gap-[8px] flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#bcebbc]"
+      class="gap-[8px] flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#e2fbed]"
     >
       <span
         class="w-[707px] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start text-base-black text-xl text-left font-semibold font-'Inter' text-[20px] leading-[24.204544067382812px]"
@@ -155,6 +156,31 @@
         </div>
       </div>
       <div
+        class="gap-[24px] flex flex-col w-[100%] h-[460px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+        <div
+          class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch">
+          <span
+            class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+            Saplings
+          </span>
+        </div>
+        <div
+          class="gap-[24px] flex flex-col w-[100%] min-h-[408px] lt-sm:h-fit shrink-0 rounded-[4px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff]">
+          <div
+            class="flex flex-row w-[100%] gap-[20px] min-h-[61px] lt-sm:h-fit shrink-0 justify-start items-end self-stretch">
+            <HmDropdown label="Sapling Name" placeHolder="Select the saplings"
+              class="flex-col shrink-0 justify-start items-start" (onChange)="saplingChange($event)" [dataList]="saplingList"></HmDropdown>
+            <HmInputBox label="Quantity" placeHolder="Enter the quantity"
+              class="flex-col shrink-0 w-64 justify-end items-start" (onKeyup)="quantityChange($event)"></HmInputBox>
+            <HmButton text="Add" size="md" variant="success" textSize="md"
+              class="flex-row shrink-0 justify-center items-end" iconLeading="i-[hm--plus]"
+              (onClick)="addSapling($event)"></HmButton>
+          </div>
+          <HmTable [columnList]="columnList2" [dataList]="dataList2"
+            class="flex-row flex-wrap shrink-0 justify-start items-start self-stretch"></HmTable>
+        </div>
+      </div>
+      <div
         class="gap-[24px] flex flex-col w-[100%] min-h-[246px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
       >
         <div
@@ -166,50 +192,36 @@
             Work Location
           </span>
         </div>
-       
-        
-
-
-        
         <div
-        class="gap-[24px] flex flex-col w-[100%] min-h-[448px] lt-sm:h-fit shrink-0 rounded-[4px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff]">
-        <div
-          class="flex flex-row w-[100%] gap-[4px]  min-h-[61px] lt-sm:h-fit shrink-0 justify-start items-end self-stretch">
-
-          <HmInputBox label="Pincode" placeHolder="Enter the pincode"
-            class="flex-col shrink-0 w-48 justify-end items-start " (onKeyup)="pincodeChange($event)">
-          </HmInputBox>
-
-          <HmDropdown label="District" placeHolder="Select the district"
-            class="flex-col shrink-0 w-52 justify-start items-start" (onChange)="districtChange($event)">
-          </HmDropdown>
-
-          <HmDropdown label="Area" placeHolder="Select the area"
-            class="flex-col shrink-0 w-52  justify-start items-start" (onChange)="areaChange($event)">
-          </HmDropdown> 
-
-          <HmButton text="Add" size="md" variant="success" textSize="md"
-            class="flex-row shrink-0 justify-center items-end" iconLeading="i-[hm--plus]"
-            (onClick)="addROAreas($event)"></HmButton>
+          class="gap-[24px] flex flex-row w-[100%] min-h-[57px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+        >
+        <HmInputBox
+              label=" Pin Code"
+              placeHolder="pincode"
+              class="flex-col shrink-0 w-80 justify-start items-start"
+              (onKeyup)="pincode($event)"
+              [maxLength]="pincodeVal"
+            ></HmInputBox>
+          <HmDropdown
+            label="District"
+            placeHolder="Select the District"
+            class="flex-col shrink-0 justify-start items-start"
+            (onChange)="districtChange($event)"
+            [dataList]="districtList"
+          ></HmDropdown>
+          
         </div>
-        <HmTable [columnList]="columnList2" [dataList]="dataList2"
-          class="flex-row flex-wrap shrink-0 justify-start items-start self-stretch"></HmTable>
-      </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        
+        <div
+            class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+          >
+          <HmDropdown
+          label="Area"
+          placeHolder="Select the Area"
+          class="flex-col shrink-0 justify-start items-start"
+          (onChange)="areaChange($event)"
+          [dataList]="areaList"
+        ></HmDropdown>
+        </div>
         <div
           class="gap-[10px] flex flex-col w-[100%] min-h-[122px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
         >
@@ -240,6 +252,7 @@
             label="Range Officer"
             placeHolder="Select the Range Officer"
             class="flex-col shrink-0 justify-start items-start"
+            [dataList]="rangeOfficerList"
             (onChange)="rangeOfficerChange($event)"
           ></HmDropdown>
           <!-- <div
