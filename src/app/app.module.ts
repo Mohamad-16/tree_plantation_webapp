@@ -20,6 +20,7 @@ import { ApiService } from '@app/api.service';
 import { AdvanceRequestComponent } from './advance-request/advance-request.component';
 import { ProfileComponent } from './Profile/Profile.component';
 import { SchemesDetailComponent } from './SchemesDetail/SchemesDetail.component';
+import { UserdetailsComponent } from './UserManagementUser/common/userdetails/userdetails.component';
 
 
 
@@ -40,8 +41,7 @@ import { SchemesDetailComponent } from './SchemesDetail/SchemesDetail.component'
         LoginComponent,
         SchemesDetailComponent,
         AdvanceRequestComponent,
-
-
+        UserdetailsComponent,
     ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
     bootstrap: [AppComponent],

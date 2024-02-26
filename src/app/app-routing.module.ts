@@ -1,75 +1,78 @@
-import { NgModule } from '@angular/core';
+import { Component, NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { LayoutComponent } from './Layout/Layout.component'; import { DashboardComponent } from './Dashboard/Dashboard.component'; import { ProfileComponent } from './Profile/Profile.component'; import { NurseryManagementComponent } from './NurseryManagement/NurseryManagement.component'; import { UserManagementUserComponent } from './UserManagementUser/UserManagementUser.component'; import { UserManagementROComponent } from './UserManagementRO/UserManagementRO.component'; import { UserManagementAdminComponent } from './UserManagementAdmin/UserManagementAdmin.component'; import { SchemesComponent } from './Schemes/Schemes.component'; import { SaplingManagementComponent } from './SaplingManagement/SaplingManagement.component';
 import { LoginComponent } from './Login/Login.component';
 import { AdvanceRequestComponent } from './advance-request/advance-request.component';
+import { UserdetailsComponent } from './UserManagementUser/common/userdetails/userdetails.component';
 
 
 const routes: Routes = [
      {
-          path: "login",
-          component: LoginComponent,
+         path: "login",
+         component: LoginComponent,
      },
      {
-          path: "layout",
-          component: LayoutComponent,
-          children: [
-
-               {
-                    path: 'dashboard', component: DashboardComponent, 
-                    children: [
-                    ]
-               },
-               {
-                    path: "nurserymanagement", component: NurseryManagementComponent,
-                     children: [
-                    ]
-               },
-               {
-                    path: "usermanagementuser", component: UserManagementUserComponent, 
-                    children: [
-                    ]
-               },
-               {
-                    path: "usermanagementro", component: UserManagementROComponent, 
-                    children: [
-                    ]
-               },
-               {
-                    path: "usermanagementadmin", component: UserManagementAdminComponent,
-                    children: [
-                    ]
-               },
-               {
-                    path: "schemes", component: SchemesComponent,
-                    children: [
-                    ]
-               },
-               {
-                    path: "advancerequest", component: AdvanceRequestComponent,
-                    children: [
-                    ]
-               },
-               {
-                    path: "saplingmanagement", component: SaplingManagementComponent,
-                    children: [
-                    ]
-               },
-               {
-                    path: "profile", component: ProfileComponent,
-                    children: [
-                    ]
-               },
-               { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-
-
-          ]
+         path: "layout",
+         component: LayoutComponent,
+         children: [
+             {
+                 path: 'dashboard', 
+                 component: DashboardComponent,
+                 children: []
+             },
+             {
+                 path: "nurserymanagement", 
+                 component: NurseryManagementComponent,
+                 children: []
+             },
+             {
+               path: "usermanagementuser",
+               component: UserManagementUserComponent,
+               children: []
+             },
+             { path: "userdetails", component: UserdetailsComponent },
+             {
+                 path: "usermanagementro", 
+                 component: UserManagementROComponent,
+                 children: []
+             },
+             {
+                 path: "usermanagementadmin", 
+                 component: UserManagementAdminComponent,
+                 children: []
+             },
+             {
+                 path: "schemes", 
+                 component: SchemesComponent,
+                 children: []
+             },
+             {
+                 path: "advancerequest", 
+                 component: AdvanceRequestComponent,
+                 children: []
+             },
+             {
+                 path: "saplingmanagement", 
+                 component: SaplingManagementComponent,
+                 children: []
+             },
+             {
+                 path: "profile", 
+                 component: ProfileComponent,
+                 children: []
+             },
+             { 
+                 path: '', 
+                 redirectTo: 'dashboard', 
+                 pathMatch: 'full' 
+             },
+         ]
      },
-
+ 
      { path: '', redirectTo: 'login', pathMatch: 'full' },
      { path: '**', redirectTo: 'login' }
-]
-
+ ]
+ 
 @NgModule({
      imports: [RouterModule.forRoot(routes)],
      exports: [RouterModule]

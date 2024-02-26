@@ -4,16 +4,22 @@ import { Router, NavigationEnd } from '@angular/router';
 import { HttpClient } from "@angular/common/http";
 import { ApiService } from "@app/api.service";
 import { Subscription, tap } from "rxjs";
+import { DetailService } from "@app/Services/detail.service";
 
 interface User {
   id: any;
   name: any;
-  location: any;
+  address: any;
   mobileNo: any;
   email: any;
   type: any;
-  Action: string;
+  dob:any;
+  pincode:any;
+  area:any;
+  district:any;
+  gender:any;
   is_active: any;
+  state:any;
 }
 
 @Component({
@@ -38,7 +44,7 @@ export class UserManagementUserComponent implements OnInit{
 
 
   private subscription: Subscription = new Subscription;
-  constructor(private router: Router, private http: HttpClient, public apiService: ApiService) {
+  constructor(private router: Router, private http: HttpClient, public apiService: ApiService, public detailService: DetailService) {
 
     // this.subscription.add( this.apiService.getUserManagementUserDetails().subscribe((data) => {
     //   this.userManagementUserDetails = data;
@@ -102,21 +108,25 @@ export class UserManagementUserComponent implements OnInit{
         ]
       }
       const totalDtata = await this.apiService.getUsersList(userData);
-      let userValue = totalDtata.usersList;
-      userValue.forEach((data:any)=>{
+      let userValue = totalDtata.usersList;      
+            userValue.forEach((data:any)=>{
         const newObj: User = {
           id: data.userId,
           name: data.fullName,
-          location: data.area,
+          area: data.area,
           mobileNo: data.mobileNumber,
           email: data.emailId,
           type: data.userType,
-          Action: "i-[hm--trash01]]",
-          is_active : data.isActive
-    
+          is_active: data.isActive,
+          address: data.addressLine1,
+          dob:new Date(data.dateOfBirth).toLocaleDateString('en-GB').split('/').join('-'),
+          district: data.district,
+          pincode: data.pincode,
+          state: data.state ? data.state : "Tamil Nadu",
+          gender: Number(data.gender) === 0 ? "Male": "Female"
         }
         this.getUsers.push(newObj);
-      })
+      })    
       // console.log('get Total users', this.getUsers);
     } catch (error) {
       // console.error('Error fetching tatal user data:', error);
@@ -145,7 +155,11 @@ export class UserManagementUserComponent implements OnInit{
   }
 
   detailsPageLoad(event:any){
-    // console.log(event, 'detail page load');
+    console.log(event, 'detail page load');
+    if(event.type === "Individual"){
+      this.detailService.UserDetails(event);
+      this.router.navigate(["/layout/userdetails"]);     
+    }
     
   }
 
