@@ -159,8 +159,8 @@ export class LayoutComponent implements OnInit {
 
   dropdownData2 = ([
     {
-      href: "layout/Profile",
-      label: "Edit Profile",
+      href: "layout/profile",
+      label: "View Profile",
       icon: "i-[hm--user01]",
 
     },
@@ -187,7 +187,9 @@ export class LayoutComponent implements OnInit {
 
   getMenuData(event: any) {
     console.log(event, "editttttt");
-    if (event.label === "Edit Profile") {
+    if (event.label === "View Profile") {
+      console.log("d",event.href);
+      
       this.router.navigate([event.href]);
     }
     if (event.label === "Logout") {

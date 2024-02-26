@@ -25,6 +25,7 @@ import { HmLabel } from '../HmLabel/HmLabel';
 
 })
 export class HmTextarea implements OnInit,ControlValueAccessor  {
+  
   @Input() disable: boolean = true;
   @Input() value: any =''; // input value for textarea
   @Input() rows: string = '3'; // number of rows for text-area
@@ -38,8 +39,8 @@ export class HmTextarea implements OnInit,ControlValueAccessor  {
   @Output() onBlur: EventEmitter<any> = new EventEmitter();
   @Output() onFocus: EventEmitter<any> = new EventEmitter();
   @Output() onKeyup = new EventEmitter();
+
   onTouched: any = () => { };
-  disabled: boolean = false;
   /**
    * Determines whether value change on
    * @param [newValue] 
@@ -62,7 +63,7 @@ export class HmTextarea implements OnInit,ControlValueAccessor  {
   }
 
   setDisabledState(isDisabled: boolean): void {
-    this.disabled = isDisabled;
+    this.disable = isDisabled;
   }
 
   ngOnInit(): void {

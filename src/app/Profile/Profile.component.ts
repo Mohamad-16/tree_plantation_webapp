@@ -27,7 +27,7 @@ export class ProfileComponent implements OnInit {
     },
     {
       name: "View profile",
-      href: 'layout/Profile',
+      href: 'layout/profile',
       current: true
     },
 
