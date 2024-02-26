@@ -63,6 +63,7 @@ export class HmBadge {
     lightblue: 'bg-lightblue-50 text-lightblue-700',
     success: 'bg-success-50 text-success-700',
     error: 'bg-error-50 text-error-700',
+    danger:'bg-red-50 text-red-700',
     warning:'bg-warning-50 text-warning-700'
   };
 

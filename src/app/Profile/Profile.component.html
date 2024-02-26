@@ -36,7 +36,7 @@
       </div>
       <div
         class="gap-[24px] flex flex-row min-w-[64px] min-h-[64px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
-        <HmAvatar formControlName="profileImage" heightImg="80px" widhtImg="80px"
+        <HmAvatar formControlName="photo" heightImg="80px" widhtImg="80px"
           class="shrink-0 justify-start items-start bg-white"></HmAvatar>
 
         <HmFileUpload  *ngIf="isEditSenario"  [transform]="'normal'" [fontSize]="'sm'" [fontWeight]="'400'" [color]="'text-text-red-600'"
@@ -74,12 +74,7 @@
       </HmInputBox>
 
 
-      <HmDatePickerN label="DOB" formControlName="dateOfBirth" format="datePicker" type="datePicker"
-        [isRequired]="profileControlHasErrors('dateOfBirth')"
-        [requiredMsg]="getErrorMessageForProfileControl('dateOfBirth')"
-        class="flex-col strink-0 w-96 justify-start items-start">
-      </HmDatePickerN>
-
+ 
 
       <HmInputBox label=" Mobile Number" formControlName="mobileNumber" placeHolder="+91 - 98765 43210"
         [isRequired]="profileControlHasErrors('mobileNumber')"
@@ -168,7 +163,7 @@
             class="flex-col shrink-0 w-96 justify-start items-start">
           </HmInputBox>
           <HmDropdown label="Role" [disable]="true" placeHolder="Super Admin" formControlName="roleId" [dataList]="roleList" formControlName="roleId"
-            class="flex-col shrink-0 w-80 justify-start items-start">
+          class="flex-col shrink-0 w-96 justify-start items-start">
           </HmDropdown>
         </div>
 
@@ -176,7 +171,8 @@
       </div>
 
 
-      <div  
+      <div   *ngIf="roleId!=3"
+
       class="gap-[12px] flex flex-col w-[100%] min-h-[103px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
       <div
         class="gap-[8px] flex flex-row w-[100%] min-h-[35px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch pt-[8px] pb-[8px]">
@@ -186,7 +182,8 @@
         </span>
       </div>
 
-      <div 
+      <div *ngIf="!isEditSenario"
+
       class="gap-[24px] flex flex-row w-[100%] min-h-[68px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
 
       <LabelText [gap]="'gap-[17px]'"  class="w-96"  [labelHeaderText]="'Pincode'" textHeaderColor="text-gray-700" headerFontWeight="" formControlName="workLocationPincode" textColor=""fontWeight=""  ></LabelText>
@@ -208,8 +205,12 @@
           [requiredMsg]="getErrorMessageForProfileControl('workLocationDistrict')"
           class="flex-col shrink-0 w-96 justify-start items-start">
         </HmInputBox>
-      <HmTextarea lable="Address" [disable]="true"   ></HmTextarea>
-        
+        <HmTextarea label="Address" placeHolder="Enter your Work Location Address"  [isRequired]="profileControlHasErrors('workLocationDistrict')"
+        [requiredMsg]="getErrorMessageForProfileControl('workLocationDistrict')"
+        class="flex-col shrink-0 w-96 justify-start items-start" formControlName="workLocationAddress">
+      
+       ></HmTextarea>
+
       </div>
 
 

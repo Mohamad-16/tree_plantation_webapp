@@ -1,196 +1,127 @@
 <div
-  class="gap-[32px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start pl-[32px] pr-[32px] pt-[16px] pb-[16px] bg-gray-50 bg-[#f9fafcff] w-[100%] relative min-h-[713px]">
-
+  class="gap-[15px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start    pt-[16px] pb-[16px] bg-gray-50 bg-[#f9fafcff] w-[100%] relative min-h-[713px] min-w-[2000px] overflow-scroll">
   <div
-    class="gap-[8px] flex flex-row w-[100%] min-h-[37px] lt-sm:h-fit shrink-0 justify-between items-center self-stretch">
+    class="gap-[8px] flex flex-row w-[100%] pl-[17px] min-h-[37px] lt-sm:h-fit shrink-0 justify-between items-center self-stretch ">
+
+
     <HmBreadCrumb [breadCrumbList]="breadCrumbList" [isIcon]="true" size="sm" breadType="primary" icon="default"
       variant="primary" breadCrumbIcon="default" (onSelect)="breadCrumbData($event)"
       class="flex-row shrink-0 justify-start items-center"></HmBreadCrumb>
-    <div class="flex flex-row min-w-[112px] min-h-[37px] lt-sm:h-fit shrink-0 justify-start items-start">
+    <!-- Edit menu -->
 
-      <!-- Edit menu -->
-      <div *ngIf="!isEditSenario"
-        class="gap-[8px] flex flex-row min-w-[59px] min-h-[37px] lt-sm:h-fit shrink-0 justify-center items-center pl-[16px] pr-[16px] pt-[10px] pb-[10px]   ">
-        <HmButton text="Edit" size="sm" variant="green" textSize="sm" iconLeading="i-[hm--edit05]" (onClick)="editOnClick($event)"
-          class="min-w-[27px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-700 text-sm text-left font-semibold font-'Inter' text-[14px] leading-[16.94318199157715px]">
-        </HmButton>
-      </div>
-
+    <!-- <div class="flex flex-row min-w-[112px] min-h-[37px] lt-sm:h-fit shrink-0 justify-start items-start">
+    <div *ngIf="!isEditSenario"
+      class="gap-[8px] flex flex-row min-w-[59px] min-h-[37px] lt-sm:h-fit shrink-0 justify-center items-center pl-[16px] pr-[16px] pt-[10px] pb-[10px]   ">
+      <HmButton text="Edit" size="sm" variant="green" textSize="sm" iconLeading="i-[hm--edit05]" (onClick)="editOnClick($event)"
+        class="min-w-[27px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-700 text-sm text-left font-semibold font-'Inter' text-[14px] leading-[16.94318199157715px]">
+      </HmButton>
     </div>
+  </div> -->
+
   </div>
-  <form [formGroup]="profileForm">
 
 
+  <div
+    class="gap-[16px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start ml-[24px] mr-[24px]  pl-[32px] pr-[32px] pt-[32px] pb-[32px] bg-white border border-gray-350 rounded-2xl w-[100%] min-w-[1130px] max-w-[1639px] relative min-h-[713px]">
+
+    <div class="gap-[8px] flex flex-row w-[100%]   min-h-[37px] lt-sm:h-fit shrink-0   items-center self-stretch ">
+      <HmLabel text="HEading" textColor="text-green-600" fontSize="xxl" formControlName=""></HmLabel>
+      <HmBadge [icon]="''" [variant]="badgeVarient" size="sm" text="check"></HmBadge>
+
+
+    </div>
     <div
-      class="gap-[26px] flex flex-col w-[100%] min-h-[612px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+      class="gap-[24px] flex flex-row  lt-sm:h-fit shrink-0 items-start   bg-white justify-start   w-[100%] min-w-[1058px] relative min-h-[713px]">
 
-
-
+      <!-- left division -->
       <div
+        class="gap-[32px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start   bg-white  min-w-[616px]  relative min-h-[713px]">
+
+        <!-- first row -->
+        <div
+          class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
+          <HmLabel text="NURSERY DETAILS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+            [textColor]="headerTextColor"></HmLabel>
+        </div>
+        <div
+          class="gap-[24px] flex flex-row w-[100%] min-h-[68px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
+          <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Nursery Name'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="" ></LabelText>
+        </div>
+        <!-- second row -->
+        <div
         class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
-        <span
-          class="w-[707px] min-h-[19px] text-green-600 font-[550]   lt-sm:h-fit shrink-0 justify-start items-start text-success-800 text-md text-left  font-'Inter' text-[16px] leading-[19.363636016845703px]">
-          Personal
-        </span>
-
+        <HmLabel text="OWNER DETAILS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+          [textColor]="headerTextColor"></HmLabel>
       </div>
       <div
-        class="gap-[24px] flex flex-row min-w-[64px] min-h-[64px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
-        <HmAvatar formControlName="profileImage" heightImg="80px" widhtImg="80px"
-          class="shrink-0 justify-start items-start bg-white"></HmAvatar>
-
-        <HmFileUpload  *ngIf="isEditSenario"  [transform]="'normal'" [fontSize]="'sm'" [fontWeight]="'400'" [color]="'text-text-red-600'"
-          (onUpload)="handleUpload($event)" (errorEvent)="handleError($event)" [isMultiple]=false [accept]="'image/*'"
-          [maxFileCount]="1" [maxSize]=".3" [fileUploadUniqueName]="'file-upload'" [disableFile]="false"
-          [disable]="false" [showUploadFile]="false" [allowedTypes]="allowedTypes" fileType='.jpg, .jpeg, .png'>
-        </HmFileUpload>
+        class="gap-[5px] flex flex-row w-[100%] min-h-[68px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
+        <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Owner Name'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="" ></LabelText>
+        <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Mobile Number'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="" ></LabelText>
+        <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Email Id'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="" ></LabelText>
       </div>
 
-
-      <div *ngIf="!isEditSenario"
-        class="gap-[24px] flex flex-row w-[100%] min-h-[68px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
-
-        <LabelText [gap]="'gap-[17px]'"  class="w-96"  [labelHeaderText]="'First Name'" textHeaderColor="text-gray-700" headerFontWeight=""  formControlName="firstName" textColor=""fontWeight=""  ></LabelText>
-        <LabelText [gap]="'gap-[17px]'"  class="w-96"  [labelHeaderText]="'Last Name'" textHeaderColor="text-gray-700" headerFontWeight=""   formControlName="lastName" textColor=""fontWeight=""  ></LabelText>
-        <LabelText [gap]="'gap-[17px]'"  class="w-96"  [labelHeaderText]="'Date of Birth'" textHeaderColor="text-gray-700" headerFontWeight=""  formControlName="dateOfBirth" textColor=""fontWeight=""></LabelText>
-
-        <LabelText [gap]="'gap-[17px]'"  class="w-96"  [labelHeaderText]="'Mobile Number'" textHeaderColor="text-gray-700" headerFontWeight=""  formControlName="mobileNumber" textColor=""fontWeight=""  ></LabelText>
-        <LabelText [gap]="'gap-[17px]'"  class="w-96"  [labelHeaderText]="'Email Id'" textHeaderColor="text-gray-700" headerFontWeight=""  formControlName="emailId"  textColor=""fontWeight=""  ></LabelText>
-    
-      </div>
-
-
-     <div *ngIf="isEditSenario"
-      class="gap-[24px] flex flex-row w-[100%] min-h-[68px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
-
-      <HmInputBox label="First Name" formControlName="firstName" placeHolder="Stephen"
-        [isRequired]="profileControlHasErrors('firstName')"
-        [requiredMsg]="getErrorMessageForProfileControl('firstName')"
-        class="flex-col shrink-0 w-96 justify-start items-start">
-      </HmInputBox>
-
-     
-      <HmInputBox label="Last Name" formControlName="lastName" placeHolder="Raj"
-        class="flex-col shrink-0 w-96 justify-start items-start">
-      </HmInputBox>
-
-
-      <HmDatePickerN label="DOB" formControlName="dateOfBirth" format="datePicker" type="datePicker"
-        [isRequired]="profileControlHasErrors('dateOfBirth')"
-        [requiredMsg]="getErrorMessageForProfileControl('dateOfBirth')"
-        class="flex-col strink-0 w-96 justify-start items-start">
-      </HmDatePickerN>
-
-
-      <HmInputBox label=" Mobile Number" formControlName="mobileNumber" placeHolder="+91 - 98765 43210"
-        [isRequired]="profileControlHasErrors('mobileNumber')"
-        [requiredMsg]="getErrorMessageForProfileControl('mobileNumber')"
-        class="flex-col shrink-0 w-96 justify-start items-start"></HmInputBox>
-
-      <HmInputBox label="Email ID" formControlName="emailId" placeHolder="Oliviarhye@gmail.com"
-        [isRequired]="profileControlHasErrors('emailId')" [requiredMsg]="getErrorMessageForProfileControl('emailId')"
-        class="flex-col shrink-0 w-96 justify-start items-start"></HmInputBox>
-
-
-
-    </div>
-
-
-
-
-      <!-- password Change -->
-      <div *ngIf="isEditSenario"
-        class="gap-[12px] flex flex-col w-[100%] min-h-[103px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+        <!-- third row -->
         <div
-          class="gap-[8px] flex flex-row w-[100%] min-h-[35px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch pt-[8px] pb-[8px]">
-          <span
-            class="w-[707px] min-h-[19px]  text-green-600 font-[550] lt-sm:h-fit shrink-0 justify-start items-start text-success-800 text-md text-left  font-'Inter' text-[16px] leading-[19.363636016845703px]">
-            Credentials
-          </span>
+        class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
+        <HmLabel text="LOCATION DETAILS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+          [textColor]="headerTextColor"></HmLabel>
+      </div>
+      <div
+        class="gap-[5px] flex flex-row w-[100%] min-h-[68px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
+        <LabelText [gap]="labeGap"  class="w-80" labelText="ONE one"  [labelHeaderText]="'Pincode'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="" ></LabelText>
+        <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Area'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="" ></LabelText>
+        <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'District'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="" ></LabelText>
+        <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Venu'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="" ></LabelText>
+       </div>
+
+       <!-- third row -->
+       <div
+       class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
+       <HmLabel text="RANGER OFFICER DETAILS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+         [textColor]="headerTextColor"></HmLabel>
+     </div>
+     <div
+       class="gap-[5px] flex flex-row w-[100%] min-h-[68px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
+       <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Ranger Officer Name'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="" ></LabelText>
+     </div>
+
+
+      </div>
+      <!-- right division -->
+      <div
+        class="gap-[32px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start   bg-white   relative min-w-[354px] min-h-[752px]">
+        <div
+        class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
+        <HmLabel text="SAPLING DETAILS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+          [textColor]="headerTextColor"></HmLabel>
+
         </div>
+        <div class="border border-gray-300 rounded-2xl w-[100%] h-[752px]">
+          <div class="flex flex-row justify-between py-[12px] pl-[16px] pr-[32px] rounded-t-2xl bg-green-300">
+          
+            <HmLabel text="Saplings" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+            [textColor]="headerTextColor" class="w-80"></HmLabel>
 
-        <div
-          class="gap-[24px] flex flex-row w-full min-h-[56px] h-auto content-center flex-wrap justify-start items-start relative">
-
-          <form [formGroup]="passwordForm" class="flex flex-col w-96 justify-start items-start">
-            <HmInputBox label="Password" [disable]="!isChangepwdClick" [inputType]="inputtype"
-              placeHolder="Change Password" formControlName="password" [trailingIcon]="icon"
-              (onIconClicked)="PasswordIconClick($event)" [isRequired]="controlHasErrors('password')"
-              [requiredMsg]="getErrorMessageForControl('password')"
-              class="flex-col shrink-0 w-full justify-start items-start" (onInputvalueChange)="passwordChange($event)">
-            </HmInputBox>
-          </form>
-
-          <div class="float-right  mt-[33px]">
-
-            <HmButton *ngIf="!isChangepwdClick" [text]="'Change Password'" size="sm" variant="link_gray" textSize="sm"
-              class="flex-col shrink-0  " (onClick)="changePswdOnClick($event)"></HmButton>
-            <HmButton *ngIf="isChangepwdClick" [text]="'Save'" size="sm" variant="link_gray" textSize="sm"
-              class="flex-col shrink-0  " (onClick)="savePswdOnClick($event)"></HmButton>
-
+            <HmLabel text="Qty" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+            [textColor]="headerTextColor" class=""></HmLabel>
+          
           </div>
+          <div class="">
+          
+ 
+          
+          </div>
+
+
         </div>
 
-
-
-
-      </div>
-
-      <div  
-        class="gap-[12px] flex flex-col w-[100%] min-h-[103px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-        <div
-          class="gap-[8px] flex flex-row w-[100%] min-h-[35px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch pt-[8px] pb-[8px]">
-          <span
-            class="w-[707px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-success-800 text-md text-left  text-green-600 font-[550] font-'Inter' text-[16px] leading-[19.363636016845703px]">
-            Company Information
-          </span>
-        </div>
-
-        <div *ngIf="!isEditSenario"
-        class="gap-[24px] flex flex-row w-[100%] min-h-[68px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
-
-        <LabelText [gap]="'gap-[17px]'"  class="w-96"  [labelHeaderText]="'Organization'" textHeaderColor="text-gray-700" headerFontWeight="" formControlName="department" textColor=""fontWeight=""  ></LabelText>
-        <LabelText [gap]="'gap-[17px]'"  class="w-96"  [labelHeaderText]="'User Id'" textHeaderColor="text-gray-700" headerFontWeight="" formControlName="departmentId"   textColor=""fontWeight=""  ></LabelText>
-        <LabelText [gap]="'gap-[17px]'"  class="w-96"  [labelHeaderText]="'Role'" textHeaderColor="text-gray-700" headerFontWeight="" formControlName="role"  textColor=""fontWeight=""  ></LabelText>
-       
-      </div>
-
-
-
-        <div *ngIf="isEditSenario"
-          class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
-          <HmInputBox label="Organization" [disable]="true" placeHolder="TN-Forest Department"
-            formControlName="department" [isRequired]="profileControlHasErrors('department')"
-            [requiredMsg]="getErrorMessageForProfileControl('department')"
-            class="flex-col shrink-0 w-96 justify-start items-start"></HmInputBox>
-          <HmInputBox label="User ID" [disable]="true" placeHolder="TNF-023" formControlName="departmentId"
-            [isRequired]="profileControlHasErrors('departmentId')"
-            [requiredMsg]="getErrorMessageForProfileControl('departmentId')"
-            class="flex-col shrink-0 w-96 justify-start items-start">
-          </HmInputBox>
-          <HmDropdown label="Role" [disable]="true" placeHolder="Super Admin" formControlName="roleId" [dataList]="roleList" formControlName="roleId"
-            class="flex-col shrink-0 w-80 justify-start items-start">
-          </HmDropdown>
-        </div>
-
-
-      </div>
-
-
-
-      <div *ngIf="isEditSenario"
-        class="gap-[8px] flex flex-col w-[100%] min-h-[73px] lt-sm:h-fit shrink-0 justify-center items-end self-stretch pt-[20px] pb-[20px] border-gray-100 border-t-[1px]">
-        <div class="gap-[40px] flex flex-row w-[305px] min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center">
-          <HmButton text="Cancel" size="sm" variant="link_lightgray" textSize="sm" (onClick)="cancelOnClick($event)"
-            class="flex-row shrink-0 justify-center items-center"></HmButton>
-          <HmButton text="Save" size="xl" variant="success" textSize="sm"
-            class="flex-row shrink-0 justify-center items-center" (onClick)="updateOnClick($event)"></HmButton>
-        </div>
-      </div>
-
-      <div w-full>
-        <router-outlet></router-outlet>
       </div>
 
     </div>
-  </form>
+
+
+
+
+  </div>
+
+</div>

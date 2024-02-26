@@ -91,15 +91,15 @@ export class ProfileComponent implements OnInit {
 
     this.profileForm = this.fb.group({
       roleId: [this.roleId, Validators.required],
-      profileImage: [],
+      photo: [],
 
       firstName: ['', Validators.required],
       lastName: [''],
       mobileNumber: ['', [Validators.required, this.validService.indianMobileValidator()]],
       emailId: ['', [Validators.email, Validators.required]],
       department: ['Tamil Nadu Forest Department'],
-      workLocationDistrict: ['', Validators.required],
-      workLocationPincode: ['', [Validators.required, this.validService.pincodeValidator()]],
+      workLocationDistrict: ['',],
+      workLocationPincode: [''],
       workLocationAddress: [''],
       departmentId: [''],
       updated_on: [currentDate],
@@ -130,7 +130,7 @@ export class ProfileComponent implements OnInit {
     const dateOfBirth = profileData.dateOfBirth ? this.timeFormat.formatDate(profileData.dateOfBirth) : ''
     const profileImageUrl = profileData.profileImage ? baseUrl + profileData.profileImage : 'assets/profile.png'; // Concatenate with baseUrl if necessary
 
-    
+
     // const id = 2
 
 
@@ -154,7 +154,7 @@ export class ProfileComponent implements OnInit {
       workLocationPincode: profileData.workLocationPincode,
 
       isActive: profileData.isActive,
-      profileImage: profileImageUrl,
+      photo: profileImageUrl,
       updated_on: currentDate,
       updated_by: this.adminId,
 
@@ -171,7 +171,11 @@ export class ProfileComponent implements OnInit {
     this.passwordForm = this.fb.group({
       password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(11)]]
     });
+    this.setPassword()
 
+  }
+
+  setPassword() {
     // Set initial value for the password control
     this.passwordForm.patchValue({
       password: '***********'
@@ -301,6 +305,10 @@ export class ProfileComponent implements OnInit {
     // this.router.navigate(['/dashboard']);
     this.isEditSenario = false
     this.fillProfileForm()
+    this.isChangepwdClick = false
+    this.setPassword()
+
+
   }
 
   async updateOnClick(event: any) {
@@ -309,22 +317,30 @@ export class ProfileComponent implements OnInit {
       console.log("Form data", this.profileForm.value);
 
       if (this.profileForm.valid) {
-        console.log("Profile data", this.profileForm.value, this.roleId);
+        const image = this.profileForm.value.profileImage
+        const baseUrl = this.apiService.getApiUrl()
+
+        const imageConverted = this.commonService.removePrefix(image, baseUrl)
+
+        this.profileForm.get('photo')?.setValue(imageConverted)
+        const editPayload = this.profileForm.value
+        delete editPayload.role
 
         let response;
 
         if (this.roleId == 3) {
-          console.log("roe");
-
-          response = await this.apiService.updateSuperAdmin(this.profileForm.value, this.adminId);
-          console.log('res', response);
-
+          console.log("editpa", editPayload)
+          response = await this.apiService.updateSuperAdmin(editPayload, this.adminId);
         } else {
           response = await this.apiService.editDFO(this.profileForm.value, this.adminId);
         }
 
         if (response && response['error'] === false) {
           this.isEditSenario = false;
+          this.fillProfileForm()
+          this.isChangepwdClick = false
+          this.setPassword()
+
         }
       }
     } catch (error) {
@@ -352,6 +368,9 @@ export class ProfileComponent implements OnInit {
         const response = await this.apiService.changePassword(this.passwordForm.value, this.adminId);
         if (response && response['error'] === false) {
           this.isChangepwdClick = false;
+          this.setPassword()
+
+
           return;
         }
       }

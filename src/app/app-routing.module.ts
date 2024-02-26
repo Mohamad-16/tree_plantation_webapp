@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { LayoutComponent } from './Layout/Layout.component'; import { DashboardComponent } from './Dashboard/Dashboard.component'; import { ProfileComponent } from './Profile/Profile.component'; import { NurseryManagementComponent } from './NurseryManagement/NurseryManagement.component'; import { UserManagementUserComponent } from './UserManagementUser/UserManagementUser.component'; import { UserManagementROComponent } from './UserManagementRO/UserManagementRO.component'; import { UserManagementAdminComponent } from './UserManagementAdmin/UserManagementAdmin.component'; import { SchemesComponent } from './Schemes/Schemes.component'; import { SaplingManagementComponent } from './SaplingManagement/SaplingManagement.component';
 import { LoginComponent } from './Login/Login.component';
 import { AdvanceRequestComponent } from './advance-request/advance-request.component';
+import { SchemesDetailComponent } from './SchemesDetail/SchemesDetail.component';
 
 
 const routes: Routes = [
@@ -16,22 +17,22 @@ const routes: Routes = [
           children: [
 
                {
-                    path: 'dashboard', component: DashboardComponent, 
+                    path: 'dashboard', component: DashboardComponent,
                     children: [
                     ]
                },
                {
                     path: "nurserymanagement", component: NurseryManagementComponent,
-                     children: [
-                    ]
-               },
-               {
-                    path: "usermanagementuser", component: UserManagementUserComponent, 
                     children: [
                     ]
                },
                {
-                    path: "usermanagementro", component: UserManagementROComponent, 
+                    path: "usermanagementuser", component: UserManagementUserComponent,
+                    children: [
+                    ]
+               },
+               {
+                    path: "usermanagementro", component: UserManagementROComponent,
                     children: [
                     ]
                },
@@ -57,6 +58,11 @@ const routes: Routes = [
                },
                {
                     path: "profile", component: ProfileComponent,
+                    children: [
+                    ]
+               },
+               {
+                    path: "schemesDetail", component: SchemesDetailComponent,
                     children: [
                     ]
                },

@@ -355,7 +355,7 @@ export class UserManagementAdminComponent {
 
 
     this.dfoForm.setValue({
-      roleId: 2,
+      roleId: 1,
       adminId: obj.adminId,
       firstName: obj.firstName || '',
       lastName: obj.lastName || '',

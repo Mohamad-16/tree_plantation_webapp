@@ -58,7 +58,7 @@ export class ApiService {
     });
 
     try {
-      const response = await this.http.put<any>(this.apiUrl + `admins/${id}` , {
+      const response = await this.http.put<any>(this.apiUrl + `admins/${id}` ,payload, {
         headers: headers,
       }).toPromise();
 
@@ -265,7 +265,7 @@ export class ApiService {
     });
 
     try {
-      const response = await this.http.get<any>(this.apiUrl + `webAdmin/listAdmin?roleTypeId=2&index=${index}&limit=${limit}&searchBy=${search_by ? search_by : ""}`, {
+      const response = await this.http.get<any>(this.apiUrl + `webAdmin/listAdmin?roleTypeId=1&index=${index}&limit=${limit}&searchBy=${search_by ? search_by : ""}`, {
         headers: headers,
       }).toPromise();
       return response;

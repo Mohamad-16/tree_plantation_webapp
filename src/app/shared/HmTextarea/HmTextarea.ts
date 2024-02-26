@@ -26,6 +26,8 @@ import { HmLabel } from '../HmLabel/HmLabel';
 })
 export class HmTextarea implements OnInit,ControlValueAccessor  {
   
+  @Input() isRequired : boolean = false
+  @Input() requiredMsg : any = ''
   @Input() disable: boolean = true;
   @Input() value: any =''; // input value for textarea
   @Input() rows: string = '3'; // number of rows for text-area
