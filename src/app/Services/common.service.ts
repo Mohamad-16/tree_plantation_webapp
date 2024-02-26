@@ -30,6 +30,20 @@ export class CommonService {
     }
   }
 
+  removePrefix(text: string | undefined, prefix: string): string {
+    // Check if text is undefined or null
+    if (text === undefined || text === null) {
+      return '';  
+    }
+    // Check if the text starts with the prefix
+    if (text.startsWith(prefix)) {
+      
+      return text.substring(prefix.length);
+    } else {
+      
+      return text;
+    }
+  }
 
 
 }

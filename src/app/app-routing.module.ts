@@ -4,6 +4,7 @@ import { LayoutComponent } from './Layout/Layout.component'; import { DashboardC
 import { LoginComponent } from './Login/Login.component';
 import { AdvanceRequestComponent } from './advance-request/advance-request.component';
 import { UserdetailsComponent } from './UserManagementUser/common/userdetails/userdetails.component';
+import { SchemesDetailComponent } from './SchemesDetail/SchemesDetail.component';
 
 
 const routes: Routes = [
@@ -12,61 +13,65 @@ const routes: Routes = [
          component: LoginComponent,
      },
      {
-         path: "layout",
-         component: LayoutComponent,
-         children: [
-             {
-                 path: 'dashboard', 
-                 component: DashboardComponent,
-                 children: []
-             },
-             {
-                 path: "nurserymanagement", 
-                 component: NurseryManagementComponent,
-                 children: []
-             },
-             {
-               path: "usermanagementuser",
-               component: UserManagementUserComponent,
-               children: []
-             },
-             { path: "userdetails", component: UserdetailsComponent },
-             {
-                 path: "usermanagementro", 
-                 component: UserManagementROComponent,
-                 children: []
-             },
-             {
-                 path: "usermanagementadmin", 
-                 component: UserManagementAdminComponent,
-                 children: []
-             },
-             {
-                 path: "schemes", 
-                 component: SchemesComponent,
-                 children: []
-             },
-             {
-                 path: "advancerequest", 
-                 component: AdvanceRequestComponent,
-                 children: []
-             },
-             {
-                 path: "saplingmanagement", 
-                 component: SaplingManagementComponent,
-                 children: []
-             },
-             {
-                 path: "profile", 
-                 component: ProfileComponent,
-                 children: []
-             },
-             { 
-                 path: '', 
-                 redirectTo: 'dashboard', 
-                 pathMatch: 'full' 
-             },
-         ]
+          path: "layout",
+          component: LayoutComponent,
+          children: [
+
+               {
+                    path: 'dashboard', component: DashboardComponent,
+                    children: [
+                    ]
+               },
+               {
+                    path: "nurserymanagement", component: NurseryManagementComponent,
+                    children: [
+                    ]
+               },
+               {
+                    path: "usermanagementuser", component: UserManagementUserComponent,
+                    children: [
+                    ]
+               },
+               { path: "userdetails", component: UserdetailsComponent },
+               {
+                    path: "usermanagementro", component: UserManagementROComponent,
+                    children: [
+                    ]
+               },
+               {
+                    path: "usermanagementadmin", component: UserManagementAdminComponent,
+                    children: [
+                    ]
+               },
+               {
+                    path: "schemes", component: SchemesComponent,
+                    children: [
+                    ]
+               },
+               {
+                    path: "advancerequest", component: AdvanceRequestComponent,
+                    children: [
+                    ]
+               },
+               {
+                    path: "saplingmanagement", component: SaplingManagementComponent,
+                    children: [
+                    ]
+               },
+               {
+                    path: "profile", component: ProfileComponent,
+                    children: [
+                    ]
+               },
+               {
+                    path: "schemesDetail", component: SchemesDetailComponent,
+                    children: [
+                    ]
+               },
+               { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+
+
+          ]
      },
  
      { path: '', redirectTo: 'login', pathMatch: 'full' },
