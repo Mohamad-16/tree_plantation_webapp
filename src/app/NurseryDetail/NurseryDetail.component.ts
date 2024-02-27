@@ -9,6 +9,8 @@ import { ApiService } from "@app/api.service";
 import { SchemeService } from "@app/Services/scheme.service";
 import { QueryParam } from "@app/Interface/query-param";
 import { SchemesSaplingsTableList } from "@app/Interface/schemes-saplings-table-list";
+import { NurseryService } from "@app/Services/nursery.service";
+import { NurserySaplingList } from "@app/Interface/nursery-sapling-list";
 
 @Component({
   selector: "schemesDetail-component, SchemesDetailComponent",
@@ -38,18 +40,18 @@ export class NurseryDetailComponent implements OnInit {
   // header text
   headerText: string = 'Nuresery'
   badgeVarient: string = 'noIssue'
-  bageValue: string = 'text'
+  bageValue: string = ''
 
   // Sapling Table
-  saplingDataList: SchemesSaplingsTableList[] = []
+  saplingDataList: NurserySaplingList[] = []
 
 
-  schemesDetailForm!: FormGroup
+  nurseryDetailForm!: FormGroup
 
   breadCrumbList = [
     {
       name: "All Nursery",
-      href: 'layout/nurseryDetail',
+      href: 'layout/nurserymanagement',
       current: false
     },
     {
@@ -61,57 +63,58 @@ export class NurseryDetailComponent implements OnInit {
   ];
 
 
-  querySchemeSaplingList: QueryParam = {
+  queryNurserySaplingList: QueryParam = {
     "index": 0,
     "limit": 30,
-    "orderByTable": "schemeSaplings",
-    "orderByField": "schemeId",
+    "orderByTable": "nurserySaplings",
+    "orderByField": "nurseryId",
     "sort": "asc",
     "aggregator": "and",
     "filters": [
-      {
-        "tableName": "schemeSaplings",
-        "fieldName": "schemeId",
-        "operator": "=",
-        "fieldValue": 0
-      }
+        {
+            "tableName": "nurserySaplings",
+            "fieldName": "nurseryId",
+            "operator": "=",
+            "fieldValue": 0
+        }
     ]
-  }
+}
 
 
-  constructor(private apiService: ApiService, private schemesService: SchemeService, private router: Router, private fb: FormBuilder, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private timeFormat: TimeFormatService, private cdr: ChangeDetectorRef) { }
+  constructor(private apiService: ApiService, private nurseryService: NurseryService, private router: Router, private fb: FormBuilder, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private timeFormat: TimeFormatService, private cdr: ChangeDetectorRef) { }
 
   ngOnInit(): void {
-    this.initProfileForm()
-    this.getSchemesDetailById()
-    this.getSchemeSablingList()
+    this.initNurseryDetailForm()
+    this.getNurseryDetailById()
+    this.getNurserySablingList()
 
   }
 
-  async getSchemesDetailById() {
-    const schemeId = await this.schemesService.getSchemeId()
-    console.log("Scheme", schemeId);
+  async getNurseryDetailById() {
+    // const nurseryId = await this.nurseryService.getNurseryId()
+    const nurseryId = 81
+    console.log("nurseryId", nurseryId);
 
 
-    const response = await this.apiService.getSchemeById(schemeId)
+    const response = await this.apiService.getNurseryById(nurseryId)
 
     console.log("Res", response);
 
-    this.assignValuesToSchemeDetails(response.schemesDetail)
+    this.assignValuesToNurseryDetails(response.nurseriesDetail)
 
   }
 
-  async getSchemeSablingList() {
+  async getNurserySablingList() {
     try {
-      const schemeId = await this.schemesService.getSchemeId()
+      const nurseryId = await this.nurseryService.getNurseryId()
 
-      this.querySchemeSaplingList.filters[0].fieldValue = schemeId;
+      this.queryNurserySaplingList.filters[0].fieldValue = nurseryId;
 
-      const response = await this.apiService.getSchemesSablingList(this.querySchemeSaplingList);
-      console.log("Response", response);
+      const response = await this.apiService.getNurserySaplingList(this.queryNurserySaplingList);
+      console.log("Response", response,this.queryNurserySaplingList,nurseryId);
       this.saplingDataList = [];
 
-      this.assignSchemesSaplingDataList(this.mapToSchemesSaplingsTableList(response.schemeSaplingsList))
+      this.assignNurserySaplingDataList(this.mapToNurserySaplingsTableList(response.nurserySaplingsList))
 
    
 
@@ -121,25 +124,22 @@ export class NurseryDetailComponent implements OnInit {
     }
   }
 
-  mapToSchemesSaplingsTableList(data: any[]): SchemesSaplingsTableList[] {
-    // Check if data is an array
+  mapToNurserySaplingsTableList(data: any[]): NurserySaplingList[] {
     if (!Array.isArray(data)) {
-      // If data is not an array, return an empty array or handle the error accordingly
       console.error('Data is not an array:', data);
       return [];
     }
 
-    // Now you can safely call map on data
     return data.map(item => ({
       saplingId: parseInt(item.saplingId),
       saplingName: item.saplingName || '',
-      quantity: item.saplingQuantity || 0,
-      schemeSaplingId: parseInt(item.schemeSaplingId)
+      totalQuantity: item.saplingQuantity || 0,
+      nurserySaplingId: parseInt(item.schemeSaplingId)
     }));
   }
 
 
-  assignSchemesSaplingDataList(value: SchemesSaplingsTableList[]): void {
+  assignNurserySaplingDataList(value: NurserySaplingList[]): void {
     this.saplingDataList = value;
     console.log("sapling data list", this.saplingDataList);
 
@@ -147,78 +147,67 @@ export class NurseryDetailComponent implements OnInit {
   }
 
 
-  initProfileForm() {
-    this.schemesDetailForm = this.fb.group({
-      schemeId: [],
-      schemeName: [''],
-      attachment: [''],
-      description: [''],
-      venue: [''],
+  initNurseryDetailForm() {
+    this.nurseryDetailForm = this.fb.group({
+      nurseryId: [],
+      nurseryName: ['' ],
+      
+      nurseryNameTamil: [''],
+      owner: ['' ],
+
+      emailId: [''],
+      mobileNumber: ['' ],
+
+      rangeOfficerId: [],
+      rangeOfficerName:[''],
+      state:['Tamil Nadu,'],
       addressLine1: [''],
-      pincode: [],
-      schemeStartDate: [''],
-      schemeEndDate: [''],
-      schemeStartTime: [''],
-      schemeEndTime: [''],
-      organizerName: [''],
-      organizerMobileNumber: [],
+      area: ['' ],
+      workLocationPincode: ['' ],
+      latitudeLongtitude: [],
+      
       isActive: [true],
+     
       district: [''],
-      area: [''],
-      profileImage: ['']
     });
 
   }
-  assignValuesToSchemeDetails(schemeData: any) {
-    if (!schemeData) {
-      console.error('Error: schemeData is undefined.');
+ 
+
+  assignValuesToNurseryDetails(nurseryData: any) {
+    if (!nurseryData) {
+      console.error('Error: nurseryData is undefined.');
       return;
     }
-    console.log("scheme Data", schemeData);
-
-
-
-    const schemeStartDate = schemeData.schemeStartDate ? this.timeFormat.formatDate(schemeData.schemeStartDate) : ''
-    const schemeEndDate = schemeData.schemeEndDate ? this.timeFormat.formatDate(schemeData.schemeEndDate) : ''
-
-    const schemeStartTimeValue = schemeData.schemeStartTime ? this.timeFormat.formatTime(schemeData.schemeStartTime) : '';
-    const schemeEndTimeValue = schemeData.schemeEndTime ? this.timeFormat.formatTime(schemeData.schemeEndTime) : '';
-
-
-    const baseUrl = this.apiService.getApiUrl()
-
-   
-    const profileImageUrl = schemeData.profileImage ? baseUrl + schemeData.profileImage : 'assets/forest1.png'; // Concatenate with baseUrl if necessary
-
-
+  
+    const latLong = (nurseryData.latitude || '') + ' ' + (nurseryData.longitude || '');
+    const name = (nurseryData.firstName || '') + ' ' + (nurseryData.lastName || '');
+  
     // Assign values to form controls
-    this.schemesDetailForm.setValue({
-      schemeId: schemeData.schemeId || '',
-      schemeName: schemeData.schemeName || '',
-      attachment: schemeData.attachment || '',
-      description: schemeData.description || '',
-      venue: schemeData.venue || '',
-      addressLine1: schemeData.addressLine1 || '',
-      pincode: schemeData.pincode || '',
-      schemeStartDate: schemeStartDate,
-      schemeEndDate: schemeEndDate,
-      schemeStartTime: schemeStartTimeValue,
-      schemeEndTime: schemeEndTimeValue,
-      organizerName: schemeData.organizerName || '',
-      organizerMobileNumber: schemeData.organizerMobileNumber || '',
-      isActive: schemeData.isActive || true,
-      district: schemeData.district || '',
-      area: schemeData.area || '',
-      profileImage: profileImageUrl  
+    this.nurseryDetailForm.patchValue({
+      nurseryId: nurseryData.nurseryId || '',
+      nurseryName: nurseryData.nurseryName || '',
+      nurseryNameTamil: nurseryData.nurseryNameTamil || '',
+      emailId: nurseryData.emailId || '',
+      mobileNumber: nurseryData.mobileNumber || '',
+      rangeOfficerId: nurseryData.rangeOfficerId || '',
+      rangeOfficerName: name,
+      addressLine1: nurseryData.addressLine1 || '',
+      area: nurseryData.area || '',
+      state: 'Tamil Nadu',
+      workLocationPincode: nurseryData.workLocationPincode || '',
+      latitudeLongtitude: latLong,
+      isActive: nurseryData.isActive || false,
+      district: nurseryData.district || '',
+      owner: nurseryData.owner || '',
     });
-
-    console.log("Assigned value to scheme details", this.schemesDetailForm.value);
-
-    this.setBadgeValue(schemeData.isActive)
-
+  
+    console.log("Assigned value to nursery details", this.nurseryDetailForm.value);
+  
+    this.setBadgeValue(nurseryData.isActive);
+  
     this.cdr.detectChanges();
   }
-
 
   setBadgeValue(value: boolean) {
     if (value) {
@@ -233,7 +222,7 @@ export class NurseryDetailComponent implements OnInit {
 
 
   cancelOnClick(event: any) {
-    this.router.navigate(['layout/nurseryDetail']);
+    this.router.navigate(['layout/nurserymanagement']);
     }
 
 

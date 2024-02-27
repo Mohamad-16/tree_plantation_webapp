@@ -575,10 +575,12 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
 
   detailviewOnClick(event : any){
     console.log("Deatil",event);
-    const schemeId = event.schemeId
+    const nurseryId = event.nurseryId
 
-    this.nurseryService.setNurseryId(schemeId);
-    this.route.navigate(['layout/schemesDetail'])
+    this.nurseryService.setNurseryId(nurseryId);
+    console.log("log",nurseryId,this.nurseryService.getNurseryId());
+    
+    this.route.navigate(['layout/nurseryDetail'])
     
 
     

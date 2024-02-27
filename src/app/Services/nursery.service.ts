@@ -4,15 +4,15 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class NurseryService {
-  private nurseryId: any;
+  private nurseryId: number = 0
 
   constructor() { }
 
-  setNurseryId(schemeId: any): void {
+  setNurseryId(schemeId: number): void {
     this.nurseryId = schemeId;
   }
 
-  getNurseryId(): any {
+  getNurseryId(): number {
     return this.nurseryId;
   }
 

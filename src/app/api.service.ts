@@ -494,6 +494,43 @@ export class ApiService {
     }
   }
 
+  async getNurseryById(value: number): Promise<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.get<any>(this.apiUrl + `nurseries/${value}`, {
+        headers: headers,
+      }).toPromise();
+      
+      return response;
+    } catch (error) {
+      console.error('Error get nursery by id:', error);
+      throw error;  
+    }
+  }
+
+  async getNurserySaplingList(payload: QueryParam): Promise<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.post<any>(this.apiUrl + `nurserySaplings/list`, payload,{
+        headers: headers,
+      }).toPromise();
+      // console.log(response,"response id scheme");
+      
+      return response;
+    } catch (error) {
+      console.error('Error get scheme by id:', error);
+      throw error;  
+    }
+  }
+
   async nurseryDelete(id: string, body: any): Promise<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
@@ -640,28 +677,7 @@ export class ApiService {
       throw error; 
     }
   }
-  // async getUserManagementRO(): Promise<any> {
-  //   const headers = new HttpHeaders({
-  //     'content-type': 'application/json',
-  //     Authorization: `Bearer ${this.token}`,
-  //   });
-
-  //   try {
-  //     const response = await this.http.get<any>(this.apiUrl + 'webAdmin/listAdmin?roleTypeId=2&index=0&limit=10&search', {
-  //       headers: headers,
-  //     }).toPromise();
-      
-  //     // You can modify the response here if needed
-  //     return response;
-  //   } catch (error) {
-  //     console.log("error in this");
-      
-  //     throw error; // Rethrow the error to be handled by the calling code
-  //   }
-  // }
  
-
-//login .
   getlogin(payload1: any): Observable<any> {
     return this.http.post<any>(this.apiUrl + 'webAdmin/adminlogin', payload1);
   }
@@ -677,23 +693,7 @@ export class ApiService {
         })
       );
   }
-  // app.get('/api/resource', (req, res) => {
-  //   // Check if the user is authenticated
-  //   if (!req.user) {
-  //     return res.status(401).json({ error: 'Unauthorized' });
-  //   }
-
-  //   // Check if the user is an admin
-  //   if (!req.user.isAdmin) {
-  //     return res.status(403).json({ error: 'Forbidden' });
-  //   }
-
-  //   // Proceed with the action since the user is authenticated and is an admin
-  //   // Your logic to retrieve resource details goes here
-  //   // Example:
-  //   // res.json({ resource: resourceDetails });
-  // });
-
+ 
 
 
   async getPincodeDistrictAreaList(value: number): Promise<any> {
