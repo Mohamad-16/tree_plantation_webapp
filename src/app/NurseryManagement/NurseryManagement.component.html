@@ -51,7 +51,7 @@
         ></div>
       </div>
       <HmTable
-      [columnList]="columnList" [dataList]="dataList" (iconMultiActionClick)="buttonClick($event)"  minHeight="400px"
+      [columnList]="columnList" [dataList]="dataList" (onActionRowClick)="detailviewOnClick($event)" (iconMultiActionClick)="buttonClick($event)"  minHeight="400px"
         class="flex-row shrink-0 justify-start items-start self-stretch"
       ></HmTable>
       <HmPagination 

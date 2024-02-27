@@ -186,11 +186,11 @@
               <div
                 class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
-                <HmDatePickerN label="Start Date"   formControlName="schemeStartDate"  format="datePicker" type="datePicker"
+                <HmDatePickerN label="Start Date"   formControlName="schemeStartDate"  format="datePicker" type="datePicker" [requiredMsg]="getErrorMessageForControl('schemeStartDate')" [isRequired]="controlHasErrors('schemeStartDate')"
                   class="flex-col strink-0 justify-start items-start w-[48.5%]" (onSelectedDay)="eventStartDay($event)">
                 </HmDatePickerN>
 
-                <HmDatePickerN label="End Date"  formControlName="schemeEndDate" format="datePicker" type="datePicker"
+                <HmDatePickerN label="End Date"  formControlName="schemeEndDate" format="datePicker" type="datePicker" [requiredMsg]="getErrorMessageForControl('schemeEndDate')" [isRequired]="controlHasErrors('schemeEndDate')"
                   class="flex-col strink-0 justify-start items-start w-[48.5%]" (onSelectedDay)="eventEndDay($event)">
                 </HmDatePickerN>
 
@@ -201,11 +201,11 @@
               <div
                 class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
-                <HmDatePickerN label="Start Time"   formControlName="schemeStartTime" format="timePicker" type="timePicker"
+                <HmDatePickerN label="Start Time"   formControlName="schemeStartTime" format="timePicker" type="timePicker" [requiredMsg]="getErrorMessageForControl('schemeStartTime')" [isRequired]="controlHasErrors('schemeStartTime')"
                   class="flex-col strink-0 justify-start items-start w-[48.5%]" (onSelectedDay)="eventStartTime($event)">
                 </HmDatePickerN>
 
-                <HmDatePickerN label="End Time"  formControlName="schemeEndTime" format="timePicker" type="timePicker"
+                <HmDatePickerN label="End Time"  formControlName="schemeEndTime" format="timePicker" type="timePicker" [requiredMsg]="getErrorMessageForControl('schemeEndTime')" [isRequired]="controlHasErrors('schemeEndTime')"
                   class="flex-col strink-0 justify-start items-start w-[48.5%]" 
                   (onSelectedDay)="eventEndTIme($event)"></HmDatePickerN>
 

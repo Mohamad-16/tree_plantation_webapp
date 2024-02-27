@@ -128,7 +128,7 @@ export class ProfileComponent implements OnInit {
     const currentDate = this.commonService.getCurrentDateTime(1);
 
     const dateOfBirth = profileData.dateOfBirth ? this.timeFormat.formatDate(profileData.dateOfBirth) : ''
-    const profileImageUrl = profileData.profileImage ? baseUrl + profileData.profileImage : 'assets/profile.png'; // Concatenate with baseUrl if necessary
+    const profileImageUrl = profileData.photo ? baseUrl + profileData.photo : 'assets/profile.png'; // Concatenate with baseUrl if necessary
 
 
     // const id = 2
