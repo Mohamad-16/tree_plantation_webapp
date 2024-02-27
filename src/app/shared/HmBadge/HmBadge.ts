@@ -64,6 +64,7 @@ export class HmBadge {
     success: 'bg-success-50 text-success-700',
     error: 'bg-error-50 text-error-700',
     danger:'bg-red-50 text-red-700',
+    noIssue : 'bg-green-50 text-green-700',
     warning:'bg-warning-50 text-warning-700'
   };
 

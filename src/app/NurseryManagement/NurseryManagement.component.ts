@@ -3,6 +3,8 @@ import { HttpClient } from "@angular/common/http";
 import { ApiService } from "@app/api.service";
 import { Subscription, tap } from "rxjs";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { NurseryService } from "@app/Services/nursery.service";
+import { Route, Router } from "@angular/router";
 
 interface PincodeData {
   pincode: number;
@@ -48,7 +50,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   rangeOfficerList:any;
   private subscription: Subscription = new Subscription;
   submitted: boolean =false;
-  constructor(private http: HttpClient, private apiService: ApiService, private fb: FormBuilder) {
+  constructor(private http: HttpClient, private apiService: ApiService, private route : Router,private fb: FormBuilder,private nurseryService : NurseryService) {
     this.myForm = this.fb.group({
       nurseryName: ['', Validators.required],
       status: [''],
@@ -569,6 +571,17 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       }
     }
 
+  }
+
+  detailviewOnClick(event : any){
+    console.log("Deatil",event);
+    const schemeId = event.schemeId
+
+    this.nurseryService.setNurseryId(schemeId);
+    this.route.navigate(['layout/schemesDetail'])
+    
+
+    
   }
 
 }

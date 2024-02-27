@@ -316,7 +316,7 @@ export class UserManagementAdminComponent {
 
 
     this.dfoForm = this.fb.group({
-      roleId: [2, Validators.required],
+      roleId: [1, Validators.required],
       adminId: [],
       firstName: ['', Validators.required],
       lastName: [''],

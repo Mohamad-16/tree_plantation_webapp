@@ -4,6 +4,7 @@ import { LayoutComponent } from './Layout/Layout.component'; import { DashboardC
 import { LoginComponent } from './Login/Login.component';
 import { AdvanceRequestComponent } from './advance-request/advance-request.component';
 import { SchemesDetailComponent } from './SchemesDetail/SchemesDetail.component';
+import { NurseryDetailComponent } from './NurseryDetail/NurseryDetail.component';
 
 
 const routes: Routes = [
@@ -63,6 +64,11 @@ const routes: Routes = [
                },
                {
                     path: "schemesDetail", component: SchemesDetailComponent,
+                    children: [
+                    ]
+               },
+               {
+                    path: "nurseryDetail", component: NurseryDetailComponent,
                     children: [
                     ]
                },

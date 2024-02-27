@@ -20,6 +20,7 @@ import { ApiService } from '@app/api.service';
 import { AdvanceRequestComponent } from './advance-request/advance-request.component';
 import { ProfileComponent } from './Profile/Profile.component';
 import { SchemesDetailComponent } from './SchemesDetail/SchemesDetail.component';
+import { NurseryDetailComponent } from './NurseryDetail/NurseryDetail.component';
 
 
 
@@ -39,6 +40,7 @@ import { SchemesDetailComponent } from './SchemesDetail/SchemesDetail.component'
         SaplingManagementComponent,
         LoginComponent,
         SchemesDetailComponent,
+        NurseryDetailComponent,
         AdvanceRequestComponent,
 
 

@@ -15,6 +15,8 @@ import { CommonService } from "@app/Services/common.service";
 import { ValidateService } from "@app/Services/validate.service";
 import { AuthService } from "@app/Services/auth.service";
 import { TimeFormatService } from "@app/Services/time-formate.service";
+import { Router } from "@angular/router";
+import { SchemeService } from "@app/Services/scheme.service";
 
 @Component({
   selector: "schemes-component, SchemesComponent",
@@ -44,6 +46,12 @@ export class SchemesComponent implements OnInit {
         rowCellClass: "text-gray-400 text-xs",
 
       }
+    },
+    {
+      columnName: "Scheme Start Date",
+      dataField: "schemeStartDate",
+      type: "date",
+      isSorting: false,
     },
     {
       columnName: "Owner",
@@ -324,7 +332,7 @@ export class SchemesComponent implements OnInit {
 
 
 
-  constructor(public apiService: ApiService, private timeFormat: TimeFormatService, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private cdr: ChangeDetectorRef) {
+  constructor(private route : Router,public apiService: ApiService,private schemesService:SchemeService ,private timeFormat: TimeFormatService, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private cdr: ChangeDetectorRef) {
 
   }
 
@@ -423,6 +431,8 @@ export class SchemesComponent implements OnInit {
   async editScheme(payload: CreateSchemes, id: number) {
 
     try {
+      console.log("payload",payload);
+      
       const response = await this.apiService.updateScheme(payload, id);
       console.log('Scheme update successfully:', response);
       // Handle success here
@@ -473,6 +483,8 @@ export class SchemesComponent implements OnInit {
       console.error('Error fetching schemessAPLING table list:', error);
     }
   }
+
+
   initSchmesForm() {
     const adminId = this.authservice.getUserData().adminsDetail.adminId;
     const currentDate = this.commonService.getCurrentDateTime(1);
@@ -488,7 +500,7 @@ export class SchemesComponent implements OnInit {
       area: ['', Validators.required],
       district: ['', Validators.required],
       schemeStartDate: ['', Validators.required],
-      schemeEndDate: [''],
+      schemeEndDate: [null],
       schemeStartTime: ['', Validators.required],
       schemeEndTime: ['', Validators.required], // Corrected typo here
       profileImage: [''],
@@ -612,34 +624,9 @@ export class SchemesComponent implements OnInit {
   assignSchemesSaplingDataList(value: SchemesSaplingsTableList[]): void {
     this.schemesSaplingDataList = value;
     this.cdr.detectChanges()
-    // this.onSchemesSaplingDataListChange();
   }
 
-  // // Function to be triggered when schemesSaplingDataList changes
-  // onSchemesSaplingDataListChange() {
-  //   this.assignSaplingDetailsToFormArray(this.schemesSaplingDataList)
-  //   console.log('schemesSaplingDataList has changed:', );
-  // }
-
-  // // to assign in scheme form data
-  // createSaplingFormGroup(saplingDetail: any): FormGroup {
-  //   return this.fb.group({
-  //     schemeSaplingId: [saplingDetail.schemeSaplingId, Validators.required],
-  //     saplingId: [saplingDetail.saplingId, Validators.required],
-  //     saplingQuantity: [saplingDetail.saplingQuantity, Validators.required]
-  //   });
-  // }
-
-  // assignSaplingDetailsToFormArray(saplingDetails: any[]): void {
-  //   const saplingDetailsArray = this.schemesForm.get('saplingDetails') as FormArray;
-  //   saplingDetailsArray.clear(); 
-
-
-  //   saplingDetails.forEach((saplingDetail: any) => {
-  //     saplingDetailsArray.push(this.createSaplingFormGroup(saplingDetail));
-  //   });
-  // }
-
+  
 
 
   capitalizeFirstLetter(str: string): string {
@@ -676,11 +663,11 @@ export class SchemesComponent implements OnInit {
     const adminId = this.authservice.getUserData().adminsDetail.adminId;
     const currentDate = this.commonService.getCurrentDateTime(1);
 
-    const schemeStartDate = schemeData.schemeStartDate ? this.timeFormat.formatDate(schemeData.schemeStartDate) : ''
-    const schemeEndDate = schemeData.schemeEndDate ? this.timeFormat.formatDate(schemeData.schemeEndDate) : ''
+    const schemeStartDate = schemeData.schemeStartDate ? this.timeFormat.formatDate(schemeData.schemeStartDate) : null
+    const schemeEndDate = schemeData.schemeEndDate ? this.timeFormat.formatDate(schemeData.schemeEndDate) : null
 
-    const schemeStartTimeValue = schemeData.schemeStartTime ? this.timeFormat.formatTime(schemeData.schemeStartTime) : '';
-    const schemeEndTimeValue = schemeData.schemeEndTime ? this.timeFormat.formatTime(schemeData.schemeEndTime) : '';
+    const schemeStartTimeValue = schemeData.schemeStartTime ? this.timeFormat.formatTime(schemeData.schemeStartTime) : null;
+    const schemeEndTimeValue = schemeData.schemeEndTime ? this.timeFormat.formatTime(schemeData.schemeEndTime) : null;
     console.log("schme", schemeEndTimeValue, schemeStartTimeValue);
 
     const profileImageUrl = schemeData.profileImage ? baseUrl + schemeData.profileImage : ''; // Concatenate with baseUrl if necessary
@@ -729,6 +716,13 @@ export class SchemesComponent implements OnInit {
 
   openDetailedView(event: any) {
     console.log("Detail_view", event)
+    const schemeId = event.schemeId
+
+    this.schemesService.setSchemeId(schemeId);
+    this.route.navigate(['layout/schemesDetail'])
+    
+
+
   }
 
   closeSlideover(event: any) {
@@ -943,11 +937,13 @@ export class SchemesComponent implements OnInit {
 
   addSchemesOnClick(data: any) {
 
-
+this.schemesForm.markAllAsTouched()
 
     console.log("addSchemesOnClick", data);
 
     if (this.schemesForm.valid && this.schemesSaplingDataList.length >= 1) {
+      console.log("scheme data",this.schemesForm.value);
+      
       const getEndTime = this.schemesForm.value['schemeEndTime']
       const getStartTime = this.schemesForm.value['schemeStartTime']
 
@@ -974,6 +970,7 @@ export class SchemesComponent implements OnInit {
 
         console.log("start", event, this.schemesForm.value, schemeDataWithSaplingDetails);
         delete schemeDataWithSaplingDetails.schemeId;
+        delete schemeDataWithSaplingDetails.createdBy;
         this.addScheme(schemeDataWithSaplingDetails)
           .then(response => {
             if (response && response['error'] === false) {
