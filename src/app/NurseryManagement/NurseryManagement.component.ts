@@ -35,6 +35,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   mobileLength = 10;
   getIndex:number=0;
   editSenario:boolean= false;
+  searchValue="";
 
   // required_nursery:boolean = false;
   required_pincode:boolean = false;
@@ -112,7 +113,10 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
 
   pageList = [10, 25, 50, 75, 100];
   total = 0;
-  tableOnSearch(event: any) { }
+  tableOnSearch(event: any) {
+    this.searchValue = event.target.value;
+    this.getList();
+  }
 
   moreIconClick(event: any) { }
   onPageChange(event: any) { }
@@ -167,21 +171,15 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
         "filters": [
             {
                 "tableName": "nurseries",
-                "fieldName": "isDeleted",
-                "operator": "=",
-                "fieldValue": false
-            },
-            {
-                "tableName": "nurseries",
                 "fieldName": "nurseryName",
                 "operator": "like",
-                "fieldValue": ""
+                "fieldValue": this.searchValue ? this.searchValue : ""
             },
             {
                 "tableName": "nurseries",
                 "fieldName": "owner",
                 "operator": "like",
-                "fieldValue": ""
+                "fieldValue": this.searchValue ? this.searchValue : ""
             }
         ]
       }
@@ -405,10 +403,10 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
         "nursery_name_tamil": "",
         "owner": this.myForm.get('ownerName')?.value,
         "email_id": this.myForm.get('email')?.value,
-        "mobile_number": this.myForm.get('mobileNumber')?.value,
+        "mobile_number": Number(this.myForm.get('mobileNumber')?.value),
         "address_line1": this.myForm.get('address')?.value,
         "address_line2": "",
-        "work_location_pincode": this.myForm.get('pinCode')?.value,
+        "work_location_pincode": Number(this.myForm.get('pinCode')?.value),
         "area": this.myForm.get('area')?.value,
         "district": this.myForm.get('district')?.value,
         "range_officer_id": this.rangeOfficerList[0].key,
@@ -549,10 +547,10 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
         "nurseryNameTamil": "",
         "owner": this.myForm.get('ownerName')?.value,
         "emailId": this.myForm.get('email')?.value,
-        "mobileNumber": this.myForm.get('mobileNumber')?.value,
+        "mobileNumber": Number(this.myForm.get('mobileNumber')?.value),
         "addressLine1": this.myForm.get('address')?.value,
         "addressLine2": "",
-        "workLocationPincode": this.myForm.get('pinCode')?.value,
+        "workLocationPincode": Number(this.myForm.get('pinCode')?.value),
         "area": this.myForm.get('area')?.value,
         "district": this.myForm.get('district')?.value,
         "rangeOfficerId": this.rangeOfficerList[0].key,
