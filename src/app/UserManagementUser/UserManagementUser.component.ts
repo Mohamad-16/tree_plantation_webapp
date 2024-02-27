@@ -38,28 +38,13 @@ export class UserManagementUserComponent implements OnInit{
   totalCount: number = 0;
   search_user_type_id : number | undefined
   search_by : string | undefined
-
+  getIndex:number=0;
   pageNo : number =0;
   pageSize : number = 10;
 
 
   private subscription: Subscription = new Subscription;
   constructor(private router: Router, private http: HttpClient, public apiService: ApiService, public detailService: DetailService) {
-
-    // this.subscription.add( this.apiService.getUserManagementUserDetails().subscribe((data) => {
-    //   this.userManagementUserDetails = data;
-    //   this.dataList = this.userManagementUserDetails.userList.data;
-    //   console.log("NurserymanagementDetails", data);
-    // }));
-
-    // this.subscription.add(this.apiService.getUserManagementDetails(4,this.pageSize,this.pageNo,this.search_by,this.search_user_type_id).subscribe((data) => {
-    //   this.userManagementUserDetails = data;
-    //   this.dataList = this.userManagementUserDetails.userList.data;
-    //   this.totalCount = data.userList.totalCount
-    //   console.log("UsermanagementUserDetails", this.dataList);
-
-
-    // }));
   }
 
   ngOnInit(): void {
@@ -91,7 +76,7 @@ export class UserManagementUserComponent implements OnInit{
 
     try {
       const userData = {
-        "index": 0,
+        "index": this.getIndex,
         "limit": 10,
         "orderByTable": "users",
         "orderByField": "userId",
@@ -108,8 +93,9 @@ export class UserManagementUserComponent implements OnInit{
         ]
       }
       const totalDtata = await this.apiService.getUsersList(userData);
-      let userValue = totalDtata.usersList;      
-            userValue.forEach((data:any)=>{
+      this.totalCount = totalDtata.total;
+      let userValue = totalDtata.usersList;            
+      userValue.forEach((data:any)=>{
         const newObj: User = {
           id: data.userId,
           name: data.fullName,
@@ -127,9 +113,8 @@ export class UserManagementUserComponent implements OnInit{
         }
         this.getUsers.push(newObj);
       })    
-      // console.log('get Total users', this.getUsers);
     } catch (error) {
-      // console.error('Error fetching tatal user data:', error);
+      console.error('Error fetching tatal user data:', error);
     }
   }
 
@@ -145,50 +130,36 @@ export class UserManagementUserComponent implements OnInit{
     let id = event.data.id;
     try{
       let deleteData = await this.apiService.updateUser(id,dltData);
-      // console.log(deleteData,'delete output');
        
     }catch(error){
-      console.log(error,'error');
+      console.error(error,'error');
       
     }
 
   }
 
   detailsPageLoad(event:any){
-    console.log(event, 'detail page load');
-    if(event.type === "Individual"){
-      this.detailService.UserDetails(event);
-      this.router.navigate(["/layout/userdetails"]);     
-    }
-    
+    const type = "User page Details";
+      this.detailService.UserDetails(event, type);
+      this.router.navigate(["/layout/userdetails"]);         
   }
 
   tableOnSearch(event: any) {
     this.search_by= event;
-    // console.log("Table_on_search_user", this.search_by);
     this.subscription.add(this.apiService.getFliterUser(event.target.value).subscribe((data) => {
       this.userManagementUserDetails = data;
-      // this.dataList = this.userManagementUserDetails.userList.data;
-      // this.totalCount = data.userList.totalCount
-      // console.log("UsermanagementUserDetails", this.dataList);
     }));
 
 
   }
   editIconClick(event: any) { }
   rowCheck(event: any) {
-    // console.log("table row check box clicked ");
 
   }
   deleteIconClick(event: any) { }
-  pageOnChange(event: any) {
-    this.pageNo =  event
-    this.subscription.add(this.apiService.getUserManagementDetails(4, this.pageSize,this.pageNo,this.search_by,this.search_user_type_id).subscribe((data) => {
-      this.userManagementUserDetails = data;
-      // this.dataList = this.userManagementUserDetails.userList.data;
-      // this.totalCount = data.userList.totalCount
-      // console.log("UsermanagementUserDetails", this.dataList);
-    }));
+  async pageOnChange(event: any) {    
+      this.getIndex = (event.activePage - 1) * event.listPerPage;
+      await this.getData();    
   }
 
   tablist = [
@@ -260,7 +231,7 @@ export class UserManagementUserComponent implements OnInit{
 
   isSelectOrMultiSelect: boolean = false
 
-  pageList = [25, 50, 75, 100];
+  pageList = [10, 25, 50, 75, 100];
   total = 10;
 
   tabChange(event: any) {
