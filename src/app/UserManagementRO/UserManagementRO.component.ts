@@ -6,6 +6,7 @@ import { Subscription } from "rxjs";
 import { addRO } from "@app/Interface/add-dfo";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { number } from "echarts";
+import { DetailService } from "@app/Services/detail.service";
 
 
 @Component({
@@ -15,15 +16,8 @@ import { number } from "echarts";
 export class UserManagementROComponent {
   authservice: any;
   newOrExistData: any;
-detailsPageLoad($event: any) {
-throw new Error('Method not implemented.');
-}
-rowCheck($event: Event) {
-throw new Error('Method not implemented.');
-}
-  
   getUserManagementRO: any;
-adminsList: any;
+  adminsList: any;
 
   addROAreas($event: any) {
     throw new Error('Method not implemented.');
@@ -351,7 +345,7 @@ adminsList: any;
   private subscription: Subscription = new Subscription;
 
 
-  constructor(private router: Router, private apiService: ApiService, private cdr : ChangeDetectorRef) {
+  constructor(private router: Router, private apiService: ApiService, private cdr : ChangeDetectorRef, private detailService: DetailService) {
 
     // this.subscription.add(this.apiService.getUserManagementDetails(2, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
     //   this.userManagementRoDetails = data;
@@ -362,6 +356,13 @@ adminsList: any;
 
 
   }
+
+  detailsPageLoad(event: any) {
+    const type = "User RO page Details";
+    this.detailService.UserDetails(event, type);
+    this.router.navigate(["/layout/userdetails"]);   
+  }
+
   async createDFO(payload: addRO): Promise<boolean> {
     try {
       const response = await this.apiService.addRO(payload)
@@ -373,6 +374,7 @@ adminsList: any;
       return false;
     }
   }
+
   initDFOFrom() {
     
     const currentDate = new Date();
@@ -446,7 +448,6 @@ async actionDelete(event:any){
       console.error(res,"res","data",this.adminsList);
     } catch (error) {
       console.error('Error fetching dashboard data:', error);
-      // Handle error if needed
     }
   }
 

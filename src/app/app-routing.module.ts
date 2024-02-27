@@ -1,16 +1,17 @@
-import { NgModule } from '@angular/core';
+import { Component, NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { LayoutComponent } from './Layout/Layout.component'; import { DashboardComponent } from './Dashboard/Dashboard.component'; import { ProfileComponent } from './Profile/Profile.component'; import { NurseryManagementComponent } from './NurseryManagement/NurseryManagement.component'; import { UserManagementUserComponent } from './UserManagementUser/UserManagementUser.component'; import { UserManagementROComponent } from './UserManagementRO/UserManagementRO.component'; import { UserManagementAdminComponent } from './UserManagementAdmin/UserManagementAdmin.component'; import { SchemesComponent } from './Schemes/Schemes.component'; import { SaplingManagementComponent } from './SaplingManagement/SaplingManagement.component';
 import { LoginComponent } from './Login/Login.component';
 import { AdvanceRequestComponent } from './advance-request/advance-request.component';
+import { UserdetailsComponent } from './UserManagementUser/common/userdetails/userdetails.component';
 import { SchemesDetailComponent } from './SchemesDetail/SchemesDetail.component';
 import { NurseryDetailComponent } from './NurseryDetail/NurseryDetail.component';
 
 
 const routes: Routes = [
      {
-          path: "login",
-          component: LoginComponent,
+         path: "login",
+         component: LoginComponent,
      },
      {
           path: "layout",
@@ -32,6 +33,7 @@ const routes: Routes = [
                     children: [
                     ]
                },
+               { path: "userdetails", component: UserdetailsComponent },
                {
                     path: "usermanagementro", component: UserManagementROComponent,
                     children: [
@@ -77,11 +79,11 @@ const routes: Routes = [
 
           ]
      },
-
+ 
      { path: '', redirectTo: 'login', pathMatch: 'full' },
      { path: '**', redirectTo: 'login' }
-]
-
+ ]
+ 
 @NgModule({
      imports: [RouterModule.forRoot(routes)],
      exports: [RouterModule]

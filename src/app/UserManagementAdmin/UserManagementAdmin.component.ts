@@ -10,6 +10,7 @@ import { addDFO } from "@app/Interface/add-dfo";
 import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators } from "@angular/forms";
 import { AuthService } from "@app/Services/auth.service";
 import { CommonService } from "@app/Services/common.service";
+import { DetailService } from "@app/Services/detail.service";
 
 
 @Component({
@@ -164,7 +165,7 @@ export class UserManagementAdminComponent {
 
 
 
-  constructor(private router: Router, private http: HttpClient, public apiService: ApiService, private cdr: ChangeDetectorRef,private commonService: CommonService,  private validService: ValidateService, private authservice: AuthService) {
+  constructor(private router: Router, private http: HttpClient, public apiService: ApiService, private cdr: ChangeDetectorRef,private commonService: CommonService,  private validService: ValidateService, private authservice: AuthService, private detailService : DetailService) {
 
 
 
@@ -175,7 +176,6 @@ export class UserManagementAdminComponent {
   ngOnInit(): void {
     this.getDFOTableData(10, 0, null);
     this.initDFOFrom()
-    console.log("d", this.roleList);
 
   }
 
@@ -183,7 +183,6 @@ export class UserManagementAdminComponent {
   async getDFOTableData(limit: number, index: number, search_by: any | null | undefined) {
     try {
       const response = await this.apiService.getDFOList(limit, index, search_by);
-      console.log("Response", response);
       if (response) {
         this.dataList = []
         this.dataList = response.adminsList;
@@ -205,7 +204,6 @@ export class UserManagementAdminComponent {
       const payload = this.queryParamExistMailId;
 
       const response = await this.apiService.isMailIdExistOrNot(payload);
-      console.log("Response", response);
 
       return response && response.total > 0;
     } catch (error) {
@@ -218,7 +216,6 @@ export class UserManagementAdminComponent {
   async createDFO(payload: addDFO): Promise<boolean> {
     try {
       const response = await this.apiService.addDFO(payload);
-      console.log("Response", response);
 
       return response && response.error === false;
     } catch (error) {
@@ -230,7 +227,6 @@ export class UserManagementAdminComponent {
   async editDFO(payload: addDFO, id: number): Promise<boolean> {
     try {
       const response = await this.apiService.editDFO(payload, id);
-      console.log("Response", response);
 
       return response && response.error === false;
     } catch (error) {
@@ -244,7 +240,6 @@ export class UserManagementAdminComponent {
   async changePassword(payload: any, id: number): Promise<boolean> {
     try {
       const response = await this.apiService.changePassword(payload, id);
-      console.log("Response", response);
 
       return response && response.error === false;
     } catch (error) {
@@ -261,7 +256,6 @@ export class UserManagementAdminComponent {
       if (response && response.pincodesDetail) {
         this.districtList = []
         this.districtList = response.pincodesDetail.districtList.map((district: any) => ({ key: district, value: district }));
-        console.log("district list", this.districtList);
 
         this.cdr.detectChanges()
       } else {
@@ -278,7 +272,6 @@ export class UserManagementAdminComponent {
   async getDFODetails(id: number) {
     try {
       const response = await this.apiService.getDFODetails(id);
-      console.log('DFO Details', response);
 
       const dfoDetail = response.adminsDetail
 
@@ -297,7 +290,6 @@ export class UserManagementAdminComponent {
     try {
       const response = await this.apiService.deleteDFO(id);
       this.getDFOTableData(this.limit, 0, null)
-      console.log('Deleted successfully', response);
     } catch (error) {
       console.error('Error deleting DFO', error);
     }
@@ -351,7 +343,6 @@ export class UserManagementAdminComponent {
     const adminId = this.authservice.getUserData().adminsDetail.adminId
     // date with time : 2024-02-20 17:37:40  
     const currentDate = this.commonService.getCurrentDateTime(1)
-    console.log("Admin_ID", adminId);
 
 
     this.dfoForm.setValue({
@@ -373,7 +364,6 @@ export class UserManagementAdminComponent {
 
     this.cdr.detectChanges();
 
-    console.log("Values assigned to dfoForm:", this.dfoForm.value);
   }
 
   // Function to map input data to the post method
@@ -471,7 +461,6 @@ export class UserManagementAdminComponent {
     }
   }
   PasswordIconClick(event: any) {
-    console.log("icon");
     
     this.isIconOpen = !this.isIconOpen
 
@@ -519,10 +508,8 @@ export class UserManagementAdminComponent {
     this.dfoForm.markAllAsTouched();
 
     if (!this.isEditScenario) {
-      console.log("isedit",this.isEditScenario);
       
       if (this.dfoForm.valid) {
-        console.log("Form data", this.dfoForm.value);
         const payload = this.mapDataToPostFormat(this.dfoForm.value);
         const isSuccess = await this.createDFO(payload);
 
@@ -533,7 +520,6 @@ export class UserManagementAdminComponent {
         }
       }
     }
-    console.log("Form value", this.dfoForm.value,this.dfoForm.valid,this.dfoForm);
     if (this.dfoForm.valid) {
       const id = this.dfoForm.value.adminId
       const isSuccess = await this.editDFO(this.dfoForm.value, id)
@@ -550,9 +536,6 @@ export class UserManagementAdminComponent {
     this.isSlideOverVisible = false;
   }
 
-  detailview(data: any) {
-    console.log("Detail_View", data)
-  }
   closeSlideover(event: any) {
     this.isSlideOverVisible = false;
   }
@@ -565,7 +548,6 @@ export class UserManagementAdminComponent {
   onMultiIconClink(event: any) {
     this.initDFOFrom()
     this.initDFOPasswordForm()
-    console.log("MultiIconCLiked", event);
     const dfoId = event.data.admin_id
     const workLocationPincode = event.data.workLocationPincode
 
@@ -596,6 +578,9 @@ export class UserManagementAdminComponent {
   districtChange(event: any) {
   }
   openDetailedView(event: any) {
+    const type = "User Admin Details page";
+    this.detailService.UserDetails(event, type);
+    this.router.navigate(["/layout/userdetails"]);
   }
   areaChange($event: any) { }
 
