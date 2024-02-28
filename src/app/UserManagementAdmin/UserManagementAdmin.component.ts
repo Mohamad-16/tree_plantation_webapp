@@ -164,7 +164,7 @@ export class UserManagementAdminComponent {
 
 
 
-  constructor(private router: Router, private http: HttpClient, public apiService: ApiService, private cdr: ChangeDetectorRef,private commonService: CommonService,  private validService: ValidateService, private authservice: AuthService) {
+  constructor(private router: Router, private http: HttpClient, public apiService: ApiService, private cdr: ChangeDetectorRef, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService) {
 
 
 
@@ -316,7 +316,7 @@ export class UserManagementAdminComponent {
 
 
     this.dfoForm = this.fb.group({
-      roleId: [2, Validators.required],
+      roleId: [1, Validators.required],
       adminId: [],
       firstName: ['', Validators.required],
       lastName: [''],
@@ -460,7 +460,7 @@ export class UserManagementAdminComponent {
 
 
   pincodeChange(event: any) {
-   
+
 
     if (event.toString().length == 6) {
 
@@ -472,7 +472,7 @@ export class UserManagementAdminComponent {
   }
   PasswordIconClick(event: any) {
     console.log("icon");
-    
+
     this.isIconOpen = !this.isIconOpen
 
     if (this.isIconOpen) {
@@ -514,13 +514,13 @@ export class UserManagementAdminComponent {
 
 
 
-  
+
   async updateOnClick($event: any) {
     this.dfoForm.markAllAsTouched();
 
     if (!this.isEditScenario) {
-      console.log("isedit",this.isEditScenario);
-      
+      console.log("isedit", this.isEditScenario);
+
       if (this.dfoForm.valid) {
         console.log("Form data", this.dfoForm.value);
         const payload = this.mapDataToPostFormat(this.dfoForm.value);
@@ -533,7 +533,7 @@ export class UserManagementAdminComponent {
         }
       }
     }
-    console.log("Form value", this.dfoForm.value,this.dfoForm.valid,this.dfoForm);
+    console.log("Form value", this.dfoForm.value, this.dfoForm.valid, this.dfoForm);
     if (this.dfoForm.valid) {
       const id = this.dfoForm.value.adminId
       const isSuccess = await this.editDFO(this.dfoForm.value, id)

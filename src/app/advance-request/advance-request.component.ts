@@ -35,18 +35,11 @@ throw new Error('Method not implemented.');
       aggregator: "and",
       filters: [
 
-        {
-          tableName: "users",
-          fieldName: "district",
-          operator: "=",
-          fieldValue: "Virudhunagar"
-      },  
-
           {
               tableName: "saplingRequests",
               fieldName: "executedStatus",
               operator: "=",
-              fieldValue: "Approved"
+              fieldValue: "Pending"
           },      
             {
               tableName: "saplingRequests",
@@ -187,6 +180,7 @@ throw new Error('Method not implemented.');
         case "Request":
           this.queryOptions.filters[0].fieldValue = "Pending";
           this.getList(this.queryOptions); 
+
           break;
           case "Transfer to Ro":
             this.queryOptions.filters[0].fieldValue = "Transferred to RO";
@@ -216,9 +210,8 @@ throw new Error('Method not implemented.');
         if (response && response.saplingRequestsList) {
           this.dataList = response.saplingRequestsList;
           this.cdr.detectChanges();
-          // console.log("payloaddd",payload1);
-          
-          // console.log("dataList", this.dataList);
+           console.log("payloaddd",payload1);
+ console.log("dataList", this.dataList);
         } else {
           console.error('Error: Sapling requests list not found in API response');
         }

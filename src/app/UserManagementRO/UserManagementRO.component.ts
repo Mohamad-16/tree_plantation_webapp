@@ -4,8 +4,13 @@ import { Router } from "@angular/router";
 import { ApiService } from "@app/api.service";
 import { Subscription } from "rxjs";
 import { addRO } from "@app/Interface/add-dfo";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+// import { FormBuilder, FormGroup, Validators,ValidationErrors } from "@angular/forms";
 import { number } from "echarts";
+import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators } from "@angular/forms";
+import { CommonService } from "@app/Services/common.service";
+import { ValidateService } from "@app/Services/validate.service";
+import { AuthService } from "@app/Services/auth.service";
+import {   area } from "@app/Interface/area";
 
 
 @Component({
@@ -13,20 +18,48 @@ import { number } from "echarts";
   templateUrl: './UserManagementRO.component.html', styleUrls: ['./UserManagementRO.component.css']
 })
 export class UserManagementROComponent {
-  authservice: any;
   newOrExistData: any;
-detailsPageLoad($event: any) {
-throw new Error('Method not implemented.');
-}
-rowCheck($event: Event) {
-throw new Error('Method not implemented.');
-}
-  
-  getUserManagementRO: any;
-adminsList: any;
-
-  addROAreas($event: any) {
+  isIconOpen: boolean = false
+  icon: string = 'i-[hm--eyeoff]'
+  inputtype: string = 'password';
+  limit:number = 10;
+  index:number = 0;
+  search_by:string | null='';
+  pincode!: number;
+  detailsPageLoad($event: any) {
     throw new Error('Method not implemented.');
+  }
+  rowCheck($event: Event) {
+    throw new Error('Method not implemented.');
+  }
+
+  getUserManagementRO: any;
+  dataList: any;
+  // areas:ListOfArea[] =[];
+ListOfArea:area[]=[];
+  addROAreas($event: any) {
+    console.log("list",this.ListOfArea,this.areas);
+
+   if(this.areas!= null ){
+    const newarea = {
+      pincode:this.areas.pincode,
+      area:this.areas.area,
+      district:this.areas.district,
+      officerAreaId:0
+    };
+    this.ListOfArea.push(newarea);
+    console.log("listingg",this.ListOfArea);
+    this.cdr.detectChanges();
+  
+    
+    this.areas = null;
+   
+   }
+   console.log("listofarea",this.ListOfArea);
+   
+  }
+  newarea(newarea: any) {
+    throw new Error("Method not implemented.");
   }
 
   roleList: any = [{
@@ -36,8 +69,10 @@ adminsList: any;
 
   isSlideOverVisible = false;
   isEditScenario = false;
-  roForm!: FormGroup
+  roForm!: FormGroup;
+  roPassword!: FormGroup;
   fb: FormBuilder = new FormBuilder();
+  isChangepwdNotClick: boolean = false;
 
 
 
@@ -59,13 +94,7 @@ adminsList: any;
     },
   ];
 
-  // id: "CU05",
-  // userName: "Candice",
-  // location: "Mudhumalai",
-  // mobileNo: "+91 - 9876543210",
-  // email: "oliviaRihye@gmail.com",
-  // multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  // is_active:true
+
   columnlist = [
     {
       type: "checkbox",
@@ -121,63 +150,6 @@ adminsList: any;
     },
   ];
 
-  // columnlist = [
-  //   {
-  //     type: "checkbox",
-  //     columnName: "Checkbox",
-  //     dataField: "checkbox",
-  //     isSorting: true,
-  //   },
-
-  //   {
-  //     columnName: "UserId",
-  //     dataField: "admin_id",
-  //     type: "text",
-  //     isSorting: false,
-  //   },
-  //   {
-  //     columnName: "User Name",
-  //     dataField: "user_name",
-  //     type: "text",
-  //     isSorting: false,
-  //   },
-
-  //   {
-  //     columnName: "Mobile No",
-  //     dataField: "mobile_number",
-  //     type: "number",
-  //     isSorting: false,
-  //   },
-  //   {
-  //     type: "email",
-  //     columnName: "Email",
-  //     dataField: "email_id",
-  //     isSorting: true,
-  //   }, {
-  //     columnName: "Location",
-  //     dataField: "districts",
-  //     type: "text",
-  //     isSorting: false,
-  //   },
-  //   {
-  //     type: "badge",
-  //     columnName: "Approval Status",
-  //     dataField: "is_active",
-  //     columnIcon: "",
-  //     isSorting: true,
-  //     isAction: true,
-  //   },
-  //   {
-  //     type: "multiActionIcon",
-  //     columnName: "Action",
-  //     dataField: "multiIcon",
-  //     columnIcon: "",
-  //     isSorting: true,
-  //   },
-  // ];
-
-  // columnList2: any;
-  // dataList2: any;
 
   columnList2 = [{
     columnName: "Pincode",
@@ -208,122 +180,22 @@ adminsList: any;
   ];
 
 
-  dataList2 = [
-    {
-      "pincode": "632312",
-      "district": "tiruvanamalai",
-      "area": "kilarasampattu",
-      "multiIcon": ",i-[hm--trash01]]"
-      
-    },
-    {
-      "pincode": "123456",
-      "district": "sampledistrict",
-      "area": "samplearea",
-      "multiIcon": ",i-[hm--trash01]]"
-    },
-    {
-      "pincode": "987654",
-      "district": "anotherdistrict",
-      "area": "anotherarea",
-      "multiIcon": ",i-[hm--trash01]]"
-    },
-    {
-      "pincode": "111111",
-      "district": "somedistrict",
-      "area": "somearea",
-      "multiIcon": ",i-[hm--trash01]]"
-    },
-    {
-      "pincode": "444444",
-      "district": "thirddistrict",
-      "area": "thirdarea",
-      "multiIcon": ",i-[hm--trash01]]"
-    }
-  ];
-
-
-
-  // dataList = [
-  //   {
-  //     id: "CU01",
-  //     userName: "Ramesh",
-  //     location: "Yelagiri",
-  //     mobileNo: "+91 - 9876543210",
-  //     email: "oliviaRihye@gmail.com",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //     is_active:true
-
-
-  //   },
-  //   {
-  //     id: "CU02",
-  //     userName: "Suresh",
-  //     location: "Pallikonda",
-  //     mobileNo: "+91 - 9876543210",
-  //     email: "oliviaRihye@gmail.com",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //     is_active:true
-
-  //   },
-  //   {
-  //     id: "CU02",
-  //     userName: "LingeshWar",
-  //     location: "KolliHill",
-  //     mobileNo: "+91 - 9876543210",
-  //     email: "oliviaRihye@gmail.com",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //     is_active:true
-
-  //   },
-  //   {
-  //     id: "CU06",
-  //     userName: "Natali",
-  //     location: "Pichavaram",
-  //     mobileNo: "+91 - 9876543210",
-  //     email: "oliviaRihye@gmail.com",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //     is_active:true
-
-  //   },
-  //   {
-  //     id: "CU04",
-  //     userName: "Mathew",
-  //     location: "Vinayagapuram",
-  //     mobileNo: "+91 - 9876543210",
-  //     email: "oliviaRihye@gmail.com",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //     is_active:true
-
-  //   },
-  //   {
-  //     id: "CU05",
-  //     userName: "Candice",
-  //     location: "Mudhumalai",
-  //     mobileNo: "+91 - 9876543210",
-  //     email: "oliviaRihye@gmail.com",
-  //     multiIcon: "[i-[hm--edit05],i-[hm--trash01]]",
-  //     is_active:true
-
-  //   },
-  // ];
-
-
+ 
 
   @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
 
 
   tabVariant = ''
-  pageList = [5,10,25, 50, 75, 100];
+  pageList = [5, 10, 25, 50, 75, 100];
   total = 10;
 
   data: NewOrExistData = {
-    roleId:2,
+    roleId: 2,
     firstName: "", // mandatory
     lastName: "",
     mobileNumber: null,
     emailId: "", // mandatory
-   // mandatory
+    // mandatory
     department: "Tamilnadu Forest Department", //organization name  - may be it is default and fixed value 
     // user_id - how to handle this user id > auto generator or ..
     areas: [
@@ -335,7 +207,9 @@ adminsList: any;
     ],
     is_active: true,
     workLocationDistrict: "",
-    workLocationAddress: ""
+    workLocationAddress: "",
+  
+    
   }
   public userManagementRoDetails: any;
   // dataList: any;
@@ -343,15 +217,16 @@ adminsList: any;
   totalCount: number = 1;
 
   search_user_type_id: number | undefined
-  search_by: string | undefined
+
   pageNo: number = 0;
   pageSize: number = 10;
 
   areaList: any;
+
   private subscription: Subscription = new Subscription;
 
 
-  constructor(private router: Router, private apiService: ApiService, private cdr : ChangeDetectorRef) {
+  constructor(private router: Router, private apiService: ApiService, private cdr: ChangeDetectorRef,private commonService:CommonService,private validService :ValidateService, private authservice: AuthService) {
 
     // this.subscription.add(this.apiService.getUserManagementDetails(2, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
     //   this.userManagementRoDetails = data;
@@ -362,7 +237,7 @@ adminsList: any;
 
 
   }
-  async createDFO(payload: addRO): Promise<boolean> {
+  async createRO(payload: addRO): Promise<boolean> {
     try {
       const response = await this.apiService.addRO(payload)
       // console.log("Response", response);
@@ -373,23 +248,20 @@ adminsList: any;
       return false;
     }
   }
-  initDFOFrom() {
-    
-    const currentDate = new Date();
-
-    // date time with time zone : 2024-02-20T17:37:40.016Z
-    const formattedDate = currentDate.toISOString();
-
-    // date only : 2024-02-20
-    const currentDate1 = new Date().toISOString().split('T')[0];
-
-    // date with time : 2024-02-20 17:37:40  
-    const formattedDate1 = currentDate.toISOString().slice(0, 19).replace('T', ' ');
+  closeSlideover(event: any) {
+    this.isSlideOverVisible = false;
+  }
+  
+ // Forms
+ initROFrom(){
+  const adminId = this.authservice.getUserData()?.adminsDetail?.adminId
+  // date with time : 2024-02-20 17:37:40  
+  const currentDate = this.commonService.getCurrentDateTime(1)
 
 
 
     this.roForm = this.fb.group({
-      roleId: [1, Validators.required],
+      roleId: [2, Validators.required],
       firstName: ['', Validators.required],
       lastName: [''],
       mobileNumber: ['', [Validators.required, Validators.pattern("^[0-9]*$")]],
@@ -397,127 +269,306 @@ adminsList: any;
       department: ['Tamil Nadu Forest Department'],
       workLocationDistrict: ['Chennai', Validators.required],
       workLocationAddress: [''],
-     
-      updated_on: [formattedDate],
+      updated_on: [currentDate],
+      isActive:[false],
+      updated_by:[adminId],
 
-      
     });
+    this.roForm.markAsPristine();
+    this.roForm.markAsUntouched();
+    this.cdr.detectChanges()
     // console.log("formdata", this.roForm, formattedDate1, currentDate1, formattedDate)
   }
 
 
+  assignValuesToRoForm(obj: any) {
+    const adminId = this.authservice.getUserData().adminsDetail.adminId
+    // date with time : 2024-02-20 17:37:40  
+    const currentDate = this.commonService.getCurrentDateTime(1)
+    console.log("Admin_ID", adminId);
 
 
+    this.roForm.setValue({
+      roleId: 2,
+      adminId: obj.adminId,
+      firstName: obj.firstName || '',
+      lastName: obj.lastName || '',
+      mobileNumber: obj.mobileNumber || null,
+      emailId: obj.emailId || '',
+      department: obj.department || 'Tamil Nadu Forest Department',
+      workLocationDistrict: obj.workLocationDistrict || '',
+      workLocationPincode: obj.workLocationPincode || null,
+      workLocationAddress: obj.workLocationAddress || '',
+      isActive: obj.isActive || false,
+      updated_on: currentDate,
+      updated_by: adminId
+    });
 
+    this.cdr.detectChanges();
 
-
-
-ngOnInit(){
-  this.getList(10,0,null)
-}
-async actionDelete(event:any){
-  let date = new Date();
-  let formattedDate = date.toISOString().slice(0, 19).replace('T', ' ');
-  let admin_Id = 3
-  let dltData = {
-    "is_deleted": true, //true
-    "updated_by": admin_Id  , // admin id
-    "updated_on": formattedDate
+    console.log("Values assigned to dfoForm:", this.roForm.value);
   }
-  let id = event.data.id;
-  try{
-    let deleteData = await this.apiService.updateUser(id,dltData);
-    // console.log(deleteData,'delete output');
-     
-  }catch(error){
-    // console.log(error,'error');
-    
+
+  initROPasswordForm() {
+    this.roPassword = this.fb.group({
+      password: ['ooo', [Validators.required, this.validService.passwordValidator()]],
+    });
   }
-
-}
-
-
-  
-  async getList(limit:number,index:number,search:string|null){
+  async getRODetails(id: number) {
     try {
-    const res = await this.apiService.getUserManagementRO(limit,index,search);
-    this.adminsList = res.adminsList
+      const response = await this.apiService.getDFODetails(id);
+      console.log('DFO Details', response);
+
+      const dfoDetail = response.adminsDetail
+
+
+      this.assignValuesToRoForm(dfoDetail)
       this.cdr.detectChanges()
-      console.error(res,"res","data",this.adminsList);
+
+
+    } catch (error) {
+      console.error('Error deleting DFO', error);
+    }
+  }
+
+  onMultiIconClink(event: any) {
+    this.initROFrom()
+    this.initROPasswordForm()
+    console.log("MultiIconCLiked", event);
+    const roId = event.data.admin_id
+    const workLocationPincode = event.data.workLocationPincode
+
+    if (event.type == 'edit') {
+
+      this.isSlideOverVisible = true;
+      this.isEditScenario = true
+      this.getDistrictArea(workLocationPincode)
+      this.getRODetails(roId)
+
+    }
+    else if (event.type == 'delete') {
+
+      this.onDeleteRO(roId)
+      this.isSlideOverVisible = false
+      this.getROList(10, 0, null)
+    }
+  }
+  async onDeleteRO(id: number) {
+    try {
+      const response = await this.apiService.deleteDFO(id);
+      this.getROList(this.limit, 0, null)
+      console.log('Deleted successfully', response);
+    } catch (error) {
+      console.error('Error deleting DFO', error);
+    }
+  }
+
+
+
+
+  ngOnInit() {
+    this.getROList(10, 0, null)
+  }
+  async actionDelete(event: any) {
+    let date = new Date();
+    let formattedDate = date.toISOString().slice(0, 19).replace('T', ' ');
+    let admin_Id = 3
+    let dltData = {
+      "is_deleted": true, //true
+      "updated_by": admin_Id, // admin id
+      "updated_on": formattedDate
+    }
+    let id = event.data.id;
+    try {
+      let deleteData = await this.apiService.updateUser(id, dltData);
+      // console.log(deleteData,'delete output');
+
+    } catch (error) {
+      // console.log(error,'error');
+
+    }
+
+  }
+
+
+
+  async getROList(limit: number, index: number, search_by: string | null) {
+    try {
+      const res = await this.apiService.getUserManagementRO(limit, index, search_by);
+      this.dataList = res.adminsList
+      this.cdr.detectChanges()
+      console.error(res, "res", "data", this.dataList);
     } catch (error) {
       console.error('Error fetching dashboard data:', error);
       // Handle error if needed
     }
   }
+  async getDistrictArea(pincode: number) {
+    try {
+      const response = await this.apiService.getPincodeDistrictAreaList(pincode);
+      // Check if response is defined and contains saplinglist
+      this.districtList = []
+      this.areaList = []
+      if (response && response.pincodesDetail) {
+        this.districtList = response.pincodesDetail.districtList.map((district: any) => ({ key: district, value: district }));
+        this.areaList = response.pincodesDetail.areaList.map((area: any) => ({ key: area, value: area }));
+      } else {
+        console.error('Invalid or missing pincodesDetail property in API response');
+      }
 
-  addOnClick(event: any) {
-    this.newOrExistData=
-    {
-      
-        roleId: 0,
-        firstName: "",
-        lastName: "",
-        mobileNumber: null,
-        emailId: "",
-        department:"Tamilnadu Forest Department",
-        workLocationAddress: "",
-        workLocationDistrict: "",
-        areas: [
-            {
-                pincode: "",
-                district: "",
-                area: ""
-            }
-        ]
+    } catch (error) {
+      // Handle error here
+      console.error('Error fetching sapling table list:', error);
     }
-    
-  
-    this.isEditScenario = false;
-    this.isSlideOverVisible = !this.isSlideOverVisible;
+  }
+  controlHasErrors(controlName: string): boolean {
+    const control = this.roForm.get(controlName);
+    return !!control && control.invalid && (control.touched || control.dirty);
+  }
+  getErrorMessageForControl(controlName: string): string {
+    const control = this.roForm.get(controlName);
+    if (!control || !control.errors) {
+      return '';
+    }
 
-    this.newOrExistData.department = "Tamilnadu Forest Department";
-  };
+    const errors: ValidationErrors = control.errors;
+
+    if (errors["required"]) {
+      return 'This field is required.';
+    }
+
+    if (errors["email"]) {
+      return 'Invalid email format.';
+    }
+
+    if (errors["minlength"]) {
+      return `Value must be at least ${errors["minlength"].requiredLength} characters long.`;
+    }
+
+    if (errors["maxlength"]) {
+      return `Value cannot exceed ${errors["maxlength"].requiredLength} characters.`;
+    }
+
+    if (errors["pattern"]) {
+      return 'Invalid format.';
+    }
+
+    if (errors["indianMobile"]) {
+      return 'Invalid mobile number or Enter 10 digit.';
+    }
+    if (errors["pincodeInvalid"]) {
+      return 'Invalid pincode'
+    }
+    if (errors["invalidPassword"]) {
+      return 'Password must be at least 8 characters long, contain at least one uppercase letter and one digit, and should not contain "s".';
+    }
+    return '';
+  }
+  addOnClick(event: any) {
+    this.initROFrom()
+    this.isEditScenario = false;
+    this.isSlideOverVisible = true
+  }
+
+
+
+  // addOnClick(event: any) {
+  //   this.newOrExistData =
+  //   {
+
+  //     roleId: 0,
+  //     firstName: "",
+  //     lastName: "",
+  //     mobileNumber: null,
+  //     emailId: "",
+  //     department: "Tamilnadu Forest Department",
+  //     workLocationAddress: "",
+  //     workLocationDistrict: "",
+  //     areas: [
+  //       {
+  //         pincode: "",
+  //         district: "",
+  //         area: ""
+  //       }
+  //     ]
+  //   }
+
+
+  //   this.isEditScenario = false;
+  //   this.isSlideOverVisible = !this.isSlideOverVisible;
+
+  //   this.newOrExistData.department = "Tamilnadu Forest Department";
+  // };
   tabChange(event: any) {
     this.onSelectTabs.emit(event);
     this.router.navigate([event.routerLink])
   }
   tableOnSearch(event: any) {
-    this.search_by = event;
-    // this.subscription.add(this.apiService.getUserManagementRO().subscribe((data) => {
-    //   this.userManagementRoDetails = data;
-    //   this.adminsList = this.getUserManagementRO.userList.data;
-    //   this.totalCount = data.userList.totalCount
-    // }));
+    this.search_by = event
+    this.getROList(this.limit, this.index, this.search_by)
   }
 
+  
   editIconClick(event: any) {
     this.isEditScenario = true;
     this.isSlideOverVisible = !this.isSlideOverVisible;
   }
-
+areas:area|null = null;
   pincodeChange(event: any) {
+    
+    console.log("AUTO", event);
 
-    // this.subscription.add(this.apiService.getPincodes(event.target.value).subscribe((data) => {
-    //   console.log("district list and area list", data['data'][0]['attributes']['district_list'], data['data'][0]['attributes']['area_list'])
-    //   this.districtList = data['data'][0]['attributes']['district_list']
-    //   this.areaList = data['data'][0]['attributes']['area_list']
-    // })
-    // )
+    if (event.toString().length == 6) {
+      this.areas = {
+        pincode: event,
+        district: "",
+        area:""
+
+      };
+      this.updateAddButtonState();
+      this.getDistrictArea(event);
+    }
+  }
+  isValid(): boolean {
+
+    return !!this.areas && this.pincode!== null && this.pincode > 0;
+  }
+  private updateAddButtonState(): void {
+    // Update the disabled state of the "Add" button
+    const addButton = document.querySelector('.add-button') as HTMLButtonElement;
+    if (addButton) {
+      addButton.disabled = !this.isValid();
+    }
+  }
+  
+   PasswordIconClick(event: any) {
+    console.log("icon");
+
+    this.isIconOpen = !this.isIconOpen
+
+    if (this.isIconOpen) {
+      this.icon = 'i-[hm--eyeoff]'
+      this.inputtype = 'password'
+      return
+    }
+    this.icon = "i-[hm--eye]"
+    this.inputtype = 'text'
 
   }
 
+
   openDetailedView(event: any) {
-   // console.log("Detail_view", event)
+    // console.log("Detail_view", event)
   }
 
   multiIconClick(event: any) {
-   // console.log("Delete", event);
+    // console.log("Delete", event);
     if (event.type == 'edit') {
       this.isSlideOverVisible = true;
       this.isEditScenario = true
     }
   }
-  
+
 
   deleteOnClick(event: any) { }
   // pageOnChange(event: any) {
@@ -528,11 +579,11 @@ async actionDelete(event:any){
   //     this.totalCount = data.userList.totalCount
   //   }));
   // }
-  pageOnChange(event:any){
+  onPageChange(event: any) {
 
-  const index =  (event.activePage -1)*10
-  const limit = event.listPerPage;
-  this.getList(limit,index,null)
+    const index = (event.activePage - 1) * 10
+    const limit = event.listPerPage;
+    this.getROList(limit, index, null)
   }
   editButtonClick(event: any) { }
   firstNameChange(event: any) { }
@@ -540,21 +591,179 @@ async actionDelete(event:any){
   mobileChange(event: any) { }
   emailChange(event: any) { }
   passwordChange(event: any) { }
-  changePswdOnClick(event: any) { }
+  changePswdOnClick($event: any) {
+    this.isChangepwdNotClick = !this.isChangepwdNotClick;
+    if (!this.isChangepwdNotClick) {
+      this.roPassword.get('password')?.setValue('')
+    }
+
+
+  }
+  async changePassword(payload: any, id: number): Promise<boolean> {
+    try {
+      const response = await this.apiService.changePassword(payload, id);
+      console.log("Response", response);
+
+      return response && response.error === false;
+    } catch (error) {
+      console.error('Error creating DFO:', error);
+      return false;
+    }
+  }
+  async savePswdOnClick($event: any) {
+    const id = this.roForm.value.adminId;
+
+    try {
+      const success = await this.changePassword(this.roPassword, id);
+
+      if (success) {
+        this.roForm.reset();
+        this.isChangepwdNotClick = !this.isChangepwdNotClick;
+        this.cdr.detectChanges()
+      } else {
+        console.error('Password change operation failed.');
+      }
+    } catch (error) {
+      console.error('Error changing password:', error);
+    }
+  }
+  async deleteButtonClick(event: any) {
+    console.log("table", event);
+    const { district, area, pincode,officerAreaId } = event.data;
+
+    // Filter out the item that matches the provided saplingId, saplingName, and quantity
+    const updatedList = this.ListOfArea.filter(item =>
+      item.pincode !== pincode ||
+      item.area!== area ||
+      item.district!== district
+    );
+
+    if (event.type === 'delete') {
+      const adminID = this.authservice.getUserData().adminId
+      const currentDate = this.commonService.getCurrentDateTime(1)
+
+      const deletePayload = {
+        "is_deleted": true,  // true only
+        "updated_by": adminID,   // admin id 
+        "updated_on": currentDate // time stamp format
+      }
+      if (officerAreaId!= 0) {
+        const response = await this.apiService.deleteRO(deletePayload, officerAreaId)
+        if (response && response['error'] == false) {
+          this.ListOfArea = updatedList;
+          this.cdr.detectChanges()
+          return
+        }
+      }
+      this.ListOfArea = updatedList;
+      this.cdr.detectChanges()
+    }
+    else if (event.type === 'edit') {
+
+      this.ListOfArea = updatedList;
+      this.cdr.detectChanges()
+
+      this.areas = {
+        pincode: pincode,
+        area: area,
+        district:district
+
+      }
+      
+    }
+  }
+
   orgChange(event: any) { }
   userIdChange(event: any) { }
   roleChange(event: any) { }
-  areaChange(event: any) { }
-  districtChange(event: any) { }
+  areaChange(event: any) {
+    console.log("Area changed", event);
+    if (this.areas !== null) {
+        // Assuming 'event' contains the selected area object
+        this.areas!.area = event.valuekey;
+        this.updateAddButtonState();
+        // this.getDistrictArea(event);
+    }
+}
+
+  
+    districtChange(event: any) {
+      console.log("District changed", event);
+      // Assuming 'event' contains the selected district object
+      if (this.areas !== null) {
+        // Assuming 'event' contains the selected area object
+        this.areas!.district = event.valuekey;
+      this.updateAddButtonState();
+      // this.getDistrictArea(event);
+    }
+  }
+    
   addressChange(event: any) { }
   deleteonClick(event: any) { }
-  cancelOnClick(event: any) {
+  cancelOnClick($event: any) {
+    this.roForm.reset()
     this.isSlideOverVisible = false;
   }
-  updateOnClick(event: any) { }
+
+  mapDataToPostFormat(inputData: any): any {
+    return {
+      roleId: inputData.roleId,
+      firstName: inputData.firstName,
+      lastName: inputData.lastName || '',
+      mobileNumber: inputData.mobileNumber,
+      emailId: inputData.emailId,
+      department: inputData.department || '',
+      workLocationDistrict: inputData.workLocationDistrict,
+      workLocationAddress: inputData.workLocationAddress || '',
+      workLocationPincode: inputData.workLocationPincode
+
+    };
+  }
+
+  async updateOnClick($event: any) {
+    this.roForm.markAllAsTouched();
+
+    if (!this.isEditScenario) {
+      console.log("isedit",this.isEditScenario);
+      
+      if (this.roForm.valid) {
+        console.log("Form data", this.roForm.value);
+        const payload = this.mapDataToPostFormat(this.roForm.value);
+        const isSuccess = await this.createRO(payload);
+
+        if (isSuccess) {
+          this.isSlideOverVisible = false;
+          this.roForm.reset();
+          this.getROList(10, 0, null)
+        }
+      }
+    }
+    console.log("Form value", this.roForm.value,this.roForm.valid,this.roForm);
+    if (this.roForm.valid) {
+      const id = this.roForm.value.adminId
+      const isSuccess = await this.editRO(this.roForm.value, id)
+      if (isSuccess) {
+        this.isSlideOverVisible = false;
+        this.roForm.reset();
+        this.getROList(10, 0, null)
+      }
+    }
+  }
+  async editRO(payload: addRO, id: number): Promise<boolean> {
+    try {
+      const response = await this.apiService.editRO(payload, id);
+      console.log("Response", response);
+
+      return response && response.error === false;
+    } catch (error) {
+      console.error('Error creating DFO:', error);
+      return false;
+    }
+  }
+
 }
 interface NewOrExistData {
-  roleId:number,
+  roleId: number,
   firstName: string;
   lastName: string;
   mobileNumber: number | null;
@@ -562,13 +771,17 @@ interface NewOrExistData {
   department: string;
   workLocationDistrict: string;
   workLocationAddress: string;
-  areas:[
+  areas: [
     {
-      pincode:"",
-      district:"",
-      area:"",
+      pincode: "",
+      district: "",
+      area: "",
     }
   ];
   is_active: true
 
 }
+function initROFrom() {
+  throw new Error("Function not implemented.");
+}
+

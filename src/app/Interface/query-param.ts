@@ -17,4 +17,12 @@ export interface QueryParam1
         password: string
     }
 
+    export interface multiApproval
+    {
+        saplingRequestIds: [];
+    }
+export interface multiReject{
+    saplingRequestIds: [];
+    rejectedResaon: string;
+}
 

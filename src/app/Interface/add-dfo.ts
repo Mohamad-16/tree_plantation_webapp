@@ -23,3 +23,17 @@ export interface addRO{
     workLocationAddress?: string; // Optional
     areas: area[];
 }
+
+
+export interface editRO{
+    roleId: number; // Role ID - mandatory, can be only 1
+    firstName: string; // Mandatory
+    lastName?: string; // Optional
+    mobileNumber: number; // Mandatory
+    
+    department: string; // Organization name, may be default and fixed value
+    workLocationDistrict: string; // Mandatory
+    workLocationAddress?: string; // Optional
+    areas: area[];
+}
+

@@ -3,7 +3,7 @@
 import { Injectable } from "@angular/core";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { BehaviorSubject, Observable, catchError, tap } from "rxjs";
-import { QueryParam } from "./Interface/query-param";
+import { QueryParam, multiApproval, multiReject } from "./Interface/query-param";
 import { CreateSchemes } from "./Interface/create-schemes";
 import { QueryDeleteParam } from "./Interface/query-delete-param";
 import { addDFO, addRO } from "./Interface/add-dfo";
@@ -26,7 +26,7 @@ export class ApiService {
 
   constructor(private http: HttpClient, private authservice: AuthService) {
 
-   this.token= this.authservice.getUserData().token;
+   this.token= "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbklkIjoiMzMiLCJpYXQiOjE3MDkwMjcxNjZ9.EOVO1H_TI1gNS4augvO1ly3j21e1cmHTrAnZAzE8nvY";
   }
 
   private currentTitleSubject = new BehaviorSubject<string>('');
@@ -325,6 +325,25 @@ export class ApiService {
       throw error;
     }
   }
+  async getRODetails(id: number): Promise<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.get<any>(this.apiUrl + `admins/${id}`, {
+        headers: headers,
+        
+      }).toPromise();
+      // console.log("DFO response",response);
+      
+      return response;
+    } catch (error) {
+      throw error;
+    }
+  }
+
 
 
   async editDFO(payload: addDFO, id: number): Promise<any> {
@@ -335,6 +354,21 @@ export class ApiService {
 
     try {
       const response = await this.http.put<any>(this.apiUrl + `webAdmin/editDFO/${id}`, payload, {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      throw error;
+    }
+  }
+  async editRO(payload: addRO, id: number): Promise<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.put<any>(this.apiUrl + `webAdmin/editRO/${id}`, payload, {
         headers: headers,
       }).toPromise();
       return response;
@@ -640,6 +674,56 @@ export class ApiService {
       throw error; 
     }
   }
+
+
+  async multiapproval(payload: multiApproval): Promise<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.post<any>(this.apiUrl + `webAdmin/multiApproved`, payload, {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      console.error('Error in get sabling list:', error);
+      throw error; 
+    }
+  }
+  async multiReject(payload: multiReject): Promise<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.post<any>(this.apiUrl + `webAdmin/multiRejected`, payload, {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      console.error('Error in get sabling list:', error);
+      throw error; 
+    }
+  }
+  async multiTransfertoRO(payload: multiApproval): Promise<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.post<any>(this.apiUrl + `webAdmin/multiTranferToRO`, payload, {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      console.error('Error in get sabling list:', error);
+      throw error; 
+    }
+  }
   // async getUserManagementRO(): Promise<any> {
   //   const headers = new HttpHeaders({
   //     'content-type': 'application/json',
@@ -801,7 +885,23 @@ export class ApiService {
       throw error; 
     }
   }
+  async deleteRO(payload: QueryDeleteParam, id: number): Promise<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
 
+    try {
+      const response = await this.http.put<any>(this.apiUrl + `webAdmin/deleteAdmin/${id}`, payload, {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      
+      console.error('Error deleting scheme:', error);
+      throw error; 
+    }
+  }
 
 
 

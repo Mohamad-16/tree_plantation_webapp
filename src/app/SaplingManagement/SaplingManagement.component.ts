@@ -257,7 +257,6 @@ pageList = [5, 25, 50, 75, 100];
     // console.log(event ,'event tabbb');
     switch (event.name) {
       case "Request":
-        
         this.queryOptions.filters[0].fieldValue = "Pending";
         this.getTableData(this.queryOptions); 
         break;
