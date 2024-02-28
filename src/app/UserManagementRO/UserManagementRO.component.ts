@@ -11,6 +11,7 @@ import { CommonService } from "@app/Services/common.service";
 import { ValidateService } from "@app/Services/validate.service";
 import { AuthService } from "@app/Services/auth.service";
 import {   area } from "@app/Interface/area";
+import { DetailService } from "@app/Services/detail.service";
 
 
 @Component({
@@ -26,9 +27,7 @@ export class UserManagementROComponent {
   index:number = 0;
   search_by:string | null='';
   pincode!: number;
-  detailsPageLoad($event: any) {
-    throw new Error('Method not implemented.');
-  }
+
   rowCheck($event: Event) {
     throw new Error('Method not implemented.');
   }
@@ -226,7 +225,7 @@ ListOfArea:area[]=[];
   private subscription: Subscription = new Subscription;
 
 
-  constructor(private router: Router, private apiService: ApiService, private cdr: ChangeDetectorRef,private commonService:CommonService,private validService :ValidateService, private authservice: AuthService) {
+  constructor(private router: Router, private apiService: ApiService, private cdr: ChangeDetectorRef,private commonService:CommonService,private validService :ValidateService, private authservice: AuthService,private detailService: DetailService) {
 
     // this.subscription.add(this.apiService.getUserManagementDetails(2, this.pageSize, this.pageNo, this.search_by, this.search_user_type_id).subscribe((data) => {
     //   this.userManagementRoDetails = data;
@@ -252,6 +251,13 @@ ListOfArea:area[]=[];
     this.isSlideOverVisible = false;
   }
   
+  detailsPageLoad(event: any) {
+    const type = "User RO page Details";
+    this.detailService.UserDetails(event, type);
+    this.router.navigate(["/layout/userdetails"]);   
+  }
+
+
  // Forms
  initROFrom(){
   const adminId = this.authservice.getUserData()?.adminsDetail?.adminId
@@ -400,7 +406,6 @@ ListOfArea:area[]=[];
       console.error(res, "res", "data", this.dataList);
     } catch (error) {
       console.error('Error fetching dashboard data:', error);
-      // Handle error if needed
     }
   }
   async getDistrictArea(pincode: number) {
@@ -666,7 +671,7 @@ areas:area|null = null;
       this.areas = {
         pincode: pincode,
         area: area,
-        district:district
+        district:district,
 
       }
       

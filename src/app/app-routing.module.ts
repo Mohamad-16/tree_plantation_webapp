@@ -5,6 +5,7 @@ import { LoginComponent } from './Login/Login.component';
 import { AdvanceRequestComponent } from './advance-request/advance-request.component';
 import { UserdetailsComponent } from './UserManagementUser/common/userdetails/userdetails.component';
 import { SchemesDetailComponent } from './SchemesDetail/SchemesDetail.component';
+import { NurseryDetailComponent } from './NurseryDetail/NurseryDetail.component';
 
 
 const routes: Routes = [
@@ -65,6 +66,11 @@ const routes: Routes = [
                },
                {
                     path: "schemesDetail", component: SchemesDetailComponent,
+                    children: [
+                    ]
+               },
+               {
+                    path: "nurseryDetail", component: NurseryDetailComponent,
                     children: [
                     ]
                },

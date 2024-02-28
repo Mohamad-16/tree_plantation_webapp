@@ -58,6 +58,7 @@ export class HmButton implements OnInit {
 
 
     green: 'text-green-500 border border-green-500 dark:border-green-500 shadow-none hover:shadow hover:text-black',
+    secondary1: ' text-black border border-gray-300 bg-white',
 
   };
   /**

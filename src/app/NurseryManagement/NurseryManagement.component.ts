@@ -3,6 +3,8 @@ import { HttpClient } from "@angular/common/http";
 import { ApiService } from "@app/api.service";
 import { Subscription, tap } from "rxjs";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { NurseryService } from "@app/Services/nursery.service";
+import { Route, Router } from "@angular/router";
 
 interface PincodeData {
   pincode: number;
@@ -35,6 +37,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   mobileLength = 10;
   getIndex:number=0;
   editSenario:boolean= false;
+  searchValue="";
 
   // required_nursery:boolean = false;
   required_pincode:boolean = false;
@@ -48,7 +51,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   rangeOfficerList:any;
   private subscription: Subscription = new Subscription;
   submitted: boolean =false;
-  constructor(private http: HttpClient, private apiService: ApiService, private fb: FormBuilder) {
+  constructor(private http: HttpClient, private apiService: ApiService, private route : Router,private fb: FormBuilder,private nurseryService : NurseryService) {
     this.myForm = this.fb.group({
       nurseryName: ['', Validators.required],
       status: [''],
@@ -112,7 +115,10 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
 
   pageList = [10, 25, 50, 75, 100];
   total = 0;
-  tableOnSearch(event: any) { }
+  tableOnSearch(event: any) {
+    this.searchValue = event.target.value;
+    this.getList();
+  }
 
   moreIconClick(event: any) { }
   onPageChange(event: any) { }
@@ -167,21 +173,15 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
         "filters": [
             {
                 "tableName": "nurseries",
-                "fieldName": "isDeleted",
-                "operator": "=",
-                "fieldValue": false
-            },
-            {
-                "tableName": "nurseries",
                 "fieldName": "nurseryName",
                 "operator": "like",
-                "fieldValue": ""
+                "fieldValue": this.searchValue ? this.searchValue : ""
             },
             {
                 "tableName": "nurseries",
                 "fieldName": "owner",
                 "operator": "like",
-                "fieldValue": ""
+                "fieldValue": this.searchValue ? this.searchValue : ""
             }
         ]
       }
@@ -405,10 +405,10 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
         "nursery_name_tamil": "",
         "owner": this.myForm.get('ownerName')?.value,
         "email_id": this.myForm.get('email')?.value,
-        "mobile_number": this.myForm.get('mobileNumber')?.value,
+        "mobile_number": Number(this.myForm.get('mobileNumber')?.value),
         "address_line1": this.myForm.get('address')?.value,
         "address_line2": "",
-        "work_location_pincode": this.myForm.get('pinCode')?.value,
+        "work_location_pincode": Number(this.myForm.get('pinCode')?.value),
         "area": this.myForm.get('area')?.value,
         "district": this.myForm.get('district')?.value,
         "range_officer_id": this.rangeOfficerList[0].key,
@@ -549,10 +549,10 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
         "nurseryNameTamil": "",
         "owner": this.myForm.get('ownerName')?.value,
         "emailId": this.myForm.get('email')?.value,
-        "mobileNumber": this.myForm.get('mobileNumber')?.value,
+        "mobileNumber": Number(this.myForm.get('mobileNumber')?.value),
         "addressLine1": this.myForm.get('address')?.value,
         "addressLine2": "",
-        "workLocationPincode": this.myForm.get('pinCode')?.value,
+        "workLocationPincode": Number(this.myForm.get('pinCode')?.value),
         "area": this.myForm.get('area')?.value,
         "district": this.myForm.get('district')?.value,
         "rangeOfficerId": this.rangeOfficerList[0].key,
@@ -569,6 +569,19 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       }
     }
 
+  }
+
+  detailviewOnClick(event : any){
+    console.log("Deatil",event);
+    const nurseryId = event.nurseryId
+
+    this.nurseryService.setNurseryId(nurseryId);
+    console.log("log",nurseryId,this.nurseryService.getNurseryId());
+    
+    this.route.navigate(['layout/nurseryDetail'])
+    
+
+    
   }
 
 }
