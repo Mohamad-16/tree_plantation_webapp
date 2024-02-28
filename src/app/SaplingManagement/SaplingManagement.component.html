@@ -1,148 +1,80 @@
 <div class="shrink-0 justify-start items-start w-[100%] relative min-h-[800px]">
-  <div
-    class="flex flex-col w-full h-auto lt-sm:h-fit shrink-0 justify-start items-start bg-white bg-[#ffffffff]"
-  >
+  <div class="flex flex-col w-full h-auto lt-sm:h-fit shrink-0 justify-start items-start bg-white bg-[#ffffffff]">
     <div
-      class="gap-[32px] flex flex-col w-[100%] lt-sm:h-fit shrink-0 justify-center items-start self-stretch pl-[24px] pr-[24px] pt-[32px] pb-[90px] bg-gray-25 bg-[#fcfdfdff]"
-    >
+      class="gap-[32px] flex flex-col w-[100%] lt-sm:h-fit shrink-0 justify-center items-start self-stretch pl-[24px] pr-[24px] pt-[32px] pb-[90px] bg-gray-25 bg-[#fcfdfdff]">
       <div
-        class="gap-[24px] flex flex-col w-[100%] min-h-[34px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-      >
-        <HmTab
-          [tabList]="tabList"
-          tabVariant="Underline"
-          class="flex-col shrink-0 justify-start items-start self-stretch"
-          varient="normal"
-          (onSelectTabs)="tabChange($event)"
-        ></HmTab>
+        class="gap-[24px] flex flex-col w-[100%] min-h-[34px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+        <HmTab [tabList]="tabList" tabVariant="Underline"
+          class="flex-col shrink-0 justify-start items-start self-stretch" varient="normal"
+          (onSelectTabs)="tabChange($event)"></HmTab>
       </div>
-      <div
-        class="gap-[25px] flex flex-col w-[100%] lt-sm:h-fit shrink-0 justify-center items-start self-stretch"
-      >
+      <div class="gap-[25px] flex flex-col w-[100%] lt-sm:h-fit shrink-0 justify-center items-start self-stretch">
         <div
-          class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch"
-        >
-          <HmInputBox
-            placeHolder="Search by EventName, Organizer,NurseryName"
-            class="flex-col shrink-0 w-96 justify-start items-start"
-            leadingIcon="i-[hm--searchlg]"
-            (onKeyup)="tableOnSearch($event)"
-          ></HmInputBox>
+          class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch">
+          <HmInputBox placeHolder="Search by EventName, Organizer,NurseryName"
+            class="flex-col shrink-0 w-96 justify-start items-start" leadingIcon="i-[hm--searchlg]"
+            (onKeyup)="tableOnSearch($event)"></HmInputBox>
           <div
-            class="gap-[12px] flex flex-row min-w-[146px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center"
-          >
+            class="gap-[12px] flex flex-row min-w-[146px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center">
           </div>
         </div>
         <div
-          class="flex flex-col w-[100%] shrink-0 rounded-[12px] justify-start items-start self-stretch basis-0 bg-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]"
-        >
+          class="flex flex-col w-[100%] shrink-0 rounded-[12px] justify-start items-start self-stretch basis-0 bg-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]">
           <div
-            class="gap-[20px] flex flex-col w-[100%] min-h-[63px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch bg-white bg-[#ffffffff]"
-          >
+            class="gap-[20px] flex flex-col w-[100%] min-h-[63px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch bg-white bg-[#ffffffff]">
             <div
-              class="gap-[16px] flex flex-row w-[100%] min-h-[42px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[20px]"
-            >
+              class="gap-[16px] flex flex-row w-[100%] min-h-[42px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[20px]">
               <div
-                class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0"
-              >
+                class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0">
                 <span
-                  class="w-[100%] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-lg text-left font-semibold font-'Inter' text-[18px] leading-[21.784090042114258px]"
-                >
+                  class="w-[100%] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-lg text-left font-semibold font-'Inter' text-[18px] leading-[21.784090042114258px]">
                   All Saplings Request
                 </span>
               </div>
-              
+
             </div>
-            <div
-              class="w-[100%] h-[1px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-            ></div>
+            <div class="w-[100%] h-[1px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"></div>
           </div>
-          <HmTable
-            [columnList]="columnlist"
-            [dataList]="dataList"
+          <HmTable [columnList]="columnlist" [dataList]="dataList"
             class="flex-row shrink-0 justify-start items-start self-stretch"
-            (onActionRowClick)="openDetailedView($event) "
-            (iconMultiActionClick)="iconClickView($event)"
-            idColumnName="eventName"
-            (onHeadOrRowCheckboxChange)="handleRowCheckboxChange($event.data,$event.isChecked)"
-          ></HmTable>
-          <HmPagination
-            [total]="total"
-            [pageList]="pageList"
-            class="flex-row shrink-0 justify-between items-center self-stretch"
-            leftText="Previous"
-            rightText="Next"
-            paginationVariant="primary"
-            variant="secondary"
-            (onPageChange)="pageOnChange($event)"
-          ></HmPagination>
+            (onActionRowClick)="openDetailedView($event) " (iconMultiActionClick)="iconClickView($event)"
+            idColumnName="saplingRequestId"
+            (onHeadOrRowCheckboxChange)="handleRowCheckboxChange($event.data,$event.isChecked)"></HmTable>
+          <HmPagination [total]="total" [pageList]="pageList"
+            class="flex-row shrink-0 justify-between items-center self-stretch" leftText="Previous" rightText="Next"
+            paginationVariant="primary" variant="secondary" (onPageChange)="pageOnChange($event)"></HmPagination>
         </div>
       </div>
     </div>
     <div *ngIf="this.selectedRowIds.length!=0"
-      class="gap-[20px] flex flex-row w-[100%] min-h-[80px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] shadow-[0px_4px_8px_-2px_#10182819]"
-    >
-      <div
-        class="gap-[6px] flex flex-col min-w-[100px] min-h-[40px] lt-sm:h-fit shrink-0 justify-center items-start"
-      >
+      class="gap-[20px] flex flex-row w-[100%] min-h-[80px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] shadow-[0px_4px_8px_-2px_#10182819]">
+      <div class="gap-[6px] flex flex-col min-w-[100px] min-h-[40px] lt-sm:h-fit shrink-0 justify-center items-start">
         <span
-          class="min-w-[100px] min-h-[15px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-xs text-right font-normal font-'Inter' text-[12px] leading-[14.522727012634277px]"
-        >
+          class="min-w-[100px] min-h-[15px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-xs text-right font-normal font-'Inter' text-[12px] leading-[14.522727012634277px]">
           Custom Selection
         </span>
         <span
-          class="min-w-[44px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-md text-right font-bold font-'Inter' text-[16px] leading-[19.363636016845703px]"
-        >
-        {{this.selectedRowIds.length}}/{{this.dataList.length}}
+          class="min-w-[44px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-md text-right font-bold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+          {{this.selectedRowIds.length}}/{{this.dataList.length}}
         </span>
       </div>
       <div
-        class="gap-[24px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-end items-start grow basis-0"
-      >
-        <HmButton
-          text="Delete"
-          size="md"
-          variant="transparent"
-          class="flex-row shrink-0 justify-center items-center"
-          iconLeading="i-[hm--trash01]"
-          (onClick)="deleteButtonClick($event)"
-        ></HmButton>
-        
-        <HmButton
-          text="Rejected"
-          size="md"
-          variant="error"
-          textSize="lg"
-          iconLeading="i-[hm--xclose]"
-          class="flex-row shrink-0 justify-center items-center"
-          (onClick)="rejectOnClick($event)"
-        ></HmButton>
+        class="gap-[24px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-end items-start grow basis-0">
+        <HmButton text="Cancel" size="md" variant="transparent"
+          class="flex-row shrink-0 justify-center items-center  " (onClick)="cancelOnClick($event)">
+        </HmButton>
+        <HmButton text="Delete" size="md" variant="transparent" class="flex-row shrink-0 justify-center items-center"
+          iconLeading="i-[hm--trash01]" (onClick)="deleteButtonClick($event)"></HmButton>
 
-        <HmButton
-        text="Tranfer_To_RO"
-        size="md"
-        variant="transfertoro"
-        class="flex-row shrink-0 justify-center items-center "
-        iconLeading="i-[hm--usercheck01]"
-        (onClick)="tranferToROClick($event)"
-      ></HmButton>
+        <HmButton text="Rejected" size="md" variant="error" textSize="lg" iconLeading="i-[hm--xclose]"
+          class="flex-row shrink-0 justify-center items-center" (onClick)="rejectOnClick($event)"></HmButton>
 
-        <HmButton
-          text="Approved"
-          size="lg"
-          variant="success"
-          iconLeading="i-[hm--check]"
-          class="flex-row shrink-0 justify-center items-center"
-          (onClick)="approveOnClick($event)"
-        ></HmButton>
+        <HmButton text="Tranfer_To_RO" size="md" variant="transfertoro"
+          class="flex-row shrink-0 justify-center items-center " iconLeading="i-[hm--usercheck01]"
+          (onClick)="tranferToROClick($event)"></HmButton>
+
+        <HmButton text="Approved" size="lg" variant="success" iconLeading="i-[hm--check]"
+          class="flex-row shrink-0 justify-center items-center" (onClick)="approveOnClick($event)"></HmButton>
       </div>
     </div>
   </div>
-
-
-
-
-
-
-  
-  

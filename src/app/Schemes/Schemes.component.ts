@@ -870,6 +870,7 @@ export class SchemesComponent implements OnInit {
         "updated_by": adminID,   // admin id 
         "updated_on": currentDate // time stamp format
       }
+      
       if (schemeSaplingId != 0) {
         const response = await this.apiService.deleteSchemes(deletePayload, schemeSaplingId)
         if (response && response['error'] == false) {

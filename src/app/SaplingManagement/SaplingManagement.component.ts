@@ -3,27 +3,26 @@ import { CommonModule } from "@angular/common";
 import { ApiService } from "@app/api.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { QueryParam } from "@app/Interface/query-param";
-import {  SaplingsTableResponse } from "@app/Interface/schemes-table-response";
- 
+import { SaplingsTableResponse } from "@app/Interface/schemes-table-response";
+
 @Component({
   selector: "sapling-management-component, SaplingManagementComponent",
-  templateUrl:'./SaplingManagement.component.html',styleUrls: ['./SaplingManagement.component.css']})
+  templateUrl: './SaplingManagement.component.html', styleUrls: ['./SaplingManagement.component.css']
+})
 export class SaplingManagementComponent implements OnInit {
-    total : number = 0;
-  router: any;
-tranferToROClick($event: any) {
-throw new Error('Method not implemented.');
-}
 
-  public saplingDetails =[];
+  total: number = 0;
+  router: any;
+
+  public saplingDetails = [];
   formDisabled: boolean = false;
   formEditable: boolean = false;
   tableName: string = '';
   id: string = '';
   selectedItem: any;
-  selectedRowIds : any = []
-  dataList:any[] = [];
-  queryOptions: QueryParam ={
+  selectedRowIds: any = []
+  dataList: any[] = [];
+  queryOptions: QueryParam = {
     index: 0,
     limit: 100,
     orderByTable: "saplingRequests",
@@ -31,76 +30,78 @@ throw new Error('Method not implemented.');
     sort: "DESC",
     aggregator: "and",
     filters: [
-     
-        {
-            tableName: "saplingRequests",
-            fieldName: "executedStatus",
-            operator: "=",
-            fieldValue: ""
-        },        {
-            tableName: "saplingRequests",
-            fieldName: "currentBooking",
-            operator: "=",
-            fieldValue: true
-        },
-        {
-            tableName: "saplingRequests",
-            fieldName: "autoApproved",
-            operator: "=",
-            fieldValue: false
-        },
-        {
-            tableName: "users",
-            fieldName: "isActive",
-            operator: "=",
-            fieldValue: true
-        },
-        {
-            tableName: "users",
-            fieldName: "isDeleted",
-            operator: "=",
-            fieldValue: false
-        }
-    ]
-}
 
-
-
-
- 
-    constructor(public apiService: ApiService) {
-
-    }
-  
-    ngOnInit(): void {
-      this.getTableData(this.queryOptions)
-   
-    }
-
-  
-    // loat the table data for schemes
-    async getTableData(payload: QueryParam) {
-      try {
-        const response = await this.apiService.getSaplingsTableList(payload);
-        // Check if response is defined and contains schemesList
-        if (response && 'saplingRequestsList' in response) {
-          this.dataList = (response as SaplingsTableResponse).saplingRequestsList;
-          this.total = (response as SaplingsTableResponse).total;
-
-          // console.log("data",this.dataList);
-          // console.log("total",this.total);
-          
-          
-        } else {
-          // Handle the case when response is undefined or schemesList is not present
-          console.error('Invalid response format');
-        }
-      } catch (error) {
-        // Handle error here
-        console.error('Error fetching schemes table list:', error);
+      {
+        tableName: "saplingRequests",
+        fieldName: "executedStatus",
+        operator: "=",
+        fieldValue: ""
+      }, {
+        tableName: "saplingRequests",
+        fieldName: "currentBooking",
+        operator: "=",
+        fieldValue: true
+      },
+      {
+        tableName: "saplingRequests",
+        fieldName: "autoApproved",
+        operator: "=",
+        fieldValue: false
+      },
+      {
+        tableName: "users",
+        fieldName: "isActive",
+        operator: "=",
+        fieldValue: true
+      },
+      {
+        tableName: "users",
+        fieldName: "isDeleted",
+        operator: "=",
+        fieldValue: false
       }
+    ]
+  }
+
+
+
+
+
+  constructor(public apiService: ApiService) {
+
+  }
+
+  ngOnInit(): void {
+    this.queryOptions.filters[0].fieldValue = "Pending";
+
+    this.getTableData(this.queryOptions)
+
+  }
+
+
+  // loat the table data for schemes
+  async getTableData(payload: QueryParam) {
+    try {
+      const response = await this.apiService.getSaplingsTableList(payload);
+      // Check if response is defined and contains schemesList
+      if (response && 'saplingRequestsList' in response) {
+        this.dataList = (response as SaplingsTableResponse).saplingRequestsList;
+        this.total = (response as SaplingsTableResponse).total;
+
+        // console.log("data",this.dataList);
+        // console.log("total",this.total);
+
+
+      } else {
+        // Handle the case when response is undefined or schemesList is not present
+        console.error('Invalid response format');
+      }
+    } catch (error) {
+      // Handle error here
+      console.error('Error fetching schemes table list:', error);
     }
-  
+  }
+
   //   this.route.params.subscribe((params: { [x: string]: string; }) => {
 
   //     this.tableName = params['TableName'];
@@ -122,53 +123,53 @@ throw new Error('Method not implemented.');
   // }
 
   // Details page redirect function
-  
-  openDetailedView(event:any) {
-  
-    
-     this.router.navigate(['Advancesaplingsdetailview']);
+
+  openDetailedView(event: any) {
+
+
+    this.router.navigate(['Advancesaplingsdetailview']);
   }
 
   // Edit and Delete button click event function
-  
-  iconClickView(event:any){
-    if(event.type === 'edit'){
+
+  iconClickView(event: any) {
+    if (event.type === 'edit') {
       // console.log('event edit',event);
     }
-    else{
+    else {
       // console.log('event delete',event);
     }
   }
 
-cancelButtonClick($event: any) {
- this.isModalVisible = false;
-}
+  cancelButtonClick($event: any) {
+    this.isModalVisible = false;
+  }
   isModalVisible = false;
-AddSaplingsClick($event: any) {
-    this.isModalVisible=!this.isModalVisible
-}
+  AddSaplingsClick($event: any) {
+    this.isModalVisible = !this.isModalVisible
+  }
   // ngOnInit(): void {
   //   this.dataList = this.RequestDataList
-    
+
   //     // this.route.params.subscribe(params => {
-      //   this.tableName = params['TableName'];
-      //   this.id = params['id'] ? params['id'].toString() : '';
-      //   if (this.tableName && this.id) {
-      //     this.apiService.GetDataById(this.tableName, parseInt(this.id)).subscribe(
-      //       (data:any) => {
-      //         this.fillFormWithData(data);
-      //       },
-      //       (error: any) => {
-      //         console.error('Error fetching data by ID:', error);
-      //       }
-      //     );
-      //   }
-      // });
-      // this.form = this.formBuilder.group({});
-  
-  
-    
-  
+  //   this.tableName = params['TableName'];
+  //   this.id = params['id'] ? params['id'].toString() : '';
+  //   if (this.tableName && this.id) {
+  //     this.apiService.GetDataById(this.tableName, parseInt(this.id)).subscribe(
+  //       (data:any) => {
+  //         this.fillFormWithData(data);
+  //       },
+  //       (error: any) => {
+  //         console.error('Error fetching data by ID:', error);
+  //       }
+  //     );
+  //   }
+  // });
+  // this.form = this.formBuilder.group({});
+
+
+
+
   tabList = [
     {
       name: "Request",
@@ -249,65 +250,112 @@ AddSaplingsClick($event: any) {
       subStatus: "icon",
     },
   ];
-  
-pageList = [5, 25, 50, 75, 100];
-  
+
+  pageList = [5, 25, 50, 75, 100];
+
   excutedName = ''
   tabChange(event: any) {
     // console.log(event ,'event tabbb');
     switch (event.name) {
       case "Request":
         this.queryOptions.filters[0].fieldValue = "Pending";
-        this.getTableData(this.queryOptions); 
+        this.getTableData(this.queryOptions);
         break;
-        case "Transfer to Ro":
-          this.queryOptions.filters[0].fieldValue = "Transferred to RO";
-          this.getTableData(this.queryOptions); 
-          break;
-          case "Approved":
-            this.queryOptions.filters[0].fieldValue = "Approved";
-            this.getTableData(this.queryOptions); 
-            break;
-        case "Rejected":
-          this.queryOptions.filters[0].fieldValue = "Rejected";
-          this.getTableData(this.queryOptions); 
-          break;
-          case "Auto Approved":
-            this.queryOptions.filters[2].fieldValue = "true";
-          this.getTableData(this.queryOptions); 
-          break;
+      case "Transfer to Ro":
+        this.queryOptions.filters[0].fieldValue = "Transferred to RO";
+        this.getTableData(this.queryOptions);
+        break;
+      case "Approved":
+        this.queryOptions.filters[0].fieldValue = "Approved";
+        this.getTableData(this.queryOptions);
+        break;
+      case "Rejected":
+        this.queryOptions.filters[0].fieldValue = "Rejected";
+        this.getTableData(this.queryOptions);
+        break;
+      case "Auto Approved":
+        this.queryOptions.filters[2].fieldValue = "true";
+        this.getTableData(this.queryOptions);
+        break;
       default:
         break;
     }
 
-    
+
   }
   showDetailView(item: any) {
     this.selectedItem = item;
   }
-// findrole(){
-//   try{
-//     const response = 
-//   }
-// }
-  
-  handleRowCheckboxChange(selectedRowIds: any[],checked : boolean) {
-    // console.log("Selected Row IDs:", selectedRowIds);
+  // findrole(){
+  //   try{
+  //     const response = 
+  //   }
+  // }
+
+  handleRowCheckboxChange(selectedRowIds: any[], checked: boolean) {
+    console.log("Selected Row IDs:", selectedRowIds, checked);
     // this.isSelected = true;
-    this.selectedRowIds=selectedRowIds
+    this.selectedRowIds = selectedRowIds
+
+
   }
 
 
-  tableOnSearch(event: any) {}
-  deleteIconClick(event: any) {}
+  tableOnSearch(event: any) { }
   pageOnChange(event: any) {
     this.queryOptions.limit = event.listPerPage;
-    this.queryOptions.index = (event.activePage - 1) * 10; 
+    this.queryOptions.index = (event.activePage - 1) * 10;
     this.getTableData(this.queryOptions)
   }
 
 
-  deleteButtonClick(event: any) {}
-  rejectOnClick(event: any) {}
-  approveOnClick(event: any) {}
+  deleteButtonClick(event: any) { }
+
+  deleteIconClick(event: any) { }
+
+  approveOnClick(event: any) {
+
+    const payload = {
+      saplingRequestIds : this.selectedRowIds
+    }
+
+
+    this.apiService.multiApproval(payload)
+    this.selectedRowIds=[]
+    this.queryOptions.filters[0].fieldValue = "Pending";
+    this.getTableData(this.queryOptions);
+
+  }
+  
+  rejectOnClick(event: any) {
+    const payload = {
+      saplingRequestIds : this.selectedRowIds,
+      rejectedResaon : "Wrong request"
+    }
+
+
+    this.apiService.multiReject(payload)
+    this.selectedRowIds=[]
+    this.queryOptions.filters[0].fieldValue = "Pending";
+    this.getTableData(this.queryOptions);
+   }
+
+  tranferToROClick(event: any) {
+    const payload = {
+      saplingRequestIds : this.selectedRowIds
+    }
+
+
+    this.apiService.multiTransfertoRO(payload)
+    this.selectedRowIds=[]
+    this.queryOptions.filters[0].fieldValue = "Pending";
+    this.getTableData(this.queryOptions);
+
+  }
+
+  cancelOnClick(event: any) {
+    this.selectedRowIds=[]
+    this.queryOptions.filters[0].fieldValue = "Pending";
+    this.getTableData(this.queryOptions);
+  }
 }

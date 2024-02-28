@@ -274,10 +274,11 @@ data: any;
     // Check if all rows are selected
     return this.selectedRowIds.length === this.dataTableList.length;
   }
-  
-  emitCheckedIds(ids: any[], isChecked: boolean) {
+
     // Emit the event with the array of checked IDs and the checkbox state
-    this.onHeadOrRowCheckboxChange.emit({ data: ids, isChecked: isChecked });
+  emitCheckedIds(ids: any[], isChecked: boolean) {
+     const numericIds = ids.map(id => parseInt(id, 10));
+    this.onHeadOrRowCheckboxChange.emit({ data:numericIds , isChecked: isChecked });
   }
 
 
