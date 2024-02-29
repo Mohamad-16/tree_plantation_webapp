@@ -40,6 +40,7 @@ import { HmPopover } from "./HmPopover/HmPopover";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { HmDatePickerN } from "./HmDatePickerN/HmDatePickerN";
 import { LabelText } from "./LabelText/LabelText";
+import { CustomPop } from "./CustomPop/CustomPop";
 
 @NgModule({
   declarations: [],
@@ -82,7 +83,8 @@ import { LabelText } from "./LabelText/LabelText";
     HmSlideOver,
     HmPopover,
     HmDatePickerN,
-    LabelText
+    LabelText,
+    CustomPop
   
   ],
   exports: [
@@ -123,6 +125,7 @@ import { LabelText } from "./LabelText/LabelText";
     HmPopover,
     LabelText,
     HmDatePickerN,
-  ],
+    CustomPop,
+    ],
 })
 export class SharedModule {}

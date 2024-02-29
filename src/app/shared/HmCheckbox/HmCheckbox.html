@@ -68,7 +68,7 @@
         <div class="h-6">
           <input
             name="{{ label }}"
-            (ngModelChange)="checkBoXEvnt($event)"
+            (click)="checkBoXEvnt($event)"
             [(ngModel)]="value"
             type="checkbox"
             [ngClass]="[varients[variant]]"

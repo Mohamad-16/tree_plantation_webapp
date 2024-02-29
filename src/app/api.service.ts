@@ -712,7 +712,7 @@ export class ApiService {
   }
 
 
-  async multiapproval(payload: multiApproval): Promise<any> {
+  async multiApproval(payload: multiApproval): Promise<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
