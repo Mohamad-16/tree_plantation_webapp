@@ -23,10 +23,10 @@
           class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch"
         >
           <HmInputBox
-            placeHolder="Search by Name, Mobile no"
+            placeHolder="Search by Name"
             class="flex-col shrink-0 w-96 justify-start items-start"
             leadingIcon="i-[hm--searchlg]"
-            (onKeyup)="tableOnSearch($event)"
+            (onInputvalueChange)="tableOnSearch($event)"
           ></HmInputBox>
           <div
             class="gap-[12px] flex flex-row min-w-[146px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center"
@@ -74,12 +74,12 @@
             rightText="Next"
             paginationVariant="primary"
             variant="secondary"
-            (onPageChange)="pageOnChange($event)"
+            (onPageEvent)="pageOnChange($event)"
           ></HmPagination>
         </div>
       </div>
     </div>
-    <div *ngIf="this.selectedRowIds.length!=0"
+    <!-- <div *ngIf="this.selectedRowIds.length!=0"
       class="gap-[20px] flex flex-row w-[100%] min-h-[80px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] shadow-[0px_4px_8px_-2px_#10182819]"
     >
       <div
@@ -125,6 +125,6 @@
           (onClick)="approveOnClick($event)"
         ></HmButton>
       </div>
-    </div>
+    </div> -->
   </div>
  
