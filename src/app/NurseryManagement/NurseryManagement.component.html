@@ -157,6 +157,7 @@
                 label=" Mobile Number"
                 placeHolder="+91 - 98765 43210"
                 name="mobileNumber"
+                inputType = "number"
                 formControlName="mobileNumber"
                 [maxLength]="mobileLength"
                 [isRequired]="isFormControlCheck('mobileNumber', 'Mobile number')" 
@@ -167,6 +168,7 @@
                 label="Email ID"
                 placeHolder="Santhoshorg@gmail.com"
                 name="email"
+                inputType = "email"
                 formControlName="email"
                 [isRequired]="isFormControlCheck('email', 'Email')" 
                 [requiredMsg]="requiredMsg"
@@ -175,6 +177,56 @@
             </div>
           </div>
         </div>
+
+         <div
+            class="gap-[24px] flex flex-col w-[100%] min-h-auto lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+           
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch">
+              <span
+                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+                Saplings
+              </span>
+            </div>
+
+
+
+            <div
+              class="gap-[24px] flex flex-col w-[100%] min-h-auto lt-sm:h-fit shrink-0 rounded-[4px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff]">
+            
+              <div
+                class="flex flex-row w-[100%] gap-[20px] min-h-[61px] lt-sm:h-fit shrink-0 justify-start items-end self-stretch">
+
+                <HmAutocomplete [dataList]="this.saplingDataList" [variant]="'primary'" [label]="'Select Sapling'"
+                  [displayKeyName]="'saplingName'" [placeHolder]="'Type to search...'" class="w-[19rem]"
+                  [selectedValue]="this.selectedSapling ? this.selectedSapling.saplingName : ''"
+                  (onSelectedItem)="saplingNameChange($event)" [disable]="false">
+                </HmAutocomplete>
+
+                <HmInputBox label="Quantity" placeHolder="Enter the quantity" inputType="number" [value]="quantity"
+                  class="flex-col shrink-0 w-72 justify-end items-start" (onInputvalueChange)="quantityChange($event)">
+                </HmInputBox>
+
+                <HmButton text="Add" size="md" variant="success" textSize="md"
+                  class="flex-row shrink-0 justify-center items-end" iconLeading="i-[hm--plus]"
+                  (onClick)="addSapling($event)" [disable]="!isValid() || isExisting()"></HmButton>
+
+              </div>
+
+              <ng-template [ngIf]="nurserySaplingDataList && nurserySaplingDataList.length==0">
+                <p class="text-sm p-2 text-red-500 w-full">{{  'Minimun you need to add one sapling to scheme' }}</p>
+              </ng-template>
+
+              <HmTable [columnList]="columnList2" [dataList]="nurserySaplingDataList" idColumnName="" minHeight="100px"
+                (iconMultiActionClick)="deleteButtonClick($event)"
+                class="flex-row flex-wrap shrink-0 justify-start items-start h-400 self-stretch"></HmTable>
+
+
+            </div>
+
+
+          </div>
+
         <div
           class="gap-[24px] flex flex-col w-[100%] min-h-[246px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
         >
@@ -233,6 +285,17 @@
             listDisplayKey="value"
             [dataList]="areaList"
           ></HmDropdown>
+
+          <HmInputBox
+                label="Lat Lng"
+                placeHolder="Lat & Lng"
+                class="flex-col shrink-0 w-80 justify-start items-start"
+                name="latLng"
+                formControlName="latLng"
+                [isRequired]="isFormControlCheck('latLng', 'Lat Lng')" 
+                [requiredMsg] = "requiredlatlng"
+                (onInputvalueChange)="latlngCheck($event)"
+              ></HmInputBox>
           </div>
           <div
             class="gap-[10px] flex flex-col w-[100%] min-h-[122px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
@@ -273,9 +336,6 @@
               listDisplayKey="value"
               [dataList]="rangeOfficerList"
             ></HmDropdown>
-            <!-- <div
-              class="w-[100%] h-[61px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 bg-[#d9d9d9ff]"
-            ></div> -->
           </div>
         </div>
       </div>

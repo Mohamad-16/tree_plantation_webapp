@@ -499,7 +499,7 @@ export class ApiService {
     });
 
     try {
-      const response = await this.http.post<any>(this.apiUrl + 'nurseries', body, {
+      const response = await this.http.post<any>(this.apiUrl + 'webAdmin/nurseryAdd', body, {
         headers: headers,
       }).toPromise();
 
@@ -517,9 +517,8 @@ export class ApiService {
     });
 
     try {
-      const response = await this.http.put<any>(this.apiUrl + `nurseries/${id}`, {
+      const response = await this.http.put<any>(this.apiUrl + `nurseries/${id}`, body, {
         headers: headers,
-        body: body
       }).toPromise();
 
       return response;
@@ -923,14 +922,6 @@ export class ApiService {
   }
 
 
-
-
-
-
-
-
-
- 
   getUserManagementDetails(role_type_id: number, limit: number, offset: number, search_by: any | null | undefined, search_role_type_id: number | undefined): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
