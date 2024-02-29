@@ -1,10 +1,9 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { ApiService } from "@app/api.service";
-import { Subscription, tap } from "rxjs";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { NurseryService } from "@app/Services/nursery.service";
-import { Route, Router } from "@angular/router";
+import { Router } from "@angular/router";
 import { AuthService } from "@app/Services/auth.service";
 import { QueryParam } from "@app/Interface/query-param";
 import { CommonService } from "@app/Services/common.service";
@@ -28,11 +27,9 @@ interface PincodeData {
 export class NurseryManagementComponent implements OnDestroy, OnInit {
   isSlideOverVisible = false;
   myForm!: FormGroup;
-  nurseryManagementDetails: any;
   pincodeData: PincodeData | null = null;
   areaList:any;
   districtList:any;
-  activeStatus: any[] = [];
   dataList:any[] = [];
   areaValue:any;
   editID:any;
@@ -44,7 +41,6 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   saplingDataList:any[]=[];
   adminID: number = 0;
   required_pincode:boolean = false;
-  required_district:boolean = false;
   required_area:boolean =false;
   requiredMsg: any='';
   requiredMsgPincode: any='';
@@ -56,12 +52,11 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   selectedSapling:any;
   nurserySaplingDataList:any[]=[];
   quantity: number | null = null;
-  private subscription: Subscription = new Subscription;
   submitted: boolean =false;
   constructor(private http: HttpClient, private apiService: ApiService, private route : Router,private fb: FormBuilder,private nurseryService : NurseryService, private authservice : AuthService, private commonService: CommonService) {
     this.myForm = this.fb.group({
       nurseryName: ['', Validators.required],
-      status: [''],
+      is_active: [true],
       ownerName: [''],
       mobileNumber: ['', Validators.compose([Validators.minLength(10), Validators.maxLength(10), Validators.required])],
       email: ['', Validators.compose([Validators.email, Validators.required])],
@@ -73,7 +68,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       rangeOfficer: ['', Validators.required]
     });
   }
-    payload:any={
+    payload:any = {
       "index": 0,
       "limit": 100,
       "orderByTable": "saplings",
@@ -192,11 +187,6 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
 
   moreIconClick(event: any) { }
   onPageChange(event: any) { }
-
-  statusChange(event: any) {
-    const name = this.myForm.get('status');
-    name?.setValue(event?.value); 
-  }
   districtChange(event: any) {
   }
 
@@ -222,17 +212,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   ngOnInit(): void {
     this.adminID = this.authservice.getUserData().adminsDetail.adminId
     this.getList();
-    this.activeStatus = [
-      "Active",
-      "Inactive"
-    ];
-    this.activeStatus = this.activeStatus.map((data:any) => {
-      return { key:`${data}`, value: `${data}` };
-    }); 
-       
-    // const name = this.myForm.get('status');
-    //     name?.setValue(this.activeStatus?.[0]);
-    }
+  }
 
   async getList(){
     this.dataList = [];
@@ -313,10 +293,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       function mapEventToMyForm(event:any) {
         return {
           nurseryName: event.nurseryName || "",
-          status: {
-            key: event.is_active ? "Active" : "Inactive",
-            value: event.is_active ? "Active" : "Inactive"
-          },
+          is_active: event.is_active || "",
           ownerName: event.owner || "",
           mobileNumber: event.mobileNumber || "",
           email: event.email || "",
@@ -333,7 +310,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
           rangeOfficer: event.fullName || "",
           latLng:""
         };
-      }
+      }      
 
       this.areaList = [{
         key: event.data.area,
@@ -366,6 +343,35 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       if (rangeOff) {
         rangeOff.setValue(this.rangeOfficerList?.[0]?.key);
       }      
+      const payload:QueryParam ={
+        "index": 0,
+        "limit": 10,
+        "orderByTable": "nurserySaplings",
+        "orderByField": "nurserySaplingId",
+        "sort": "asc",
+        "aggregator": "and",
+        "filters": [
+            {
+                "tableName": "nurserySaplings",
+                "fieldName": "nurseryId",
+                "operator": "=",
+                "fieldValue": this.editID
+            }
+        ]
+      }
+      let response = await this.apiService.getNurserySaplingList(payload)
+      this.nurserySaplingDataList = [];
+      const newdata = response.nurserySaplingsList
+      if (newdata && Array.isArray(newdata)) {
+        newdata.forEach((data:any)=>{
+          const obj = {
+            saplingName: data.saplingName,
+            totalQuantity: data.totalQuantity,
+          }
+          this.nurserySaplingDataList.push(obj)
+        });
+      }
+      
       return;
     }
 
@@ -454,7 +460,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   
   cancelOnClick(event: any) {
     this.myForm.get('nurseryName')?.setValue('');
-    this.myForm.get('status')?.setValue('');
+    this.myForm.get('is_active')?.setValue('');
     this.myForm.get('ownerName')?.setValue('');
     this.myForm.get('mobileNumber')?.setValue('');
     this.myForm.get('email')?.setValue('');
@@ -483,23 +489,20 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   this.nurserySaplingDataList = [];
   // this.nurserySaplingDataList.push(newArray)
   this.nurserySaplingDataList = newArray.flat();
-    console.log(this.nurserySaplingDataList,'data');
     
     if (this.myForm.valid) {
       let payload = {
-        "nursery_name": this.myForm.get('nurseryName')?.value,
-        "nursery_name_tamil": "",
+        "nurseryName": this.myForm.get('nurseryName')?.value,
         "owner": this.myForm.get('ownerName')?.value,
-        "email_id": this.myForm.get('email')?.value,
-        "mobile_number": Number(this.myForm.get('mobileNumber')?.value),
-        "address_line1": this.myForm.get('address')?.value,
-        "address_line2": "",
-        "work_location_pincode": Number(this.myForm.get('pinCode')?.value),
+        "emailId": this.myForm.get('email')?.value,
+        "mobileNumber": Number(this.myForm.get('mobileNumber')?.value),
+        "addressLine1": this.myForm.get('address')?.value,
+        "addressLine2": "",
+        "workLocationPincode": Number(this.myForm.get('pinCode')?.value),
         "area": this.myForm.get('area')?.value,
         "district": this.myForm.get('district')?.value,
-        "range_officer_id": this.rangeOfficerList[0].key,
-        "updated_by": 33,
-        "isActive": Boolean(this.myForm.get('status')?.value),
+        "rangeOfficerId": this.rangeOfficerList[0].key,
+        "isActive": this.myForm.get('is_active')?.value,
         "saplingDetails": this.nurserySaplingDataList
       };
       try {
@@ -628,7 +631,6 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   }
 
   ngOnDestroy(): void {
-    this.subscription.unsubscribe();
   }
 
   async getSaplingList(payload: QueryParam) {
@@ -649,7 +651,6 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   }
 
   async updateData(){    
-    const status = this.myForm.get('status')?.value === "Inactive" ? false : true;     
     this.submitted = true;
     if (this.myForm.valid) {
       let payload = {
@@ -665,7 +666,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
         "district": this.myForm.get('district')?.value,
         "rangeOfficerId": this.rangeOfficerList[0].key,
         "updatedBy": this.adminID,
-        "isActive":status
+        "isActive": this.myForm.get('is_active')?.value
       };
       try {
         let addNew = await this.apiService.nurseryUpdate(this.editID,payload);
@@ -723,7 +724,6 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       };
 
       this.nurserySaplingDataList.push(newSapling);
-      console.log(this.nurserySaplingDataList,'details');
       
       // Clear inputs after adding
       this.selectedSapling = null;

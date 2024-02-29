@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { DetailService } from '@app/Services/detail.service';
+import * as CryptoJS from 'crypto-js';
 
 @Component({
 
@@ -26,7 +27,14 @@ export class UserdetailsComponent implements OnInit{
   }
 
   getUserDetails(){
-    this.userDetails = this.detailService.userData;    
+    const encryptedData = localStorage.getItem('details-user');
+    if (encryptedData) {
+      const decryptedData = CryptoJS.AES.decrypt(encryptedData, 'details-user').toString(CryptoJS.enc.Utf8);
+      const userData = JSON.parse(decryptedData);
+      this.userDetails = userData;
+    }
+    
+    // this.userDetails = this.detailService.userData;    
     if (this.userDetails && this.userDetails.length > 0) {
       this.userDetailsData = this.userDetails[0].event;
       this.userDetails.is_active = this.userDetailsData?.is_active ? "Active" : "Inactive";
@@ -36,7 +44,13 @@ export class UserdetailsComponent implements OnInit{
   }
 
   getUserROdetails(){
-    this.userROdetails = this.detailService.userROdata;    
+    const encryptedData = localStorage.getItem('details-user');
+    if (encryptedData) {
+      const decryptedData = CryptoJS.AES.decrypt(encryptedData, 'details-user').toString(CryptoJS.enc.Utf8);
+      const userData = JSON.parse(decryptedData);
+      this.userROdetails = userData;
+    }
+    // this.userROdetails = this.detailService.userROdata;    
     if (this.userROdetails && this.userROdetails.length > 0) {
       this.userROdetailsData = this.userROdetails[0].event;
       this.userROdetails.is_active = this.userROdetailsData?.isActive ? "Active" : "Inactive";
@@ -46,7 +60,13 @@ export class UserdetailsComponent implements OnInit{
   }
 
   getUserDFOdetails(){
-    this.userDFOdetails = this.detailService.userDFOdata;    
+    const encryptedData = localStorage.getItem('details-user');
+    if (encryptedData) {
+      const decryptedData = CryptoJS.AES.decrypt(encryptedData, 'details-user').toString(CryptoJS.enc.Utf8);
+      const userData = JSON.parse(decryptedData);
+      this.userDFOdetails = userData;
+    }
+    // this.userDFOdetails = this.detailService.userDFOdata;    
     if (this.userDFOdetails && this.userDFOdetails.length > 0) {
       this.userDFOdetailsData = this.userDFOdetails[0].event;
       this.userDFOdetails.is_active = this.userDFOdetailsData?.isActive ? "Active" : "Inactive";

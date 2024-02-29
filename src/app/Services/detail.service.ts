@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, OnInit } from '@angular/core';
+import * as CryptoJS from 'crypto-js';
 
 @Injectable({
   providedIn: 'root'
@@ -7,13 +8,19 @@ export class DetailService {
   userData:any[]=[];
   userROdata:any[]=[];
   userDFOdata:any[]=[];
-  constructor() { }
+  constructor() { 
+  }
+
+
 
   UserDetails(event:any, type:any){
     if(type === "User page Details")
     {
       this.userData = [];
       this.userData.push({ event: event, type: type });
+      const userDataString = JSON.stringify(this.userData);
+      const encryptedTitle = CryptoJS.AES.encrypt(userDataString, 'details-user').toString();
+      localStorage.setItem('details-user', encryptedTitle);
       this.userROdata = [];
       this.userDFOdata = [];
       return;
@@ -21,6 +28,9 @@ export class DetailService {
     if(type === "User RO page Details"){
       this.userROdata = [];
       this.userROdata.push({ event: event, type: type });
+      const userDataString = JSON.stringify(this.userROdata);
+      const encryptedTitle = CryptoJS.AES.encrypt(userDataString, 'details-user').toString();
+      localStorage.setItem('details-user', encryptedTitle);
       this.userData = [];
       this.userDFOdata = [];
       return;
@@ -28,6 +38,9 @@ export class DetailService {
     if(type === "User Admin Details page"){
       this.userDFOdata = [];
       this.userDFOdata.push({ event: event, type: type });
+      const userDataString = JSON.stringify(this.userDFOdata);
+      const encryptedTitle = CryptoJS.AES.encrypt(userDataString, 'details-user').toString();
+      localStorage.setItem('details-user', encryptedTitle);
       this.userROdata = [];
       this.userData = [];
       return;
