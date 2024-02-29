@@ -37,7 +37,9 @@ export class HmButton implements OnInit {
     sm: 'px-3.5 py-2  text-sm',
     md: 'px-4 py-2  text-sm',
     lg: 'px-5 py-2  text-base',
-    xl: 'px-8 py-2  text-base'
+    xl: 'px-8 py-2  text-base',
+    xxl: 'px-16 py-2  text-base',
+    xxxl: 'px-32 py-2  text-base'
   };
   /**
    * Varients  of hm button component
@@ -59,6 +61,7 @@ export class HmButton implements OnInit {
 
     green: 'text-green-500 border border-green-500 dark:border-green-500 shadow-none hover:shadow hover:text-black',
     secondary1: ' text-black border border-gray-300 bg-white',
+    secondary2: ' text-black border border-gray-300 bg-gray-300',
 
   };
   /**

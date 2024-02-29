@@ -36,6 +36,7 @@ import { HmMoreMenu } from "../HmMoreMenu/HmMoreMenu";
 export class HmTable implements OnInit, OnChanges {
 data: any;
 
+
   iconActionEvent(obj: any, currentObj: any, rowIndex: any) {
     const response = {
       overallObject: obj,
@@ -99,7 +100,7 @@ data: any;
   searchArrayIndex: Array<string> = [];
 
   //for checkbox select functionalities
-  selectedRowIds: any[] = [];
+ @Input() selectedRowIds: any[] = [];
   isHeaderChecked: boolean = false;
 
 

@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { ChangeDetectorRef, Component, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { ApiService } from "@app/api.service";
 import { ActivatedRoute, Router } from "@angular/router";
@@ -10,6 +10,10 @@ import { SaplingsTableResponse } from "@app/Interface/schemes-table-response";
   templateUrl: './SaplingManagement.component.html', styleUrls: ['./SaplingManagement.component.css']
 })
 export class SaplingManagementComponent implements OnInit {
+  handlePopoverEvent(event: any) {
+    console.log("confirm", event);
+
+  }
 
   total: number = 0;
   router: any;
@@ -67,7 +71,7 @@ export class SaplingManagementComponent implements OnInit {
 
 
 
-  constructor(public apiService: ApiService) {
+  constructor(public apiService: ApiService, private cdr: ChangeDetectorRef) {
 
   }
 
@@ -286,18 +290,10 @@ export class SaplingManagementComponent implements OnInit {
   showDetailView(item: any) {
     this.selectedItem = item;
   }
-  // findrole(){
-  //   try{
-  //     const response = 
-  //   }
-  // }
+
 
   handleRowCheckboxChange(selectedRowIds: any[], checked: boolean) {
-    console.log("Selected Row IDs:", selectedRowIds, checked);
-    // this.isSelected = true;
     this.selectedRowIds = selectedRowIds
-
-
   }
 
 
@@ -315,46 +311,50 @@ export class SaplingManagementComponent implements OnInit {
 
   approveOnClick(event: any) {
 
-    const payload = {
-      saplingRequestIds : this.selectedRowIds
+    if (event.isConfirmed) {
+      const payload = {
+        saplingRequestIds: this.selectedRowIds
+      }
+      this.apiService.multiApproval(payload)
     }
-
-
-    this.apiService.multiApproval(payload)
-    this.selectedRowIds=[]
+    this.selectedRowIds = []
     this.queryOptions.filters[0].fieldValue = "Pending";
     this.getTableData(this.queryOptions);
-
+    this.cdr.detectChanges()
   }
-  
+
   rejectOnClick(event: any) {
-    const payload = {
-      saplingRequestIds : this.selectedRowIds,
-      rejectedResaon : "Wrong request"
+    if (event.isConfirmed) {
+      const payload = {
+        saplingRequestIds: this.selectedRowIds,
+        rejectedResaon: event.reason
+      }
+
+
+      this.apiService.multiReject(payload)
     }
-
-
-    this.apiService.multiReject(payload)
-    this.selectedRowIds=[]
+    this.selectedRowIds = []
     this.queryOptions.filters[0].fieldValue = "Pending";
     this.getTableData(this.queryOptions);
-   }
+  }
 
   tranferToROClick(event: any) {
-    const payload = {
-      saplingRequestIds : this.selectedRowIds
+    if (event.isConfirmed) {
+      const payload = {
+        saplingRequestIds: this.selectedRowIds
+      }
+
+
+      this.apiService.multiTransfertoRO(payload)
     }
-
-
-    this.apiService.multiTransfertoRO(payload)
-    this.selectedRowIds=[]
+    this.selectedRowIds = []
     this.queryOptions.filters[0].fieldValue = "Pending";
     this.getTableData(this.queryOptions);
 
   }
 
   cancelOnClick(event: any) {
-    this.selectedRowIds=[]
+    this.selectedRowIds = []
     this.queryOptions.filters[0].fieldValue = "Pending";
     this.getTableData(this.queryOptions);
   }
