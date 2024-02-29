@@ -37,6 +37,7 @@ export class CommonService {
     }
     // Check if the text starts with the prefix
     if (text.startsWith(prefix)) {
+      console.log("trim text",text.substring(prefix.length));
       
       return text.substring(prefix.length);
     } else {

@@ -3,6 +3,7 @@ import { CommonModule } from "@angular/common";
 import { ActivatedRoute, NavigationEnd, Router } from "@angular/router";
 import { ApiService } from "@app/api.service";
 import { filter } from "rxjs";
+import { AuthService } from "@app/Services/auth.service";
 
 
 @Component({
@@ -12,18 +13,18 @@ import { filter } from "rxjs";
 export class LayoutComponent implements OnInit {
 
   dropdownData: any
-
+  profileImage:string=''
   ispopoveropen = false;
   public logoutPage: boolean = false;
 
-  constructor(public router: Router, private elRef: ElementRef, public apiService: ApiService, private cdr: ChangeDetectorRef, private route: ActivatedRoute) {
+  constructor(public router: Router, private elRef: ElementRef, public apiService: ApiService,public authService: AuthService, private cdr: ChangeDetectorRef, private route: ActivatedRoute) {
     this.check()
   }
   currentTitle: any;
   selectedNavItem: string = '';
 
   ngOnInit(): void {
-
+    this.asignProfileImage()
     this.apiService.getCurrentTitle().subscribe(title => {
       this.currentTitle = title;
       this.cdr.detectChanges();
@@ -31,6 +32,14 @@ export class LayoutComponent implements OnInit {
 
     this.check()
 
+  }
+
+  asignProfileImage(){
+    const image =  this.apiService.getApiUrl() + this.authService.getUserData().adminsDetail.photo
+   if(image){
+    this.profileImage = image
+   }
+    
   }
 
   check() {

@@ -226,7 +226,7 @@ export class SaplingManagementComponent implements OnInit {
       isSorting: false,
     },
     {
-      columnName: "Requested Name",
+      columnName: "Requester Name",
       dataField: "fullName",
       type: "text",
       isSorting: false,
