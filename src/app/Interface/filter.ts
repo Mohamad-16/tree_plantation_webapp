@@ -1,7 +1,7 @@
 export interface Filter {
     tableName: string;
     fieldName: string;
-    operator: '=' | '<' | '>' | '<=' | '>=' | 'like' | '!=' | 'in' | 'not in';
+    operator: '=' | '<' | '>' | '<=' | '>=' | 'like' | '!=' | 'in' | 'not in'| string;
     fieldValue: string | number | boolean 
   }
   export interface LoginResponse {

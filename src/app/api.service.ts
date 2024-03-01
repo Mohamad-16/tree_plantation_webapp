@@ -869,6 +869,24 @@ export class ApiService {
       throw error;  
     }
   }
+  async getSaplingById(value: number): Promise<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.get<any>(this.apiUrl + `saplingRequests/${value}`, {
+        headers: headers,
+      }).toPromise();
+      // console.log(response,"response id scheme");
+      
+      return response;
+    } catch (error) {
+      console.error('Error get scheme by id:', error);
+      throw error;  
+    }
+  }
 
   async getSchemesSablingList(payload: QueryParam): Promise<any> {
     const headers = new HttpHeaders({
@@ -886,6 +904,24 @@ export class ApiService {
       throw error; 
     }
   }
+
+  async getSablingListDetail(payload: QueryParam): Promise<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.post<any>(this.apiUrl + `saplingRequestDetails/list`, payload, {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      console.error('Error getting sapling list:', error);
+      throw error; 
+    }
+  }
+
 
   async deleteSchemes(payload: QueryDeleteParam, id: number): Promise<any> {
     const headers = new HttpHeaders({
@@ -1085,7 +1121,7 @@ export class ApiService {
     });
   
     try {
-      const response = await this.http.post<any>(this.apiUrl + `saplings/list`, payload1, {
+      const response = await this.http.post<any>(this.apiUrl + `saplingRequests/list`, payload1, {
         headers: headers,
       }).toPromise();
   

@@ -4,17 +4,18 @@ import { ApiService } from "@app/api.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { QueryParam } from "@app/Interface/query-param";
 import {  SaplingsTableResponse } from "@app/Interface/schemes-table-response";
+import { SaplingServiceService } from "@app/Services/sapling-service.service";
  
 @Component({
   selector: "sapling-management-component, SaplingManagementComponent",
   templateUrl:'./SaplingManagement.component.html',styleUrls: ['./SaplingManagement.component.css']})
 export class SaplingManagementComponent implements OnInit {
     total : number = 0;
-  router: any;
+ 
 tranferToROClick($event: any) {
 throw new Error('Method not implemented.');
 }
-
+  searchValue="";
   public saplingDetails =[];
   formDisabled: boolean = false;
   formEditable: boolean = false;
@@ -36,12 +37,12 @@ throw new Error('Method not implemented.');
             tableName: "saplingRequests",
             fieldName: "executedStatus",
             operator: "=",
-            fieldValue: ""
+            fieldValue: "Pending"
         },        {
             tableName: "saplingRequests",
-            fieldName: "currentBooking",
-            operator: "=",
-            fieldValue: true
+            fieldName: "eventName",
+            operator: "Ilike",
+            fieldValue: this.searchValue ? this.searchValue : ""
         },
         {
             tableName: "saplingRequests",
@@ -62,13 +63,11 @@ throw new Error('Method not implemented.');
             fieldValue: false
         }
     ]
-}
-
-
+  }
 
 
  
-    constructor(public apiService: ApiService) {
+    constructor(public apiService: ApiService,private saplingService: SaplingServiceService, private router : Router) {
 
     }
   
@@ -81,14 +80,16 @@ throw new Error('Method not implemented.');
     // loat the table data for schemes
     async getTableData(payload: QueryParam) {
       try {
+        console.log(payload,'payload');
+        
         const response = await this.apiService.getSaplingsTableList(payload);
         // Check if response is defined and contains schemesList
         if (response && 'saplingRequestsList' in response) {
           this.dataList = (response as SaplingsTableResponse).saplingRequestsList;
           this.total = (response as SaplingsTableResponse).total;
 
-          // console.log("data",this.dataList);
-          // console.log("total",this.total);
+           console.log("data",this.dataList);
+           console.log("total",this.total);
           
           
         } else {
@@ -122,12 +123,71 @@ throw new Error('Method not implemented.');
   // }
 
   // Details page redirect function
-  
-  openDetailedView(event:any) {
-  
+  tableOnSearch(event: any) {
+    console.log("eventgt",event);
+    console.log(this.queryOptions,'queryoptions');
+    const newpayload: QueryParam = {
+      index: 0,
+    limit: 100,
+    orderByTable: "saplingRequests",
+    orderByField: "saplingRequestId",
+    sort: "DESC",
+    aggregator: "and",
+    filters: [
+     
+        {
+            tableName: "saplingRequests",
+            fieldName: "executedStatus",
+            operator: "=",
+            fieldValue: "Pending"
+        },        {
+            tableName: "saplingRequests",
+            fieldName: "eventName",
+            operator: "Ilike",
+            fieldValue: this.searchValue ? this.searchValue : ""
+        },
+        {
+            tableName: "saplingRequests",
+            fieldName: "autoApproved",
+            operator: "=",
+            fieldValue: false
+        },
+        {
+            tableName: "users",
+            fieldName: "isActive",
+            operator: "=",
+            fieldValue: true
+        },
+        {
+            tableName: "users",
+            fieldName: "isDeleted",
+            operator: "=",
+            fieldValue: false
+        }
+    ]
+    }
+    this.searchValue = event.target.value;    
+    this.getTableData(newpayload);
+    console.log("ssss",this.searchValue);
     
-     this.router.navigate(['Advancesaplingsdetailview']);
   }
+
+  openDetailedView(event: any) {
+    console.log("Event:", event);
+    console.log("Router:", this.router);
+  
+    const saplingId = event?.saplingRequestId; // Using optional chaining in case event is undefined
+    if (saplingId) {
+      this.saplingService.setSaplingId(saplingId);
+      console.log("Navigating to saplingdetails");
+      console.log("saplingId",saplingId);
+      
+      this.router.navigate(["/layout/saplingDetail"]);
+    } else {
+      console.error("saplingId not found in event:", event);
+    }
+  }
+  
 
   // Edit and Delete button click event function
   
@@ -233,12 +293,12 @@ AddSaplingsClick($event: any) {
       isSorting: false,
     },
     {
-      type: "badge",
       columnName: "Approval Status",
-      dataField: "isActive",
+      dataField: "executedStatus",
       columnIcon: "",
-      isSorting: true,
       isAction: true,
+        type: "select",
+      isSorting: false,
     },
     {
       type: "Action",
@@ -273,6 +333,7 @@ pageList = [5, 25, 50, 75, 100];
           this.getTableData(this.queryOptions); 
           break;
           case "Auto Approved":
+            this.queryOptions.filters[0].fieldValue = "Approved";
             this.queryOptions.filters[2].fieldValue = "true";
           this.getTableData(this.queryOptions); 
           break;
@@ -298,7 +359,7 @@ pageList = [5, 25, 50, 75, 100];
   }
 
 
-  tableOnSearch(event: any) {}
+  
   deleteIconClick(event: any) {}
   pageOnChange(event: any) {
     this.queryOptions.limit = event.listPerPage;
