@@ -6,7 +6,7 @@
     <div
       class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch">
       <HmInputBox placeHolder="Search for Scheme Name,Owner" leadingIcon="i-[hm--searchlg]"
-        class="flex-col shrink-0 w-80 justify-start items-start" (onInputvalueChange)="tableOnSearch($event)"></HmInputBox>
+        class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="tableOnSearch($event)"></HmInputBox>
       <div class="gap-[12px] flex flex-row min-w-[154px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center">
         <HmButton class="flex-row shrink-0 justify-center items-center text-white" text="Add Schemes" size="sm"
           variant="success" iconLeading="i-[hm--plus]" (onClick)="addOnClick($event)"></HmButton>

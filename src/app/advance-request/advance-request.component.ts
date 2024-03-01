@@ -338,7 +338,7 @@ export class AdvanceRequestComponent implements OnInit {
 
   tableOnSearch(event: any) {
 
-    this.searchBy = event
+    this.searchBy = event.target.value
 
 
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)

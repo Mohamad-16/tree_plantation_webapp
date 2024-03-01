@@ -437,7 +437,7 @@ export class UserManagementAdminComponent {
     this.router.navigate([event.routerLink])
   }
   tableOnSearch(event: any) {
-    this.search_by = event
+    this.search_by = event.target.value
     this.getDFOTableData(this.limit, this.index, this.search_by)
   }
 

@@ -659,7 +659,7 @@ console.log("s",event);
 
     this.limit = 10;
     this.index =0
-    this.searchBy = event
+    this.searchBy = event.target.value
     this.getSchemeTableData(this.limit,this.index,this.searchBy);
 
   }
