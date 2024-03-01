@@ -63,9 +63,9 @@ export class AdvanceRequestComponent implements OnInit {
       type: "select",
       columnName: "RO Approval Status",
       dataField: "executedStatus",
-    
+
       isSorting: false,
-      
+
     },
     // {
     //   type: "Action",
@@ -108,8 +108,16 @@ export class AdvanceRequestComponent implements OnInit {
   }
   ngOnInit(): void {
 
-    const roleId = this.authService.getUserData().adminsDetail.roleId
-    this.assignQueryParam(roleId)
+    const userDetail = this.authService.getUserData().adminsDetail
+
+    this.assignQueryParam(userDetail.roleId)
+    const districtFilter = this.queryOptions.filters.find(filter => filter.fieldName === "district");
+    if (districtFilter) {
+      districtFilter.fieldValue = userDetail.workLocationDistrict
+    }
+
+
+
     this.executedStatus = 'Pending'
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
 
@@ -124,10 +132,9 @@ export class AdvanceRequestComponent implements OnInit {
     this.queryOptions.filters[1].fieldValue = searchBy
 
     const response = await this.apiService.getadvanceRequest(this.queryOptions)
-    if (response  ) {
+    if (response) {
       this.dataList = response.saplingRequestsList
       this.total = response.total
-      console.log("Res", this.dataList, this.total)
       this.cdr.detectChanges()
     }
   }
@@ -211,7 +218,7 @@ export class AdvanceRequestComponent implements OnInit {
               "tableName": "users",
               "fieldName": "district",
               "operator": "=",
-              "fieldValue": "Virudhunagar"
+              "fieldValue": ""
             },
             {
               "tableName": "saplingRequests",
