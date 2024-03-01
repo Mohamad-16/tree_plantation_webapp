@@ -63,19 +63,7 @@
         <HmButton text="Cancel" size="md" variant="transparent"
           class="flex-row shrink-0 justify-center items-center  " (onClick)="cancelOnClick($event)">
         </HmButton>
-        <HmButton text="Delete" size="md" variant="transparent" class="flex-row shrink-0 justify-center items-center"
-          iconLeading="i-[hm--trash01]" (onClick)="deleteButtonClick($event)"></HmButton>
-
-        <!-- <HmButton text="Rejected" size="md" variant="error" textSize="lg" iconLeading="i-[hm--xclose]"
-          class="flex-row shrink-0 justify-center items-center" (onClick)="rejectOnClick($event)"></HmButton>
-
-        <HmButton text="Tranfer_To_RO" size="md" variant="transfertoro"
-          class="flex-row shrink-0 justify-center items-center " iconLeading="i-[hm--usercheck01]"
-          (onClick)="tranferToROClick($event)"></HmButton>
-
-        <HmButton text="Approved" size="lg" variant="success" iconLeading="i-[hm--check]"
-          class="flex-row shrink-0 justify-center items-center" (onClick)="approveOnClick($event)"></HmButton>
-  -->
+      
           <CustomPop
           [text]="'Rejected'"
           [variant]="'error'"
@@ -102,6 +90,7 @@
         >
           
         </CustomPop>
+
         <CustomPop
         [text]="'Tranfer_To_RO'"
         [variant]="'transfertoro'"

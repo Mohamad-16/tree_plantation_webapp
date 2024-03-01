@@ -245,14 +245,7 @@ export class SaplingManagementComponent implements OnInit {
       isSorting: true,
       isAction: true,
     },
-    {
-      type: "Action",
-      columnName: "Action",
-      dataField: "Action",
-      isSorting: true,
-      isAction: true,
-      subStatus: "icon",
-    },
+ 
   ];
 
   pageList = [5, 25, 50, 75, 100];

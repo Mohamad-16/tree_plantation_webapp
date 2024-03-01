@@ -112,16 +112,13 @@ export class AdvanceRequestComponent implements OnInit {
 
     this.assignQueryParam(userDetail.roleId)
     const districtFilter = this.queryOptions.filters.find(filter => filter.fieldName === "district");
+
     if (districtFilter) {
       districtFilter.fieldValue = userDetail.workLocationDistrict
     }
-
-
-
+    
     this.executedStatus = 'Pending'
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
-
-
   }
 
 

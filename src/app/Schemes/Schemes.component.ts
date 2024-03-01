@@ -29,12 +29,12 @@ export class SchemesComponent implements OnInit {
 
   // table data
   columnList = [
-    {
-      type: "checkbox",
-      columnName: "Checkbox",
-      dataField: "checkbox",
-      isSorting: true,
-    },
+    // {
+    //   type: "checkbox",
+    //   columnName: "Checkbox",
+    //   dataField: "checkbox",
+    //   isSorting: true,
+    // },
     {
       columnName: "Name",
       dataField: "schemeName",
@@ -213,19 +213,14 @@ export class SchemesComponent implements OnInit {
               "operator": "Ilike",
               "fieldValue": ""   // search by - "" ( empty string) 
             },
-            {
-              "tableName": "schemes",
-              "fieldName": "district",
-              "operator": "Ilike",
-              "fieldValue": "" // DFO - working Location District 
-            },
+
             {
               "tableName": "schemes",
               "fieldName": "is_deleted",
               "operator": "=",
               "fieldValue": false
             },
-            
+
           ]
         }
         break;
@@ -270,7 +265,10 @@ export class SchemesComponent implements OnInit {
 
 
 
+  limit: number = 10;
+  index: number = 0;
 
+  searchBy: string = ''
 
 
 
@@ -280,14 +278,24 @@ export class SchemesComponent implements OnInit {
 
 
 
-  constructor(private route: Router, public apiService: ApiService, private schemesService: SchemeService, private timeFormat: TimeFormatService, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private cdr: ChangeDetectorRef) {
+  constructor(private route: Router, public apiService: ApiService, private authService: AuthService, private schemesService: SchemeService, private timeFormat: TimeFormatService, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private cdr: ChangeDetectorRef) {
 
   }
 
 
   ngOnInit(): void {
     this.isImageUpload = true
-    this.getSchemeTableData(this.queryOptionsSchemes)
+
+    const userDetail = this.authService.getUserData().adminsDetail
+
+    this.assignQueryParam(userDetail.roleId)
+    const districtFilter = this.queryOptionsSchemes.filters.find(filter => filter.fieldName === "district");
+
+    if (districtFilter) {
+      districtFilter.fieldValue = userDetail.workLocationDistrict
+    }
+
+    this.getSchemeTableData(this.limit, this.index, this.searchBy)
     this.initSchmesForm()
   }
 
@@ -296,9 +304,14 @@ export class SchemesComponent implements OnInit {
 
 
   // loat the table data for schemes
-  async getSchemeTableData(payload: QueryParam) {
+  async getSchemeTableData(limit: number, index: number, searchBy: string) {
     try {
-      const response = await this.apiService.getSchemesTableList(payload);
+      this.queryOptionsSchemes.limit = limit
+      this.queryOptionsSchemes.index = index
+      this.queryOptionsSchemes.filters[0].fieldValue = searchBy
+
+
+      const response = await this.apiService.getSchemesTableList(this.queryOptionsSchemes);
       console.log("Response", response);
 
       // Check if response is defined and contains schemesList
@@ -642,8 +655,12 @@ export class SchemesComponent implements OnInit {
 
   tableOnSearch(event: any) {
 
+console.log("s",event);
 
-
+    this.limit = 10;
+    this.index =0
+    this.searchBy = event
+    this.getSchemeTableData(this.limit,this.index,this.searchBy);
 
   }
 
@@ -879,7 +896,10 @@ export class SchemesComponent implements OnInit {
           .then(response => {
             if (response && response['error'] === false) {
               this.isSlideOverVisible = false;
-              this.getSchemeTableData(this.queryOptionsSchemes);
+              this.limit = 10;
+              this.index = 0
+              this.searchBy = ''
+              this.getSchemeTableData(this.limit, this.index, this.searchBy);
               this.initSchmesForm()
               this.cdr.detectChanges();
               return;
@@ -896,7 +916,12 @@ export class SchemesComponent implements OnInit {
       this.editScheme(schemeDataWithSaplingDetails, id).then(response => {
         if (response && response['error'] == false) {
           this.isSlideOverVisible = false;
-          this.getSchemeTableData(this.queryOptionsSchemes);
+
+          this.limit = 10;
+          this.index = 0
+          this.searchBy = ''
+          this.getSchemeTableData(this.limit, this.index, this.searchBy);
+
           this.initSchmesForm()
           this.cdr.detectChanges();
           return;
@@ -944,9 +969,10 @@ export class SchemesComponent implements OnInit {
 
 
   pageOnChange(event: any) {
-    this.queryOptionsSchemes.limit = event.listPerPage;
-    this.queryOptionsSchemes.index = (event.activePage - 1) * 10;
-    this.getSchemeTableData(this.queryOptionsSchemes)
+
+    this.limit = event.listPerPage;
+    this.index = (event.activePage - 1) * 10;
+    this.getSchemeTableData(this.limit, this.index, this.searchBy);
   }
 
 
@@ -989,7 +1015,10 @@ export class SchemesComponent implements OnInit {
       }
       this.apiService.deleteSchemes(queryDeleteParams, schemeId)
 
-      this.getSchemeTableData(this.queryOptionsSchemes)
+      this.limit = 10;
+      this.index = 0
+      this.searchBy = ''
+      this.getSchemeTableData(this.limit, this.index, this.searchBy);
     }
   }
 
