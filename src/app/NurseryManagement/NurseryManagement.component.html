@@ -1,5 +1,5 @@
 <div
-  class="shrink-0 justify-start items-start w-[100%] relative min-h-[750px] w-full"
+  class="shrink-0 justify-start items-start w-[100%] relative min-h-[750px]"
 >
   <div
     class="gap-[32px] flex flex-col w-full min-h-[747px] lt-sm:h-fit shrink-0 justify-start items-center pl-[24px] pr-[24px] pt-[32px] pb-[32px] bg-gray-25 bg-[#fcfdfdff]"
@@ -69,7 +69,7 @@
   </div>
   <HmSlideOver *ngIf="isSlideOverVisible">
   <div
-    class="flex flex-col w-[788px] min-h-[1004px] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]"
+    class="flex flex-col w-[100%] min-h-[auto] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]"
   >
     <div
       class="gap-[8px] flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#e2fbed]"
@@ -84,9 +84,9 @@
             [isRoundButton]="false" size="xs" iconTrailing="i-[hm--xclose]">
       </HmButton>
     </div>
-    <form [formGroup]="myForm">
+    <form [formGroup]="myForm" class="w-[100%] h-auto">
       <div
-        class="gap-[40px] flex flex-col w-[100%] min-h-[859px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[32px] pb-[90px]"
+        class="gap-[40px] flex flex-col w-[100%] min-h-[859px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[32px] pb-[20px]"
       >
         <div
           class="gap-[24px] flex flex-col w-[100%] min-h-[100px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
@@ -105,14 +105,14 @@
           >
             <HmInputBox
               label="Nursery Name"
-              placeHolder="The Agri Horticultural Society Gardens"
+              placeHolder="Enter Nursery name"
               name="nurseryName"
               formControlName="nurseryName"
               [isRequired]="isFormControlCheck('nurseryName', 'Nursery name')" 
               [requiredMsg]="requiredMsg"
-              class="flex-col shrink-0 w-80 justify-start items-start"
+              class="flex-col shrink-0 w-[50%] justify-start items-start"
               ></HmInputBox>
-            <HmDropdown
+            <!-- <HmDropdown
               label="Status"
               placeHolder="Active"
               class="flex-col shrink-0 w-80 justify-start items-start"
@@ -121,7 +121,7 @@
               listDisplayKey="value"
               [dataList]="activeStatus"
               (onSelect)="statusChange($event)"
-            ></HmDropdown>
+            ></HmDropdown> -->
           </div>
         </div>
         <div
@@ -131,7 +131,7 @@
             class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
           >
             <span
-              class="w-[707px] h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+              class="w-[100%] h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
             >
               Details
             </span>
@@ -143,11 +143,11 @@
               class="gap-[10px] flex flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
               <HmInputBox
-                label=" Enter Owner Name"
-                placeHolder="Santhosh Kumar"
+                label="Owner Name"
+                placeHolder="Enter Owner name"
                 name="ownerName"
                 formControlName="ownerName"
-                class="flex-col shrink-0 justify-start w-11/12 items-start self-stretch"
+                class="flex-col shrink-0 justify-start w-[50%] items-start self-stretch"
               ></HmInputBox>
             </div>
             <div
@@ -155,8 +155,9 @@
             >
               <HmInputBox
                 label=" Mobile Number"
-                placeHolder="+91 - 98765 43210"
+                placeHolder="Enter Mobile number"
                 name="mobileNumber"
+                inputType = "number"
                 formControlName="mobileNumber"
                 [maxLength]="mobileLength"
                 [isRequired]="isFormControlCheck('mobileNumber', 'Mobile number')" 
@@ -165,8 +166,9 @@
               ></HmInputBox>
               <HmInputBox
                 label="Email ID"
-                placeHolder="Santhoshorg@gmail.com"
+                placeHolder="Enter E-mail ID"
                 name="email"
+                inputType = "email"
                 formControlName="email"
                 [isRequired]="isFormControlCheck('email', 'Email')" 
                 [requiredMsg]="requiredMsg"
@@ -175,6 +177,55 @@
             </div>
           </div>
         </div>
+
+         <div
+            class="gap-[24px] flex flex-col w-[100%] min-h-auto lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+           
+            <div
+            class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+          >
+            <span
+              class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+            >
+              Sapling
+            </span>
+          </div>
+            <div
+              class="gap-[24px] flex flex-col w-[100%] min-h-auto lt-sm:h-fit shrink-0 rounded-[4px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff]">
+            
+              <div
+                class="flex flex-row w-[100%] gap-[20px] min-h-[61px] lt-sm:h-fit shrink-0 justify-start items-end self-stretch">
+
+                <HmAutocomplete [dataList]="this.saplingDataList" [variant]="'primary'" [label]="'Select Sapling'"
+                  [displayKeyName]="'saplingName'" [placeHolder]="'Type to search...'" class="w-[19rem]"
+                  [selectedValue]="this.selectedSapling ? this.selectedSapling.saplingName : ''"
+                  (onSelectedItem)="saplingNameChange($event)" [disable]="false">
+                </HmAutocomplete>
+
+                <HmInputBox label="Quantity" placeHolder="Enter the quantity" inputType="number" [value]="quantity"
+                  class="flex-col shrink-0 w-72 justify-end items-start" (onInputvalueChange)="quantityChange($event)">
+                </HmInputBox>
+
+                <HmButton text="Add" size="md" variant="success" textSize="md"
+                  class="flex-row shrink-0 justify-center items-end" iconLeading="i-[hm--plus]"
+                  (onClick)="addSapling($event)" [disable]="!isValid() || isExisting()"></HmButton>
+
+              </div>
+
+              <ng-template [ngIf]="nurserySaplingDataList && nurserySaplingDataList.length==0">
+                <p class="text-sm p-2 text-red-500 w-full">{{  'Minimun you need to add one sapling to scheme' }}</p>
+              </ng-template>
+
+              <HmTable [columnList]="columnList2" [dataList]="nurserySaplingDataList" idColumnName="" minHeight="100px"
+                (iconMultiActionClick)="deleteButtonClick($event)"
+                class="flex-row flex-wrap shrink-0 justify-start items-start h-400 self-stretch .table-1920 xl:w-[85%] lg:w-[100%]"></HmTable>
+
+
+            </div>
+
+
+          </div>
+
         <div
           class="gap-[24px] flex flex-col w-[100%] min-h-[246px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
         >
@@ -192,7 +243,7 @@
           >
               <HmInputBox
                 label=" Pin Code"
-                placeHolder="pincode"
+                placeHolder="Enter a pincode"
                 class="flex-col shrink-0 w-80 justify-start items-start"
                 name="pinCode"
                 formControlName="pinCode"
@@ -221,26 +272,37 @@
               class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
             <HmDropdown
-            label="Area"
-            placeHolder="Select the Area"
-            class="flex-col shrink-0 justify-start items-start"
-            formControlName="area"
-            name="area"
-            (ngModelChange)="areaChange($event,'external')"
-            [isRequired]="isFormControlCheck('area', 'Area')" 
-            [requiredMsg]="requiredMsgArea"
-            listValueKey="key"
-            listDisplayKey="value"
-            [dataList]="areaList"
-          ></HmDropdown>
+              label="Area"
+              placeHolder="Select the Area"
+              class="flex-col shrink-0 justify-start items-start"
+              formControlName="area"
+              name="area"
+              (ngModelChange)="areaChange($event,'external')"
+              [isRequired]="isFormControlCheck('area', 'Area')" 
+              [requiredMsg]="requiredMsgArea"
+              listValueKey="key"
+              listDisplayKey="value"
+              [dataList]="areaList"
+            ></HmDropdown>
+
+            <HmInputBox
+                label="Lat Lng"
+                placeHolder="Enter Lat & Lng"
+                class="flex-col shrink-0 w-80 justify-start items-start"
+                name="latLng"
+                formControlName="latLng"
+                [isRequired]="isFormControlCheck('latLng', 'Lat Lng')" 
+                [requiredMsg] = "requiredlatlng"
+                (onInputvalueChange)="latlngCheck($event)"
+            ></HmInputBox>
           </div>
           <div
-            class="gap-[10px] flex flex-col w-[100%] min-h-[122px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+            class="gap-[10px] flex flex-col w-[100%] min-h-[55px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
           >
             <HmInputBox
               label="Address"
-              placeHolder="35/1, 3/1, Padmanabha Nagar, Adyar, Chennai, Tamil Nadu 600020"
-              class="flex-col shrink-0 justify-start w-11/12 items-start self-stretch"
+              placeHolder="Enter address"
+              class="flex-col shrink-0 justify-start w-[50%] items-start self-stretch"
               name="address"
               formControlName="address"
             ></HmInputBox>
@@ -253,7 +315,7 @@
             class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
           >
             <span
-              class="w-[707px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+              class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
             >
               Range Officer
             </span>
@@ -273,9 +335,26 @@
               listDisplayKey="value"
               [dataList]="rangeOfficerList"
             ></HmDropdown>
-            <!-- <div
-              class="w-[100%] h-[61px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 bg-[#d9d9d9ff]"
-            ></div> -->
+          </div>
+        </div>
+
+        <div
+          class="gap-[12px] flex flex-col w-[100%] min-h-[92px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+        >
+          <div
+            class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+          >
+            <span
+              class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+            >
+              Status
+            </span>
+          </div>
+          <div
+            class="gap-[24px] flex flex-row w-[100%] min-h-[61px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+          >
+          <HmToggle label="Status" [isChecked]="true" variant="secondary" [isChecked]="myForm.get('is_active')?.value" formControlName="is_active">
+          </HmToggle>
           </div>
         </div>
       </div>

@@ -36,8 +36,8 @@
       </div>
       <div
         class="gap-[24px] flex flex-row min-w-[64px] min-h-[64px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
-        <HmAvatar formControlName="photo" heightImg="80px" widhtImg="80px"
-          class="shrink-0 justify-start items-start bg-white"></HmAvatar>
+        <HmAvatar formControlName="photo" heightImg="80px" widhtImg="80px" avatarVariant="circle" avatarSize="lg"
+          class="shrink-0 justify-start items-start"></HmAvatar>
 
         <HmFileUpload  *ngIf="isEditSenario"  [transform]="'normal'" [fontSize]="'sm'" [fontWeight]="'400'" [color]="'text-text-red-600'"
           (onUpload)="handleUpload($event)" (errorEvent)="handleError($event)" [isMultiple]=false [accept]="'image/*'"

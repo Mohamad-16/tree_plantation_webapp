@@ -1,10 +1,12 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { ApiService } from "@app/api.service";
-import { Subscription, tap } from "rxjs";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { NurseryService } from "@app/Services/nursery.service";
-import { Route, Router } from "@angular/router";
+import { Router } from "@angular/router";
+import { AuthService } from "@app/Services/auth.service";
+import { QueryParam } from "@app/Interface/query-param";
+import { CommonService } from "@app/Services/common.service";
 
 interface PincodeData {
   pincode: number;
@@ -25,11 +27,9 @@ interface PincodeData {
 export class NurseryManagementComponent implements OnDestroy, OnInit {
   isSlideOverVisible = false;
   myForm!: FormGroup;
-  public nurseryManagementDetails: any;
   pincodeData: PincodeData | null = null;
   areaList:any;
   districtList:any;
-  activeStatus: any[] = [];
   dataList:any[] = [];
   areaValue:any;
   editID:any;
@@ -38,37 +38,102 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   getIndex:number=0;
   editSenario:boolean= false;
   searchValue="";
-
-  // required_nursery:boolean = false;
+  saplingDataList:any[]=[];
+  adminID: number = 0;
   required_pincode:boolean = false;
-  required_district:boolean = false;
   required_area:boolean =false;
   requiredMsg: any='';
   requiredMsgPincode: any='';
   requiredMsgDistrict:any='';
+  requiredlatlng:any ='';
   requiredMsgArea:any='';
   requiredMsgRangeOfficer: string = '';
   rangeOfficerList:any;
-  private subscription: Subscription = new Subscription;
+  selectedSapling:any;
+  nurserySaplingDataList:any[]=[];
+  quantity: number | null = null;
   submitted: boolean =false;
-  constructor(private http: HttpClient, private apiService: ApiService, private route : Router,private fb: FormBuilder,private nurseryService : NurseryService) {
+  constructor(private http: HttpClient, private apiService: ApiService, private route : Router,private fb: FormBuilder,private nurseryService : NurseryService, private authservice : AuthService, private commonService: CommonService) {
     this.myForm = this.fb.group({
       nurseryName: ['', Validators.required],
-      status: [''],
+      is_active: [true],
       ownerName: [''],
       mobileNumber: ['', Validators.compose([Validators.minLength(10), Validators.maxLength(10), Validators.required])],
       email: ['', Validators.compose([Validators.email, Validators.required])],
       pinCode: ['', Validators.compose([Validators.required, Validators.minLength(6), Validators.maxLength(6)])],
       district: ['', Validators.required],
       area: ['', Validators.required],
+      latLng:['', Validators.required],
       address: [''],
       rangeOfficer: ['', Validators.required]
     });
   }
-
+    payload:any = {
+      "index": 0,
+      "limit": 100,
+      "orderByTable": "saplings",
+      "orderByField": "saplingId",
+      "sort": "asc",
+      "aggregator": "and",
+      "filters": [
+          {
+              "tableName": "saplings",
+              "fieldName": "isActive",
+              "operator": "=",
+              "fieldValue": true
+          }
+      ]
+    }
   AddNurseryClick(event: any) {
     this.isSlideOverVisible = !this.isSlideOverVisible;
+    this.getSaplingList(this.payload);    
   }
+
+  queryNurserySaplingList: QueryParam = {
+    "index": 0,
+    "limit": 30,
+    "orderByTable": "nurserySaplings",
+    "orderByField": "nurseryId",
+    "sort": "asc",
+    "aggregator": "and",
+    "filters": [
+        {
+            "tableName": "nurserySaplings",
+            "fieldName": "nurseryId",
+            "operator": "=",
+            "fieldValue": 0
+        }
+    ]
+  }
+
+  columnList2 = [
+
+    {
+      columnName: "Name",
+      dataField: "saplingName",
+      subStatus: "avatar",
+      subImageDataField: "imageData",
+      cellClassKey: "cellClass",
+      subImagePosition: "right",
+      type: "text",
+      isSorting: false,
+    },
+    {
+      columnName: "Saplings Quantity",
+      dataField: "totalQuantity",
+      type: "number",
+      isSorting: false,
+    },
+    {
+      type: "multiActionIcon",
+      columnName: "Action",
+      dataField: "multiIcon",
+      isSorting: true,
+      isAction: true,
+      subStatus: "icon",
+    },
+  ];
+
   columnList = [
     {
       columnName: "Name",
@@ -122,11 +187,6 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
 
   moreIconClick(event: any) { }
   onPageChange(event: any) { }
-
-  statusChange(event: any) {
-    const name = this.myForm.get('status');
-        name?.setValue(event?.value);        
-  }
   districtChange(event: any) {
   }
 
@@ -144,20 +204,15 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     this.isFormControlCheck('area', 'Area');
   } 
 
-  ngOnInit(): void {
+  latlngCheck(event:any){
+    // console.log(event.target.value);
+    
+  }
 
+  ngOnInit(): void {
+    this.adminID = this.authservice.getUserData().adminsDetail.adminId
     this.getList();
-    this.activeStatus = [
-      "Active",
-      "Inactive"
-    ];
-    this.activeStatus = this.activeStatus.map((data:any) => {
-      return { key:`${data}`, value: `${data}` };
-    }); 
-       
-    const name = this.myForm.get('status');
-        name?.setValue(this.activeStatus?.[0]);
-    }
+  }
 
   async getList(){
     this.dataList = [];
@@ -187,38 +242,39 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       }
 
       const totalData = await this.apiService.getNurseryList(payload);
-      let nurseryValue = totalData.nurseriesList;  
+      let nurseryValue = totalData.nurseriesList;        
       this.total = totalData.total; 
-       
-      nurseryValue.forEach((data:any)=>{
-        const city = data.city || ''; 
-        const district = data.district || '';
-        const sub = `${city && district ? city + ', ' : city}${district}`;
-        const newObj = {
-          nurseryName: data.nurseryName || '-',
-          subText: sub || '-',
-          owner: data.owner || '-',
-          mobileNumber: data.mobileNumber || '-',
-          is_active: data.isActive,
-          addressLine1: data.addressLine1,
-          addressLine2: data.addressLine2,
-          adminId: data.adminId,
-          area: data.area,
-          createdBy: data.createdBy,
-          district: data.district,
-          email: data.emailId,
-          fullName: `${data.firstName} ${data.lastName}`,
-          latitude: data.latitude,
-          longtitude: data.longtitude,
-          nurseryId: data.nurseryId,
-          pincode: data.pincode,
-          rangeOfficerId: data.rangeOfficerId,
-          updatedBy: data.updatedBy,
-          nurseryNameTamil: data.nurseryNameTamil,
-          workLocationPincode: data.workLocationPincode
-        }
-        this.dataList.push(newObj);       
-      })      
+      if (nurseryValue && Array.isArray(nurseryValue)) {
+        nurseryValue.forEach((data:any)=>{
+          const city = data.city || ''; 
+          const district = data.district || '';
+          const sub = `${city && district ? city + ', ' : city}${district}`;
+          const newObj = {
+            nurseryID: Number(data.nurseryId),
+            nurseryName: data.nurseryName || '-',
+            subText: sub || '-',
+            owner: data.owner || '-',
+            mobileNumber: data.mobileNumber || '-',
+            is_active: data.isActive,
+            addressLine1: data.addressLine1,
+            addressLine2: data.addressLine2,
+            adminId: data.adminId,
+            area: data.area,
+            createdBy: data.createdBy,
+            district: data.district,
+            email: data.emailId,
+            fullName: `${data.firstName} ${data.lastName}`,
+            latitude: data.latitude,
+            longtitude: data.longtitude,
+            pincode: data.pincode,
+            rangeOfficerId: data.rangeOfficerId,
+            updatedBy: this.adminID,
+            nurseryNameTamil: data.nurseryNameTamil,
+            workLocationPincode: data.workLocationPincode
+          }
+          this.dataList.push(newObj);       
+        }) 
+      }     
     }
     catch(error){
       console.error(error,'error');
@@ -226,21 +282,18 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   }
 
   async buttonClick(event:any){
-
+    
     // edit senario
 
     if(event.type === "edit"){
-            this.editSenario = true;
+      this.editSenario = true;
       this.isSlideOverVisible = true;
       const myFormValue = mapEventToMyForm(event.data);
       this.myForm.setValue(myFormValue);
       function mapEventToMyForm(event:any) {
         return {
           nurseryName: event.nurseryName || "",
-          status: {
-            key: event.is_active ? "Active" : "Inactive",
-            value: event.is_active ? "Active" : "Inactive"
-          },
+          is_active: event.is_active || "",
           ownerName: event.owner || "",
           mobileNumber: event.mobileNumber || "",
           email: event.email || "",
@@ -254,10 +307,11 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
             value: event.area
           },
           address: event.addressLine1 || "",
-          rangeOfficer: event.fullName || ""
+          rangeOfficer: event.fullName || "",
+          latLng:""
         };
-      }
-     // Assuming areaList and districtList are arrays
+      }      
+
       this.areaList = [{
         key: event.data.area,
         value: event.data.area
@@ -269,33 +323,62 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       }];
 
       this.rangeOfficerList = [{
-        key: Number(event.data.rangeOfficerId),
+        key: Number(event.data.adminId),
         value: event.data.fullName
       }];
 
-      this.editID = event.data.nurseryId;
+      this.editID = event.data.nurseryID;
 
       const area = this.myForm.get('area');
       if (area) {
-        area.setValue(this.areaList?.[0]?.key); // Set the key of the first item in areaList
+        area.setValue(this.areaList?.[0]?.key); 
       }
 
       const district = this.myForm.get('district');
       if (district) {
-        district.setValue(this.districtList?.[0]?.key); // Set the key of the first item in districtList
+        district.setValue(this.districtList?.[0]?.key);
       }
 
       const rangeOff = this.myForm.get('rangeOfficer');
       if (rangeOff) {
-        rangeOff.setValue(this.rangeOfficerList?.[0]?.value); // Set the key of the first item in districtList
+        rangeOff.setValue(this.rangeOfficerList?.[0]?.key);
       }      
+      const payload:QueryParam ={
+        "index": 0,
+        "limit": 10,
+        "orderByTable": "nurserySaplings",
+        "orderByField": "nurserySaplingId",
+        "sort": "asc",
+        "aggregator": "and",
+        "filters": [
+            {
+                "tableName": "nurserySaplings",
+                "fieldName": "nurseryId",
+                "operator": "=",
+                "fieldValue": this.editID
+            }
+        ]
+      }
+      let response = await this.apiService.getNurserySaplingList(payload)
+      this.nurserySaplingDataList = [];
+      const newdata = response.nurserySaplingsList
+      if (newdata && Array.isArray(newdata)) {
+        newdata.forEach((data:any)=>{
+          const obj = {
+            saplingName: data.saplingName,
+            totalQuantity: data.totalQuantity,
+          }
+          this.nurserySaplingDataList.push(obj)
+        });
+      }
+      
       return;
     }
 
     //delete senario
 
     if(event.type === "delete"){
-      const id = event.data.nurseryId;
+      const id = event.data.nurseryID;
       let payload = {
         "nursery_name": event.data.nursery_name,   // m
         "nursery_name_tamil": event.data.nurseryNameTamil,
@@ -307,8 +390,8 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
         "work_location_pincode": event.data.workLocationPincode,   // m
         "area": event.data.area, // m
         "district": event.data.district, // m
-        "range_officer_id": event.data.rangeOfficerId , // m
-        "updated_by": event.data.updatedBy  // get from admin details  - admin id
+        "range_officer_id": event.data.adminId , // m
+        "updated_by": this.adminID  // get from admin details  - admin id
       }
       let deleteFunction = await this.apiService.nurseryDelete(id,payload);
       // console.log(deleteFunction,'deleted the data');
@@ -361,9 +444,9 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     try{
       let getFO = await this.apiService.getFieldOfficer(payload);
       let fieldofficerData = getFO.officerAreasList;
-            if (fieldofficerData && Array.isArray(fieldofficerData)) {
+      if (fieldofficerData && Array.isArray(fieldofficerData)) {
         this.rangeOfficerList = fieldofficerData.map((data: any) => {
-          return { key: Number(data.officerAreaId), value: `${data.firstName} ${data.lastName}` };
+          return { key: Number(data.adminId), value: `${data.firstName} ${data.lastName}` };
         });
       } else {
         // Handle the case when fieldofficerData is undefined or not an array
@@ -377,7 +460,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   
   cancelOnClick(event: any) {
     this.myForm.get('nurseryName')?.setValue('');
-    this.myForm.get('status')?.setValue('');
+    this.myForm.get('is_active')?.setValue('');
     this.myForm.get('ownerName')?.setValue('');
     this.myForm.get('mobileNumber')?.setValue('');
     this.myForm.get('email')?.setValue('');
@@ -399,20 +482,28 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
 
   async onSubmit() {
     this.submitted = true;
+    let newArray = this.nurserySaplingDataList.map((item:any) => {
+      const { saplingName, ...rest } = item;
+      return rest;
+  });
+  this.nurserySaplingDataList = [];
+  // this.nurserySaplingDataList.push(newArray)
+  this.nurserySaplingDataList = newArray.flat();
+    
     if (this.myForm.valid) {
       let payload = {
-        "nursery_name": this.myForm.get('nurseryName')?.value,
-        "nursery_name_tamil": "",
+        "nurseryName": this.myForm.get('nurseryName')?.value,
         "owner": this.myForm.get('ownerName')?.value,
-        "email_id": this.myForm.get('email')?.value,
-        "mobile_number": Number(this.myForm.get('mobileNumber')?.value),
-        "address_line1": this.myForm.get('address')?.value,
-        "address_line2": "",
-        "work_location_pincode": Number(this.myForm.get('pinCode')?.value),
+        "emailId": this.myForm.get('email')?.value,
+        "mobileNumber": Number(this.myForm.get('mobileNumber')?.value),
+        "addressLine1": this.myForm.get('address')?.value,
+        "addressLine2": "",
+        "workLocationPincode": Number(this.myForm.get('pinCode')?.value),
         "area": this.myForm.get('area')?.value,
         "district": this.myForm.get('district')?.value,
-        "range_officer_id": this.rangeOfficerList[0].key,
-        "updated_by": 33
+        "rangeOfficerId": this.rangeOfficerList[0].key,
+        "isActive": this.myForm.get('is_active')?.value,
+        "saplingDetails": this.nurserySaplingDataList
       };
       try {
         let addNew = await this.apiService.addNursery(payload);
@@ -463,6 +554,9 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
           break;
         case 'rangeOfficer':
           this.requiredMsgRangeOfficer = `The ${name} is required`;
+          break;
+        case 'latLng':
+          this.requiredlatlng =  `The ${name} is required`;
           break;
         default:
           break;
@@ -537,11 +631,26 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   }
 
   ngOnDestroy(): void {
-    this.subscription.unsubscribe();
   }
 
+  async getSaplingList(payload: QueryParam) {
+    try {
+      const response = await this.apiService.getSablingsList(payload);
+      // Check if response is defined and contains saplinglist
+      if (response) {
+        this.saplingDataList = []
+        this.saplingDataList = response.saplingsList;
+      } else {
+        // Handle the case when response is undefined or saplinglist is not present
+        console.error('Invalid response format');
+      }
+    } catch (error) {
+      // Handle error here
+      console.error('Error fetching sapling table list:', error);
+    }
+  }
 
-  async updateData(){     
+  async updateData(){    
     this.submitted = true;
     if (this.myForm.valid) {
       let payload = {
@@ -556,7 +665,8 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
         "area": this.myForm.get('area')?.value,
         "district": this.myForm.get('district')?.value,
         "rangeOfficerId": this.rangeOfficerList[0].key,
-        "updatedBy": 33
+        "updatedBy": this.adminID,
+        "isActive": this.myForm.get('is_active')?.value
       };
       try {
         let addNew = await this.apiService.nurseryUpdate(this.editID,payload);
@@ -572,16 +682,113 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   }
 
   detailviewOnClick(event : any){
-    console.log("Deatil",event);
-    const nurseryId = event.nurseryId
+    const nurseryId = event.nurseryID
 
     this.nurseryService.setNurseryId(nurseryId);
-    console.log("log",nurseryId,this.nurseryService.getNurseryId());
     
     this.route.navigate(['layout/nurseryDetail'])
-    
+  }
 
-    
+  saplingNameChange(event: any) {
+
+    if (event && event.saplingName != null) {
+      this.selectedSapling = {
+        saplingId: Number(event.saplingId),
+        saplingName: event.saplingName,
+
+      };
+      // this.updateAddButtonState();
+    }
+
+  }
+
+  quantityChange(event: any) {
+
+    // Check if the event is a KeyboardEvent
+    if (!(event instanceof KeyboardEvent)) {
+      // Parse the event value to an integer and update the quantity
+      this.quantity = parseInt(event);
+      
+      // Update button state when quantity changes
+      // this.updateAddButtonState();
+    }
+  }
+
+  addSapling($event: any) {
+    if (this.selectedSapling && this.quantity !== null && this.quantity > 0) {
+      // Add your logic to add the sapling and quantity to the list
+      const newSapling = {
+        saplingId: Number(this.selectedSapling.saplingId),
+        saplingName: this.selectedSapling.saplingName,
+        totalQuantity: this.quantity,
+      };
+
+      this.nurserySaplingDataList.push(newSapling);
+      
+      // Clear inputs after adding
+      this.selectedSapling = null;
+      this.quantity = null;
+
+      // this.updateAddButtonState();
+    }
+  }
+
+  isValid(): boolean {
+
+    return !!this.selectedSapling && this.quantity !== null && this.quantity > 0;
+  }
+
+
+  isExisting(): boolean {
+    // Check if the selected sapling is already present in the scheme sapling list
+    const existingSapling = this.nurserySaplingDataList.find((item:any) =>
+      item.saplingId === this.selectedSapling?.saplingId 
+    );
+    // Return true if the sapling already exists, otherwise return false
+    return !!existingSapling;
+  }
+
+  async deleteButtonClick(event: any) {
+    // console.log("table", event);
+    const { saplingId, saplingName, totalQuantity, schemeSaplingId } = event.data;
+
+    // Filter out the item that matches the provided saplingId, saplingName, and quantity
+    const updatedList = this.nurserySaplingDataList.filter(item =>
+      item.saplingId !== saplingId ||
+      item.totalQuantity !== totalQuantity
+    );
+
+    if (event.type === 'delete') {
+      const adminID = this.authservice.getUserData().adminId
+      const currentDate = this.commonService.getCurrentDateTime(1)
+
+      const deletePayload = {
+        "is_deleted": true,  // true only
+        "updated_by": adminID,   // admin id 
+        "updated_on": currentDate // time stamp format
+      }
+      if (schemeSaplingId != 0) {
+        const response = await this.apiService.deleteSchemes(deletePayload, schemeSaplingId)
+        if (response && response['error'] == false) {
+          this.nurserySaplingDataList = updatedList;
+          // this.cdr.detectChanges()
+          return
+        }
+      }
+      this.nurserySaplingDataList = updatedList;
+      // this.cdr.detectChanges()
+    }
+    else if (event.type === 'edit') {
+
+      this.nurserySaplingDataList = updatedList;
+      // this.cdr.detectChanges()
+
+      this.selectedSapling = {
+        saplingId: saplingId,
+        saplingName: saplingName
+      }
+      this.quantity = totalQuantity
+    }
   }
 
 }

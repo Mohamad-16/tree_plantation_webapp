@@ -6,11 +6,13 @@ import { ValidateService } from "@app/Services/validate.service";
 import { AuthService } from "@app/Services/auth.service";
 import { TimeFormatService } from "@app/Services/time-formate.service";
 import { ApiService } from "@app/api.service";
+import { HmTextarea } from "@app/shared/HmTextarea/HmTextarea";
 
 @Component({
   selector: "editprofile-component, EditprofileComponent",
   templateUrl: './Profile.component.html',
-  styleUrls: ['./Profile.component.css']
+  styleUrls: ['./Profile.component.css'],
+   
 })
 export class ProfileComponent implements OnInit {
 
@@ -270,8 +272,11 @@ export class ProfileComponent implements OnInit {
     const response = await this.apiService.uploadImage(event[0])
     if (response) {
       this.profileForm.patchValue({
-        profileImage: baseUrl + response['fileName']
+        photo: baseUrl + response['fileName']
       });
+
+      console.log("profile image",this.profileForm.value);
+      
     }
   }
 
@@ -317,7 +322,7 @@ export class ProfileComponent implements OnInit {
       console.log("Form data", this.profileForm.value);
 
       if (this.profileForm.valid) {
-        const image = this.profileForm.value.profileImage
+        const image = this.profileForm.value.photo
         const baseUrl = this.apiService.getApiUrl()
 
         const imageConverted = this.commonService.removePrefix(image, baseUrl)

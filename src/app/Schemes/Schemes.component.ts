@@ -29,12 +29,12 @@ export class SchemesComponent implements OnInit {
 
   // table data
   columnList = [
-    {
-      type: "checkbox",
-      columnName: "Checkbox",
-      dataField: "checkbox",
-      isSorting: true,
-    },
+    // {
+    //   type: "checkbox",
+    //   columnName: "Checkbox",
+    //   dataField: "checkbox",
+    //   isSorting: true,
+    // },
     {
       columnName: "Name",
       dataField: "schemeName",
@@ -122,86 +122,7 @@ export class SchemesComponent implements OnInit {
   saplingDataList: any
 
 
-  // dataList = [
-  //   {
-  //     name: "The Agri Horticultural Society Gardens",
-  //     subText: "Gopalapuram, Chennai",
-  //     owner: "Santhosh Kumar",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "error",
-  //       type: "status",
-  //     },
-  //     badge:'Active',
-  //     Action: "i-[hm--dotshorizontal]",
-  //   },
-  //   {
-  //     name: "Tamil Nadu Government Horticulture",
-  //     subText: "Arumbakkam, Chennai",
-  //     owner: "Sathish Kumarr",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "success",
-  //       type: "status",
-  //     },
-  //     badge:'Active',
-  //     Action: "i-[hm--dotshorizontal]"
-  //   },
-  //   {
-  //     name: "Kaivalya Garden Center",
-  //     subText: "Anna Nagar, Chennai",
-  //     owner: "Akash",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "success",
-  //       type: "status",
-  //     },
-  //     badge:'Inactive',
-  //     Action: "i-[hm--dotshorizontal]"
-  //   },
-  //   {
-  //     name: "Gaja Nursery & Garden",
-  //     subText: "Choolaimedu, Chennai",
-  //     owner: "Senthil Kumar",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "error",
-  //       type: "status",
-  //     },
-  //     badge:'Inactive',
-  //     Action: "i-[hm--dotshorizontal]"
-  //   },
-  //   {
-  //     name: "Chennai Nursery Garden",
-  //     subText: "Tharamani, Chennai",
-  //     owner: "Ashok Selvan",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "error",
-  //       type: "status",
-  //     },
-  //     badge:'Active',
-  //     Action: "i-[hm--dotshorizontal]"
-  //   },
-  //   {
-  //     name: "Anand Nursery & Garden",
-  //     subText: "Kolathur, Chennai",
-  //     owner: "Kumara Raja",
-  //     mobileNo: "+91 - 98765 43210",
-  //     statusText: {
-  //       text: "Available",
-  //       variant: "success",
-  //       type: "status",
-  //     },
-  //     badge:'Inactive',
-  //     Action: "i-[hm--dotshorizontal]"
-  //   },
-  // ];
+
   columnList2 = [
 
     {
@@ -229,38 +150,6 @@ export class SchemesComponent implements OnInit {
       subStatus: "icon",
     },
   ];
-  dataList2 = [
-    {
-      name: "Banyan tree",
-      imageData: "assets/IMG00244.png",
-      saplingsQuantity: "100",
-      action: "i-[hm--trash01]",
-    },
-    {
-      name: "Peepal",
-      imageData: "assets/IMG00245.png",
-      saplingsQuantity: "100",
-      action: "i-[hm--trash01]",
-    },
-    {
-      name: "Sandal wood tree",
-      imageData: "assets/IMG00246.png",
-      saplingsQuantity: "100",
-      action: "i-[hm--trash01]",
-    },
-    {
-      name: "Neem tree",
-      imageData: "assets/IMG00247.png",
-      saplingsQuantity: "100",
-      action: "i-[hm--trash01]",
-    },
-    {
-      name: "Bamboo",
-      imageData: "assets/IMG00248.png",
-      saplingsQuantity: "100",
-      action: "i-[hm--trash01]",
-    },
-  ];
 
 
 
@@ -269,28 +158,7 @@ export class SchemesComponent implements OnInit {
 
 
 
-  queryOptionsSchemes: QueryParam = {
-    index: 0,
-    limit: 10,
-    orderByTable: 'schemes',
-    orderByField: 'scheme_id',
-    sort: 'desc',
-    aggregator: 'and',
-    filters: [
-      {
-        tableName: 'schemes',
-        fieldName: 'is_deleted',
-        operator: '=',
-        fieldValue: false
-      },
-      {
-        tableName: 'schemes',
-        fieldName: 'schemeName',
-        operator: 'like',
-        fieldValue: ''
-      }
-    ]
-  };
+  queryOptionsSchemes!: QueryParam
 
   queryOptionsSaplings: QueryParam = {
     "index": 0,
@@ -326,20 +194,108 @@ export class SchemesComponent implements OnInit {
     ]
   }
 
+
+
+  assignQueryParam(roleId: number) {
+    switch (roleId) {
+      case 3:
+        this.queryOptionsSchemes = {
+          "index": 0,
+          "limit": 10,
+          "orderByTable": "schemes",
+          "orderByField": "scheme_id",
+          "sort": "desc",
+          "aggregator": "and",
+          "filters": [
+            {
+              "tableName": "schemes",
+              "fieldName": "schemeName",
+              "operator": "Ilike",
+              "fieldValue": ""   // search by - "" ( empty string) 
+            },
+
+            {
+              "tableName": "schemes",
+              "fieldName": "is_deleted",
+              "operator": "=",
+              "fieldValue": false
+            },
+
+          ]
+        }
+        break;
+
+      case 1:
+        this.queryOptionsSchemes = {
+          "index": 0,
+          "limit": 10,
+          "orderByTable": "schemes",
+          "orderByField": "scheme_id",
+          "sort": "desc",
+          "aggregator": "and",
+          "filters": [
+            {
+              "tableName": "schemes",
+              "fieldName": "schemeName",
+              "operator": "like",
+              "fieldValue": ""   // search by - "" ( empty string) 
+            },
+            {
+              "tableName": "schemes",
+              "fieldName": "district",
+              "operator": "Ilike",
+              "fieldValue": "" // DFO - working Location District 
+            },
+            {
+              "tableName": "schemes",
+              "fieldName": "is_deleted",
+              "operator": "=",
+              "fieldValue": false
+            },
+
+          ]
+        }
+        break;
+
+      default:
+
+        break;
+    }
+  }
+
+
+
+  limit: number = 10;
+  index: number = 0;
+
+  searchBy: string = ''
+
+
+
   imageSrc: string = '../../assets/forest1.png';
   // imageSrc: string =this.apiurl+'uploads/d3579c53-0fee-4d60-ac7c-1943af16b784.png'
 
 
 
 
-  constructor(private route : Router,public apiService: ApiService,private schemesService:SchemeService ,private timeFormat: TimeFormatService, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private cdr: ChangeDetectorRef) {
+  constructor(private route: Router, public apiService: ApiService, private authService: AuthService, private schemesService: SchemeService, private timeFormat: TimeFormatService, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private cdr: ChangeDetectorRef) {
 
   }
 
 
   ngOnInit(): void {
     this.isImageUpload = true
-    this.getSchemeTableData(this.queryOptionsSchemes)
+
+    const userDetail = this.authService.getUserData().adminsDetail
+
+    this.assignQueryParam(userDetail.roleId)
+    const districtFilter = this.queryOptionsSchemes.filters.find(filter => filter.fieldName === "district");
+
+    if (districtFilter) {
+      districtFilter.fieldValue = userDetail.workLocationDistrict
+    }
+
+    this.getSchemeTableData(this.limit, this.index, this.searchBy)
     this.initSchmesForm()
   }
 
@@ -348,9 +304,14 @@ export class SchemesComponent implements OnInit {
 
 
   // loat the table data for schemes
-  async getSchemeTableData(payload: QueryParam) {
+  async getSchemeTableData(limit: number, index: number, searchBy: string) {
     try {
-      const response = await this.apiService.getSchemesTableList(payload);
+      this.queryOptionsSchemes.limit = limit
+      this.queryOptionsSchemes.index = index
+      this.queryOptionsSchemes.filters[0].fieldValue = searchBy
+
+
+      const response = await this.apiService.getSchemesTableList(this.queryOptionsSchemes);
       console.log("Response", response);
 
       // Check if response is defined and contains schemesList
@@ -431,8 +392,8 @@ export class SchemesComponent implements OnInit {
   async editScheme(payload: CreateSchemes, id: number) {
 
     try {
-      console.log("payload",payload);
-      
+      console.log("payload", payload);
+
       const response = await this.apiService.updateScheme(payload, id);
       console.log('Scheme update successfully:', response);
       // Handle success here
@@ -448,18 +409,7 @@ export class SchemesComponent implements OnInit {
       console.log("GetschemeByID", id);
       this.querySchemeSaplingList.filters[0].fieldValue = id;
       let scheme = await this.apiService.getSchemeById(id);
-      // let schemeSaplings = await this.apiService.getSchemesSablingList(this.querySchemeSaplingList);
 
-      // const schemeDetails = scheme.schemeDetails;
-      // const convertedSchemeSaplingList = this.mapToSchemesSaplingsTableList(schemeSaplings.schemeSaplingsList);
-      console.log("res scheme", scheme,);
-
-      // const mergedScheme = {
-      //   ...schemeDetails,
-      //   saplingDetails: convertedSchemeSaplingList
-      // };
-
-      // Ensure all asynchronous operations are completed before setting form values
 
       await this.assignValuesToSchemeForm(scheme.schemesDetail);
 
@@ -515,44 +465,7 @@ export class SchemesComponent implements OnInit {
 
 
 
-  // initSchmesForm() {
 
-  //   const adminId = this.authservice.getUserData().adminsDetail.adminId
-  //   // date with time : 2024-02-20 17:37:40  
-  //   const currentDate = this.commonService.getCurrentDateTime(1)
-
-
-  //   this.schemesForm = this.fb.group({
-  //     schemeId: [''],
-  //     schemeName: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(350)]],
-  //     attachment: [''],
-  //     description: ['' || null],
-  //     venue: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(350)]],
-  //     addressLine1: ['' || null, Validators.maxLength(350)],
-  //     // addressLine2: ['' || null],
-  //     pincode: ['' || null, [Validators.required, this.validService.pincodeValidator()]],
-  //     area: ['', Validators.required],
-  //     district: ['', Validators.required],
-
-  //     schemeStartDate: ['', Validators.required],
-  //     schemeEndDate: [''],
-  //     schemeStartTime: ['', Validators.required],
-  //     schemeEndTime: ['', Validators.required],
-
-  //     profileImage: [''],
-  //     organizerName: ['' || null],
-  //     organizerMobileNumber: ['' || null, [Validators.required, this.validService.indianMobileValidator()]],                
-
-  //     isActive: [true],
-  //     createdBy: [adminId],
-
-  //     updated_on: [currentDate],
-  //     updated_by: [adminId],
-
-  //     saplingDetails: this.fb.array([], [Validators.required, this.validateSaplingDetails()])
-  //   });
-
-  // }
 
 
 
@@ -626,7 +539,7 @@ export class SchemesComponent implements OnInit {
     this.cdr.detectChanges()
   }
 
-  
+
 
 
   capitalizeFirstLetter(str: string): string {
@@ -720,7 +633,7 @@ export class SchemesComponent implements OnInit {
 
     this.schemesService.setSchemeId(schemeId);
     this.route.navigate(['layout/schemesDetail'])
-    
+
 
 
   }
@@ -741,6 +654,13 @@ export class SchemesComponent implements OnInit {
   }
 
   tableOnSearch(event: any) {
+
+console.log("s",event);
+
+    this.limit = 10;
+    this.index =0
+    this.searchBy = event.target.value
+    this.getSchemeTableData(this.limit,this.index,this.searchBy);
 
   }
 
@@ -870,6 +790,7 @@ export class SchemesComponent implements OnInit {
         "updated_by": adminID,   // admin id 
         "updated_on": currentDate // time stamp format
       }
+
       if (schemeSaplingId != 0) {
         const response = await this.apiService.deleteSchemes(deletePayload, schemeSaplingId)
         if (response && response['error'] == false) {
@@ -937,13 +858,13 @@ export class SchemesComponent implements OnInit {
 
   addSchemesOnClick(data: any) {
 
-this.schemesForm.markAllAsTouched()
+    this.schemesForm.markAllAsTouched()
 
     console.log("addSchemesOnClick", data);
 
     if (this.schemesForm.valid && this.schemesSaplingDataList.length >= 1) {
-      console.log("scheme data",this.schemesForm.value);
-      
+      console.log("scheme data", this.schemesForm.value);
+
       const getEndTime = this.schemesForm.value['schemeEndTime']
       const getStartTime = this.schemesForm.value['schemeStartTime']
 
@@ -975,7 +896,10 @@ this.schemesForm.markAllAsTouched()
           .then(response => {
             if (response && response['error'] === false) {
               this.isSlideOverVisible = false;
-              this.getSchemeTableData(this.queryOptionsSchemes);
+              this.limit = 10;
+              this.index = 0
+              this.searchBy = ''
+              this.getSchemeTableData(this.limit, this.index, this.searchBy);
               this.initSchmesForm()
               this.cdr.detectChanges();
               return;
@@ -992,7 +916,12 @@ this.schemesForm.markAllAsTouched()
       this.editScheme(schemeDataWithSaplingDetails, id).then(response => {
         if (response && response['error'] == false) {
           this.isSlideOverVisible = false;
-          this.getSchemeTableData(this.queryOptionsSchemes);
+
+          this.limit = 10;
+          this.index = 0
+          this.searchBy = ''
+          this.getSchemeTableData(this.limit, this.index, this.searchBy);
+
           this.initSchmesForm()
           this.cdr.detectChanges();
           return;
@@ -1040,9 +969,10 @@ this.schemesForm.markAllAsTouched()
 
 
   pageOnChange(event: any) {
-    this.queryOptionsSchemes.limit = event.listPerPage;
-    this.queryOptionsSchemes.index = (event.activePage - 1) * 10;
-    this.getSchemeTableData(this.queryOptionsSchemes)
+
+    this.limit = event.listPerPage;
+    this.index = (event.activePage - 1) * 10;
+    this.getSchemeTableData(this.limit, this.index, this.searchBy);
   }
 
 
@@ -1077,7 +1007,7 @@ this.schemesForm.markAllAsTouched()
 
     }
     else if (event.type == 'delete') {
-this.isEditScenario = true;
+      this.isEditScenario = true;
       const queryDeleteParams = {
         updated_by: this.authservice.getUserData().adminId,
         updated_on: this.commonService.getCurrentDateTime(1),
@@ -1085,7 +1015,10 @@ this.isEditScenario = true;
       }
       this.apiService.deleteSchemes(queryDeleteParams, schemeId)
 
-      this.getSchemeTableData(this.queryOptionsSchemes)
+      this.limit = 10;
+      this.index = 0
+      this.searchBy = ''
+      this.getSchemeTableData(this.limit, this.index, this.searchBy);
     }
   }
 

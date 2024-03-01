@@ -25,7 +25,7 @@ import { HmIcon } from '../HmIcon/HmIcon';
   template: `
     <div class="w-full z-20 relative h-full flex items-center justify-center">
       <div #helloc id="slideover-container " [ngClass]="{ 'fixed right-0 top-0 h-full': !customClass }">
-          <div class="duration-100 top-0 sm:duration-200  ease-out transform transition h-full pointer-events-auto w-screen max-w-[53.6%]"
+          <div class="duration-100 top-0 sm:duration-200  ease-out transform transition h-full pointer-events-auto w-[100%] lg:max-w-[70%] sideover-1920 max-w-[75%]"
               [ngClass]="{'translate-x-full': !customClass,'right-0 fixed': customClass === true}">
               <div class="flex h-full flex-col overflow-y-scroll bg-white shadow-xl dark:bg-darkhmc-800 dark:text-darkhmc-300">
                   <div >
@@ -58,7 +58,20 @@ import { HmIcon } from '../HmIcon/HmIcon';
           </div>
       </div>
     </div>
-    
+    <style>
+
+  @media only screen and (max-width:1920px) and (min-width:1440px){
+    .sideover-1920{
+      max-width: 50%!important;
+    }
+  }
+
+  @media only screen and (max-width:1440px) and (min-width:1200px){
+    .sideover-1920{
+      max-width: 60%!important;
+    }
+  }
+    </style>
   `,
   standalone: true,
   imports: [CommonModule, HmButton, HmIcon],

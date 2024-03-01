@@ -77,8 +77,8 @@
                                 [icon]="data[table.dataField] ? 'mdi:chevron-down' : 'mdi:chevron-up'">
                               </HmIcon>
                             </ng-container>
-                            <ng-template [ngIf]="table.type === 'select'">
-                            </ng-template>
+                            <!-- <ng-template [ngIf]="table.type === 'select'">
+                            </ng-template> -->
                             <ng-template [ngIf]="table.type === 'email'">
                               <a href="{{ 'mailto:' + data[table.dataField] }}">{{ data[table.dataField] }}
                               </a>
@@ -198,8 +198,8 @@
                                   menuIconSizes="md" icon="i-[hm--dotshorizontal]"></HmMoreMenu>
                               </div>
                             </ng-template>
-                            <ng-template [ngIf]="table.type === 'select'">
-                              <!-- <div class="flex relative items-center">
+                            <!-- <ng-template [ngIf]="table.type === 'select'">
+                              <div class="flex relative items-center">
 
                                 <div *ngIf="data[table.dataField]"
                                       [ngClass]="[(data[table.dataField] == 'success' || 
@@ -217,7 +217,7 @@
 
                               </div> -->
 
-                            </ng-template>
+                         <!-- </ng-template> -->
                             <ng-template [ngIf]="isOpen[i]">
                               <ul class="absolute right-5 z-10 mt-5 origin-top-left rounded-md bg-white p-2 py-1 shadow-sm  ring-black ring-opacity-5 focus:outline-none transform opacity-100 scale-100 dark:bg-darkhmc-800 dark:text-darkhmc-300  dark:ring-slate-400">
 
