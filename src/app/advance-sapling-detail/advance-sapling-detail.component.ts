@@ -53,10 +53,10 @@ advSaplingList: any;
       saplingRequestId: [''],
       userId: [''],
       eventName: [''],
-      eventStartDate: [''],
-      eventEndDate: [''],
-      eventStartTime: [''],
-      eventEndTime: [''],
+      eventStartDatee: [],
+      eventEndDatee: [],
+      eventStartTimee: [],
+      eventEndTimee: [],
       location: [''],
       landAvailablity: [''],
       waterFacility: [''],
@@ -152,13 +152,11 @@ advSaplingList: any;
     console.log("sapling Data", saplingData);
 
 
-
     const eventStartDatee = saplingData.eventStartDate ? this.timeFormat.formatDate(saplingData.eventStartDate) : ''
     const eventEndDatee = saplingData.eventEndDate ? this.timeFormat.formatDate(saplingData.eventEndDate) : ''
-
     const eventStartTimee = saplingData.eventStartTime ? this.timeFormat.formatTime(saplingData.eventStartTime) : '';
     const eventEndTimee = saplingData.eventEndTime ? this.timeFormat.formatTime(saplingData.eventEndTime) : '';
-
+    
 
     const baseUrl = this.apiService.getApiUrl()
 console.log("eventstartdate",eventStartDatee);
@@ -174,10 +172,10 @@ console.log("eventEndDate",eventEndDatee);
       saplingRequestId: saplingData.saplingRequestId || '',
       userId: saplingData.userId || '',
       eventName: saplingData.eventName || '',
-      eventStartDate: eventStartDatee ,
-      eventEndDate: eventEndDatee,
-      eventStartTime: eventStartTimee ,
-      eventEndTime: eventEndTimee,
+      eventStartDatee: eventStartDatee ,
+      eventEndDatee: eventEndDatee,
+      eventStartTimee: eventStartTimee ,
+      eventEndTimee: eventEndTimee,
       location: saplingData.location || '',
       landAvailablity: saplingData.landAvailablity || '',
       waterFacility: saplingData.waterFacility || '',
@@ -233,11 +231,14 @@ console.log("eventEndDate",eventEndDatee);
       owner: saplingData.owner || '',
       userType: saplingData.userType || ''
     });
+    // console.log("eventdtae",this.eventStartDate);
 
     this.saplingDetailForm.patchValue(saplingData);
     this.setBadgeValue(saplingData.isActive)
     
     this.cdr.detectChanges();
+    
+    
 
     if (saplingData.advSaplingList) {
       const advSaplingList = saplingData.advSaplingList.map((item: any) => {

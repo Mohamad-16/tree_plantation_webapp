@@ -16,6 +16,7 @@ import { ApiService } from '@app/api.service';
   styleUrls: ['./sapling-detail.component.css']
 })
 export class SaplingDetailComponent {
+  executedStatus: string = '';// Define saplingData property here
 
 
 headerFontSize: string = 'sm'
@@ -220,17 +221,17 @@ headerFontSize: string = 'sm'
 
 
 
-    const schemeStartDate = saplingData.EventStartDate ? this.timeFormat.formatDate(saplingData.EventStartDate) : ''
-    const schemeEndDate = saplingData.EventEndDate ? this.timeFormat.formatDate(saplingData.EventEndDate) : ''
+    const eventStartDate = saplingData.eventStartDate ? this.timeFormat.formatDate(saplingData.eventStartDate) : ''
+    const eventEndDate = saplingData.eventEndDate ? this.timeFormat.formatDate(saplingData.eventEndDate) : ''
 
-    const schemeStartTimeValue = saplingData.schemeStartTime ? this.timeFormat.formatTime(saplingData.schemeStartTime) : '';
-    const schemeEndTimeValue = saplingData.schemeEndTime ? this.timeFormat.formatTime(saplingData.schemeEndTime) : '';
+    const eventStartTimeValue = saplingData.eventStartTime ? this.timeFormat.formatTime(saplingData.eventStartTime) : '';
+    const eventEndTimeValue = saplingData.eventEndTime ? this.timeFormat.formatTime(saplingData.eventEndTime) : '';
 
 
     const baseUrl = this.apiService.getApiUrl()
 
    
-    // const profileImageUrl = saplingData.profileImage ? baseUrl + saplingData.profileImage : 'assets/forest1.png'; // Concatenate with baseUrl if necessary
+     const profileImageUrl = saplingData.photo ? baseUrl + saplingData.photo : 'assets/forest1.png'; // Concatenate with baseUrl if necessary
 
 
     // Assign values to form controls
@@ -238,10 +239,10 @@ headerFontSize: string = 'sm'
       saplingRequestId: saplingData.saplingRequestId || '',
       userId: saplingData.userId || '',
       eventName: saplingData.eventName || '',
-      eventStartDate: saplingData.eventStartDate || null,
-      eventEndDate: saplingData.eventEndDate || null,
-      eventStartTime: saplingData.eventStartTime || '',
-      eventEndTime: saplingData.eventEndTime || '',
+      eventStartDate: eventStartDate,
+      eventEndDate:eventEndDate,
+      eventStartTime:eventStartTimeValue,
+      eventEndTime:eventEndTimeValue,
       location: saplingData.location || '',
       landAvailablity: saplingData.landAvailablity || null,
       waterFacility: saplingData.waterFacility || null,
@@ -278,7 +279,7 @@ headerFontSize: string = 'sm'
       pincode: saplingData.pincode || '',
       defaultLanguageCode: saplingData.defaultLanguageCode || null,
       longitude: saplingData.longitude || null,
-      photo: saplingData.photo || null,
+      photo: profileImageUrl,
       isActive: saplingData.isActive || false,
       verifiedBy: saplingData.verifiedBy || null,
       isDeleted: saplingData.isDeleted || false,

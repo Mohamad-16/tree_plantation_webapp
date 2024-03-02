@@ -120,9 +120,11 @@
         </div>
 
   </div>
+
   
 
-   
+  <ng-container *ngIf="saplingDetailForm.value.executedStatus === 'Rejected'">
+ 
 <div
 class="gap-[20px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start self-stretch   bg-white min-w-[616px] max-w-[698px]    ">
 <div
@@ -134,21 +136,74 @@ class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justif
       class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
       <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'User ID'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="userId" ></LabelText>
       <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'User Name'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="fullName" ></LabelText>
+      <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'Role'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="userId" ></LabelText>
+      <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Rejected Date'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="fullName" ></LabelText>
+      <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'Remarks'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="userId" ></LabelText>
 
     </div>
 
 </div>
-  <!-- right division -->
-
+ 
 
   
+</ng-container>
 
+<ng-container *ngIf="saplingDetailForm.value.executedStatus === 'Approved'">
+ 
+  <div
+  class="gap-[20px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start self-stretch   bg-white min-w-[616px] max-w-[698px]    ">
+  <div
+  class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
+  <HmLabel text="STATUS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+    [textColor]="headerTextColor"></HmLabel>
+  </div>
+  <div
+        class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
+        <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'User ID'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="userId" ></LabelText>
+        <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'User Name'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="fullName" ></LabelText>
+        <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'Role'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="role" ></LabelText>
+        <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Rejected Date'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="fullName" ></LabelText>
+        <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'Remarks'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="userId" ></LabelText>
+  
+      </div>
+  
+  </div>
 
-
-
+  <div
+  class="gap-[20px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start self-stretch   bg-white min-w-[616px] max-w-[698px]    ">
+  <div
+  class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
+  <HmLabel text="SAPLING COLLECTION DETAILS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+    [textColor]="headerTextColor"></HmLabel>
+  </div>
+  <div
+        class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
+        <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'Collected Date'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="collectedDate" ></LabelText>
+        
+      </div>
+  
+  </div>
+  <div
+  class="gap-[20px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start self-stretch   bg-white min-w-[616px] max-w-[698px]    ">
+  <div
+  class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
+  <HmLabel text="SAPLING PLANTED DETAILS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+    [textColor]="headerTextColor"></HmLabel>
+  </div>
+  <div
+        class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
+        <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'PlantedDate'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="PlantedDate"></LabelText>
+        <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Number of Likes'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="likes" ></LabelText>
+        <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Images'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="photo" ></LabelText>
+      </div>
+  
   </div>
 
 
+
+  </ng-container>
+
+</div>
 
 
   <div

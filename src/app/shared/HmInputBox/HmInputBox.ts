@@ -73,6 +73,7 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
 
   constructor(private cdr: ChangeDetectorRef) { }
 
+  showPassword: boolean = false;
 
   ngOnInit() {
   }
@@ -130,5 +131,11 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
   iconClick(event: Event) {
     event.stopPropagation()
     this.onIconClicked.emit(event)
+    this.showPassword = !this.showPassword;
   }
+  onClickIcon(event:Event): void {
+    console.log('Clicked on eye icon');
+    this.showPassword = !this.showPassword;
+  }
+  
 }
