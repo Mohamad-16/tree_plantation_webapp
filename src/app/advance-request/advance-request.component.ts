@@ -4,6 +4,7 @@ import { ApiService } from "@app/api.service";
 import { ActivatedRoute, ResolveStart, Router } from "@angular/router";
 import { QueryParam } from '@app/Interface/query-param';
 import { AdvanceSaplingsTableResponse } from '@app/Interface/schemes-table-response';
+import { SaplingServiceService } from '@app/Services/sapling-service.service';
 import { AuthService } from '@app/Services/auth.service';
 
 @Component({
@@ -12,7 +13,24 @@ import { AuthService } from '@app/Services/auth.service';
   styleUrls: ['./advance-request.component.css']
 })
 
-export class AdvanceRequestComponent implements OnInit {
+export class AdvanceRequestComponent implements OnInit{
+ 
+  openDetailedView(event: any) {
+    console.log("Event:", event);
+    console.log("Router:", this.router);
+  
+    const saplingId = event?.
+    saplingRequestId; // Using optional chaining in case event is undefined
+    if (saplingId) {
+      this.saplingService.setSaplingId(saplingId);
+      console.log("Navigating to saplingdetails");
+      console.log("saplingId",saplingId);
+      
+      this.router.navigate(["/layout/advancesaplingDetail"]);
+    } else {
+      console.error("saplingId not found in event:", event);
+    }
+  }
 
   // tab list
   tabList = [
@@ -103,7 +121,7 @@ export class AdvanceRequestComponent implements OnInit {
 
 
 
-  constructor(public apiService: ApiService, private authService: AuthService, private route: ActivatedRoute, private router: Router, private cdr: ChangeDetectorRef) {
+  constructor(public apiService: ApiService, private authService: AuthService, private route: ActivatedRoute, private router: Router, private cdr: ChangeDetectorRef, private saplingService: SaplingServiceService) {
 
   }
   ngOnInit(): void {
@@ -241,10 +259,6 @@ export class AdvanceRequestComponent implements OnInit {
   }
 
 
-
-  openDetailedView() {
-    this.router.navigate(['saplingsdetailview']);
-  }
 
   iconClickView(event: any) {
     if (event.type === 'edit') {

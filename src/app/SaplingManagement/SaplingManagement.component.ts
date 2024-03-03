@@ -3,22 +3,18 @@ import { CommonModule } from "@angular/common";
 import { ApiService } from "@app/api.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { QueryParam } from "@app/Interface/query-param";
-import { SaplingsTableResponse } from "@app/Interface/schemes-table-response";
-
+import {  SaplingsTableResponse } from "@app/Interface/schemes-table-response";
+import { SaplingServiceService } from "@app/Services/sapling-service.service";
+ 
 @Component({
   selector: "sapling-management-component, SaplingManagementComponent",
   templateUrl: './SaplingManagement.component.html', styleUrls: ['./SaplingManagement.component.css']
 })
 export class SaplingManagementComponent implements OnInit {
-  handlePopoverEvent(event: any) {
-    console.log("confirm", event);
-
-  }
-
-  total: number = 0;
-  router: any;
-
-  public saplingDetails = [];
+    total : number = 0;
+ 
+  searchValue="";
+  public saplingDetails =[];
   formDisabled: boolean = false;
   formEditable: boolean = false;
   tableName: string = '';
@@ -34,77 +30,80 @@ export class SaplingManagementComponent implements OnInit {
     sort: "DESC",
     aggregator: "and",
     filters: [
-
-      {
-        tableName: "saplingRequests",
-        fieldName: "executedStatus",
-        operator: "=",
-        fieldValue: ""
-      }, {
-        tableName: "saplingRequests",
-        fieldName: "currentBooking",
-        operator: "=",
-        fieldValue: true
-      },
-      {
-        tableName: "saplingRequests",
-        fieldName: "autoApproved",
-        operator: "=",
-        fieldValue: false
-      },
-      {
-        tableName: "users",
-        fieldName: "isActive",
-        operator: "=",
-        fieldValue: true
-      },
-      {
-        tableName: "users",
-        fieldName: "isDeleted",
-        operator: "=",
-        fieldValue: false
-      }
+     
+        {
+            tableName: "saplingRequests",
+            fieldName: "executedStatus",
+            operator: "=",
+            fieldValue: "Pending"
+        },        {
+            tableName: "saplingRequests",
+            fieldName: "eventName",
+            operator: "Ilike",
+            fieldValue: this.searchValue ? this.searchValue : ""
+        },
+        {
+            tableName: "saplingRequests",
+            fieldName: "autoApproved",
+            operator: "=",
+            fieldValue: false
+        },
+        {
+            tableName: "users",
+            fieldName: "isActive",
+            operator: "=",
+            fieldValue: true
+        },
+        {
+            tableName: "users",
+            fieldName: "isDeleted",
+            operator: "=",
+            fieldValue: false
+        }
     ]
   }
 
+ 
+    constructor(public apiService: ApiService,private saplingService: SaplingServiceService, private router : Router) {
 
-
-
-
-  constructor(public apiService: ApiService, private cdr: ChangeDetectorRef) {
-
-  }
-
-  ngOnInit(): void {
-    this.queryOptions.filters[0].fieldValue = "Pending";
-
-    this.getTableData(this.queryOptions)
-
-  }
-
-
-  // loat the table data for schemes
-  async getTableData(payload: QueryParam) {
-    try {
-      const response = await this.apiService.getSaplingsTableList(payload);
-      // Check if response is defined and contains schemesList
-      if (response && 'saplingRequestsList' in response) {
-        this.dataList = (response as SaplingsTableResponse).saplingRequestsList;
-        this.total = (response as SaplingsTableResponse).total;
-
-        // console.log("data",this.dataList);
-        // console.log("total",this.total);
-
-
-      } else {
-        // Handle the case when response is undefined or schemesList is not present
-        console.error('Invalid response format');
-      }
-    } catch (error) {
-      // Handle error here
-      console.error('Error fetching schemes table list:', error);
     }
+  
+    ngOnInit(): void {
+      this.getTableData(this.queryOptions)
+   
+    }
+
+  
+    // loat the table data for schemes
+    async getTableData(payload: QueryParam) {
+      try {
+        console.log(payload,'payload');
+        
+        const response = await this.apiService.getSaplingsTableList(payload);
+        // Check if response is defined and contains schemesList
+        if (response && 'saplingRequestsList' in response) {
+          this.dataList = (response as SaplingsTableResponse).saplingRequestsList;
+          this.total = (response as SaplingsTableResponse).total;
+
+           console.log("data",this.dataList);
+           console.log("total",this.total);
+          
+          
+        } else {
+          // Handle the case when response is undefined or schemesList is not present
+          console.error('Invalid response format');
+        }
+      } catch (error) {
+        // Handle error here
+        console.error('Error fetching schemes table list:', error);
+      }
   }
+
+
+
+
+
+  
 
   //   this.route.params.subscribe((params: { [x: string]: string; }) => {
 
@@ -127,12 +126,71 @@ export class SaplingManagementComponent implements OnInit {
   // }
 
   // Details page redirect function
+  tableOnSearch(event: any) {
+    console.log("eventgt",event);
+    console.log(this.queryOptions,'queryoptions');
+    const newpayload: QueryParam = {
+      index: 0,
+    limit: 100,
+    orderByTable: "saplingRequests",
+    orderByField: "saplingRequestId",
+    sort: "DESC",
+    aggregator: "and",
+    filters: [
+     
+        {
+            tableName: "saplingRequests",
+            fieldName: "executedStatus",
+            operator: "=",
+            fieldValue: "Pending"
+        },        {
+            tableName: "saplingRequests",
+            fieldName: "eventName",
+            operator: "Ilike",
+            fieldValue: this.searchValue ? this.searchValue : ""
+        },
+        {
+            tableName: "saplingRequests",
+            fieldName: "autoApproved",
+            operator: "=",
+            fieldValue: false
+        },
+        {
+            tableName: "users",
+            fieldName: "isActive",
+            operator: "=",
+            fieldValue: true
+        },
+        {
+            tableName: "users",
+            fieldName: "isDeleted",
+            operator: "=",
+            fieldValue: false
+        }
+    ]
+    }
+    this.searchValue = event.target.value;    
+    this.getTableData(newpayload);
+    console.log("ssss",this.searchValue);
+    
+  }
 
   openDetailedView(event: any) {
-
-
-    this.router.navigate(['Advancesaplingsdetailview']);
+    console.log("Event:", event);
+    console.log("Router:", this.router);
+  
+    const saplingId = event?.saplingRequestId; // Using optional chaining in case event is undefined
+    if (saplingId) {
+      this.saplingService.setSaplingId(saplingId);
+      console.log("Navigating to saplingdetails");
+      console.log("saplingId",saplingId);
+      
+      this.router.navigate(["/layout/saplingDetail"]);
+    } else {
+      console.error("saplingId not found in event:", event);
+    }
   }
+  
 
   // Edit and Delete button click event function
 
@@ -238,12 +296,12 @@ export class SaplingManagementComponent implements OnInit {
       isSorting: false,
     },
     {
-      type: "badge",
       columnName: "Approval Status",
-      dataField: "isActive",
+      dataField: "executedStatus",
       columnIcon: "",
-      isSorting: true,
       isAction: true,
+        type: "select",
+      isSorting: false,
     },
  
   ];
@@ -274,6 +332,23 @@ export class SaplingManagementComponent implements OnInit {
         this.queryOptions.filters[2].fieldValue = "true";
         this.getTableData(this.queryOptions);
         break;
+        case "Transfer to Ro":
+          this.queryOptions.filters[0].fieldValue = "Transferred to RO";
+          this.getTableData(this.queryOptions); 
+          break;
+          case "Approved":
+            this.queryOptions.filters[0].fieldValue = "Approved";
+            this.getTableData(this.queryOptions); 
+            break;
+        case "Rejected":
+          this.queryOptions.filters[0].fieldValue = "Rejected";
+          this.getTableData(this.queryOptions); 
+          break;
+          case "Auto Approved":
+            this.queryOptions.filters[0].fieldValue = "Approved";
+            this.queryOptions.filters[2].fieldValue = "true";
+          this.getTableData(this.queryOptions); 
+          break;
       default:
         break;
     }
@@ -290,7 +365,7 @@ export class SaplingManagementComponent implements OnInit {
   }
 
 
-  tableOnSearch(event: any) { }
+  
   pageOnChange(event: any) {
     this.queryOptions.limit = event.listPerPage;
     this.queryOptions.index = (event.activePage - 1) * 10;
@@ -313,7 +388,7 @@ export class SaplingManagementComponent implements OnInit {
     this.selectedRowIds = []
     this.queryOptions.filters[0].fieldValue = "Pending";
     this.getTableData(this.queryOptions);
-    this.cdr.detectChanges()
+    // this.cdr.detectChanges()
   }
 
   rejectOnClick(event: any) {

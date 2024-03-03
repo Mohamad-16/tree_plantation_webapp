@@ -22,6 +22,8 @@ import { ProfileComponent } from './Profile/Profile.component';
 import { SchemesDetailComponent } from './SchemesDetail/SchemesDetail.component';
 import { NurseryDetailComponent } from './NurseryDetail/NurseryDetail.component';
 import { UserdetailsComponent } from './UserManagementUser/common/userdetails/userdetails.component';
+import { SaplingDetailComponent } from './sapling-detail/sapling-detail.component';
+import { AdvanceSaplingDetailComponent } from './advance-sapling-detail/advance-sapling-detail.component';
 
 
 
@@ -44,6 +46,8 @@ import { UserdetailsComponent } from './UserManagementUser/common/userdetails/us
         NurseryDetailComponent,
         AdvanceRequestComponent,
         UserdetailsComponent,
+        SaplingDetailComponent,
+        AdvanceSaplingDetailComponent,
     ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
     bootstrap: [AppComponent],

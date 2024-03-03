@@ -6,17 +6,24 @@ import { dataTool } from 'echarts';
 import { FormGroup, FormBuilder, FormControl, Validators, AbstractControl, ValidatorFn } from '@angular/forms';
 import { QueryParam1 } from '@app/Interface/query-param';
 import { AuthService } from '@app/Services/auth.service';
+import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
+
+
 @Component({
   selector: 'app-Login',
   templateUrl: './Login.component.html',
   styleUrls: ['./Login.component.css']
 })
 export class LoginComponent {
+  checkBox(data: any) {
+    this.rememberMe = !this.rememberMe;
+  }
 
   emailInputBlur: boolean = false;
   confirmPasswordError: string = '';
-
-
+  rememberMe: boolean = false;
+showPassword: boolean = false;
   ValidationForNewPassword() {
     const newPasswordControl = this.form1.get('newPassword');
     if (newPasswordControl?.hasError('required')) {
@@ -76,7 +83,7 @@ export class LoginComponent {
     newPassword: new FormControl(""),
     confirmPassword: new FormControl("")
   })
-  showPassword: boolean = false;
+ 
   required_email: boolean = false;
   inputData = [
     {
@@ -103,13 +110,24 @@ export class LoginComponent {
 
 
 
-  login() {
-
+  ngOnInit(): void {
+    const username = localStorage.getItem('username');
+    const password = localStorage.getItem('password');
+ 
+    if (username && password) {
+      this.form.patchValue({
+        username: username,
+        password: password
+      });
+    }
   }
+
   onToggleShowPassword() {
     this.showPassword = !this.showPassword;
+    console.log("showpass",this.showPassword);
+    
+}
 
-  }
 
 
   signUp(event: any) { }
@@ -117,12 +135,7 @@ export class LoginComponent {
   passwordOnClick(event: any) { }
   rememberOnChange(event: any) { }
 
-  loginOnClick(event: any) {
-
-
-
-
-  }
+ 
 
 
 
@@ -149,8 +162,13 @@ export class LoginComponent {
         const response = await this.apiService.getlogin(payload1).toPromise();
         if (response) {
           console.log(response)
-          this.authService.removeUserData()
-          this.authService.storeUserData(response)
+          if (this.rememberMe) {
+            localStorage.setItem('username', this.form.value.username);
+            localStorage.setItem('password', this.form.value.password);
+          } else {
+            localStorage.removeItem('username');
+            localStorage.removeItem('password');
+          }
           // handle successful response
           console.log('Credentials matched. Navigating to dashboard...');
           this.router.navigate(['/layout/dashboard']); // Example navigation
@@ -165,7 +183,7 @@ export class LoginComponent {
           this.errorMessage = 'Invalid email or password. Please try again.';
         } else {
           // Other server errors
-          this.emailError = 'please enter the valid email';
+          this.emailError = 'please enter the valid email or password';
         }
       }
     } else {
@@ -178,45 +196,36 @@ export class LoginComponent {
     if (data1.valid) {
       const enteredEmail = data1.value.username;
       const enterednewPassword = data1.value.newPassword;
-      const enteredconfirmPassword = data1.value.confirmPassword;
       const payload1 = { emailId: enteredEmail, password: enterednewPassword };
-      // console.log("enteredEmail",enteredEmail);
-      // console.log("passworddd",enterednewPassword);
-
-
+  
       try {
-        // debugger;
         const response = await this.apiService.getforgetpassword(payload1).toPromise();
         if (response) {
-          // console.log("response",response);
-
-
-          // handle successful response
-          // console.log('Credentials matched. Navigating to dashboard11...');
-          this.router.navigate(['/layout/dashboard']);
-          // Example navigation
+          // Password reset successful, navigate back to the login page
+          this.forgotPasswordMode = !this.forgotPasswordMode;
         } else {
           this.errorMessage = 'Invalid email or password. Please try again.';
         }
       } catch (error: any) {
-        console.error('An error occurred while logging in:', error);
-        // handle error
+        console.error('An error occurred while resetting password:', error);
         if (error.status === 401) {
           // Unauthorized - Invalid email or password
           this.errorMessage = 'Invalid email or password. Please try again.';
         } else {
           // Other server errors
-          this.errorMessage = 'please enter the valid emailid';
+          this.errorMessage = 'Please enter a valid email or password';
         }
       }
     } else {
       console.error('Form is invalid. Please enter valid credentials.');
-      this.checkEmailErrors()
-      this.ValidationForNewPassword()
-      this.ValidationForConfirmPassword()
+      this.checkEmailErrors();
+      this.ValidationForNewPassword();
+      this.ValidationForConfirmPassword();
     }
   }
+  
 
+  
 
   checkEmailError() {
     if (this.errorMessage) {
