@@ -45,8 +45,8 @@ export class HmFileUpload implements OnChanges {
   @Input() fileData: any = []
   @Input() linksData: any = [];
   @Input() allowedTypes: any = [];
-  @Input() maxWidth: number = 400
-  @Input() maxHeight: number = 400
+  @Input() maxWidth: any 
+  @Input() maxHeight: any
   @Input() showUploadFile: boolean = true
 
   menuPosition: string = 'bottomRight'
@@ -196,7 +196,7 @@ export class HmFileUpload implements OnChanges {
             const image = new Image();
             image.onload = () => {
               if (image.width > this.maxWidth || image.height > this.maxHeight) {
-                this.errorMessage = `Max Image  ${this.maxWidth}px X (${this.maxHeight}px`;
+                this.errorMessage = `Max Image  ${this.maxWidth}px X (${this.maxHeight}px)`;
                 return;
               }
               this.addFileToList(file, fileSize);

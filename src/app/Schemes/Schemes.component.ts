@@ -104,6 +104,7 @@ export class SchemesComponent implements OnInit {
   isEditScenario: boolean = false
   isImageUpload: boolean = false
   fileData: any = [];
+  allowedTypes: any = ['image/png', 'image/jpeg', 'application/pdf'];
 
   eventStartDate: any;
   eventEndDate: any;
@@ -200,6 +201,7 @@ export class SchemesComponent implements OnInit {
     switch (roleId) {
       case 3:
         this.queryOptionsSchemes = {
+
           "index": 0,
           "limit": 10,
           "orderByTable": "schemes",
@@ -213,7 +215,6 @@ export class SchemesComponent implements OnInit {
               "operator": "Ilike",
               "fieldValue": ""   // search by - "" ( empty string) 
             },
-
             {
               "tableName": "schemes",
               "fieldName": "is_deleted",
@@ -631,7 +632,7 @@ export class SchemesComponent implements OnInit {
     console.log("Detail_view", event)
     const schemeId = event.schemeId
 
-    this.schemesService.setSchemeId(schemeId);
+    this.schemesService.storeSchemeId(schemeId);
     this.route.navigate(['layout/schemesDetail'])
 
 
@@ -644,8 +645,21 @@ export class SchemesComponent implements OnInit {
   }
 
 
-  uploadFile($event: Event) {
-    console.log("fileUploadddddd");
+  async uploadFile(event: any) {
+    console.log("fileUploadddddd", event, this.fileData);
+    let i = 0;
+    console.log("FIle", event,i,event.length);
+    const baseUrl = this.apiService.getApiUrl()
+    const response = await this.apiService.uploadImage(event[event.length-1])
+    if (response) {
+       
+       
+      
+      console.log("res",response);
+      
+    }
+
+
   }
 
   clearIconClick($event: Event) {
@@ -655,12 +669,12 @@ export class SchemesComponent implements OnInit {
 
   tableOnSearch(event: any) {
 
-console.log("s",event);
+    console.log("s", event);
 
     this.limit = 10;
-    this.index =0
+    this.index = 0
     this.searchBy = event.target.value
-    this.getSchemeTableData(this.limit,this.index,this.searchBy);
+    this.getSchemeTableData(this.limit, this.index, this.searchBy);
 
   }
 

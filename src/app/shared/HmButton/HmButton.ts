@@ -1,5 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, forwardRef } from '@angular/core';
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FileDown } from '@app/Interface/file';
 import { HmIcon } from '@app/shared/HmIcon/HmIcon';
 
 @Component({
@@ -7,9 +9,19 @@ import { HmIcon } from '@app/shared/HmIcon/HmIcon';
   templateUrl: './HmButton.html',
   styleUrls: ['./HmButton.css'],
   standalone: true,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => HmButton),
+      multi: true
+    }
+  ],
   imports: [CommonModule, HmIcon]
 })
 export class HmButton implements OnInit {
+
+  @Input() isButton: boolean = true
+
   @Input() text: string = ''; // button title text
   @Input() size: string = 'md'; // xs | sm | md | lg | xl
   @Input() variant: string = 'primary'; // primary | secondary | plain
@@ -24,11 +36,56 @@ export class HmButton implements OnInit {
   @Output() onClick: EventEmitter<any> = new EventEmitter(); // for emit the output event
 
 
+  @Input() gap: string = '[20px]'
+  @Input() customWidth: string = ''
+
+  @Input() fileData: FileDown[] = [];
+  @Output() filePathClicked: EventEmitter<FileDown> = new EventEmitter<FileDown>();
+
+
+
+
 
   ngOnInit() {
 
   }
 
+  onChange: any = () => {};
+  onTouch: any = () => {};
+
+  writeValue(value: any): void {
+    if (value !== undefined) {
+      this.fileData = value;
+    }
+  }
+
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouch = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.disable = isDisabled;
+  }
+
+  /**
+   * Handles click
+   * @param event 
+   */
+  handleClick(event: any) {
+    if (!this.disable)
+      this.onClick.emit(event);
+  }
+
+  handleFileClick(file: FileDown) {
+    
+    if (!this.disable)
+      this.filePathClicked.emit(file);
+      this.onTouch();
+  }
   /**
    * Sizes  of hm button component
    */
@@ -39,7 +96,8 @@ export class HmButton implements OnInit {
     lg: 'px-5 py-2  text-base',
     xl: 'px-8 py-2  text-base',
     xxl: 'px-16 py-2  text-base',
-    xxxl: 'px-32 py-2  text-base'
+    xxxl: 'px-32 py-2  text-base',
+    file: 'py-2 text-md'
   };
   /**
    * Varients  of hm button component
@@ -62,6 +120,8 @@ export class HmButton implements OnInit {
     green: 'text-green-500 border border-green-500 dark:border-green-500 shadow-none hover:shadow hover:text-black',
     secondary1: ' text-black border border-gray-300 bg-white',
     secondary2: ' text-black border border-gray-300 bg-gray-300',
+    fileVariant: 'text-blue-500 bg-white underline border-transparent dark:border-transparent shadow-none'
+
 
   };
   /**
@@ -94,17 +154,10 @@ export class HmButton implements OnInit {
     transparent: 'text-gray-700',
     error: "text-red-800",
     danger: 'text-red-700',
-    success: "text-grey-900"
-  };
+    success: "text-grey-900",
+    fileVariant:"text-blue-500"
 
-  /**
-   * Handles click
-   * @param event 
-   */
-  handleClick(event: any) {
-    if (!this.disable)
-      this.onClick.emit(event);
-  }
+  };
 
 
 

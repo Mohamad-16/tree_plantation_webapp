@@ -12,7 +12,7 @@ import { HmTextarea } from "@app/shared/HmTextarea/HmTextarea";
   selector: "editprofile-component, EditprofileComponent",
   templateUrl: './Profile.component.html',
   styleUrls: ['./Profile.component.css'],
-   
+
 })
 export class ProfileComponent implements OnInit {
 
@@ -56,7 +56,7 @@ export class ProfileComponent implements OnInit {
   ];
 
 
-  constructor(private apiService: ApiService, private router: Router, private fb: FormBuilder, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private timeFormat: TimeFormatService, private cdr: ChangeDetectorRef) { }
+  constructor(private apiService: ApiService,  private authService: AuthService,private router: Router, private fb: FormBuilder, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private timeFormat: TimeFormatService, private cdr: ChangeDetectorRef) { }
 
   ngOnInit(): void {
     this.initAdminDetails()
@@ -77,6 +77,7 @@ export class ProfileComponent implements OnInit {
     const adminId = this.authservice.getUserData().adminsDetail.adminId
     const response = await this.apiService.getDFODetails(adminId)
     if (response) {
+      this.authService.storeUserData(response)
       const detail = response.adminsDetail
       this.assignValuesToProfileForm(detail)
     }
@@ -92,9 +93,10 @@ export class ProfileComponent implements OnInit {
 
 
     this.profileForm = this.fb.group({
+
       roleId: [this.roleId, Validators.required],
       photo: [],
-
+      adminId: [null],
       firstName: ['', Validators.required],
       lastName: [''],
       mobileNumber: ['', [Validators.required, this.validService.indianMobileValidator()]],
@@ -140,7 +142,7 @@ export class ProfileComponent implements OnInit {
     this.profileForm.setValue({
 
 
-
+      adminId: profileData.adminId,
       roleId: this.roleId,
       role: profileData.roleId == 2 ? 'DFO' : 'Super Admin',
       firstName: profileData.firstName,
@@ -162,7 +164,7 @@ export class ProfileComponent implements OnInit {
 
     });
 
-    console.log("Assigned value", this.profileForm.value)
+    console.log("Assigned value", this.profileForm.value, profileData)
 
     this.cdr.detectChanges();
 
@@ -275,8 +277,8 @@ export class ProfileComponent implements OnInit {
         photo: baseUrl + response['fileName']
       });
 
-      console.log("profile image",this.profileForm.value);
-      
+      console.log("profile image", this.profileForm.value);
+
     }
   }
 
@@ -319,7 +321,7 @@ export class ProfileComponent implements OnInit {
   async updateOnClick(event: any) {
     try {
       this.profileForm.markAllAsTouched();
-      console.log("Form data", this.profileForm.value);
+      console.log("Form data111", this.profileForm.value);
 
       if (this.profileForm.valid) {
         const image = this.profileForm.value.photo

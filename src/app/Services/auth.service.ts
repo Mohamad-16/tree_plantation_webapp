@@ -1,12 +1,14 @@
 import { Injectable } from '@angular/core';
 
  import * as CryptoJS from 'crypto-js';
+import { environment } from 'environments/environment';
 
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
+  private readonly encryptionKey =  environment.securityKey; 
 
   private userData: any;
   emailId: any;
@@ -42,7 +44,7 @@ export class AuthService {
   }
   storeUserData(response: any) {
     // Encrypt and store response in local storage
-    const encryptedResponse = CryptoJS.AES.encrypt(JSON.stringify(response), 'secret_key').toString();
+    const encryptedResponse = CryptoJS.AES.encrypt(JSON.stringify(response), this.encryptionKey).toString();
     localStorage.setItem('user', encryptedResponse);
   }
 
@@ -50,7 +52,7 @@ export class AuthService {
     // Retrieve and decrypt data from local storage
     const encryptedResponse = localStorage.getItem('user');
     if (encryptedResponse) {
-      const bytes = CryptoJS.AES.decrypt(encryptedResponse, 'secret_key');
+      const bytes = CryptoJS.AES.decrypt(encryptedResponse, this.encryptionKey);
       const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
       return decryptedData;
     }

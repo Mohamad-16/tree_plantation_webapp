@@ -9,6 +9,9 @@ import { ApiService } from "@app/api.service";
 import { SchemeService } from "@app/Services/scheme.service";
 import { QueryParam } from "@app/Interface/query-param";
 import { SchemesSaplingsTableList } from "@app/Interface/schemes-saplings-table-list";
+import { environment } from "environments/environment";
+import { FileDown } from "@app/Interface/file";
+import { FileDownloaderService } from "@app/Services/file-downloader.service";
 
 @Component({
   selector: "schemesDetail-component, SchemesDetailComponent",
@@ -16,23 +19,26 @@ import { SchemesSaplingsTableList } from "@app/Interface/schemes-saplings-table-
   styleUrls: ['./SchemesDetail.component.css']
 })
 export class SchemesDetailComponent implements OnInit {
+  iconEvent($event: Event) {
+    throw new Error('Method not implemented.');
+  }
 
 
 
   // title style
 
   headerFontSize: string = 'sm'
-  headerFontWeight: string = '600'
-  headerTextColor: string = 'text-gray-500'
+  headerFontWeight: string = ''
+  headerTextColor: string = 'text-gray-700'
 
   // field style
 
-  labelHeaderColor: string = 'text-gray-500'
+  labelHeaderColor: string = 'text-gray-700'
   labelHeaderFontSize: string = 'sm'
-  labelHeaderFontWeight: string = '600'
+  labelHeaderFontWeight: string = ''
   labelTextColor: string = ''
   labelTextFontSize: string = 'sm'
-  labelTextFontWeight: string = '600'
+  labelTextFontWeight: string = ''
   labeGap: string = 'gap-[5px]'
 
   // header text
@@ -79,7 +85,7 @@ export class SchemesDetailComponent implements OnInit {
   }
 
 
-  constructor(private apiService: ApiService, private schemesService: SchemeService, private router: Router, private fb: FormBuilder, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private timeFormat: TimeFormatService, private cdr: ChangeDetectorRef) { }
+  constructor(private apiService: ApiService,private fileDownloader: FileDownloaderService, private schemesService: SchemeService, private router: Router, private fb: FormBuilder, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private timeFormat: TimeFormatService, private cdr: ChangeDetectorRef) { }
 
   ngOnInit(): void {
     this.initProfileForm()
@@ -89,47 +95,40 @@ export class SchemesDetailComponent implements OnInit {
   }
 
   async getSchemesDetailById() {
-    const schemeId = await this.schemesService.getSchemeId()
-    console.log("Scheme", schemeId);
-
-
-    const response = await this.apiService.getSchemeById(schemeId)
-
-    console.log("Res", response);
-
-    this.assignValuesToSchemeDetails(response.schemesDetail)
-
-  }
-
-  async getSchemeSablingList() {
-    try {
-      const schemeId = await this.schemesService.getSchemeId()
-
-      this.querySchemeSaplingList.filters[0].fieldValue = schemeId;
-
-      const response = await this.apiService.getSchemesSablingList(this.querySchemeSaplingList);
-      console.log("Response", response);
-      this.saplingDataList = [];
-
-      this.assignSchemesSaplingDataList(this.mapToSchemesSaplingsTableList(response.schemeSaplingsList))
-
-   
-
-    } catch (error) {
-      // Handle error here
-      console.error('Error fetching schemessAPLING table list:', error);
+    const schemeId = await this.schemesService.getSchemeId();
+    if (schemeId !== null) {
+      const response = await this.apiService.getSchemeById(schemeId);
+      this.assignValuesToSchemeDetails(response.schemesDetail);
+    } else {
+      console.log("Scheme ID is null");
     }
   }
 
+
+  async getSchemeSablingList() {
+    try {
+      const schemeId = await this.schemesService.getSchemeId();
+
+      if (schemeId !== null) {
+        this.querySchemeSaplingList.filters[0].fieldValue = schemeId;
+        const response = await this.apiService.getSchemesSablingList(this.querySchemeSaplingList);
+        this.saplingDataList = [];
+        this.assignSchemesSaplingDataList(this.mapToSchemesSaplingsTableList(response.schemeSaplingsList));
+      } else {
+        console.log("Scheme ID is null");
+      }
+    } catch (error) {
+      console.error('Error fetching schemesSAPLING table list:', error);
+    }
+  }
+
+
   mapToSchemesSaplingsTableList(data: any[]): SchemesSaplingsTableList[] {
-    // Check if data is an array
     if (!Array.isArray(data)) {
-      // If data is not an array, return an empty array or handle the error accordingly
       console.error('Data is not an array:', data);
       return [];
     }
 
-    // Now you can safely call map on data
     return data.map(item => ({
       saplingId: parseInt(item.saplingId),
       saplingName: item.saplingName || '',
@@ -141,8 +140,6 @@ export class SchemesDetailComponent implements OnInit {
 
   assignSchemesSaplingDataList(value: SchemesSaplingsTableList[]): void {
     this.saplingDataList = value;
-    console.log("sapling data list", this.saplingDataList);
-
     this.cdr.detectChanges()
   }
 
@@ -174,28 +171,41 @@ export class SchemesDetailComponent implements OnInit {
       console.error('Error: schemeData is undefined.');
       return;
     }
-    console.log("scheme Data", schemeData);
-
-
-
     const schemeStartDate = schemeData.schemeStartDate ? this.timeFormat.formatDate(schemeData.schemeStartDate) : ''
     const schemeEndDate = schemeData.schemeEndDate ? this.timeFormat.formatDate(schemeData.schemeEndDate) : ''
-
     const schemeStartTimeValue = schemeData.schemeStartTime ? this.timeFormat.formatTime(schemeData.schemeStartTime) : '';
     const schemeEndTimeValue = schemeData.schemeEndTime ? this.timeFormat.formatTime(schemeData.schemeEndTime) : '';
+    const baseUrl = environment.imageApiUrl;
+    const profileImageUrl = schemeData.profileImage ? baseUrl + schemeData.profileImage : 'assets/forest1.png';
 
 
-    const baseUrl = this.apiService.getApiUrl()
+    // const fileList = schemeData.attachment.map((file: FileDown, index: number) => {
+    //   return {
+    //     fileName: `Attachment ${index + 1}`,
+    //     filePath: file.filePath
+    //   };
+    // });
 
-   
-    const profileImageUrl = schemeData.profileImage ? baseUrl + schemeData.profileImage : 'assets/forest1.png'; // Concatenate with baseUrl if necessary
 
+    const file = [
+      { filePath: '/path/to/file1' },
+      { filePath: '/path/to/file2' },
+    ];
+
+    const fileList = file.map((file: { filePath: string }, index: number) => {
+      return {
+        fileName: `Attachment ${index + 1}`,
+        filePath: file.filePath
+      };
+    });
+
+    
 
     // Assign values to form controls
     this.schemesDetailForm.setValue({
       schemeId: schemeData.schemeId || '',
       schemeName: schemeData.schemeName || '',
-      attachment: schemeData.attachment || '',
+      attachment: fileList,
       description: schemeData.description || '',
       venue: schemeData.venue || '',
       addressLine1: schemeData.addressLine1 || '',
@@ -209,13 +219,9 @@ export class SchemesDetailComponent implements OnInit {
       isActive: schemeData.isActive || true,
       district: schemeData.district || '',
       area: schemeData.area || '',
-      profileImage: profileImageUrl  
+      profileImage: profileImageUrl
     });
-
-    console.log("Assigned value to scheme details", this.schemesDetailForm.value);
-
     this.setBadgeValue(schemeData.isActive)
-
     this.cdr.detectChanges();
   }
 
@@ -234,7 +240,7 @@ export class SchemesDetailComponent implements OnInit {
 
   cancelOnClick(event: any) {
     this.router.navigate(['layout/schemes']);
-    }
+  }
 
 
 
@@ -249,4 +255,26 @@ export class SchemesDetailComponent implements OnInit {
 
 
 
+
+
+  onFilePathClicked(file: FileDown): void {
+    const baseUrl = environment.imageApiUrl;
+
+    // const fileUrl = baseUrl+file.filePath;
+
+    const fileUrl = 'https://tsserver.hakunamatatatech.io/uploads/e1ca605b-276a-4a1e-af4b-1202be606efe.pdf';
+
+    // const fileUrl =environment.imageApiUrl + file.filePath
+    const filename = this.getFilenameFromUrl(fileUrl);
+    
+    this.fileDownloader.downloadFile(fileUrl).subscribe(blob => {
+      const link = document.createElement('a');
+      link.href = window.URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+    });
+  }
+  private getFilenameFromUrl(url: string): string {
+    return url.substring(url.lastIndexOf('/') + 1);
+  }
 }

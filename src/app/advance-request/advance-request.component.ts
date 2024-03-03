@@ -178,12 +178,7 @@ export class AdvanceRequestComponent implements OnInit {
               "operator": "=",
               "fieldValue": false
             },
-            {
-              "tableName": "users",
-              "fieldName": "isDeleted",
-              "operator": "=",
-              "fieldValue": false
-            },
+           
 
           ]
         };

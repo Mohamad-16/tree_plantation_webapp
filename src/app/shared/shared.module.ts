@@ -45,7 +45,7 @@ import { CustomPop } from "./CustomPop/CustomPop";
 @NgModule({
   declarations: [],
   imports: [
-    FormsModule,ReactiveFormsModule,
+    FormsModule, ReactiveFormsModule,
     CommonModule,
     HmAdvancedFilter,
     HmAutocomplete,
@@ -84,8 +84,8 @@ import { CustomPop } from "./CustomPop/CustomPop";
     HmPopover,
     HmDatePickerN,
     LabelText,
-    CustomPop
-  
+    CustomPop,
+
   ],
   exports: [
     HmAdvancedFilter,
@@ -126,6 +126,6 @@ import { CustomPop } from "./CustomPop/CustomPop";
     LabelText,
     HmDatePickerN,
     CustomPop,
-    ],
+  ],
 })
-export class SharedModule {}
+export class SharedModule { }

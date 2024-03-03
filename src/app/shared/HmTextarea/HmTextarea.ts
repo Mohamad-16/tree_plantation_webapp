@@ -41,7 +41,7 @@ export class HmTextarea implements OnInit,ControlValueAccessor  {
   @Output() onBlur: EventEmitter<any> = new EventEmitter();
   @Output() onFocus: EventEmitter<any> = new EventEmitter();
   @Output() onKeyup = new EventEmitter();
-
+  @Input() textareaHeight: number=100;
   onTouched: any = () => { };
   /**
    * Determines whether value change on
