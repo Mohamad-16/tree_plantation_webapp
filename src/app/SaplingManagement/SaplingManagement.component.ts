@@ -24,6 +24,7 @@ export class SaplingManagementComponent implements OnInit {
   selectedRowIds: any = []
   dataList: any[] = [];
   autoApproved: boolean | undefined;
+  loading:boolean=false;
   
  
     constructor(public apiService: ApiService,private saplingService: SaplingServiceService,private authService: AuthService, private router : Router) {
@@ -187,8 +188,9 @@ export class SaplingManagementComponent implements OnInit {
               "fieldValue": autoApproved
           });
       }
-  
+      this.loading = true;
       const response = await this.apiService.getSaplingsTableList(this.queryOptions);
+      this.loading = false;
       if (response && 'saplingRequestsList' in response) {
           this.dataList = (response as SaplingsTableResponse).saplingRequestsList;
           this.total = (response as SaplingsTableResponse).total;
@@ -202,8 +204,9 @@ export class SaplingManagementComponent implements OnInit {
     async getTableData(payload: QueryParam) {
       try {
         console.log(payload,'payload');
-        
+        this.loading = true;
         const response = await this.apiService.getSaplingsTableList(payload);
+        this.loading = false;
         // Check if response is defined and contains schemesList
         if (response && 'saplingRequestsList' in response) {
           this.dataList = (response as SaplingsTableResponse).saplingRequestsList;

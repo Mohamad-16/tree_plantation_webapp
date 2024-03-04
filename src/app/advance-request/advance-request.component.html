@@ -66,6 +66,7 @@
             (onHeadOrRowCheckboxChange)="handleRowCheckboxChange($event.data,$event.isChecked)"
           
           ></HmTable>
+          <HmLoader *ngIf="loading" [isLoading]="loading"></HmLoader>
           <HmPagination
             [total]="total"
             [pageList]="pageList"

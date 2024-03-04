@@ -26,6 +26,7 @@ export class DashboardComponent implements OnInit {
 
   async getList(){
     try {
+      
       this.dashBoardDetails = await this.apiService.getUpcomingschemes();
     } catch (error) {
       console.error('Error fetching dashboard data:', error);
