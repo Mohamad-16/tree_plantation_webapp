@@ -21,20 +21,21 @@ export class NurseryDetailComponent implements OnInit {
 
 
 
+  
   // title style
 
   headerFontSize: string = 'sm'
-  headerFontWeight: string = '600'
-  headerTextColor: string = 'text-gray-500'
+  headerFontWeight: string = ''
+  headerTextColor: string = 'text-gray-700'
 
   // field style
 
-  labelHeaderColor: string = 'text-gray-500'
+  labelHeaderColor: string = 'text-gray-700'
   labelHeaderFontSize: string = 'sm'
-  labelHeaderFontWeight: string = '600'
+  labelHeaderFontWeight: string = ''
   labelTextColor: string = ''
   labelTextFontSize: string = 'sm'
-  labelTextFontWeight: string = '600'
+  labelTextFontWeight: string = ''
   labeGap: string = 'gap-[5px]'
 
   // header text
@@ -91,39 +92,36 @@ export class NurseryDetailComponent implements OnInit {
   }
 
   async getNurseryDetailById() {
-    // const nurseryId = await this.nurseryService.getNurseryId()
-    const nurseryId = 81
-    console.log("nurseryId", nurseryId);
-
-
-    const response = await this.apiService.getNurseryById(nurseryId)
-
-    console.log("Res", response);
-
-    this.assignValuesToNurseryDetails(response.nurseriesDetail)
-
-  }
-
-  async getNurserySablingList() {
     try {
-      const nurseryId = await this.nurseryService.getNurseryId()
-
-      this.queryNurserySaplingList.filters[0].fieldValue = nurseryId;
-
-      const response = await this.apiService.getNurserySaplingList(this.queryNurserySaplingList);
-      console.log("Response", response,this.queryNurserySaplingList,nurseryId);
-      this.saplingDataList = [];
-
-      this.assignNurserySaplingDataList(this.mapToNurserySaplingsTableList(response.nurserySaplingsList))
-
-   
-
+      const nurseryId = await this.nurseryService.getNurseryId();
+      if (nurseryId !== null) {
+        const response = await this.apiService.getNurseryById(nurseryId);
+        this.assignValuesToNurseryDetails(response.nurseriesDetail);
+      } else {
+        console.log("Nursery ID is null");
+      }
     } catch (error) {
       // Handle error here
-      console.error('Error fetching schemessAPLING table list:', error);
+      console.error('Error fetching nursery details:', error);
     }
   }
-
+  
+  async getNurserySablingList() {
+    try {
+      const nurseryId = await this.nurseryService.getNurseryId();
+      if (nurseryId !== null) {
+        this.queryNurserySaplingList.filters[0].fieldValue = nurseryId;
+        const response = await this.apiService.getNurserySaplingList(this.queryNurserySaplingList);
+        this.saplingDataList = [];
+        this.assignNurserySaplingDataList(this.mapToNurserySaplingsTableList(response.nurserySaplingsList));
+      } else {
+        console.log("Nursery ID is null");
+      }
+    } catch (error) {
+      console.error('Error fetching nursery sapling list:', error);
+    }
+  }
+  
   mapToNurserySaplingsTableList(data: any[]): NurserySaplingList[] {
     if (!Array.isArray(data)) {
       console.error('Data is not an array:', data);

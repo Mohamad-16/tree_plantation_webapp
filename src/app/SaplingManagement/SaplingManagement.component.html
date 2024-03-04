@@ -10,10 +10,14 @@
       </div>
       <div class="gap-[25px] flex flex-col w-[100%] lt-sm:h-fit shrink-0 justify-center items-start self-stretch">
         <div
-          class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch">
-          <HmInputBox placeHolder="Search by EventName, Organizer,NurseryName"
-            class="flex-col shrink-0 w-96 justify-start items-start" leadingIcon="i-[hm--searchlg]"
-            (onKeyup)="tableOnSearch($event)"></HmInputBox>
+          class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch"
+        >
+          <HmInputBox
+            placeHolder="Search by EventName"
+            class="flex-col shrink-0 w-96 justify-start items-start"
+            leadingIcon="i-[hm--searchlg]"
+            (onKeyup)="tableOnSearch($event)"
+          ></HmInputBox>
           <div
             class="gap-[12px] flex flex-row min-w-[146px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center">
           </div>
@@ -63,19 +67,7 @@
         <HmButton text="Cancel" size="md" variant="transparent"
           class="flex-row shrink-0 justify-center items-center  " (onClick)="cancelOnClick($event)">
         </HmButton>
-        <HmButton text="Delete" size="md" variant="transparent" class="flex-row shrink-0 justify-center items-center"
-          iconLeading="i-[hm--trash01]" (onClick)="deleteButtonClick($event)"></HmButton>
-
-        <!-- <HmButton text="Rejected" size="md" variant="error" textSize="lg" iconLeading="i-[hm--xclose]"
-          class="flex-row shrink-0 justify-center items-center" (onClick)="rejectOnClick($event)"></HmButton>
-
-        <HmButton text="Tranfer_To_RO" size="md" variant="transfertoro"
-          class="flex-row shrink-0 justify-center items-center " iconLeading="i-[hm--usercheck01]"
-          (onClick)="tranferToROClick($event)"></HmButton>
-
-        <HmButton text="Approved" size="lg" variant="success" iconLeading="i-[hm--check]"
-          class="flex-row shrink-0 justify-center items-center" (onClick)="approveOnClick($event)"></HmButton>
-  -->
+      
           <CustomPop
           [text]="'Rejected'"
           [variant]="'error'"
@@ -102,6 +94,7 @@
         >
           
         </CustomPop>
+
         <CustomPop
         [text]="'Tranfer_To_RO'"
         [variant]="'transfertoro'"

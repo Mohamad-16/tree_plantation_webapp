@@ -25,4 +25,14 @@ export interface multiReject{
     saplingRequestIds: [];
     rejectedResaon: string;
 }
+export interface QueryParam2 {
+    searchBy?:string;
+    index?: number;
+    limit?: number;
+    orderByTable?: string;
+    orderByField?: string;
+    sort?: 'asc' | 'desc' | 'DESC';
 
+    aggregator: 'and' | 'or';
+    filters: Filter[];
+}

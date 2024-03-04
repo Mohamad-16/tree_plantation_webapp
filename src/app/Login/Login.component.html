@@ -60,10 +60,13 @@
                   <HmInputBox label="Password" color="text-white" placeHolder="Enter the password"
                     [inputType]="showPassword ? 'text' : 'password'" formControlName="password"
                     class="flex-row shrink-0 py-2 w-[100%] justify-start items-start"
-                    (onKeyInput)="checkPasswordError()" [trailingIcon]="showPassword ? 'i-[hm--eye]' : 'i-[hm--eyeoff]'"
-                    (onIconClick)="onToggleShowPassword()"></HmInputBox>
+                    (onKeyInput)="checkPasswordError()"
+                    (onClickIcon)="onToggleShowPassword()" [trailingIcon]="showPassword ? 'i-[hm--eye]' : 'i-[hm--eyeoff]'">
+                  </HmInputBox>
                   <div *ngIf="passwordError" class="text-red-500">{{ passwordError }}</div>
                 </div>
+                
+              
                 <!-- <label class="flex flex-col text-white justify-start items-start self-stretch mt-2">Email</label>
 (onKeyInput)="checkPasswordError()"
         <input class="w-[100%] p-2 h-[34px] border-gray-400 rounded test-white"
@@ -141,7 +144,7 @@
 
                   <div class="py-2">
                     <label class="flex items-center cursor-pointer">
-                      <HmCheckbox class="flex-shrink-0 mb-2 "></HmCheckbox>
+                      <HmCheckbox (onChange)="checkBox($event)" class="flex-shrink-0 mb-2 "></HmCheckbox>
                       <span class="text-px-3.5 text-white">Remember me</span>
                     </label>
                   </div>
@@ -152,6 +155,8 @@
                       textSize="sm" class="flex-row shrink-0 justify-end items-center ">
                     </HmButton>
                   </div>
+                
+
 
                 </div>
 
@@ -160,28 +165,21 @@
                     class="flex-row shrink-0  rounded text-white bg-lime-800 justify-center items-center self-stretch mt-2">
                   </HmButton>
                 </div>
-
-
               </form>
             </div>
             <div *ngIf="forgotPasswordMode" class="w-[75%]">
               <form [formGroup]="form1">
-
-
                 <div class="from-group py-2">
                   <div class="py-2">
                     <HmLabel text="Forget Password" fontSize="xxl" fontWeight="800" fontStyle="inter"
                       class="flex-row shrink-0 justify-start py-2 items-start text-white"></HmLabel>
                   </div>
-
-
                   <div class="py-2">
-
                     <HmInputBox label="Email" color="text-white" placeHolder="Enter the email" inputType="string"
                       formControlName="username" class="flex-row shrink-0 py-2 justify-start items-start"
                       (onKeyInput)="checkEmailErrors()"></HmInputBox>
                     <div *ngIf="emailError" class="text-red-500">{{ emailError }}</div>
-                    <!-- <div *ngIf="errorMessage" class="text-red-500">{{ errorMessage }}</div> -->
+                     <!-- <div *ngIf="errorMessage" class="text-red-500">{{ errorMessage }}</div>  -->
                   </div>
 
                 </div>

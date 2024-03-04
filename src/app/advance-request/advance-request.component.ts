@@ -4,6 +4,7 @@ import { ApiService } from "@app/api.service";
 import { ActivatedRoute, ResolveStart, Router } from "@angular/router";
 import { QueryParam } from '@app/Interface/query-param';
 import { AdvanceSaplingsTableResponse } from '@app/Interface/schemes-table-response';
+import { SaplingServiceService } from '@app/Services/sapling-service.service';
 import { AuthService } from '@app/Services/auth.service';
 
 @Component({
@@ -12,7 +13,24 @@ import { AuthService } from '@app/Services/auth.service';
   styleUrls: ['./advance-request.component.css']
 })
 
-export class AdvanceRequestComponent implements OnInit {
+export class AdvanceRequestComponent implements OnInit{
+ 
+  openDetailedView(event: any) {
+    console.log("Event:", event);
+    console.log("Router:", this.router);
+  
+    const saplingId = event?.
+    saplingRequestId; // Using optional chaining in case event is undefined
+    if (saplingId) {
+      this.saplingService.setSaplingId(saplingId);
+      console.log("Navigating to saplingdetails");
+      console.log("saplingId",saplingId);
+      
+      this.router.navigate(["/layout/advancesaplingDetail"]);
+    } else {
+      console.error("saplingId not found in event:", event);
+    }
+  }
 
   // tab list
   tabList = [
@@ -63,9 +81,9 @@ export class AdvanceRequestComponent implements OnInit {
       type: "select",
       columnName: "RO Approval Status",
       dataField: "executedStatus",
-    
+
       isSorting: false,
-      
+
     },
     // {
     //   type: "Action",
@@ -103,17 +121,22 @@ export class AdvanceRequestComponent implements OnInit {
 
 
 
-  constructor(public apiService: ApiService, private authService: AuthService, private route: ActivatedRoute, private router: Router, private cdr: ChangeDetectorRef) {
+  constructor(public apiService: ApiService, private authService: AuthService, private route: ActivatedRoute, private router: Router, private cdr: ChangeDetectorRef, private saplingService: SaplingServiceService) {
 
   }
   ngOnInit(): void {
 
-    const roleId = this.authService.getUserData().adminsDetail.roleId
-    this.assignQueryParam(roleId)
+    const userDetail = this.authService.getUserData().adminsDetail
+
+    this.assignQueryParam(userDetail.roleId)
+    const districtFilter = this.queryOptions.filters.find(filter => filter.fieldName === "district");
+
+    if (districtFilter) {
+      districtFilter.fieldValue = userDetail.workLocationDistrict
+    }
+    
     this.executedStatus = 'Pending'
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
-
-
   }
 
 
@@ -124,10 +147,9 @@ export class AdvanceRequestComponent implements OnInit {
     this.queryOptions.filters[1].fieldValue = searchBy
 
     const response = await this.apiService.getadvanceRequest(this.queryOptions)
-    if (response  ) {
+    if (response) {
       this.dataList = response.saplingRequestsList
       this.total = response.total
-      console.log("Res", this.dataList, this.total)
       this.cdr.detectChanges()
     }
   }
@@ -174,12 +196,7 @@ export class AdvanceRequestComponent implements OnInit {
               "operator": "=",
               "fieldValue": false
             },
-            {
-              "tableName": "users",
-              "fieldName": "isDeleted",
-              "operator": "=",
-              "fieldValue": false
-            },
+           
 
           ]
         };
@@ -211,7 +228,7 @@ export class AdvanceRequestComponent implements OnInit {
               "tableName": "users",
               "fieldName": "district",
               "operator": "=",
-              "fieldValue": "Virudhunagar"
+              "fieldValue": ""
             },
             {
               "tableName": "saplingRequests",
@@ -242,10 +259,6 @@ export class AdvanceRequestComponent implements OnInit {
   }
 
 
-
-  openDetailedView() {
-    this.router.navigate(['saplingsdetailview']);
-  }
 
   iconClickView(event: any) {
     if (event.type === 'edit') {
@@ -334,7 +347,7 @@ export class AdvanceRequestComponent implements OnInit {
 
   tableOnSearch(event: any) {
 
-    this.searchBy = event
+    this.searchBy = event.target.value
 
 
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)

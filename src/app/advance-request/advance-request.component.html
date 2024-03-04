@@ -23,10 +23,10 @@
           class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch"
         >
           <HmInputBox
-            placeHolder="Search by Name"
+            placeHolder="Search by Requester Name"
             class="flex-col shrink-0 w-96 justify-start items-start"
             leadingIcon="i-[hm--searchlg]"
-            (onInputvalueChange)="tableOnSearch($event)"
+            (onKeyup)="tableOnSearch($event)"
           ></HmInputBox>
           <div
             class="gap-[12px] flex flex-row min-w-[146px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center"
@@ -60,7 +60,7 @@
             [columnList]="columnlist"
             [dataList]="dataList"
             class="flex-row shrink-0 justify-start items-start self-stretch"
-            (onActionClick)="openDetailedView() "
+            (onActionRowClick)="openDetailedView($event)"
             (iconMultiActionClick)="iconClickView($event)"
             idColumnName="eventName"
             (onHeadOrRowCheckboxChange)="handleRowCheckboxChange($event.data,$event.isChecked)"

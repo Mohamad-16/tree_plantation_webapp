@@ -11,3 +11,8 @@ export interface SchemesSaplingsTableListSelect {
     saplingName: string,
 }
 
+export interface SaplingList{
+    saplingName: string,
+    quantity: number,
+   
+}
