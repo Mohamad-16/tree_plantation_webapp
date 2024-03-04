@@ -153,7 +153,7 @@ export class HmNavMenuLeft1 implements OnInit {
   ngOnInit(): void {
     this.menuListVary = JSON.parse(JSON.stringify(Array.from(this.menuList)));
   
-    const encryptedTitle = localStorage.getItem('activeMenu');
+    const encryptedTitle = sessionStorage.getItem('activeMenu');
     let decryptedTitle = '';
   
     if (encryptedTitle) {

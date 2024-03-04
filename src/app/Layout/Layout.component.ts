@@ -202,11 +202,8 @@ export class LayoutComponent implements OnInit {
       this.router.navigate([event.href]);
     }
     if (event.label === "Logout") {
-      localStorage.removeItem("activeMenu");
-
+      sessionStorage.removeItem('activeMenu');
       this.router.navigate([event.href]);
-
-
     }
   }
 

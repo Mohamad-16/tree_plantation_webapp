@@ -130,7 +130,7 @@
           class="flex-row shrink-0 justify-start items-start self-stretch"
         ></HmTable>
 
-
+        <HmLoader *ngIf="loading" [isLoading]="loading"></HmLoader>
         
         <HmPagination
           [total]="totalCount"

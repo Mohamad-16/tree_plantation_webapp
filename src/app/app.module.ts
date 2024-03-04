@@ -22,7 +22,7 @@ import { ProfileComponent } from './Profile/Profile.component';
 import { SchemesDetailComponent } from './SchemesDetail/SchemesDetail.component';
 import { NurseryDetailComponent } from './NurseryDetail/NurseryDetail.component';
 import { UserdetailsComponent } from './UserManagementUser/common/userdetails/userdetails.component';
-
+import { HmLoader } from './shared/HmLoader/HmLoader';
 
 
 
@@ -44,6 +44,7 @@ import { UserdetailsComponent } from './UserManagementUser/common/userdetails/us
         NurseryDetailComponent,
         AdvanceRequestComponent,
         UserdetailsComponent,
+        HmLoader
     ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
     bootstrap: [AppComponent],

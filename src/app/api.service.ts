@@ -43,7 +43,7 @@ export class ApiService {
   setCurrentTitle(title: string) {
     this.currentTitleSubject.next(title);
     const encryptedTitle = CryptoJS.AES.encrypt(title, 'secret passphrase').toString();
-    localStorage.setItem('activeMenu', encryptedTitle);
+    sessionStorage.setItem('activeMenu', encryptedTitle);
   }
 
   getCurrentTitle(): Observable<string> {
@@ -400,8 +400,9 @@ export class ApiService {
     });
 
     try {
-      const response = await this.http.put<any>(this.apiUrl + `webAdmin/changePassword/${id}`, payload, {
+      const response = await this.http.put<any>(this.apiUrl + `webAdmin/changePassword/${id}`, {
         headers: headers,
+        body: payload
       }).toPromise();
       return response;
     } catch (error) {
@@ -564,16 +565,15 @@ export class ApiService {
     }
   }
 
-  async nurseryDelete(id: string, body: any): Promise<any> {
+  async nurseryDelete(id: number): Promise<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
 
     try {
-      const response = await this.http.delete<any>(this.apiUrl + 'nurseries/' + id, {
+      const response = await this.http.delete<any>(this.apiUrl + 'webAdmin/deleteNursery/' + id, {
         headers: headers,
-        body: body
       }).toPromise();
 
       return response;
@@ -624,6 +624,24 @@ export class ApiService {
       }
     );
 
+  }
+
+  async userROareaDelete(id: any, body: any): Promise<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.delete<any>(this.apiUrl +`officerAreas/${id}`, {
+        headers: headers,
+        body: body
+      }).toPromise();
+
+      return response;
+    } catch (error) {
+      throw error;
+    }
   }
 
   getFliterAdmin(role_type_id: number, limit: number, offset: number, search_by: any, search_role_type_id: number): Observable<any> {
@@ -903,21 +921,22 @@ export class ApiService {
       throw error; 
     }
   }
-  async deleteRO(payload: QueryDeleteParam, id: number): Promise<any> {
+
+  async deleteRO(payload:any, id: number): Promise<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
 
     try {
-      const response = await this.http.put<any>(this.apiUrl + `webAdmin/deleteAdmin/${id}`, payload, {
+      const response = await this.http.delete<any>(this.apiUrl + `webAdmin/deleteAdmin/${id}`, {
         headers: headers,
+        body: payload
       }).toPromise();
+
       return response;
     } catch (error) {
-      
-      console.error('Error deleting scheme:', error);
-      throw error; 
+      throw error;
     }
   }
 
@@ -1053,7 +1072,7 @@ export class ApiService {
     });
 
     try {
-      const response = await this.http.post<any>(this.apiUrl + ` webAdmin/addRO`, payload, {
+      const response = await this.http.post<any>(this.apiUrl + `webAdmin/addRO`, payload, {
         headers: headers,
       }).toPromise();
       return response;
