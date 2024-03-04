@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { QueryParam } from "@app/Interface/query-param";
 import {  SaplingsTableResponse } from "@app/Interface/schemes-table-response";
 import { SaplingServiceService } from "@app/Services/sapling-service.service";
+import { AuthService } from "@app/Services/auth.service";
  
 @Component({
   selector: "sapling-management-component, SaplingManagementComponent",
@@ -22,57 +23,180 @@ export class SaplingManagementComponent implements OnInit {
   selectedItem: any;
   selectedRowIds: any = []
   dataList: any[] = [];
-  queryOptions: QueryParam = {
-    index: 0,
-    limit: 100,
-    orderByTable: "saplingRequests",
-    orderByField: "saplingRequestId",
-    sort: "DESC",
-    aggregator: "and",
-    filters: [
-     
-        {
-            tableName: "saplingRequests",
-            fieldName: "executedStatus",
-            operator: "=",
-            fieldValue: "Pending"
-        },        {
-            tableName: "saplingRequests",
-            fieldName: "eventName",
-            operator: "Ilike",
-            fieldValue: this.searchValue ? this.searchValue : ""
-        },
-        {
-            tableName: "saplingRequests",
-            fieldName: "autoApproved",
-            operator: "=",
-            fieldValue: false
-        },
-        {
-            tableName: "users",
-            fieldName: "isActive",
-            operator: "=",
-            fieldValue: true
-        },
-        {
-            tableName: "users",
-            fieldName: "isDeleted",
-            operator: "=",
-            fieldValue: false
-        }
-    ]
-  }
-
+  autoApproved: boolean | undefined;
+  
  
-    constructor(public apiService: ApiService,private saplingService: SaplingServiceService, private router : Router) {
+    constructor(public apiService: ApiService,private saplingService: SaplingServiceService,private authService: AuthService, private router : Router) {
 
+    }
+    assignQueryParam(roleId: number) {
+      switch (roleId) {
+        case 3:
+          this.queryOptions = {
+            "index": 0,
+            "limit": 100,
+            "orderByTable": "saplingRequests",
+            "orderByField": "saplingRequestId",
+            "sort": "DESC",
+            "aggregator": "and",
+            "filters": [
+              {
+                "tableName": "saplingRequests",
+                "fieldName": "executedStatus",
+                "operator": "=",
+                "fieldValue": "Pending"
+              },
+              {
+                "tableName": "users",
+                "fieldName": "fullName",
+                "operator": "Ilike",
+                "fieldValue": ""
+              },
+              {
+                "tableName": "saplingRequests",
+                "fieldName": "currentBooking",
+                "operator": "=",
+                "fieldValue": true
+              },
+              {
+                "tableName": "users",
+                "fieldName": "isActive",
+                "operator": "=",
+                "fieldValue": true
+              },
+              {
+                "tableName": "users",
+                "fieldName": "isDeleted",
+                "operator": "=",
+                "fieldValue": false
+              },
+              {
+                "tableName": "saplingRequests",
+                "fieldName": "autoApproved",
+                "operator": "=",
+                "fieldValue": false       // auto - > true /  false 
+            },
+             
+  
+            ]
+          };
+          break;
+  
+        case 1:
+          this.queryOptions = {
+            "index": 0,
+            "limit": 100,
+            "orderByTable": "saplingRequests",
+            "orderByField": "saplingRequestId",
+            "sort": "DESC",
+            "aggregator": "and",
+            "filters": [
+  
+              {
+                "tableName": "saplingRequests",
+                "fieldName": "executedStatus",
+                "operator": "=",
+                "fieldValue": "Pending"
+              },
+              {
+                "tableName": "users",
+                "fieldName": "fullName",
+                "operator": "Ilike",
+                "fieldValue": ""
+              },
+              {
+                "tableName": "users",
+                "fieldName": "district",
+                "operator": "=",
+                "fieldValue": ""
+              },
+              {
+                "tableName": "saplingRequests",
+                "fieldName": "currentBooking",
+                "operator": "=",
+                "fieldValue": true
+              },
+              {
+                "tableName": "users",
+                "fieldName": "isActive",
+                "operator": "=",
+                "fieldValue": true
+              },
+              {
+                "tableName": "users",
+                "fieldName": "isDeleted",
+                "operator": "=",
+                "fieldValue": false
+              },
+              {
+                "tableName": "saplingRequests",
+                "fieldName": "autoApproved",
+                "operator": "=",
+                "fieldValue": false       // auto - > true /  false 
+            },
+            ]
+          };
+          break;
+  
+        default:
+  
+          break;
+      }
     }
   
+    queryOptions!: QueryParam
+    limit: number = 10;
+    index: number = 0;
+    executedStatus: string = 'Pending'
+    searchBy: string = ''
     ngOnInit(): void {
-      this.getTableData(this.queryOptions)
-   
-    }
-
+      const userDetail = this.authService.getUserData().adminsDetail;
+  
+      // Assign query parameters based on user role
+      this.assignQueryParam(userDetail.roleId);
+  
+      // Modify district filter if exists
+      const districtFilter = this.queryOptions.filters.find(filter => filter.fieldName === "district");
+      if (districtFilter) {
+          districtFilter.fieldValue = userDetail.workLocationDistrict;
+      }
+      
+      this.executedStatus = 'Pending';
+      const autoApproved = true; // Set autoApproved to true if needed
+      this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy, autoApproved);
+  }
+  
+    async loadTableData(limit: number, index: number, executedStatus: string, searchBy: string, autoApproved: boolean) {
+      this.queryOptions.limit = limit;
+      this.queryOptions.index = index;
+      this.queryOptions.filters[0].fieldValue = executedStatus;
+      this.queryOptions.filters[1].fieldValue = searchBy;
+      
+      // Set autoApproved filter
+      const autoApprovedFilterIndex = this.queryOptions.filters.findIndex(filter => filter.fieldName === "autoApproved");
+      if (autoApprovedFilterIndex !== -1) {
+          this.queryOptions.filters[autoApprovedFilterIndex].fieldValue = autoApproved;
+          console.log("auto", this.queryOptions.filters[autoApprovedFilterIndex].fieldValue);
+          
+      } else {
+          // If autoApproved filter doesn't exist, add it
+          this.queryOptions.filters.push({
+              "tableName": "saplingRequests",
+              "fieldName": "autoApproved",
+              "operator": "=",
+              "fieldValue": autoApproved
+          });
+      }
+  
+      const response = await this.apiService.getSaplingsTableList(this.queryOptions);
+      if (response && 'saplingRequestsList' in response) {
+          this.dataList = (response as SaplingsTableResponse).saplingRequestsList;
+          this.total = (response as SaplingsTableResponse).total;
+  
+          console.log("data", this.dataList);
+          console.log("total", this.total);
+      } 
+  }
   
     // loat the table data for schemes
     async getTableData(payload: QueryParam) {
@@ -126,59 +250,56 @@ export class SaplingManagementComponent implements OnInit {
   // }
 
   // Details page redirect function
-  tableOnSearch(event: any) {
-    console.log("eventgt",event);
-    console.log(this.queryOptions,'queryoptions');
-    const newpayload: QueryParam = {
-      index: 0,
-    limit: 100,
-    orderByTable: "saplingRequests",
-    orderByField: "saplingRequestId",
-    sort: "DESC",
-    aggregator: "and",
-    filters: [
+  // tableOnSearch(event: any) {
+  //   console.log("eventgt",event);
+  //   console.log(this.queryOptions,'queryoptions');
+  //   const newpayload: QueryParam = {
+  //     index: 0,
+  //   limit: 100,
+  //   orderByTable: "saplingRequests",
+  //   orderByField: "saplingRequestId",
+  //   sort: "DESC",
+  //   aggregator: "and",
+  //   filters: [
      
-        {
-            tableName: "saplingRequests",
-            fieldName: "executedStatus",
-            operator: "=",
-            fieldValue: "Pending"
-        },
-        {
-          tableName: "saplingRequests",
-          fieldName: "currentBooking",
-          operator: "=",
-          fieldValue: true
-      },
-        {
-            tableName: "saplingRequests",
-            fieldName: "autoApproved",
-            operator: "=",
-            fieldValue: false
-        },
-        {
-            tableName: "users",
-            fieldName: "isActive",
-            operator: "=",
-            fieldValue: true
-        },
-        {
-            tableName: "users",
-            fieldName: "isDeleted",
-            operator: "=",
-            fieldValue: false
-        },        {
-          tableName: "saplingRequests",
-          fieldName: "eventName",
-          operator: "Ilike",
-          fieldValue: this.searchValue ? this.searchValue : ""
-      }
-    ]
-    }
-    this.searchValue = event.target.value;    
-    this.getTableData(newpayload);
-    console.log("ssss",this.searchValue);
+  //       {
+  //           tableName: "saplingRequests",
+  //           fieldName: "executedStatus",
+  //           operator: "=",
+  //           fieldValue: "Pending"
+  //       },
+  //       {
+  //           tableName: "saplingRequests",
+  //           fieldName: "autoApproved",
+  //           operator: "=",
+  //           fieldValue: false
+  //       },
+  //       {
+  //           tableName: "users",
+  //           fieldName: "isActive",
+  //           operator: "=",
+  //           fieldValue: true
+  //       },
+  //       {
+  //           tableName: "users",
+  //           fieldName: "isDeleted",
+  //           operator: "=",
+  //           fieldValue: false
+  //       },
+  //   ]
+  //   }
+  //   this.searchValue = event.target.value;    
+  //   this.getTableData(newpayload);
+  //   console.log("ssss",this.searchValue);
     
+  // }
+
+  tableOnSearch(event: any) {
+
+    this.searchBy = event.target.value
+    // this.autoApproved= event.target.value
+const autoApproved = true
+    this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy, autoApproved)
   }
 
   openDetailedView(event: any) {
@@ -315,52 +436,84 @@ export class SaplingManagementComponent implements OnInit {
   pageList = [5, 25, 50, 75, 100];
 
   excutedName = ''
+  // tabChange(event: any) {
+  //   // console.log(event ,'event tabbb');
+  //   switch (event.name) {
+  //     case "Request":
+  //       this.queryOptions.filters[0].fieldValue = "Pending";
+  //       this.getTableData(this.queryOptions);
+  //       break;
+  //     case "Transfer to Ro":
+  //       this.queryOptions.filters[0].fieldValue = "Transferred to RO";
+  //       this.getTableData(this.queryOptions);
+  //       break;
+  //     case "Approved":
+  //       this.queryOptions.filters[0].fieldValue = "Approved";
+  //       this.getTableData(this.queryOptions);
+  //       break;
+  //     case "Rejected":
+  //       this.queryOptions.filters[0].fieldValue = "Rejected";
+  //       this.getTableData(this.queryOptions);
+  //       break;
+  //     case "Auto Approved":
+  //       this.queryOptions.filters[2].fieldValue = "true";
+  //       this.getTableData(this.queryOptions);
+  //       break;
+  //       case "Transfer to Ro":
+  //         this.queryOptions.filters[0].fieldValue = "Transferred to RO";
+  //         this.getTableData(this.queryOptions); 
+  //         break;
+  //         case "Approved":
+  //           this.queryOptions.filters[0].fieldValue = "Approved";
+  //           this.getTableData(this.queryOptions); 
+  //           break;
+  //       case "Rejected":
+  //         this.queryOptions.filters[0].fieldValue = "Rejected";
+  //         this.getTableData(this.queryOptions); 
+  //         break;
+  //         case "Auto Approved":
+  //           this.queryOptions.filters[0].fieldValue = "Approved";
+  //           this.queryOptions.filters[2].fieldValue = "true";
+  //         this.getTableData(this.queryOptions); 
+  //         break;
+  //     default:
+  //       break;
+  //   }
+
+
+  // }
   tabChange(event: any) {
-    // console.log(event ,'event tabbb');
     switch (event.name) {
-      case "Request":
-        this.queryOptions.filters[0].fieldValue = "Pending";
-        this.getTableData(this.queryOptions);
-        break;
-      case "Transfer to Ro":
-        this.queryOptions.filters[0].fieldValue = "Transferred to RO";
-        this.getTableData(this.queryOptions);
-        break;
-      case "Approved":
-        this.queryOptions.filters[0].fieldValue = "Approved";
-        this.getTableData(this.queryOptions);
-        break;
-      case "Rejected":
-        this.queryOptions.filters[0].fieldValue = "Rejected";
-        this.getTableData(this.queryOptions);
-        break;
-      case "Auto Approved":
-        this.queryOptions.filters[2].fieldValue = "true";
-        this.getTableData(this.queryOptions);
-        break;
+        case "Request":
+            this.executedStatus = 'Pending';
+            this.autoApproved = false; // Reset autoApproved flag
+            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy, this.autoApproved);
+            break;
         case "Transfer to Ro":
-          this.queryOptions.filters[0].fieldValue = "Transferred to RO";
-          this.getTableData(this.queryOptions); 
-          break;
-          case "Approved":
-            this.queryOptions.filters[0].fieldValue = "Approved";
-            this.getTableData(this.queryOptions); 
+            this.executedStatus = 'Transferred to RO';
+            this.autoApproved = false; // Reset autoApproved flag
+            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy, this.autoApproved);
+            break;
+        case "Approved":
+            this.executedStatus = 'Approved';
+            this.autoApproved = false; // Reset autoApproved flag
+            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy, this.autoApproved);
             break;
         case "Rejected":
-          this.queryOptions.filters[0].fieldValue = "Rejected";
-          this.getTableData(this.queryOptions); 
-          break;
-          case "Auto Approved":
-            this.queryOptions.filters[0].fieldValue = "Approved";
-            this.queryOptions.filters[2].fieldValue = "true";
-          this.getTableData(this.queryOptions); 
-          break;
-      default:
-        break;
+            this.executedStatus = 'Rejected';
+            this.autoApproved = false; // Reset autoApproved flag
+            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy, this.autoApproved);
+            break;
+        case "Auto Approved":
+            this.executedStatus = 'Approved';
+            this.autoApproved = true; // Set autoApproved flag
+            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy, this.autoApproved);
+            break;
+        default:
+            break;
     }
+}
 
-
-  }
   showDetailView(item: any) {
     this.selectedItem = item;
   }

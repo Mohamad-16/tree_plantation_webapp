@@ -6,6 +6,7 @@ import { QueryParam } from '@app/Interface/query-param';
 import { AdvanceSaplingsTableResponse } from '@app/Interface/schemes-table-response';
 import { SaplingServiceService } from '@app/Services/sapling-service.service';
 import { AuthService } from '@app/Services/auth.service';
+import { LoginComponent } from '@app/Login/Login.component';
 
 @Component({
   selector: 'app-advance-request',
@@ -151,6 +152,8 @@ export class AdvanceRequestComponent implements OnInit{
       this.dataList = response.saplingRequestsList
       this.total = response.total
       this.cdr.detectChanges()
+      console.log("dsgh",this.dataList);
+      
     }
   }
 
