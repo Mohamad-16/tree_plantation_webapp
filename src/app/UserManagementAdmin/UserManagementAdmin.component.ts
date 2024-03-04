@@ -111,7 +111,7 @@ export class UserManagementAdminComponent {
   }]
   // district drop down
   districtList: any
-
+  loading:boolean = false;
   queryParamExistMailId: QueryParam = {
     "aggregator": "and",
     "filters": [
@@ -182,12 +182,13 @@ export class UserManagementAdminComponent {
   // loat the table data for schemes
   async getDFOTableData(limit: number, index: number, search_by: any | null | undefined) {
     try {
+      this.loading = true;
       const response = await this.apiService.getDFOList(limit, index, search_by);
       if (response) {
         this.dataList = []
         this.dataList = response.adminsList;
         this.total = response.total;
-
+        this.loading = false;
         this.cdr.detectChanges()
       } else {
         console.error('Invalid response format');
@@ -579,7 +580,7 @@ export class UserManagementAdminComponent {
   }
   openDetailedView(event: any) {
     const type = "User Admin Details page";
-    this.detailService.UserDetails(event, type);
+    this.detailService.UserDetails(event, type, null);
     this.router.navigate(["/layout/userdetails"]);
   }
   areaChange($event: any) { }

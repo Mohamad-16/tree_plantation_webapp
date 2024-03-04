@@ -13,7 +13,7 @@ export class DetailService {
 
 
 
-  UserDetails(event:any, type:any){
+  UserDetails(event:any, type:any, details:any){
     if(type === "User page Details")
     {
       this.userData = [];
@@ -27,7 +27,7 @@ export class DetailService {
     }
     if(type === "User RO page Details"){
       this.userROdata = [];
-      this.userROdata.push({ event: event, type: type });
+      this.userROdata.push({ event: event, type: type, areas: details });
       const userDataString = JSON.stringify(this.userROdata);
       const encryptedTitle = CryptoJS.AES.encrypt(userDataString, 'details-user').toString();
       localStorage.setItem('details-user', encryptedTitle);
