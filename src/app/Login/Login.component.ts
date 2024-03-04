@@ -161,9 +161,11 @@ showPassword: boolean = false;
       try {
         const response = await this.apiService.getlogin(payload1).toPromise();
         if (response) {
+
           this.authService.removeUserData()
           this.authService.storeUserData(response)
 
+          console.log(response)
           if (this.rememberMe) {
             localStorage.setItem('username', this.form.value.username);
             localStorage.setItem('password', this.form.value.password);

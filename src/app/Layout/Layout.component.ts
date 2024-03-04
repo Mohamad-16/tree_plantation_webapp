@@ -22,45 +22,47 @@ export class LayoutComponent implements OnInit {
   }
   currentTitle: any;
   selectedNavItem: string = '';
-
+ 
   ngOnInit(): void {
-    this.asignProfileImage()
+    this.authService.dataUpdated$.subscribe(() => {
+      this.asignProfileImage();
+    });
+
     this.apiService.getCurrentTitle().subscribe(title => {
       this.currentTitle = title;
       this.cdr.detectChanges();
     });
 
-    this.check()
+     
 
-  }
-
-  asignProfileImage(){
-    const image =  this.apiService.getApiUrl() + this.authService.getUserData().adminsDetail.photo
-   if(image){
-    this.profileImage = image
-   }
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd)
+    ).subscribe(() => {
+      this.check();
+    });
     
   }
 
-  check() {
-    this.router.events.pipe(
-      filter((event): event is NavigationEnd => event instanceof NavigationEnd)
-    ).subscribe((event: NavigationEnd) => {
-      const url = event.url;
-      if (url.includes('layout/Profile')) {
-        this.dropdownData = this.dropdownData1
-        this.currentTitle = ""
-        console.log("ss", this.currentTitle);
-
-        this.cdr.detectChanges()
-
-      } else {
-        this.dropdownData = this.dropdownData2
-        this.cdr.detectChanges()
-
-      }
-    });
+  asignProfileImage() {
+    const image = this.apiService.getApiUrl() + this.authService.getUserData().adminsDetail.photo;
+    if (image) {
+      this.profileImage = image;
+    }
   }
+
+  check() {
+    const url = this.router.url;
+    if (url.toLowerCase().includes('layout/profile')) {
+      // Process for "layout/profile"
+      this.dropdownData = this.dropdownData1;
+      this.apiService.setCurrentTitle("Profile Details")
+    } else {
+      // Process for other pages
+      this.dropdownData = this.dropdownData2;
+    }
+  }
+  
+  
 
 
   navList = [
@@ -197,7 +199,6 @@ export class LayoutComponent implements OnInit {
   getMenuData(event: any) {
     console.log(event, "editttttt");
     if (event.label === "View Profile") {
-      console.log("d",event.href);
       
       this.router.navigate([event.href]);
     }

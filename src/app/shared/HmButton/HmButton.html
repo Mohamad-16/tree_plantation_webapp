@@ -1,50 +1,106 @@
-<div class="w-full h-full justify-center items-center">
-  <button
-  type="button"
-  [disabled]="disable"
-  *ngIf="text || (iconLeading || iconTrailing)"
-  [ngClass]="[((variant == 'link_color') || (variant == 'link_gray') || (variant == 'link_lightgray')) ? '' : sizes[size], 
-      variants[variant], isFullWidth ? 'w-full justify-center': '',
-       isRoundButton ? 'rounded-full' : 'rounded-md',
-       variant === ('plain') ? 'hover:bg-gray-50' : '']"
-  class="dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:hover:text-darkhmc-100  flex h-full capitalize items-center cursor-pointer font-medium focus:outline-none disabled:opacity-60 disabled:pointer-events-none text-center"
-  (click)="handleClick($event)"
->
-  <div
-    *ngIf="iconLeading"
-    [ngClass]="[text && !(iconLeading) ? (suffixIconPlacement[size] ? suffixIconPlacement[size] : suffixIconPlacement['md']) : 'flex items-center justify-center align-middle', 
-            iconBg[variant] ? iconBg[variant] : iconBg['plain']]"
-  >
-    <HmIcon
-      [icon]="iconLeading"
-      color="dark:hover:text-darkhmc-100"
-      [ngClass]="[fontWeight ? fontWeight : 'font-medium',textSize ? textSize : 'text-base']"
-    >
-    </HmIcon>
+<div *ngIf="isButton">
+  <div class="w-full h-full {{ justifyContent }} items-center">
+    <button type="button" [disabled]="disable" *ngIf="text || (iconLeading || iconTrailing)" [ngClass]="[((variant == 'link_color') || (variant == 'link_gray') || (variant == 'link_lightgray')) ? '' : sizes[size], 
+        variants[variant], isFullWidth ? 'w-full {{ justifyContent }}': '',
+         isRoundButton ? 'rounded-full' : 'rounded-md',
+         variant === ('plain') ? 'hover:bg-gray-50' : '']"
+      class="dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:hover:text-darkhmc-100  flex h-full capitalize items-center cursor-pointer font-medium focus:outline-none disabled:opacity-60 disabled:pointer-events-none text-center"
+      (click)="handleClick($event)">
+      <div *ngIf="iconLeading" [ngClass]="[text && !(iconLeading) ? (suffixIconPlacement[size] ? suffixIconPlacement[size] : suffixIconPlacement['md']) : 'flex items-center justify-center align-middle', 
+              iconBg[variant] ? iconBg[variant] : iconBg['plain']]">
+        <HmIcon [icon]="iconLeading" color="dark:hover:text-darkhmc-100"
+          [ngClass]="[fontWeight ? fontWeight : 'font-medium',textSize ? textSize : 'text-base']">
+        </HmIcon>
+      </div>
+
+      <ng-container *ngIf="text">
+        <p
+          [ngClass]="[fontWeight ? fontWeight : 'font-medium', textSize ? textSize : 'text-base', iconLeading ? 'mt-[4px]' : '', ((iconLeading && iconLeading != '') || (iconTrailing && iconTrailing != '')) ? 'mx-1' : '']">
+          {{ text }}
+        </p>
+      </ng-container>
+
+
+
+      <div *ngIf="iconTrailing" [ngClass]="[text && !(iconTrailing) ? prefixIconPlacement[size] : 'flex items-center justify-center align-middle',
+              iconBg[variant]]">
+        <HmIcon [icon]="iconTrailing" color="dark:hover:text-darkhmc-100"
+          [ngClass]="[fontWeight ? fontWeight : 'font-medium',textSize ? textSize : 'text-base']">
+        </HmIcon>
+      </div>
+    </button>
+
   </div>
-  
-  <ng-container *ngIf="text">
-    <p
-      [ngClass]="[fontWeight ? fontWeight : 'font-medium', textSize ? textSize : 'text-base', iconLeading ? 'mt-[4px]' : '', ((iconLeading && iconLeading != '') || (iconTrailing && iconTrailing != '')) ? 'mx-1' : '']"
-    >
-      {{ text }}
-    </p>
-  </ng-container>
-  
- 
-  
-  <div
-    *ngIf="iconTrailing"
-    [ngClass]="[text && !(iconTrailing) ? prefixIconPlacement[size] : 'flex items-center justify-center align-middle',
-            iconBg[variant]]"
-  >
-    <HmIcon
-      [icon]="iconTrailing"
-      color="dark:hover:text-darkhmc-100"
-      [ngClass]="[fontWeight ? fontWeight : 'font-medium',textSize ? textSize : 'text-base']"
-    >
-    </HmIcon>
+
+</div>
+
+<!-- for file download -->
+<div *ngIf="!isButton">
+  <div [ngClass]="'flex flex-row gap-' + gap">
+    <div *ngFor="let file of fileData">
+      <div class="w-full h-full justify-start items-center">
+        <button type="button"
+                [disabled]="disable"
+                *ngIf="text || (iconLeading || iconTrailing)"
+                [ngStyle]="{ 'width': customWidth }"
+                [ngClass]="[((variant == 'link_color') || (variant == 'link_gray') || (variant == 'link_lightgray')) ? '' : sizes[size], 
+                            variants[variant], isFullWidth ? 'w-full justify-start': '',
+                            isRoundButton ? 'rounded-full' : 'rounded-md',
+                            variant === ('plain') ? 'hover:bg-gray-50' : '']"
+                class="dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:hover:text-darkhmc-100  
+                       flex h-full capitalize items-center cursor-pointer font-medium 
+                       focus:outline-none disabled:opacity-60 disabled:pointer-events-none text-center"
+                (click)="handleFileClick(file)">
+
+                 
+          <div *ngIf="iconLeading" [ngClass]="[text && !(iconLeading) ? (suffixIconPlacement[size] ? suffixIconPlacement[size] : suffixIconPlacement['md']) : 'flex items-center justify-start align-middle', 
+          iconBg[variant] ? iconBg[variant] : iconBg['plain']]">
+        <HmIcon [icon]="iconLeading" color="dark:hover:text-darkhmc-100"
+          [ngClass]="[fontWeight ? fontWeight : 'font-medium',textSize ? textSize : 'text-base']">
+        </HmIcon>
+      </div>
+
+      <ng-container *ngIf="file">
+        <p
+          [ngClass]="[fontWeight ? fontWeight : 'font-medium', textSize ? textSize : 'text-base', iconLeading ? 'mt-[4px]' : '', ((iconLeading && iconLeading != '') || (iconTrailing && iconTrailing != '')) ? 'mx-1' : '']">
+          {{ file.fileName }}
+        </p>
+      </ng-container>
+
+
+
+      <div *ngIf="iconTrailing" [ngClass]="[text && !(iconTrailing) ? prefixIconPlacement[size] : 'flex items-center justify-center align-middle',
+          iconBg[variant]]">
+        <HmIcon [icon]="iconTrailing" color="dark:hover:text-darkhmc-100"
+          [ngClass]="[fontWeight ? fontWeight : 'font-medium',textSize ? textSize : 'text-base']">
+        </HmIcon>
+      </div>
+          <!-- Your button content here -->
+        </button>
+      </div>
+    </div>
   </div>
-</button>
+</div>
+
+
+
+<div *ngIf="!isButton">
+  <div [ngClass]="'flex flex-row gap-'+gap">
+    <div *ngFor="let file of fileData">
+
+      <div class="w-full h-full justify-start items-center">
+        <button type="button" [disabled]="disable" *ngIf="text || (iconLeading || iconTrailing)" [ngClass]="[((variant == 'link_color') || (variant == 'link_gray') || (variant == 'link_lightgray')) ? '' : sizes[size], 
+        variants[variant], isFullWidth ? 'w-full justify-center': '',
+         isRoundButton ? 'rounded-full' : 'rounded-md',
+         variant === ('plain') ? 'hover:bg-gray-50' : '']"
+          class="dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:hover:text-darkhmc-100  flex h-full capitalize items-center cursor-pointer font-medium focus:outline-none disabled:opacity-60 disabled:pointer-events-none text-center"
+          (click)="handleFileClick(file)">
+
+         
+        </button>
+
+      </div>
+    </div>
+  </div>
 
 </div>

@@ -5,7 +5,7 @@
  * @author COE
  */
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output, forwardRef } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, forwardRef } from '@angular/core';
 import { ControlValueAccessor, FormControl, FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
 import { HmLabel } from '../HmLabel/HmLabel';
 
@@ -41,8 +41,11 @@ export class HmTextarea implements OnInit,ControlValueAccessor  {
   @Output() onBlur: EventEmitter<any> = new EventEmitter();
   @Output() onFocus: EventEmitter<any> = new EventEmitter();
   @Output() onKeyup = new EventEmitter();
-
+  @Input() textareaHeight: number=100;
+  @Input() isDisabled: boolean = false; 
   onTouched: any = () => { };
+
+  constructor(private cdr: ChangeDetectorRef) { }
   /**
    * Determines whether value change on
    * @param [newValue] 
@@ -65,20 +68,28 @@ export class HmTextarea implements OnInit,ControlValueAccessor  {
   }
 
   setDisabledState(isDisabled: boolean): void {
-    this.disable = isDisabled;
+    this.isDisabled = isDisabled;
+    if (this.control) {
+      if (isDisabled) {
+        this.control.disable();
+      } else {
+        this.control.enable();
+      }
+    }
+    
+    this.cdr.detectChanges(); // Trigger change detection
   }
 
   ngOnInit(): void {
     this.onEmittedFormControl.emit(this.control);
 
+    
   }
 
   
   onValueChange(newValue: any) {
-    // Ensure newValue is defined before attempting to access its properties
     if (newValue !== undefined && newValue !== null) {
       if (this.value === undefined || this.value === null) {
-        // If this.value is undefined or null, assign newValue directly
         this.value = newValue;
       } else if (newValue.length <= 6) {
         this.value = newValue;

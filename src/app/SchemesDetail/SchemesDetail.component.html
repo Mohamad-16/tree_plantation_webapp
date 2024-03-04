@@ -1,5 +1,5 @@
 <div
-  class="gap-[15px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start    pt-[16px]  bg-gray-50 bg-[#f9fafcff] w-[100%] relative min-h-[713px] min-w-[2000px]">
+  class="gap-[15px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start    pl-[16px] pr-[16px] pt-[16px] pb-[16px] bg-gray-50 bg-[#f9fafcff] w-[100%] relative min-h-[713px]  ">
   <div
     class="gap-[8px] flex flex-row w-[100%] pl-[17px] min-h-[32px] lt-sm:h-fit shrink-0 justify-between items-center self-stretch ">
 
@@ -21,13 +21,13 @@
   </div>
 
 
-<form action="" [formGroup]="schemesDetailForm">
+<form action="" [formGroup]="schemesDetailForm" class="w-[100%]  h-auto">
 
   <div
-  class="gap-[20px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start ml-[24px] mr-[24px]  pl-[32px] pr-[32px] pt-[32px] pb-[32px] bg-white border border-gray-350 rounded-2xl w-[100%] min-w-[1130px] max-w-[1183px] relative min-h-[713px]">
+  class="gap-[20px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start ml-[24px] mr-[24px]  pl-[32px] pr-[32px] pt-[32px] pb-[32px] bg-white border border-gray-350 rounded-2xl w-[auto] min-w-[1130px]   relative min-h-[713px]">
 
   <div class="gap-[8px] flex flex-row w-[100%]   min-h-[37px] lt-sm:h-fit shrink-0   items-center self-stretch ">
-    <HmLabel  textColor="text-green-600" fontSize="xxl" formControlName="schemeName"></HmLabel>
+    <HmLabel  textColor="text-green-900" fontSize="xxl" formControlName="schemeName"></HmLabel>
     <HmBadge  [variant]="badgeVarient" size="sm" [text]="bageValue"></HmBadge>
 
 
@@ -35,7 +35,7 @@
 
   
   <div
-    class="gap-[24px] flex flex-row  lt-sm:h-fit shrink-0 items-start   bg-white justify-start self-stretch   w-[100%] min-w-[616px] max-w-[1115px]   min-h-[713px]">
+    class="gap-[24px] flex flex-row  lt-sm:h-fit shrink-0 items-start   bg-white justify-start self-stretch content-center flex-wrap  w-[100%] min-w-[616px] max-w-[1115px]   min-h-[713px]">
 
   <!-- left division -->
     <div 
@@ -128,7 +128,14 @@
         [textColor]="headerTextColor"></HmLabel>
     </div>
      
-
+    <div
+    class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
+    
+    <HmButton text="Cancel" size="file"customWidth="288px" variant="fileVariant" iconLeading="i-[hm--filedownload03]" [isButton]="false" formControlName="attachment"
+            class="flex-row shrink-0 justify-center items-center float-right"  (filePathClicked)="onFilePathClicked($event)"
+             ></HmButton>
+  
+      </div>
       
      
 
