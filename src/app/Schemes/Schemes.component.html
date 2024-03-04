@@ -122,9 +122,15 @@
 
                 <div
                   class="gap-[16px] flex flex-col w-[100%] min-h-[120px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
-                  <HmFileUpload [isMultiple]="true" [accept]="'image/*'" [maxSize]="5"
-                    (fileSelected)="uploadFile($event)" text="Upload Cheque Copy/Penny Drop Validation"
-                    class="flex-grow-1 self-stretch"></HmFileUpload>
+                
+
+                    <HmFileUpload [transform]="'normal'" [fontSize]="'sm'" [fontWeight]="'400'"  (onImageUpload)="uploadImage($event)"
+                    [color]="'text-text-red-600'"   [isMultiple]="false"  
+                    [accept]="'image/*'"  [maxSize]="5"
+                    [fileUploadUniqueName]="'file-upload1'" [disableFile]="false" [disable]="false"
+                    [showUploadFile]="false" [allowedTypes]="allowedTypesImage" fileType='jpeg/jpg/png'
+                    class="flex-grow-1 self-stretch">
+                  </HmFileUpload>
 
                 </div>
 
@@ -133,13 +139,14 @@
               <!-- Edit window=> image -->
               <div *ngIf="isImageUpload"
                 class="gap-[24px] flex flex-row w-[100%] min-h-[120px] lt-sm:h-fit shrink-0 justify-start items-start relative">
-
-                <div
-                  class="gap-[16px] flex flex-col w-[100%] min-h-[120px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
-                  <HmImage [src]="imageSrc" radius="none" objectFit="cover" height="120px" width="1000px"></HmImage>
-                  <HmIcon (click)="clearIconClick($event)" size="xs"
-                    class="i-[hm--boldclosesquare] bg-white absolute z-20 bottom-30 right-0"></HmIcon>
-                </div>
+                <form action="" [formGroup]="imageForm">
+                  <div
+                    class="gap-[16px] flex flex-col w-[100%] min-h-[120px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                    <HmImage   radius="none" objectFit="cover" height="120px" width="1000px"  [showClearIcon]="true" (onClearClick)="clearIconClick($event)"
+                      formControlName="image"></HmImage>
+                 
+                  </div>
+                </form>
 
               </div>
 
@@ -157,10 +164,10 @@
               <!-- gap-[24px] flex flex-row w-[100%] min-h-[68px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch -->
               <!-- attachment and description -->
               <div
-                class="gap-[24px] flex flex-row w-[100%] min-h-[117px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
+                class="gap-[24px] flex flex-row w-[100%] min-h-[165px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
 
                 <div
-                  class="gap-[6px] flex flex-col w-[50%] min-w-[294px] min-h-[117px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                  class="gap-[6px] flex flex-col w-[50%] min-w-[294px] min-h-[152px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
                   <span
                     class="min-w-[66px] min-h-[15px] lt-sm:h-fit shrink-0 justify-start items-start text-sm text-left font-normal font-'Inter' text-[12px] leading-[14.522727012634277px]">
@@ -168,31 +175,18 @@
                   </span>
 
                   <div
-                    class="gap-[6px] flex flex-col w-full  min-h-[96px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+                    class="gap-[6px] flex flex-col w-full  lt-sm:h-fit shrink-0 justify-start items-start self-stretch grow basis-0">
                     <!-- <HmFileUpload [isMultiple]="true" [isUpload]="true" [fileData]="fileData" [accept]="'image/*'"
                       [maxSize]="5" (fileSelected)="uploadFile($event)" class="flex-grow-1 w-full"></HmFileUpload> -->
 
 
 
-                      <HmFileUpload 
-                      [transform]="'normal'"
-                      [fontSize]="'sm'"
-                      [fontWeight]="'400'"
-                      [color]="'text-text-red-600'"
-                      (onUpload)="uploadFile($event)"
-                    
-                  
-                      [isMultiple]="true"
-                      [accept]="'image/* | application/pdf'"
-                      [maxFileCount]="5"
-                      [maxSize]="5"
-                      [fileUploadUniqueName]="'file-upload'"
-                      [disableFile]="false"
-                      [disable]="false"
-                     [showUploadFile]="true"
-                      [allowedTypes]="allowedTypes"
-                      fileType = 'image'
-                    >
+                    <HmFileUpload [transform]="'normal'" [fontSize]="'sm'" [fontWeight]="'400'"  (onImageUpload)="uploadFile($event)"
+                      [color]="'text-text-red-600'"   [isMultiple]="true" formControlName ="attachment"
+                      [accept]="'image/* | application/pdf'" [maxFileCount]="5" [maxSize]="5"
+                      [fileUploadUniqueName]="'file-upload'" [disableFile]="false" [disable]="false"
+                      [showUploadFile]="true" [allowedTypes]="allowedTypes" fileType='image/pdf'
+                      class="flex-grow-1 w-full h-auto justify-start items-start">
                     </HmFileUpload>
 
 
@@ -202,15 +196,15 @@
 
 
 
-                    </div>
+                  </div>
 
                 </div>
 
                 <div
-                  class="gap-[6px] flex flex-col w-[50%] min-w-[294px] min-h-[117px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                  class="gap-[6px] flex flex-col w-[50%] min-w-[294px] min-h-[165px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
 
-                  <HmTextarea label="Description" placeHolder="Enter your Description" [textareaHeight]="140"  
+                  <HmTextarea label="Description" placeHolder="Enter your Description" [textareaHeight]="140"
                     class="flex-grow-1 w-full h-32  justify-start items-start" formControlName="description"
                     (onTextChange)="descriptionChange($event)"></HmTextarea>
                 </div>
@@ -259,7 +253,7 @@
                     type="timePicker" [requiredMsg]="getErrorMessageForControl('schemeStartTime')"
                     [isRequired]="controlHasErrors('schemeStartTime')"
                     class="flex-col strink-0 justify-start items-start flex-grow-1 w-full"
-                    (onSelectedDay)="eventStartTime($event)">
+                    >
                   </HmDatePickerN>
 
 
@@ -270,7 +264,7 @@
                     [requiredMsg]="getErrorMessageForControl('schemeEndTime')"
                     [isRequired]="controlHasErrors('schemeEndTime')"
                     class="flex-col strink-0 justify-start items-start flex-grow-1 w-full"
-                    (onSelectedDay)="eventEndTIme($event)">
+                     >
                   </HmDatePickerN>
                 </div>
               </div>

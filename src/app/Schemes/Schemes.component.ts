@@ -17,6 +17,7 @@ import { AuthService } from "@app/Services/auth.service";
 import { TimeFormatService } from "@app/Services/time-formate.service";
 import { Router } from "@angular/router";
 import { SchemeService } from "@app/Services/scheme.service";
+import { environment } from "environments/environment";
 
 @Component({
   selector: "schemes-component, SchemesComponent",
@@ -105,12 +106,15 @@ export class SchemesComponent implements OnInit {
   isImageUpload: boolean = false
   fileData: any = [];
   allowedTypes: any = ['image/png', 'image/jpeg', 'application/pdf'];
+  allowedTypesImage: any = ['image/png', 'image/jpeg', 'image/jpg'];
+
 
   eventStartDate: any;
   eventEndDate: any;
 
   fb: FormBuilder = new FormBuilder();
   schemesForm!: FormGroup
+  imageForm!: FormGroup
   schemeAttachments: schemeAttachment | null = null
   schemeTime: schemeTime | null = null
 
@@ -268,24 +272,15 @@ export class SchemesComponent implements OnInit {
 
   limit: number = 10;
   index: number = 0;
-
   searchBy: string = ''
-
-
-
-  imageSrc: string = '../../assets/forest1.png';
-  // imageSrc: string =this.apiurl+'uploads/d3579c53-0fee-4d60-ac7c-1943af16b784.png'
-
-
-
-
+  
   constructor(private route: Router, public apiService: ApiService, private authService: AuthService, private schemesService: SchemeService, private timeFormat: TimeFormatService, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private cdr: ChangeDetectorRef) {
 
   }
 
 
   ngOnInit(): void {
-    this.isImageUpload = true
+    // this.isImageUpload = true
 
     const userDetail = this.authService.getUserData().adminsDetail
 
@@ -313,7 +308,6 @@ export class SchemesComponent implements OnInit {
 
 
       const response = await this.apiService.getSchemesTableList(this.queryOptionsSchemes);
-      console.log("Response", response);
 
       // Check if response is defined and contains schemesList
       if (response) {
@@ -341,7 +335,6 @@ export class SchemesComponent implements OnInit {
       if (response) {
         this.saplingDataList = []
         this.saplingDataList = response.saplingsList;
-        console.log("saplingList", this.saplingDataList)
 
         this.cdr.detectChanges()
       } else {
@@ -393,8 +386,6 @@ export class SchemesComponent implements OnInit {
   async editScheme(payload: CreateSchemes, id: number) {
 
     try {
-      console.log("payload", payload);
-
       const response = await this.apiService.updateScheme(payload, id);
       console.log('Scheme update successfully:', response);
       // Handle success here
@@ -407,7 +398,6 @@ export class SchemesComponent implements OnInit {
 
   async getSchemeById(id: number) {
     try {
-      console.log("GetschemeByID", id);
       this.querySchemeSaplingList.filters[0].fieldValue = id;
       let scheme = await this.apiService.getSchemeById(id);
 
@@ -443,7 +433,7 @@ export class SchemesComponent implements OnInit {
     this.schemesForm = this.fb.group({
       schemeId: [0],
       schemeName: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(350)]],
-      attachment: [''],
+      attachment: [[]],
       description: ['' || null],
       venue: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(350)]],
       addressLine1: ['' || null, Validators.maxLength(350)],
@@ -464,6 +454,13 @@ export class SchemesComponent implements OnInit {
     });
   }
 
+  initImageForm() {
+    this.imageForm = this.fb.group({
+      image: ['']
+    })
+
+    this.imageForm.reset()
+  }
 
 
 
@@ -548,9 +545,7 @@ export class SchemesComponent implements OnInit {
   }
 
   mapToSchemesSaplingsTableList(data: any[]): SchemesSaplingsTableList[] {
-    // Check if data is an array
     if (!Array.isArray(data)) {
-      // If data is not an array, return an empty array or handle the error accordingly
       console.error('Data is not an array:', data);
       return [];
     }
@@ -570,10 +565,7 @@ export class SchemesComponent implements OnInit {
       console.error('Error: schemeData is undefined.');
       return; // Exit early if schemeData is undefined
     }
-    // this.schemesSaplingDataList =schemeData.saplingDetails
-    this.cdr.detectChanges()
 
-    const baseUrl = ''; // Define your base URL
     const adminId = this.authservice.getUserData().adminsDetail.adminId;
     const currentDate = this.commonService.getCurrentDateTime(1);
 
@@ -582,18 +574,24 @@ export class SchemesComponent implements OnInit {
 
     const schemeStartTimeValue = schemeData.schemeStartTime ? this.timeFormat.formatTime(schemeData.schemeStartTime) : null;
     const schemeEndTimeValue = schemeData.schemeEndTime ? this.timeFormat.formatTime(schemeData.schemeEndTime) : null;
-    console.log("schme", schemeEndTimeValue, schemeStartTimeValue);
 
-    const profileImageUrl = schemeData.profileImage ? baseUrl + schemeData.profileImage : ''; // Concatenate with baseUrl if necessary
 
-    // const saplingDetailsValue = schemeData.saplingDetails || []; // Ensure saplingDetailsValue is an array
+    const image = schemeData.profileImage ? environment.imageApiUrl + schemeData.profileImage : ''
 
+    this.imageForm.get('image')?.setValue(image)
+    const imageControl = this.imageForm.get('image');
+    if (imageControl && imageControl.value !== null && imageControl.value !== '') {
+        this.isImageUpload = true;
+    }
+    
+    
+ 
     // Assign values to form controls
     this.schemesForm.setValue({
       schemeId: schemeData.schemeId || null,
       schemeName: schemeData.schemeName || '',
       attachment: schemeData.attachment || '',
-      profileImage: profileImageUrl,
+      profileImage: schemeData.profileImage ||'',
       description: schemeData.description || '',
       venue: schemeData.venue || '',
       addressLine1: schemeData.addressLine1 || '',
@@ -614,7 +612,6 @@ export class SchemesComponent implements OnInit {
 
     this.cdr.detectChanges();
 
-    console.log("Values assigned in schemesForm", this.schemesForm.value);
   }
 
 
@@ -623,54 +620,46 @@ export class SchemesComponent implements OnInit {
   addOnClick(event: any) {
     this.isSlideOverVisible = !this.isSlideOverVisible;
     this.initSchmesForm()
+    this.initImageForm()
     this.getSaplingList(this.queryOptionsSaplings)
     this.schemesSaplingDataList = []
     this.isEditScenario = false
   }
 
   openDetailedView(event: any) {
-    console.log("Detail_view", event)
-    const schemeId = event.schemeId
 
+    const schemeId = event.schemeId
     this.schemesService.storeSchemeId(schemeId);
     this.route.navigate(['layout/schemesDetail'])
-
-
-
   }
 
   closeSlideover(event: any) {
     this.isSlideOverVisible = false;
-    console.log("closeSlideover", event)
   }
 
 
-  async uploadFile(event: any) {
-    console.log("fileUploadddddd", event, this.fileData);
-    let i = 0;
-    console.log("FIle", event,i,event.length);
-    const baseUrl = this.apiService.getApiUrl()
-    const response = await this.apiService.uploadImage(event[event.length-1])
-    if (response) {
-       
-       
-      
-      console.log("res",response);
-      
-    }
+  uploadFile(event: any) {
+
+    console.log(this.schemesForm.value);
+
+    
+
+  }
 
 
+  uploadImage(event: any) {
+    const image = environment.imageApiUrl + event[0].fileName;
+    const imagepath =  this.commonService.removePrefix(image,environment.imageApiUrl)
+    this.schemesForm.get('profileImage')?.setValue(imagepath)
+    this.imageForm.get('image')?.setValue(image)
+    this.isImageUpload = true
   }
 
   clearIconClick($event: Event) {
-    console.log("fileUploadddddd");
     this.isImageUpload = !this.isImageUpload
   }
 
   tableOnSearch(event: any) {
-
-    console.log("s", event);
-
     this.limit = 10;
     this.index = 0
     this.searchBy = event.target.value
@@ -682,8 +671,6 @@ export class SchemesComponent implements OnInit {
   }
 
   schemeChange(event: any) {
-    console.log("nameCheck", event);
-    const control = this.schemesForm.get('schemeName');
 
 
   }
@@ -693,23 +680,19 @@ export class SchemesComponent implements OnInit {
   attachmentClick(event: any) { }
 
   descriptionChange(event: any) {
-    console.log("Description change", event);
 
   }
 
 
   eventEndDay(event: any) {
-    console.log("eventEndDay", event);
 
   }
   eventStartDay(event: any) {
-    console.log("quanteventStartDay", event);
 
   }
 
   // For scheme sapling list
   saplingNameChange(event: any) {
-    console.log("AUTO", event);
 
     if (event && event.saplingName != null) {
       this.selectedSapling = {
@@ -723,23 +706,18 @@ export class SchemesComponent implements OnInit {
   }
 
   quantityChange(event: any) {
-    console.log("quantityChange", event, this.quantity);
 
-    // Check if the event is a KeyboardEvent
-    if (!(event instanceof KeyboardEvent)) {
-      // Parse the event value to an integer and update the quantity
+   
       this.quantity = parseInt(event, 10);
 
-      // Update button state when quantity changes
       this.updateAddButtonState();
-    }
+    
   }
 
 
 
 
   addSapling($event: any) {
-    console.log("quantityChange  ", event)
     if (this.selectedSapling && this.quantity !== null && this.quantity > 0) {
       // Add your logic to add the sapling and quantity to the list
       const newSapling = {
@@ -757,7 +735,6 @@ export class SchemesComponent implements OnInit {
 
       this.updateAddButtonState();
     }
-    console.log("Scehme list", this.schemesSaplingDataList)
   }
 
   private updateAddButtonState(): void {
@@ -785,7 +762,6 @@ export class SchemesComponent implements OnInit {
   }
 
   async deleteButtonClick(event: any) {
-    console.log("table", event);
     const { saplingId, saplingName, quantity, schemeSaplingId } = event.data;
 
     // Filter out the item that matches the provided saplingId, saplingName, and quantity
@@ -796,7 +772,7 @@ export class SchemesComponent implements OnInit {
     );
 
     if (event.type === 'delete') {
-      const adminID = this.authservice.getUserData().adminId
+      const adminID =this.authservice.getUserData()?.adminsDetail?.adminId;
       const currentDate = this.commonService.getCurrentDateTime(1)
 
       const deletePayload = {
@@ -832,7 +808,6 @@ export class SchemesComponent implements OnInit {
 
 
   pincodeChange(event: any) {
-    console.log("pincodeChange", event)
 
     if (event.toString().length == 6) {
 
@@ -849,35 +824,15 @@ export class SchemesComponent implements OnInit {
   cancelOnClick(event: any) {
 
     this.isSlideOverVisible = false;
-    console.log("cancelOnClick", event)
 
   }
-  eventEndTIme(event: any) {
-
-    // const getEndTime =  this.schemesForm.value['schemeEndTime']
-    // const endTime = this.timeFormat.convert12to24(getEndTime);
-
-    // this.schemesForm.controls['schemeEndTime'].setValue(endTime);
-  }
-  eventStartTime(event: any) {
-
-    // const getStartTime =  this.schemesForm.value['schemeStartTime']
-    // const startTime = this.timeFormat.convert12to24(getStartTime);
-
-    // this.schemesForm.controls['schemeStartTime'].setValue(startTime);
-
-
-    // console.log("start",event,this.schemesForm.value);
-  }
-
+ 
   addSchemesOnClick(data: any) {
 
     this.schemesForm.markAllAsTouched()
 
-    console.log("addSchemesOnClick", data);
 
     if (this.schemesForm.valid && this.schemesSaplingDataList.length >= 1) {
-      console.log("scheme data", this.schemesForm.value);
 
       const getEndTime = this.schemesForm.value['schemeEndTime']
       const getStartTime = this.schemesForm.value['schemeStartTime']
@@ -887,6 +842,7 @@ export class SchemesComponent implements OnInit {
 
       this.schemesForm.controls['schemeEndTime'].setValue(endTime);
       this.schemesForm.controls['schemeStartTime'].setValue(startTime);
+
       let formdata = this.schemesForm.value
       let schemeDataWithSaplingDetails = {
         ...formdata,
@@ -903,7 +859,6 @@ export class SchemesComponent implements OnInit {
           saplingDetails: this.schemesSaplingDataList.map(({ saplingName, ...rest }) => rest),
         };
 
-        console.log("start", event, this.schemesForm.value, schemeDataWithSaplingDetails);
         delete schemeDataWithSaplingDetails.schemeId;
         delete schemeDataWithSaplingDetails.createdBy;
         this.addScheme(schemeDataWithSaplingDetails)
@@ -927,6 +882,7 @@ export class SchemesComponent implements OnInit {
       }
 
       const id = schemeDataWithSaplingDetails.schemeId
+      
       this.editScheme(schemeDataWithSaplingDetails, id).then(response => {
         if (response && response['error'] == false) {
           this.isSlideOverVisible = false;
@@ -946,30 +902,7 @@ export class SchemesComponent implements OnInit {
 
     }
 
-    // let schemeDataWithSaplingDetails = {
-    //   ...data.value,
-    //   saplingDetails: this.schemesSaplingDataList.map(({ saplingName, ...rest }) => rest),
-    //   ...this.schemeTime,
-    //   ...this.schemeAttachments
-    // };
-
-    // console.log("add_scheme", schemeDataWithSaplingDetails);
-
-    // if (!this.isEditScenario) {
-    //   // Add scenario
-    //   delete schemeDataWithSaplingDetails.schemeId;
-    //   this.addScheme(schemeDataWithSaplingDetails);
-    // } else {
-    //   // Edit scenario
-    //   const id = schemeDataWithSaplingDetails.schemeId;
-    //   console.log("edit11111", schemeDataWithSaplingDetails);
-    //   delete schemeDataWithSaplingDetails.schemeId;
-
-    //   this.editScheme(schemeDataWithSaplingDetails, id);
-    // }
-
-    // this.isSlideOverVisible = !this.isSlideOverVisible;
-
+   
   }
 
 
@@ -997,13 +930,10 @@ export class SchemesComponent implements OnInit {
   multiIconClick(event: any) {
 
     this.initSchmesForm()
+
+    this.initImageForm()
     const schemeId = event.data.schemeId
     const pincode = event.data.pincode
-
-
-
-    console.log("MultiIconCLiked", event, schemeId, this.querySchemeSaplingList);
-
     if (event.type == 'edit') {
       this.isSlideOverVisible = true;
       this.isEditScenario = true
@@ -1013,17 +943,14 @@ export class SchemesComponent implements OnInit {
       this.getSchemeById(schemeId)
 
       this.getSaplingList(this.queryOptionsSaplings)
-
       this.querySchemeSaplingList.filters[0].fieldValue = schemeId;
-
-
       this.getSchemeSablingList(this.querySchemeSaplingList)
 
     }
     else if (event.type == 'delete') {
       this.isEditScenario = true;
       const queryDeleteParams = {
-        updated_by: this.authservice.getUserData().adminId,
+        updated_by: this.authservice.getUserData()?.adminsDetail?.adminId,
         updated_on: this.commonService.getCurrentDateTime(1),
         is_deleted: true
       }
@@ -1039,7 +966,6 @@ export class SchemesComponent implements OnInit {
 
 
   handleRowCheckboxChange(selectedRowIds: any[], checked: boolean) {
-    console.log("Selected Row IDs:", selectedRowIds);
     this.isSelected = true;
     this.selectedRowIds = selectedRowIds
 
@@ -1060,16 +986,13 @@ export class SchemesComponent implements OnInit {
   // for location input
 
   venuChange(event: any) {
-    console.log("venuChange", event)
 
   }
 
   districtChange(event: Event) {
-    console.log("districtChange", event)
 
   }
   areaChange(event: Event) {
-    console.log("areaChange", event)
 
   }
   addressChange(event: any) {
@@ -1077,7 +1000,6 @@ export class SchemesComponent implements OnInit {
 
 
   onStatusToggleChange(event: any) {
-    console.log("venuonStatusToggleChange", event)
 
   }
 

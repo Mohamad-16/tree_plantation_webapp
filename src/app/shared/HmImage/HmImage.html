@@ -1,5 +1,14 @@
 <ng-container *ngIf="src">
-    <img class="mx-auto" (click)="emitData($event)"
+  <div class="relative"> <!-- Add a container with relative positioning -->
+    <img class="mx-auto"
+      (click)="emitData($event)"
       [ngClass]="[radiusSizes[radius] ? radiusSizes[radius] : 'rounded-none', objectFitTypes[objectFit] ? objectFitTypes[objectFit] : 'object-none', roundingSides[roundingSide] ? roundingSides[roundingSide] : '', roundingCorner[roundingCorners] ? roundingCorner[roundingCorners] : '']"
-      [src]="src" [ngStyle]="{ width: width, height: height }"/>
-    </ng-container>
+      [src]="src"
+      [ngStyle]="{ width: width, height: height }"/>
+    <HmIcon *ngIf="showClearIcon"
+      (click)="clearIconClick($event)"
+      size="xs"
+      class="i-[hm--boldclosesquare] bg-white absolute z-20 top-0 right-0 mt-2 mr-2"> <!-- Use absolute positioning -->
+    </HmIcon>
+  </div>
+</ng-container>

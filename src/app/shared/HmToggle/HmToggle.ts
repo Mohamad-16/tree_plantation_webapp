@@ -18,14 +18,14 @@ import { NG_VALUE_ACCESSOR } from '@angular/forms';
 })
 export class HmToggle implements OnInit {
   @Output() onToggleChange: EventEmitter<boolean> = new EventEmitter<boolean>();
-  
-@Input()  isChecked: boolean = false;
+
+  @Input() isChecked: boolean = false;
   @Input() variant = 'primary';
   @Input() toggleTitle = '';
   @Input() SubToggleTitle = '';
 
 
- 
+
   constructor() { }
 
 
@@ -44,13 +44,12 @@ export class HmToggle implements OnInit {
   }
 
   // Control Value Accessor methods
-  onChange: any = () => {};
-  onTouched: any = () => {};
+  onChange: any = () => { };
+  onTouched: any = () => { };
 
   writeValue(value: any): void {
-    
+
     this.isChecked = !!value;
-    console.log("WRITE value",value,this.isChecked);
 
   }
 
@@ -63,25 +62,24 @@ export class HmToggle implements OnInit {
   }
 
   setDisabledState?(isDisabled: boolean): void {
-    // Optionally handle disabling of the component
   }
 
-  variantData:any={
+  variantData: any = {
     "primary":
-      {
-        "toggle":"bg-gray-200 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800  peer dark:bg-darkhmc-700  peer-checked:after:border-white  after:bg-white after:border-gray-300  dark:border-darkhmc-600 peer-checked:bg-blue-600",
-        "toggleTitle":"text-gray-900",
-        "toggleSubTitle":"text-gray-500",
-      },
-      
-      
-      "secondary": {
-        "toggle": "bg-red-200 peer-focus:ring-green-300 dark:peer-focus:ring-green-800  peer dark:bg-darkhmc-700  peer-checked:after:border-white  after:bg-white after:border-green-300  dark:border-darkhmc-600 peer-checked:bg-green-600 peer-checked:after:border-green-600",
-        "toggleTitle": "text-gray-900",
-        "toggleSubTitle": "text-gray-500"
-      }   
+    {
+      "toggle": "bg-gray-200 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800  peer dark:bg-darkhmc-700  peer-checked:after:border-white  after:bg-white after:border-gray-300  dark:border-darkhmc-600 peer-checked:bg-blue-600",
+      "toggleTitle": "text-gray-900",
+      "toggleSubTitle": "text-gray-500",
+    },
+
+
+    "secondary": {
+      "toggle": "bg-red-200 peer-focus:ring-green-300 dark:peer-focus:ring-green-800  peer dark:bg-darkhmc-700  peer-checked:after:border-white  after:bg-white after:border-green-300  dark:border-darkhmc-600 peer-checked:bg-green-600 peer-checked:after:border-green-600",
+      "toggleTitle": "text-gray-900",
+      "toggleSubTitle": "text-gray-500"
+    }
   }
 
-  
+
 }
 

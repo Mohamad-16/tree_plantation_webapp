@@ -21,20 +21,21 @@ export class NurseryDetailComponent implements OnInit {
 
 
 
+  
   // title style
 
   headerFontSize: string = 'sm'
-  headerFontWeight: string = '600'
-  headerTextColor: string = 'text-gray-500'
+  headerFontWeight: string = ''
+  headerTextColor: string = 'text-gray-700'
 
   // field style
 
-  labelHeaderColor: string = 'text-gray-500'
+  labelHeaderColor: string = 'text-gray-700'
   labelHeaderFontSize: string = 'sm'
-  labelHeaderFontWeight: string = '600'
+  labelHeaderFontWeight: string = ''
   labelTextColor: string = ''
   labelTextFontSize: string = 'sm'
-  labelTextFontWeight: string = '600'
+  labelTextFontWeight: string = ''
   labeGap: string = 'gap-[5px]'
 
   // header text

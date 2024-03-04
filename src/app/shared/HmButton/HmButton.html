@@ -1,7 +1,7 @@
 <div *ngIf="isButton">
-  <div class="w-full h-full justify-center items-center">
+  <div class="w-full h-full {{ justifyContent }} items-center">
     <button type="button" [disabled]="disable" *ngIf="text || (iconLeading || iconTrailing)" [ngClass]="[((variant == 'link_color') || (variant == 'link_gray') || (variant == 'link_lightgray')) ? '' : sizes[size], 
-        variants[variant], isFullWidth ? 'w-full justify-center': '',
+        variants[variant], isFullWidth ? 'w-full {{ justifyContent }}': '',
          isRoundButton ? 'rounded-full' : 'rounded-md',
          variant === ('plain') ? 'hover:bg-gray-50' : '']"
       class="dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:hover:text-darkhmc-100  flex h-full capitalize items-center cursor-pointer font-medium focus:outline-none disabled:opacity-60 disabled:pointer-events-none text-center"

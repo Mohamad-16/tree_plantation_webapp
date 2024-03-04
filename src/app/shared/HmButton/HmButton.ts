@@ -38,7 +38,7 @@ export class HmButton implements OnInit {
 
   @Input() gap: string = '[20px]'
   @Input() customWidth: string = ''
-
+  @Input() justifyContent: string = 'justify-center';
   @Input() fileData: FileDown[] = [];
   @Output() filePathClicked: EventEmitter<FileDown> = new EventEmitter<FileDown>();
 

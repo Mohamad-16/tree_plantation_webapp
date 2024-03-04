@@ -186,6 +186,8 @@ export class SchemesDetailComponent implements OnInit {
     //   };
     // });
 
+    console.log("file",schemeData.attachment,schemeData.attachment[0],schemeData.attachment[1],schemeData);
+    
 
     const file = [
       { filePath: '/path/to/file1' },
@@ -262,7 +264,7 @@ export class SchemesDetailComponent implements OnInit {
 
     // const fileUrl = baseUrl+file.filePath;
 
-    const fileUrl = 'https://tsserver.hakunamatatatech.io/uploads/e1ca605b-276a-4a1e-af4b-1202be606efe.pdf';
+    const fileUrl = 'https://tsserver.hakunamatatatech.io/uploads/67b1281e-6326-4760-ae2a-e7a040a23f7c.pdf';
 
     // const fileUrl =environment.imageApiUrl + file.filePath
     const filename = this.getFilenameFromUrl(fileUrl);

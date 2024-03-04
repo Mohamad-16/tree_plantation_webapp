@@ -7,6 +7,7 @@ import { AuthService } from "@app/Services/auth.service";
 import { TimeFormatService } from "@app/Services/time-formate.service";
 import { ApiService } from "@app/api.service";
 import { HmTextarea } from "@app/shared/HmTextarea/HmTextarea";
+import { environment } from "environments/environment";
 
 @Component({
   selector: "editprofile-component, EditprofileComponent",
@@ -56,7 +57,7 @@ export class ProfileComponent implements OnInit {
   ];
 
 
-  constructor(private apiService: ApiService,  private authService: AuthService,private router: Router, private fb: FormBuilder, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private timeFormat: TimeFormatService, private cdr: ChangeDetectorRef) { }
+  constructor(private apiService: ApiService,   private authService: AuthService,private router: Router, private fb: FormBuilder, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private timeFormat: TimeFormatService, private cdr: ChangeDetectorRef) { }
 
   ngOnInit(): void {
     this.initAdminDetails()
@@ -77,9 +78,12 @@ export class ProfileComponent implements OnInit {
     const adminId = this.authservice.getUserData().adminsDetail.adminId
     const response = await this.apiService.getDFODetails(adminId)
     if (response) {
+      // to update in layout profile image & profile details
       this.authService.storeUserData(response)
+      this.authService.notifyDataUpdated()
       const detail = response.adminsDetail
       this.assignValuesToProfileForm(detail)
+
     }
   }
 
@@ -104,7 +108,7 @@ export class ProfileComponent implements OnInit {
       department: ['Tamil Nadu Forest Department'],
       workLocationDistrict: ['',],
       workLocationPincode: [''],
-      workLocationAddress: [''],
+      workLocationAddress: [{ value: '', disabled: true }, Validators.required],
       departmentId: [''],
       updated_on: [currentDate],
       isActive: [false],
@@ -164,7 +168,7 @@ export class ProfileComponent implements OnInit {
 
     });
 
-    console.log("Assigned value", this.profileForm.value, profileData)
+
 
     this.cdr.detectChanges();
 
@@ -269,28 +273,16 @@ export class ProfileComponent implements OnInit {
   }
 
   async handleUpload(event: any) {
-    console.log("FIle", event);
-    const baseUrl = this.apiService.getApiUrl()
-    const response = await this.apiService.uploadImage(event[0])
-    if (response) {
-      this.profileForm.patchValue({
-        photo: baseUrl + response['fileName']
-      });
-
-      console.log("profile image", this.profileForm.value);
-
-    }
+    if (event) {
+        this.profileForm.patchValue({
+          photo: environment.imageApiUrl + event[0].fileName
+        });
+    
   }
+}
 
   async editOnClick(event: any) {
-
-
     this.isEditSenario = true;
-
-
-
-
-
   }
   ViewDetailsClick(event: any) { }
   settingsClick(event: any) { }
@@ -321,7 +313,6 @@ export class ProfileComponent implements OnInit {
   async updateOnClick(event: any) {
     try {
       this.profileForm.markAllAsTouched();
-      console.log("Form data111", this.profileForm.value);
 
       if (this.profileForm.valid) {
         const image = this.profileForm.value.photo
@@ -336,7 +327,6 @@ export class ProfileComponent implements OnInit {
         let response;
 
         if (this.roleId == 3) {
-          console.log("editpa", editPayload)
           response = await this.apiService.updateSuperAdmin(editPayload, this.adminId);
         } else {
           response = await this.apiService.editDFO(this.profileForm.value, this.adminId);
@@ -370,7 +360,6 @@ export class ProfileComponent implements OnInit {
       this.passwordForm.get('password')?.markAsTouched();
 
       if (this.passwordForm.valid) {
-        console.log("Change password saved.");
 
         const response = await this.apiService.changePassword(this.passwordForm.value, this.adminId);
         if (response && response['error'] === false) {

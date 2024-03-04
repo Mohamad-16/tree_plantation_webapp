@@ -19,7 +19,7 @@ export class SaplingDetailComponent {
   executedStatus: string = '';// Define saplingData property here
 
 
-headerFontSize: string = 'sm'
+  headerFontSize: string = 'sm'
   headerFontWeight: string = '600'
   headerTextColor: string = 'text-gray-500'
 
@@ -37,7 +37,7 @@ headerFontSize: string = 'sm'
   headerText: string = 'Nuresery'
   badgeVarient: string = 'noIssue'
   bageValue: string = 'text'
-  
+
 
   saplingDataList: SaplingList[] = []
 
@@ -82,7 +82,7 @@ headerFontSize: string = 'sm'
       plantingDate: [],
       noOfLikes: [],
       landType: [''],
-      advSaplingList:[''],
+      advSaplingList: [''],
       rejectedResaon: [''],
       userTypeId: [''],
       fullName: [''],
@@ -117,6 +117,7 @@ headerFontSize: string = 'sm'
       userType: ['']
     });
   }
+
   breadCrumbList = [
     {
       name: "All Saplings",
@@ -131,7 +132,7 @@ headerFontSize: string = 'sm'
 
   ];
 
-  
+
   querySaplingList: QueryParam = {
     "index": 0,
     "limit": 30,
@@ -159,19 +160,19 @@ headerFontSize: string = 'sm'
     console.log("Res", response);
 
     this.assignValuesToSaplingDetails(response.saplingRequestsDetail)
- 
-    
+
+
 
 
   }
 
   async getSablingsListDetail() {
     console.log("getsaplinglistdetails");
-    
+
     try {
       const saplingId = await this.saplingService.getSaplingId()
-      console.log("saplinggg",saplingId);
-      
+      console.log("saplinggg", saplingId);
+
 
       this.querySaplingList.filters[0].fieldValue = parseInt(saplingId);
 
@@ -181,8 +182,8 @@ headerFontSize: string = 'sm'
 
       this.assignSaplingDataList(this.mapToSaplingsTableList(response.saplingRequestDetailsList))
 
-   console.log("sss",(response.saplingRequestDetailsList));
-   
+      console.log("sss", (response.saplingRequestDetailsList));
+
 
     } catch (error) {
       // Handle error here
@@ -204,14 +205,14 @@ headerFontSize: string = 'sm'
       SaplingId: parseInt(item.SaplingId)
     }));
   }
-  
-  assignSaplingDataList(value:SaplingList[]):void {
+
+  assignSaplingDataList(value: SaplingList[]): void {
     this.saplingDataList = value;
     console.log("sapling data list", this.saplingDataList);
 
     this.cdr.detectChanges()
   }
-  
+
   assignValuesToSaplingDetails(saplingData: any) {
     if (!saplingData) {
       console.error('Error: saplingData is undefined.');
@@ -230,8 +231,8 @@ headerFontSize: string = 'sm'
 
     const baseUrl = this.apiService.getApiUrl()
 
-   
-     const profileImageUrl = saplingData.photo ? baseUrl + saplingData.photo : 'assets/forest1.png'; // Concatenate with baseUrl if necessary
+
+    const profileImageUrl = saplingData.photo ? baseUrl + saplingData.photo : 'assets/forest1.png'; // Concatenate with baseUrl if necessary
 
 
     // Assign values to form controls
@@ -240,9 +241,9 @@ headerFontSize: string = 'sm'
       userId: saplingData.userId || '',
       eventName: saplingData.eventName || '',
       eventStartDate: eventStartDate,
-      eventEndDate:eventEndDate,
-      eventStartTime:eventStartTimeValue,
-      eventEndTime:eventEndTimeValue,
+      eventEndDate: eventEndDate,
+      eventStartTime: eventStartTimeValue,
+      eventEndTime: eventEndTimeValue,
       location: saplingData.location || '',
       landAvailablity: saplingData.landAvailablity || null,
       waterFacility: saplingData.waterFacility || null,
@@ -298,11 +299,11 @@ headerFontSize: string = 'sm'
       owner: saplingData.owner || '',
       userType: saplingData.userType || ''
     });
-    
+
     console.log("Assigned value to scheme details", this.saplingDetailForm.value);
-    
+
     this.setBadgeValue(saplingData.isActive)
-    
+
     this.cdr.detectChanges();
   }
   setBadgeValue(value: boolean) {
@@ -317,7 +318,7 @@ headerFontSize: string = 'sm'
 
   cancelOnClick(event: any) {
     this.router.navigate(['layout/saplingmanagement']);
-    }
+  }
 
 
 
