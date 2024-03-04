@@ -15,7 +15,7 @@
 
   <div class="gap-[8px] flex flex-row w-[100%]   min-h-[37px] lt-sm:h-fit shrink-0   items-center self-stretch ">
     <HmLabel  textColor="text-green-600" fontSize="xxl" formControlName="eventName"></HmLabel>
-    <HmBadge  [variant]="badgeVarient" size="sm" [text]="bageValue"></HmBadge>
+    <HmLabel  textColor="text-green-600" fontSize="sm" formControlName="executedStatus"></HmLabel>
   </div>
   <div
   class="gap-[24px] flex flex-row  lt-sm:h-fit shrink-0 items-start   bg-white justify-start self-stretch   w-[100%] min-w-[616px] max-w-[1115px]   min-h-[713px]">
@@ -194,7 +194,7 @@ class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justif
         class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
         <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'PlantedDate'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="PlantedDate"></LabelText>
         <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Number of Likes'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="likes" ></LabelText>
-        <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Images'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="photo" ></LabelText>
+        <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Images'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="" ></LabelText>
       </div>
   
   </div>

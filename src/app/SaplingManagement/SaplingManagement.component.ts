@@ -143,12 +143,13 @@ export class SaplingManagementComponent implements OnInit {
             fieldName: "executedStatus",
             operator: "=",
             fieldValue: "Pending"
-        },        {
-            tableName: "saplingRequests",
-            fieldName: "eventName",
-            operator: "Ilike",
-            fieldValue: this.searchValue ? this.searchValue : ""
         },
+        {
+          tableName: "saplingRequests",
+          fieldName: "currentBooking",
+          operator: "=",
+          fieldValue: true
+      },
         {
             tableName: "saplingRequests",
             fieldName: "autoApproved",
@@ -166,7 +167,12 @@ export class SaplingManagementComponent implements OnInit {
             fieldName: "isDeleted",
             operator: "=",
             fieldValue: false
-        }
+        },        {
+          tableName: "saplingRequests",
+          fieldName: "eventName",
+          operator: "Ilike",
+          fieldValue: this.searchValue ? this.searchValue : ""
+      }
     ]
     }
     this.searchValue = event.target.value;    

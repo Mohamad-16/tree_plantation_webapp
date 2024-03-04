@@ -49,7 +49,7 @@
                       (onKeyInput)="checkEmailError()"></HmInputBox>
                     <div *ngIf="emailError" class="text-red-500">{{ emailError }}</div>
                   </div>
-                  <div *ngIf="errorMessage" class="text-red-500">{{ errorMessage }}</div>
+                  <!-- <div *ngIf="errorMessage" class="text-red-500">{{ errorMessage }}</div> -->
 
                   <!-- [isRequired]="required_email"
                         requiredMsg="The Email is required"
@@ -179,7 +179,7 @@
                       formControlName="username" class="flex-row shrink-0 py-2 justify-start items-start"
                       (onKeyInput)="checkEmailErrors()"></HmInputBox>
                     <div *ngIf="emailError" class="text-red-500">{{ emailError }}</div>
-                     <div *ngIf="errorMessage" class="text-red-500">{{ errorMessage }}</div> 
+                     <!-- <div *ngIf="errorMessage" class="text-red-500">{{ errorMessage }}</div>  -->
                   </div>
 
                 </div>
