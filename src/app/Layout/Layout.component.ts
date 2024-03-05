@@ -4,6 +4,7 @@ import { ActivatedRoute, NavigationEnd, Router } from "@angular/router";
 import { ApiService } from "@app/api.service";
 import { filter } from "rxjs";
 import { AuthService } from "@app/Services/auth.service";
+import { AlertService } from "@app/Services/alert.service";
 
 
 @Component({
@@ -11,19 +12,30 @@ import { AuthService } from "@app/Services/auth.service";
   templateUrl: './Layout.component.html', styleUrls: ['./Layout.component.css']
 })
 export class LayoutComponent implements OnInit {
+handleAlertClick($event: any) {
+throw new Error('Method not implemented.');
+}
+
+  // alert bar
+  showAlert: boolean = false;
+  messageType: string = '';
+  position: string = '';
+  message: string = '';
+
 
   dropdownData: any
   profileImage:string=''
   ispopoveropen = false;
   public logoutPage: boolean = false;
 
-  constructor(public router: Router, private elRef: ElementRef, public apiService: ApiService,public authService: AuthService, private cdr: ChangeDetectorRef, private route: ActivatedRoute) {
+  constructor(public router: Router,private alertService: AlertService, private elRef: ElementRef, public apiService: ApiService,public authService: AuthService, private cdr: ChangeDetectorRef, private route: ActivatedRoute) {
     this.check()
   }
   currentTitle: any;
   selectedNavItem: string = '';
  
   ngOnInit(): void {
+    this.asignProfileImage();
     this.authService.dataUpdated$.subscribe(() => {
       this.asignProfileImage();
     });
@@ -40,6 +52,13 @@ export class LayoutComponent implements OnInit {
     ).subscribe(() => {
       this.check();
     });
+
+    // Alertbar
+    this.alertService.showAlert$.subscribe(showAlert => this.showAlert = showAlert);
+    this.alertService.messageType$.subscribe(messageType => this.messageType = messageType);
+    this.alertService.position$.subscribe(position => this.position = position);
+    this.alertService.message$.subscribe(message => this.message = message); 
+
     
   }
 

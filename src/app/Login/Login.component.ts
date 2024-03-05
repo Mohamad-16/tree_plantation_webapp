@@ -8,6 +8,7 @@ import { QueryParam1 } from '@app/Interface/query-param';
 import { AuthService } from '@app/Services/auth.service';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
+import { AlertService } from '@app/Services/alert.service';
 
 
 @Component({
@@ -23,7 +24,7 @@ export class LoginComponent {
   emailInputBlur: boolean = false;
   confirmPasswordError: string = '';
   rememberMe: boolean = false;
-showPassword: boolean = false;
+  showPassword: boolean = false;
   ValidationForNewPassword() {
     const newPasswordControl = this.form1.get('newPassword');
     if (newPasswordControl?.hasError('required')) {
@@ -83,7 +84,7 @@ showPassword: boolean = false;
     newPassword: new FormControl(""),
     confirmPassword: new FormControl("")
   })
- 
+
   required_email: boolean = false;
   inputData = [
     {
@@ -95,7 +96,7 @@ showPassword: boolean = false;
   getlogin: any;
   forgotPasswordTemplate: any;
 
-  constructor(private router: Router, private apiService: ApiService, private formBuilder: FormBuilder,private authService : AuthService) {
+  constructor(private router: Router, private apiService: ApiService, private formBuilder: FormBuilder, private authService: AuthService,private alertService: AlertService) {
     this.form = this.formBuilder.group({
       username: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(11)]]
@@ -113,7 +114,7 @@ showPassword: boolean = false;
   ngOnInit(): void {
     const username = localStorage.getItem('username');
     const password = localStorage.getItem('password');
- 
+
     if (username && password) {
       this.form.patchValue({
         username: username,
@@ -124,9 +125,9 @@ showPassword: boolean = false;
 
   onToggleShowPassword() {
     this.showPassword = !this.showPassword;
-    console.log("showpass",this.showPassword);
-    
-}
+    console.log("showpass", this.showPassword);
+
+  }
 
 
 
@@ -135,7 +136,7 @@ showPassword: boolean = false;
   passwordOnClick(event: any) { }
   rememberOnChange(event: any) { }
 
- 
+
 
 
 
@@ -176,6 +177,8 @@ showPassword: boolean = false;
           // handle successful response
           console.log('Credentials matched. Navigating to dashboard...');
           this.router.navigate(['/layout/dashboard']); // Example navigation
+
+         
         } else {
           this.errorMessage = 'Invalid email or password. Please try again.';
         }
@@ -201,7 +204,7 @@ showPassword: boolean = false;
       const enteredEmail = data1.value.username;
       const enterednewPassword = data1.value.newPassword;
       const payload1 = { emailId: enteredEmail, password: enterednewPassword };
-  
+
       try {
         const response = await this.apiService.getforgetpassword(payload1).toPromise();
         if (response) {
@@ -227,9 +230,9 @@ showPassword: boolean = false;
       this.ValidationForConfirmPassword();
     }
   }
-  
 
-  
+
+
 
   checkEmailError() {
     if (this.errorMessage) {

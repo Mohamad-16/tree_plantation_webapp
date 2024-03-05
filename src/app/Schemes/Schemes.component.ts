@@ -1002,7 +1002,11 @@ export class SchemesComponent implements OnInit {
   onStatusToggleChange(event: any) {
 
   }
-
+  handleAlertClick(event: any) {
+    // You can handle the click event here
+    console.log('Alert clicked', event);
+    // Add your custom logic here
+  }
 
 }
 

@@ -1076,7 +1076,7 @@ export class ApiService {
       formData.append('files', imageFiles[i]);
     }
     try {
-      const response = await this.http.post<any>(this.apiUrl + '/multiImageUplowebAdminad', formData).toPromise();
+      const response = await this.http.post<any>(this.apiUrl + 'webAdmin/multiImageUpload', formData).toPromise();
       return response;
     } catch (error) {
       throw error;

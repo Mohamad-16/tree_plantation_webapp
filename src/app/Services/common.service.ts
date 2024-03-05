@@ -35,7 +35,6 @@ export class CommonService {
     if (text === undefined || text === null) {
       return '';  
     }
-    // Check if the text starts with the prefix
     if (text.startsWith(prefix)) {
       
       return text.substring(prefix.length);
@@ -45,5 +44,7 @@ export class CommonService {
     }
   }
 
+
+  
 
 }
