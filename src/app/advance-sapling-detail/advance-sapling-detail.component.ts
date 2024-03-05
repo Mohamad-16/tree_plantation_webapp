@@ -234,7 +234,7 @@ console.log("eventEndDate",eventEndDatee);
     // console.log("eventdtae",this.eventStartDate);
 
     this.saplingDetailForm.patchValue(saplingData);
-    this.setBadgeValue(saplingData.isActive)
+    this.setBadgeValue(saplingData.executedStatus)
     
     this.cdr.detectChanges();
     
@@ -264,15 +264,30 @@ console.log("eventEndDate",eventEndDatee);
     
     
   }
-  setBadgeValue(value: boolean) {
-    if (value) {
-      this.badgeVarient = 'noIssue';
-      this.bageValue = 'Active';
-    } else {
-      this.badgeVarient = 'danger';
-      this.bageValue = 'InActive';
+  setBadgeValue(executedStatus: string) {
+    switch (executedStatus) {
+        case 'Approved':
+            this.badgeVarient = 'noIssue';
+            this.bageValue = 'Approved';
+            break;
+        case 'Rejected':
+            this.badgeVarient = 'danger';
+            this.bageValue = 'Rejected';
+            break;
+        case 'Transfer to RO':
+            this.badgeVarient = 'lightblue';
+            this.bageValue = 'Transfer to RO';
+            break;
+        case 'Pending':
+            this.badgeVarient = 'primary';
+            this.bageValue = 'Pending';
+            break;
+        default:
+            this.badgeVarient = 'default'; // Set default variant if needed
+            this.bageValue = 'Unknown'; // Set default value if needed
+            break;
     }
-  }
+}
 
   
 

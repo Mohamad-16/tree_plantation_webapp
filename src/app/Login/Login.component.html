@@ -46,7 +46,7 @@
                   <div class="py-2">
                     <HmInputBox label="Email" color="text-white" placeHolder="Enter the email" inputType="string"
                       formControlName="username" class="flex-row shrink-0 py-2 justify-start items-start"
-                      (onKeyInput)="checkEmailError()"></HmInputBox>
+                      (onKeyInput)="checkEmailError()" ></HmInputBox>
                     <div *ngIf="emailError" class="text-red-500">{{ emailError }}</div>
                   </div>
                   <!-- <div *ngIf="errorMessage" class="text-red-500">{{ errorMessage }}</div> -->
@@ -61,7 +61,7 @@
                     [inputType]="showPassword ? 'text' : 'password'" formControlName="password"
                     class="flex-row shrink-0 py-2 w-[100%] justify-start items-start"
                     (onKeyInput)="checkPasswordError()"
-                    (onClickIcon)="onToggleShowPassword()" [trailingIcon]="showPassword ? 'i-[hm--eye]' : 'i-[hm--eyeoff]'">
+                    (onIconClicked)="onToggleShowPassword()" [trailingIcon]="showPassword ? 'i-[hm--eye]' : 'i-[hm--eyeoff]'">
                   </HmInputBox>
                   <div *ngIf="passwordError" class="text-red-500">{{ passwordError }}</div>
                 </div>
@@ -143,15 +143,16 @@
                   class="w-full gap-[8px] flex flex-row  min-h-[18px] lt-sm:h-fit shrink-0 justify-between items-center">
 
                   <div class="py-2">
-                    <label class="flex items-center cursor-pointer">
+                    <!-- <label class="flex items-center cursor-pointer">
                       <HmCheckbox (onChange)="checkBox($event)" class="flex-shrink-0 mb-2 "></HmCheckbox>
                       <span class="text-px-3.5 text-white">Remember me</span>
-                    </label>
+                    </label> -->
                   </div>
 
 
                   <div class="py-2">
-                    <HmButton (onClick)="forgotOnClick($event)" text="Forgot Password" size="xs" variant="link_color"
+                    <HmButton (onClick)="checkEmailValidity(form)"                  
+                    text="Forgot Password" size="xs" variant="link_color"
                       textSize="sm" class="flex-row shrink-0 justify-end items-center ">
                     </HmButton>
                   </div>
@@ -176,8 +177,9 @@
                   </div>
                   <div class="py-2">
                     <HmInputBox label="Email" color="text-white" placeHolder="Enter the email" inputType="string"
-                      formControlName="username" class="flex-row shrink-0 py-2 justify-start items-start"
-                      (onKeyInput)="checkEmailErrors()"></HmInputBox>
+                       class="flex-row shrink-0 py-2 justify-start items-start"
+                      [disable]="true" [value]="emailaddress"
+                      ></HmInputBox>
                     <div *ngIf="emailError" class="text-red-500">{{ emailError }}</div>
                      <!-- <div *ngIf="errorMessage" class="text-red-500">{{ errorMessage }}</div>  -->
                   </div>
