@@ -30,7 +30,7 @@
             class="gap-[24px] flex flex-col w-[400px] min-h-[168px] lt-sm:h-fit shrink-0 justify-centre items-center self-stretch">
 
             <div *ngIf="!forgotPasswordMode">
-              <form [formGroup]="form" (ngSubmit)="onSubmit(form)">
+              <form [formGroup]="form">
                 <div class="from-group">
                   <div class="py-2">
                     <HmLabel text="Log in to your account" fontSize="xxxl" fontWeight="600" fontStyle="inter"

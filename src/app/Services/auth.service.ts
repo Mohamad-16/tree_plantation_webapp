@@ -14,7 +14,7 @@ export class AuthService {
 
   private dataUpdatedSource = new Subject<void>();
   dataUpdated$ = this.dataUpdatedSource.asObservable();
-
+  isLoggedIn: boolean = false;
   emailId: any;
   constructor() {
     const data = {
@@ -50,6 +50,7 @@ export class AuthService {
     // Encrypt and store response in local storage
     const encryptedResponse = CryptoJS.AES.encrypt(JSON.stringify(response), this.encryptionKey).toString();
     localStorage.setItem('user', encryptedResponse);
+    this.isLoggedIn = true;
   }
 
   getUserData(): any {
@@ -66,13 +67,23 @@ export class AuthService {
   removeUserData() {
     // Clear user data from local storage on logout
     localStorage.removeItem('user');
+    this.isLoggedIn = false;
   }
 
   getUseremail(): any {
     return this.emailId;
   }
 
-
+  isAuthenticated(): boolean {
+    const encryptedResponse = localStorage.getItem('user');
+    if (encryptedResponse) {
+      const bytes = CryptoJS.AES.decrypt(encryptedResponse, this.encryptionKey);
+      const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
+      return !!decryptedData; // Convert decryptedData to boolean
+    }
+    return this.isLoggedIn; // Return isLoggedIn if no encrypted data is found
+  }
+  
 
   notifyDataUpdated() {
     this.dataUpdatedSource.next();

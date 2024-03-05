@@ -221,6 +221,7 @@ handleAlertClick($event: any) {
     }
     if (event.label === "Logout") {
       sessionStorage.removeItem('activeMenu');
+      this.authService.removeUserData();
       this.router.navigate([event.href]);
     }
   }

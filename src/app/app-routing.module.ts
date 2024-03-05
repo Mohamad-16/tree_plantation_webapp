@@ -8,7 +8,7 @@ import { SchemesDetailComponent } from './SchemesDetail/SchemesDetail.component'
 import { NurseryDetailComponent } from './NurseryDetail/NurseryDetail.component';
 import { SaplingDetailComponent } from './sapling-detail/sapling-detail.component';
 import { AdvanceSaplingDetailComponent } from './advance-sapling-detail/advance-sapling-detail.component';
-
+import { AuthGuard } from './auth.guard';
 
 const routes: Routes = [
      {
@@ -18,10 +18,11 @@ const routes: Routes = [
      {
           path: "layout",
           component: LayoutComponent,
+          canActivate: [AuthGuard],
           children: [
 
                {
-                    path: 'dashboard', component: DashboardComponent,
+                    path: 'dashboard', component: DashboardComponent, 
                     children: [
                     ]
                },
