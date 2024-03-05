@@ -13,7 +13,8 @@ import { AuthService } from "@app/Services/auth.service";
 })
 export class SaplingManagementComponent implements OnInit {
     total : number = 0;
- 
+ limit:number = 10;
+ index: number =0;
   searchValue="";
   public saplingDetails =[];
   formDisabled: boolean = false;
@@ -146,8 +147,8 @@ export class SaplingManagementComponent implements OnInit {
     }
   
     queryOptions!: QueryParam
-    limit: number = 10;
-    index: number = 0;
+   
+   
     executedStatus: string = 'Pending'
     searchBy: string = ''
     ngOnInit(): void {
@@ -163,36 +164,22 @@ export class SaplingManagementComponent implements OnInit {
       }
       
       this.executedStatus = 'Pending';
-      const autoApproved = true; // Set autoApproved to true if needed
-      this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy, autoApproved);
+      this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
   }
   
-    async loadTableData(limit: number, index: number, executedStatus: string, searchBy: string, autoApproved: boolean) {
+    async loadTableData(limit: number, index: number, executedStatus: string, searchBy: string) {
       this.queryOptions.limit = limit;
       this.queryOptions.index = index;
       this.queryOptions.filters[0].fieldValue = executedStatus;
       this.queryOptions.filters[1].fieldValue = searchBy;
-      
-      // Set autoApproved filter
-      const autoApprovedFilterIndex = this.queryOptions.filters.findIndex(filter => filter.fieldName === "autoApproved");
-      if (autoApprovedFilterIndex !== -1) {
-          this.queryOptions.filters[autoApprovedFilterIndex].fieldValue = autoApproved;
-          console.log("auto", this.queryOptions.filters[autoApprovedFilterIndex].fieldValue);
-          
-      } else {
-          // If autoApproved filter doesn't exist, add it
-          this.queryOptions.filters.push({
-              "tableName": "saplingRequests",
-              "fieldName": "autoApproved",
-              "operator": "=",
-              "fieldValue": autoApproved
-          });
-      }
+      console.log("limitt",limit);
+      console.log("index",index);
       this.loading = true;
       const response = await this.apiService.getSaplingsTableList(this.queryOptions);
       this.loading = false;
       if (response && 'saplingRequestsList' in response) {
           this.dataList = (response as SaplingsTableResponse).saplingRequestsList;
+          this.total = 0;
           this.total = (response as SaplingsTableResponse).total;
   
           console.log("data", this.dataList);
@@ -201,108 +188,42 @@ export class SaplingManagementComponent implements OnInit {
   }
   
     // loat the table data for schemes
-    async getTableData(payload: QueryParam) {
-      try {
-        console.log(payload,'payload');
-        this.loading = true;
-        const response = await this.apiService.getSaplingsTableList(payload);
-        this.loading = false;
-        // Check if response is defined and contains schemesList
-        if (response && 'saplingRequestsList' in response) {
-          this.dataList = (response as SaplingsTableResponse).saplingRequestsList;
-          this.total = (response as SaplingsTableResponse).total;
+  //   async getTableData(payload: QueryParam) {
+  //     try {
+  //       console.log(payload,'payload');
+  //       // this.loading = true;
+  //       const response = await this.apiService.getSaplingsTableList(payload);
+  //       // this.loading = false;
+  //       // Check if response is defined and contains schemesList
+  //       if (response && 'saplingRequestsList' in response) {
+  //         this.dataList = (response as SaplingsTableResponse).saplingRequestsList;
+  //         this.total = 0;
+  //         this.total = (response as SaplingsTableResponse).total;
 
-           console.log("data",this.dataList);
-           console.log("total",this.total);
+  //          console.log("data",this.dataList);
+  //          console.log("total",this.total);
           
           
-        } else {
-          // Handle the case when response is undefined or schemesList is not present
-          console.error('Invalid response format');
-        }
-      } catch (error) {
-        // Handle error here
-        console.error('Error fetching schemes table list:', error);
-      }
-  }
-
-
-
-
-
-  
-
-  //   this.route.params.subscribe((params: { [x: string]: string; }) => {
-
-  //     this.tableName = params['TableName'];
-  //     this.id = params['id'] ? params['id'].toString() : '';
-
-  //     if (params['action'] == 'view') {
-  //       this.formDisabled = true
-  //       this.formEditable = false
+  //       } else {
+  //         // Handle the case when response is undefined or schemesList is not present
+  //         console.error('Invalid response format');
+  //       }
+  //     } catch (error) {
+  //       // Handle error here
+  //       console.error('Error fetching schemes table list:', error);
   //     }
-  //     else if (params['action'] == 'edit') {
-  //       this.formDisabled = false;
-  //       this.formEditable = true;
-  //     }
-  //     else if (params['action'] == 'create') {
-  //       this.formDisabled = false;
-  //       this.formEditable = false;
-  //     }
-  //   })
   // }
 
-  // Details page redirect function
-  // tableOnSearch(event: any) {
-  //   console.log("eventgt",event);
-  //   console.log(this.queryOptions,'queryoptions');
-  //   const newpayload: QueryParam = {
-  //     index: 0,
-  //   limit: 100,
-  //   orderByTable: "saplingRequests",
-  //   orderByField: "saplingRequestId",
-  //   sort: "DESC",
-  //   aggregator: "and",
-  //   filters: [
-     
-  //       {
-  //           tableName: "saplingRequests",
-  //           fieldName: "executedStatus",
-  //           operator: "=",
-  //           fieldValue: "Pending"
-  //       },
-  //       {
-  //           tableName: "saplingRequests",
-  //           fieldName: "autoApproved",
-  //           operator: "=",
-  //           fieldValue: false
-  //       },
-  //       {
-  //           tableName: "users",
-  //           fieldName: "isActive",
-  //           operator: "=",
-  //           fieldValue: true
-  //       },
-  //       {
-  //           tableName: "users",
-  //           fieldName: "isDeleted",
-  //           operator: "=",
-  //           fieldValue: false
-  //       },
-  //   ]
-  //   }
-  //   this.searchValue = event.target.value;    
-  //   this.getTableData(newpayload);
-  //   console.log("ssss",this.searchValue);
-    
-  // }
+
+
+
 
   tableOnSearch(event: any) {
 
     this.searchBy = event.target.value
     // this.autoApproved= event.target.value
-const autoApproved = true
-    this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy, autoApproved)
+const autoApproved = true|| false
+    this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
   }
 
   openDetailedView(event: any) {
@@ -436,7 +357,7 @@ const autoApproved = true
  
   ];
 
-  pageList = [5, 25, 50, 75, 100];
+  pageList = [10, 25, 50, 75, 100];
 
   excutedName = ''
   // tabChange(event: any) {
@@ -489,28 +410,35 @@ const autoApproved = true
     switch (event.name) {
         case "Request":
             this.executedStatus = 'Pending';
-            this.autoApproved = false; // Reset autoApproved flag
-            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy, this.autoApproved);
+            this.index = 0;
+            this.queryOptions.filters[5].fieldValue = false;
+            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
             break;
         case "Transfer to Ro":
             this.executedStatus = 'Transferred to RO';
-            this.autoApproved = false; // Reset autoApproved flag
-            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy, this.autoApproved);
+            this.queryOptions.filters[5].fieldValue = false;
+            this.index=0;
+            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
+            console.log("datass", this.executedStatus);
+            
             break;
         case "Approved":
             this.executedStatus = 'Approved';
-            this.autoApproved = false; // Reset autoApproved flag
-            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy, this.autoApproved);
+            this.index=0;
+            this.queryOptions.filters[5].fieldValue = false;
+            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
             break;
         case "Rejected":
             this.executedStatus = 'Rejected';
-            this.autoApproved = false; // Reset autoApproved flag
-            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy, this.autoApproved);
+            this.index=0;
+            this.queryOptions.filters[5].fieldValue = false;
+            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
             break;
         case "Auto Approved":
             this.executedStatus = 'Approved';
-            this.autoApproved = true; // Set autoApproved flag
-            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy, this.autoApproved);
+            this.index=0;
+             this.queryOptions.filters[5].fieldValue = true;
+            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
             break;
         default:
             break;
@@ -529,9 +457,19 @@ const autoApproved = true
 
   
   pageOnChange(event: any) {
-    this.queryOptions.limit = event.listPerPage;
-    this.queryOptions.index = (event.activePage - 1) * 10;
-    this.getTableData(this.queryOptions)
+    console.log("eventt",event);
+    
+    console.log("listss",event.listPerPage);
+
+    this.limit = event.listPerPage;
+    this.index = (event.activePage - 1) * 10;
+    // this.autoApproved = true || false;
+    console.log("liomiuy",this.queryOptions.limit);
+    console.log("indexxx",this.index);
+    
+    
+    
+     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
   }
 
 
@@ -548,8 +486,12 @@ const autoApproved = true
       this.apiService.multiApproval(payload)
     }
     this.selectedRowIds = []
-    this.queryOptions.filters[0].fieldValue = "Pending";
-    this.getTableData(this.queryOptions);
+    // this.queryOptions.filters[0].fieldValue = "Pending";
+    this.index =0;
+    this.searchBy = ''
+    this.executedStatus = "Pending";
+    this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
+
     // this.cdr.detectChanges()
   }
 
@@ -564,8 +506,13 @@ const autoApproved = true
       this.apiService.multiReject(payload)
     }
     this.selectedRowIds = []
-    this.queryOptions.filters[0].fieldValue = "Pending";
-    this.getTableData(this.queryOptions);
+    // this.queryOptions.filters[0].fieldValue = "Pending";
+    this.index =0;
+    this.searchBy = ''
+    this.executedStatus = "Pending";
+    // this.getTableData(this.queryOptions);
+    this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
+
   }
 
   tranferToROClick(event: any) {
@@ -578,14 +525,24 @@ const autoApproved = true
       this.apiService.multiTransfertoRO(payload)
     }
     this.selectedRowIds = []
-    this.queryOptions.filters[0].fieldValue = "Pending";
-    this.getTableData(this.queryOptions);
+    // this.queryOptions.filters[0].fieldValue = "Pending";
+    this.index =0;
+    this.searchBy = ''
+    this.executedStatus = "Pending";
+    // this.getTableData(this.queryOptions);
+    this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
+
 
   }
 
   cancelOnClick(event: any) {
     this.selectedRowIds = []
-    this.queryOptions.filters[0].fieldValue = "Pending";
-    this.getTableData(this.queryOptions);
+    // this.queryOptions.filters[0].fieldValue = "Pending";
+    this.index =0;
+    this.searchBy = ''
+    this.executedStatus = "Pending";
+    // this.getTableData(this.queryOptions);
+    this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
+
   }
 }

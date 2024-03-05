@@ -15,7 +15,7 @@
 
   <div class="gap-[8px] flex flex-row w-[100%]   min-h-[37px] lt-sm:h-fit shrink-0   items-center self-stretch ">
     <HmLabel  textColor="text-green-600" fontSize="xxl" formControlName="eventName"></HmLabel>
-    <HmLabel  textColor="text-green-600" fontSize="sm" formControlName="executedStatus"></HmLabel>
+    <HmBadge  [variant]="badgeVarient" size="sm" [text]="bageValue"></HmBadge>
   </div>
   <div
   class="gap-[24px] flex flex-row  lt-sm:h-fit shrink-0 items-start   bg-white justify-start self-stretch   w-[100%] min-w-[616px] max-w-[1115px]   min-h-[713px]">

@@ -128,7 +128,7 @@ loading:boolean=false;
 
   }
   ngOnInit(): void {
-
+this.pageOnChange(event);
     const userDetail = this.authService.getUserData().adminsDetail
 
     this.assignQueryParam(userDetail.roleId)
@@ -282,38 +282,22 @@ this.loading=true;
   tabChange(event: any) {
     switch (event.name) {
       case "Request":
-        // this.queryOptions.filters[0].fieldValue = "Pending";
-        // this.getList(this.queryOptions);
+     
         this.executedStatus = 'Pending'
         this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
-
-
-
         break;
       case "Transfer to Ro":
         this.executedStatus = 'Transferred to RO'
         this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
-
-        // this.queryOptions.filters[0].fieldValue = "Transferred to RO";
-        // this.getList(this.queryOptions);
-
         break;
       case "Approved":
-
-
         this.executedStatus = 'Approved'
         this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
 
-        // this.queryOptions.filters[0].fieldValue = "Approved";
-        // this.getList(this.queryOptions);
         break;
       case "Rejected":
-
         this.executedStatus = 'Rejected'
         this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
-
-        // this.queryOptions.filters[0].fieldValue = "Rejected";
-        // this.getList(this.queryOptions);
         break;
 
       default:
@@ -362,6 +346,7 @@ this.loading=true;
   }
   deleteIconClick(event: any) { }
   pageOnChange(event: any) {
+console.log("eventt",event);
 
     this.limit = event.listPerPage;
     this.index = (event.activePage - 1) * 10;

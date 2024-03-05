@@ -47,7 +47,7 @@
             <HmLoader *ngIf="loading" [isLoading]="loading"></HmLoader>
           <HmPagination [total]="total" [pageList]="pageList"
             class="flex-row shrink-0 justify-between items-center self-stretch" leftText="Previous" rightText="Next"
-            paginationVariant="primary" variant="secondary" (onPageChange)="pageOnChange($event)"></HmPagination>
+            paginationVariant="primary" variant="secondary" (onPageEvent)="pageOnChange($event)"></HmPagination>
         </div>
       </div>
     </div>
