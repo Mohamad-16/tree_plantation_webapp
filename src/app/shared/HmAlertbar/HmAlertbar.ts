@@ -146,7 +146,7 @@ export class HmAlertbar implements OnInit {
   toggleAlertAfterTimeout() {
     setTimeout(() => {
       this.showAlert = false;
-      this.onClick.emit(this.showAlert);
+      // this.onClick.emit(this.showAlert);
     }, this.timeoutDuration);
   }
 }

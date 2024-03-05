@@ -35,39 +35,37 @@ handleAlertClick($event: any) {
   selectedNavItem: string = '';
  
   ngOnInit(): void {
-    this.asignProfileImage();
+    this.assignProfileImage();
     this.authService.dataUpdated$.subscribe(() => {
-      this.asignProfileImage();
+      this.assignProfileImage();
     });
-
+  
     this.apiService.getCurrentTitle().subscribe(title => {
       this.currentTitle = title;
       this.cdr.detectChanges();
     });
-
-     
-
+  
     this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd)
     ).subscribe(() => {
       this.check();
     });
-
+  
     // Alertbar
     this.alertService.showAlert$.subscribe(showAlert => this.showAlert = showAlert);
     this.alertService.messageType$.subscribe(messageType => this.messageType = messageType);
     this.alertService.position$.subscribe(position => this.position = position);
-    this.alertService.message$.subscribe(message => this.message = message); 
-
-    
+    this.alertService.message$.subscribe(message => this.message = message);
   }
-
-  asignProfileImage() {
-    const image = this.apiService.getApiUrl() + this.authService.getUserData().adminsDetail.photo;
-    if (image) {
+  
+  assignProfileImage() {
+    const userData = this.authService.getUserData();
+    if (userData && userData.adminsDetail && userData.adminsDetail.photo) {
+      const image = this.apiService.getApiUrl() + userData.adminsDetail.photo;
       this.profileImage = image;
     }
   }
+  
 
   check() {
     const url = this.router.url;
