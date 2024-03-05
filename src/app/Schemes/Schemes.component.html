@@ -1,4 +1,4 @@
-<div class="shrink-0 justify-start items-start w-[100%] relative min-h-[800px]">
+<div class="shrink-0 justify-start items-start w-[100%] relative min-h-[800px]" >
 
   <div
     class="gap-[32px] flex flex-col w-full min-h-[747px] lt-sm:h-fit shrink-0 justify-start items-center pl-[24px] pr-[24px] pt-[32px] pb-[32px] bg-gray-25 bg-[#fcfdfdff]">
@@ -15,11 +15,11 @@
 
     <!-- schemes data table -->
     <div
-      class="flex flex-col w-[100%] min-h-[auto] lt-sm:h-fit shrink-0 justify-start items-start   bg-base-white bg-[#ffffffff]   ">
+      class="flex flex-col w-[100%] min-h-[auto] lt-sm:h-fit shrink-0 justify-start items-start  rounded-[12px]  bg-base-white bg-[#ffffffff] border-gray-200 border-[1px]  ">
       <div
         class="gap-[20px] flex flex-col w-[100%] min-h-[63px] lt-sm:h-fit rounded-tl-[12px] rounded-tr-[12px] shrink-0 justify-start items-start self-stretch bg-base-white bg-[#ffffffff]">
         <div
-          class="gap-[16px] flex flex-row w-[100%] min-h-[42px] lt-sm:h-fit rounded-tl-[12px] rounded-tr-[12px] shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[20px]">
+          class="gap-[16px] flex flex-row w-[100%] min-h-[42px] lt-sm:h-fit  shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[20px]">
           <div class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0">
             <span
               class="w-[100%] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-lg text-left font-semibold font-'Inter' text-[18px] leading-[21.784090042114258px]">
@@ -448,36 +448,10 @@
 
               </div>
 
-
-              <!-- <HmInputBox label="Venue" placeHolder="Adyar, Chennai" formControlName="venue"
-                [requiredMsg]="getErrorMessageForControl('venue')" [isRequired]="controlHasErrors('venue')"
-                [isRequired]="controlHasErrors('venue')" class="flex-col shrink-0 w-[48.5%] justify-start items-start"
-                (onInputChange)="venuChange($event)">
-              </HmInputBox>
-              <HmInputBox label="Pincode" placeHolder="632312" formControlName="pincode" inputType="string"
-                [maxLength]="6" [minlength]="6" [requiredMsg]="getErrorMessageForControl('pincode')"
-                [isRequired]="controlHasErrors('pincode')" class="flex-col shrink-0 w-[48.5%] justify-start items-start"
-                (onInputvalueChange)="pincodeChange($event)">
-              </HmInputBox> -->
+ 
 
             </div>
-            <!-- 
-              <div
-                class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-
-                <HmDropdown placeHolder="Select District" label="District" [dataList]="districtList"
-                  [requiredMsg]="getErrorMessageForControl('district')" [isRequired]="controlHasErrors('district')"
-                  [listDisplayKey]="'value'" [listValueKey]="'key'" [value]="''" formControlName="district"
-                  class="flex-col shrink-0 w-[48.5%] justify-start items-start self-stretch"
-                  (onChange)="districtChange($event)"></HmDropdown>
-
-                <HmDropdown placeHolder="Select Area" label="Area" [dataList]="areaList" [listDisplayKey]="'value'"
-                  [requiredMsg]="getErrorMessageForControl('area')" [isRequired]="controlHasErrors('area')"
-                  [listValueKey]="'key'" [value]="''" formControlName="area"
-                  class="flex-col shrink-0 w-[48.5%] justify-start items-start self-stretch"
-                  (onChange)="areaChange($event)"></HmDropdown>
-
-              </div> -->
+             
 
             <div
               class="gap-[24px] flex flex-row w-[100%] min-h-[135px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
@@ -530,3 +504,6 @@
     </div>
   </HmSlideOver>
 </div>
+
+
+<HmLoader [isLoading]="loading"></HmLoader>

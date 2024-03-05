@@ -1,4 +1,4 @@
 <ng-container *ngIf="icon">
     <iconify-icon *ngIf="isIconify" class="block dark:bg-transparent dark:text-darkhmc-300 dark:focus:outline-none dark:focus:border-slate-800 dark:ring-slate-800" [icon]="IconList[icon] ? IconList[icon]: icon" [ngClass]="[iconSizes[size] ?iconSizes[size]:iconSizes['base'] ,variants[color] ? variants[color]: color]" (click)="iconClick($event)"></iconify-icon>
-    <span *ngIf="!isIconify" class="{{icon}} block"  [ngClass]="[iconSizes[size] ?iconSizes[size]:iconSizes['xxl'] ,variants[color] ? variants[color]: color]" (click)="iconClick($event)"></span>
+    <span *ngIf="!isIconify" class="{{icon}} block cursor-pointer"  [ngClass]="[iconSizes[size] ?iconSizes[size]:iconSizes['xxl'] ,variants[color] ? variants[color]: color]" (click)="iconClick($event)"></span>
 </ng-container>

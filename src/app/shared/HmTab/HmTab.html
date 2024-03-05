@@ -18,7 +18,7 @@
                     <span *ngIf="tab.icon" class="mr-2">
                         <HmIcon [icon]='tab.icon' size="lg" color="text-slate-400 dark:text-darkhmc-300"></HmIcon>
                     </span>
-                    <span>
+                    <span class="cursor-pointer">
                         {{ tab.name }}
                     </span>
                     <span *ngIf="tab.count" [ngClass]="[

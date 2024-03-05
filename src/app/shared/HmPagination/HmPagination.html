@@ -1,9 +1,9 @@
 
 
 <ng-container *ngIf="paginationVariant == 'primary'">
-  <nav class="flex items-center justify-between px-4 py-1 sm:px-0 dark:bg-darkhmc-800 dark:text-darkhmc-300">
+  <nav class="flex items-center justify-between px-4 py-1 md:px-4 sm:px-0 dark:bg-darkhmc-800 dark:text-darkhmc-300" [ngStyle]="{'padding-bottom': pad_bottom }">
     <div class="-mt-px flex w-0 space-x-2 flex-1">
-        <HmButton routerLink="/" [variant]="variant" [ngClass]="(pageNumber == 1) ? 'opacity-50 pointer-events-none' : ''" size="sm" iconLeading="i-[hm--arrowleft]" text="{{ leftText }}" (click)="changePage(pageNumber - 1,'prev')"
+        <HmButton routerLink="/" [variant]="variant" [ngClass]="(pageNumber == 1) ? 'opacity-50 pointer-events-none' : ''" size="xs" iconLeading="i-[hm--arrowleft]" text="{{ leftText }}" (click)="changePage(pageNumber - 1,'prev')"
         [isFullWidth]="false"></HmButton>
         <!-- <div class="flex items-center space-x-2">
           <div class="relative    text-left">
@@ -39,7 +39,7 @@
         <ng-container *ngFor="let item of pages">
           
           <ng-container *ngIf="((item > pageNumber-3) && (item <= pageNumber) ) || ((item < pageNumber+3) && (item >= pageNumber) )   || (item == pages.length) || item == 1">
-            <HmButton [variant]="(pageNumber === item) ? 'secondary' : 'link_lightgray'" size="sm"  text="{{ item }}" (click)="changePage(item,'pageClick')"
+            <HmButton [variant]="(pageNumber === item) ? 'secondary' : 'link_lightgray'" size="xs"  text="{{ item }}" (click)="changePage(item,'pageClick')"
             [isFullWidth]="false"   >
           </HmButton>
          
@@ -55,7 +55,7 @@
         </ng-container>
     </div>
     <div class="-mt-px flex w-0 pt-1 flex-1 justify-end">
-          <HmButton routerLink="/" [variant]="variant" [ngClass]="(pageNumber == pages.length) ? 'opacity-50 pointer-events-none' : ''" size="sm" iconTrailing="i-[hm--arrowright]" text="{{ rightText }}" (click)="changePage(pageNumber + 1,'next')"
+          <HmButton routerLink="/" [variant]="variant" [ngClass]="(pageNumber == pages.length) ? 'opacity-50 pointer-events-none' : ''" size="xs" iconTrailing="i-[hm--arrowright]" text="{{ rightText }}" (click)="changePage(pageNumber + 1,'next')"
           [isFullWidth]="false"></HmButton>
     </div>
   </nav>

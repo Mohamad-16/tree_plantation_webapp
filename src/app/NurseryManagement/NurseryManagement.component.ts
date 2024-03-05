@@ -380,7 +380,6 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     //delete senario
 
     if(event.type === "delete"){
-      console.log(event,'delete');
       
       const id = event.data.nurseryID;
       // let payload = {
@@ -400,7 +399,6 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       // console.log(payload,'delete payload');
       
       let deleteFunction = await this.apiService.nurseryDelete(id);
-      console.log(deleteFunction,'deleted the data');
       await this.getList();
     }
     

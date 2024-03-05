@@ -38,6 +38,7 @@ export class HmPagination implements OnInit,OnChanges {
   @Input() leftText: string = 'Previous';
   @Input() rightText: string = 'Next';
   @Input() pageSize!: number; //page size declaration
+  @Input() pad_bottom : string = "10px";
   // @Input() pageNumber!: number; //page number declaration
   @Output() onPageEvent: EventEmitter<any> = new EventEmitter(); //emits nav link events
   totalPages!: number;

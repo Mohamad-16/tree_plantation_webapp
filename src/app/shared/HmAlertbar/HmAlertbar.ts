@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { HmButton } from '../HmButton/HmButton';
+import { HmIcon } from '../HmIcon/HmIcon';
 interface IalertType {
   [info: string]: string;
   danger: string;
@@ -38,20 +39,44 @@ interface IpositionType {
   selector: 'HmAlertbar',
   templateUrl: './HmAlertbar.html',
   standalone: true,
-  imports: [CommonModule, HmButton],
+  imports: [CommonModule, HmButton, HmIcon],
 })
 export class HmAlertbar implements OnInit {
+  actionIcon: string = '';
+  @Input() timeoutDuration: number = 3000;
   @Input() type: string = 'plain'; // info | danger | success | warning | darkAlert
   @Input() message: string = ''; // alert bar content
   // @Input() borderedType: string = 'borderedInfo'; //bordededInfo | bordededDanger | bordededSuccess | bordededWarning | bordededDarkAlert
   // @Input() dismissalIconStyle: string = 'infoDismissal'; //infoDismissal | dangerDismissal |successDismissal |warningDismissal|darkAlertDismissal
   @Input() position: string = 'topCenter'; // top |bottom |center|topLeft |topRight |bottomLeft |bottomRight |centerLeft |centerRight
-  @Output() onClick: EventEmitter <any> = new EventEmitter();
-  showAlert: boolean = false;
+  @Output() onClick: EventEmitter<any> = new EventEmitter();
+  @Input() showAlert: boolean = false;
 
   constructor() { }
 
   ngOnInit(): void {
+    this.iconset()
+    this.toggleAlertAfterTimeout(); 
+    
+  }
+
+  iconset() {
+    switch (this.type) {
+
+      case 'danger1':
+        this.actionIcon = 'i-[hm--outlinedanger]'
+        break;
+      case 'success1':
+        this.actionIcon = 'i-[hm--check]'
+        break;
+      case 'warning1':
+        this.actionIcon = 'i-[hm--infocircle]'
+
+        break;
+      default:
+        break;
+    }
+
   }
 
   alertTypes: IalertType = {
@@ -65,7 +90,13 @@ export class HmAlertbar implements OnInit {
     darkAlert:
       'text-gray-800 rounded-lg bg-gray-50 dark:bg-darkhmc-800 dark:text-darkhmc-300',
 
-    plain:"bg-white"
+    plain: "bg-white",
+    dangerNew:
+      'text-red-800 rounded-lg   dark:bg-darkhmc-800 dark:text-red-800    bg-red-50 dark:bg-red-50 dark:text-red-300',
+    successNew:
+      'text-green-800 rounded-lg   dark:bg-darkhmc-800 dark:text-green-800    bg-green-50 dark:bg-green-50 dark:text-green-300',
+    warningNew:
+      'text-yellow-800 rounded-lg   dark:bg-darkhmc-800 dark:text-yellow-800    bg-yellow-50 dark:bg-yellow-50 dark:text-yellow-300',
   };
 
   borderedTypes: IborderedType = {
@@ -74,7 +105,10 @@ export class HmAlertbar implements OnInit {
     success: 'border border-green-300',
     warning: 'border border-yellow-300',
     darkAlert: 'border border-gray-300',
-    plain:"bg-[#ffffffff] border-gray-300 border-[1px]"
+    plain: "bg-[#ffffffff] border-gray-300 border-[1px]",
+    dangerNew: 'border border-red-300',
+    successNew: 'border border-green-300',
+    warningNew: 'border border-yellow-300',
   };
 
   dismissalIconStyles: IdismissalIcon = {
@@ -93,7 +127,7 @@ export class HmAlertbar implements OnInit {
   positionTypes: IpositionType = {
     top: 'fixed inset-x-0 top-0 w-3/5',
     bottom: 'fixed inset-x-0 bottom-0 w-3/5',
-    topCenter: 'fixed inset-x-0 top-1 m-auto h-fit justify-center items-center w-fit',
+    topCenter: 'fixed inset-x-0 top-1 m-auto h-fit justify-center items-center ',
     center: 'm-auto h-full justify-center items-center w-3/5',
     topLeft: 'fixed left-0 top-0 h-16 w-3/5',
     topRight: 'fixed top-0 right-0 h-16 w-3/5',
@@ -103,10 +137,16 @@ export class HmAlertbar implements OnInit {
     centerRight: 'fixed inset-y-0 right-0 w-3/5',
   };
 
-  checkAlert() {
-     setTimeout(() => {
-      this.showAlert = !this.showAlert;
-      this.onClick.emit(this.showAlert);
-    }, 0);
+ 
+
+  clearIconClick(event: any) {
+    this.showAlert = false
+  }
+
+  toggleAlertAfterTimeout() {
+    setTimeout(() => {
+      this.showAlert = false;
+      // this.onClick.emit(this.showAlert);
+    }, this.timeoutDuration);
   }
 }

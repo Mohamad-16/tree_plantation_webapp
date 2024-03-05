@@ -8,8 +8,7 @@ import { QueryParam1 } from '@app/Interface/query-param';
 import { AuthService } from '@app/Services/auth.service';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
-import { getLocaleFirstDayOfWeek } from '@angular/common';
-import { state } from '@angular/animations';
+import { AlertService } from '@app/Services/alert.service';
 
 
 @Component({
@@ -50,7 +49,7 @@ export class LoginComponent {
   emailInputBlur: boolean = false;
   confirmPasswordError: string = '';
   rememberMe: boolean = false;
-showPassword: boolean = false;
+  showPassword: boolean = false;
   ValidationForNewPassword() {
     const newPasswordControl = this.form1.get('newPassword');
     if (newPasswordControl?.hasError('required')) {
@@ -117,7 +116,7 @@ showPassword: boolean = false;
   getlogin: any;
   forgotPasswordTemplate: any;
 
-  constructor(private router: Router, private apiService: ApiService, private formBuilder: FormBuilder,private authService : AuthService) {
+  constructor(private router: Router, private apiService: ApiService, private formBuilder: FormBuilder, private authService: AuthService,private alertService: AlertService) {
     this.form = this.formBuilder.group({
       username: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(11)]]
@@ -145,9 +144,8 @@ showPassword: boolean = false;
 
   onToggleShowPassword() {
     this.showPassword = !this.showPassword;
-    console.log("showpass",this.showPassword);
-    
-}
+
+  }
 
 
 
@@ -156,7 +154,7 @@ showPassword: boolean = false;
   passwordOnClick(event: any) { }
   rememberOnChange(event: any) { }
 
- 
+
 
 
 
@@ -197,8 +195,12 @@ showPassword: boolean = false;
           //   localStorage.removeItem('password');
           // }
           // handle successful response
-          console.log('Credentials matched. Navigating to dashboard...');
           this.router.navigate(['/layout/dashboard']); // Example navigation
+
+          const messageType = 'successNew'; // Example message type
+          const position = 'topCenter'; // Example position
+          const message = "Login successful 🎉"; // Dynamic message
+          this.alertService.show(messageType, position, message, 5000);
         } else {
           this.errorMessage = 'Invalid email or password. Please try again.';
         }
@@ -312,13 +314,13 @@ this.emailaddress = enteredEmail;
   }
   
 
-  
+
+
 
   checkEmailError() {
     if (this.errorMessage) {
       // If there's an error message from the server, display it
       this.emailError = this.errorMessage;
-      // console.log("this.emailerror",this.emailError)
 
     } else {
       // Otherwise, check for form validation errors

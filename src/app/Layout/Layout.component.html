@@ -79,4 +79,10 @@
   </div>
  </div>
 
- 
+ <HmAlertbar
+  [type]="messageType" 
+  [message]="message"
+  [position]="position" 
+  (onClick)="handleAlertClick($event)"
+  [showAlert]="showAlert"
+></HmAlertbar>
