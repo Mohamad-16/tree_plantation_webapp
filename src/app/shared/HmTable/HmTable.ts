@@ -68,6 +68,7 @@ data: any;
   @Input() footList: any = [];
   @Input() tooltipKey: any = "tooltip";
   @Input() idColumnName :string ='';
+  @Input() border_radius : string = '0px';
   dataListArr: any; // datalist array
   columnListArr: any; //column lists array
 
