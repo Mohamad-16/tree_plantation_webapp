@@ -18,6 +18,7 @@ import { TimeFormatService } from "@app/Services/time-formate.service";
 import { Router } from "@angular/router";
 import { SchemeService } from "@app/Services/scheme.service";
 import { environment } from "environments/environment";
+import { AlertService } from "@app/Services/alert.service";
 
 @Component({
   selector: "schemes-component, SchemesComponent",
@@ -26,7 +27,8 @@ import { environment } from "environments/environment";
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SchemesComponent implements OnInit {
-
+  // loader
+  loading: boolean = false
 
   // table data
   columnList = [
@@ -273,8 +275,8 @@ export class SchemesComponent implements OnInit {
   limit: number = 10;
   index: number = 0;
   searchBy: string = ''
-  
-  constructor(private route: Router, public apiService: ApiService, private authService: AuthService, private schemesService: SchemeService, private timeFormat: TimeFormatService, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private cdr: ChangeDetectorRef) {
+
+  constructor(private route: Router, public apiService: ApiService,private alertService:AlertService, private authService: AuthService, private schemesService: SchemeService, private timeFormat: TimeFormatService, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private cdr: ChangeDetectorRef) {
 
   }
 
@@ -306,11 +308,13 @@ export class SchemesComponent implements OnInit {
       this.queryOptionsSchemes.index = index
       this.queryOptionsSchemes.filters[0].fieldValue = searchBy
 
-
+      this.loading = true
       const response = await this.apiService.getSchemesTableList(this.queryOptionsSchemes);
 
       // Check if response is defined and contains schemesList
       if (response) {
+        this.loading = false
+
         this.dataList = []
         this.dataList = response.schemesList;
         this.total = response.total;
@@ -581,17 +585,17 @@ export class SchemesComponent implements OnInit {
     this.imageForm.get('image')?.setValue(image)
     const imageControl = this.imageForm.get('image');
     if (imageControl && imageControl.value !== null && imageControl.value !== '') {
-        this.isImageUpload = true;
+      this.isImageUpload = true;
     }
-    
-    
- 
+
+
+
     // Assign values to form controls
     this.schemesForm.setValue({
       schemeId: schemeData.schemeId || null,
       schemeName: schemeData.schemeName || '',
       attachment: schemeData.attachment || '',
-      profileImage: schemeData.profileImage ||'',
+      profileImage: schemeData.profileImage || '',
       description: schemeData.description || '',
       venue: schemeData.venue || '',
       addressLine1: schemeData.addressLine1 || '',
@@ -642,14 +646,14 @@ export class SchemesComponent implements OnInit {
 
     console.log(this.schemesForm.value);
 
-    
+
 
   }
 
 
   uploadImage(event: any) {
     const image = environment.imageApiUrl + event[0].fileName;
-    const imagepath =  this.commonService.removePrefix(image,environment.imageApiUrl)
+    const imagepath = this.commonService.removePrefix(image, environment.imageApiUrl)
     this.schemesForm.get('profileImage')?.setValue(imagepath)
     this.imageForm.get('image')?.setValue(image)
     this.isImageUpload = true
@@ -707,11 +711,11 @@ export class SchemesComponent implements OnInit {
 
   quantityChange(event: any) {
 
-   
-      this.quantity = parseInt(event, 10);
 
-      this.updateAddButtonState();
-    
+    this.quantity = parseInt(event, 10);
+
+    this.updateAddButtonState();
+
   }
 
 
@@ -772,7 +776,7 @@ export class SchemesComponent implements OnInit {
     );
 
     if (event.type === 'delete') {
-      const adminID =this.authservice.getUserData()?.adminsDetail?.adminId;
+      const adminID = this.authservice.getUserData()?.adminsDetail?.adminId;
       const currentDate = this.commonService.getCurrentDateTime(1)
 
       const deletePayload = {
@@ -826,7 +830,7 @@ export class SchemesComponent implements OnInit {
     this.isSlideOverVisible = false;
 
   }
- 
+
   addSchemesOnClick(data: any) {
 
     this.schemesForm.markAllAsTouched()
@@ -861,9 +865,19 @@ export class SchemesComponent implements OnInit {
 
         delete schemeDataWithSaplingDetails.schemeId;
         delete schemeDataWithSaplingDetails.createdBy;
+        this.loading = true
+
         this.addScheme(schemeDataWithSaplingDetails)
           .then(response => {
+            
+
             if (response && response['error'] === false) {
+              this.loading = false
+              const messageType = 'successNew';
+              const position = 'topCenter';
+              const message = "New scheme added successful 🎉";
+              this.alertService.show(messageType, position, message, 5000);
+
               this.isSlideOverVisible = false;
               this.limit = 10;
               this.index = 0
@@ -875,6 +889,11 @@ export class SchemesComponent implements OnInit {
             }
           })
           .catch(error => {
+            const messageType = 'dangerNew';
+            const position = 'topCenter';
+            const message = "New Scheme add failed. Try again. 🚫";
+            this.alertService.show(messageType, position, message, 5000);
+
             console.error('Error:', error);
           });
 
@@ -882,27 +901,58 @@ export class SchemesComponent implements OnInit {
       }
 
       const id = schemeDataWithSaplingDetails.schemeId
-      
-      this.editScheme(schemeDataWithSaplingDetails, id).then(response => {
-        if (response && response['error'] == false) {
-          this.isSlideOverVisible = false;
 
-          this.limit = 10;
-          this.index = 0
-          this.searchBy = ''
-          this.getSchemeTableData(this.limit, this.index, this.searchBy);
+      // this.editScheme(schemeDataWithSaplingDetails, id).then(response => {
+      //   if (response && response['error'] == false) {
+      //     this.isSlideOverVisible = false;
 
-          this.initSchmesForm()
-          this.cdr.detectChanges();
-          return;
+      //     this.limit = 10;
+      //     this.index = 0
+      //     this.searchBy = ''
+      //     this.getSchemeTableData(this.limit, this.index, this.searchBy);
 
-        }
+      //     this.initSchmesForm()
+      //     this.cdr.detectChanges();
+      //     return;
+
+      //   }
+      // })
+
+      this.editScheme(schemeDataWithSaplingDetails, id)
+      .then(response => {
+          this.loading = false;
+          if (response && response['error'] == false) {
+              const messageType = 'successEdit';
+              const position = 'topCenter';
+              const message = "Scheme edited successfully 🎉";
+              this.alertService.show(messageType, position, message, 5000);
+              
+              this.isSlideOverVisible = false;
+              this.limit = 10;
+              this.index = 0;
+              this.searchBy = '';
+              this.getSchemeTableData(this.limit, this.index, this.searchBy);
+              this.initSchmesForm();
+              this.cdr.detectChanges();
+
+          } else {
+              const messageType = 'dangerEdit';
+              const position = 'topCenter';
+              const message = "Failed to edit scheme. Please try again. 🚫";
+              this.alertService.show(messageType, position, message, 5000);
+          }
       })
-
+      .catch(error => {
+          const messageType = 'dangerEdit';
+          const position = 'topCenter';
+          const message = "Failed to edit scheme. Please try again. 🚫";
+          this.alertService.show(messageType, position, message, 5000);
+          console.error('Error:', error);
+      });
 
     }
 
-   
+
   }
 
 
