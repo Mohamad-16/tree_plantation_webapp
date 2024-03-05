@@ -14,30 +14,21 @@ export class DashboardComponent implements OnInit {
   saplingsPlating:any;
   districtData:string ="";
   schemeDistrict:string ="";
+  loading: boolean = false;
 
   constructor(public apiService: ApiService){}
   
   ngOnInit() {
     this.getList();
+    this.getScheme();
+    this.getSapling();
     this.districtData = "Virudhunagar";
     this.schemeDistrict = "VIRUDHUNAGAR";
   }
 
 
   async getList(){
-    try {
-      
-      this.dashBoardDetails = await this.apiService.getUpcomingschemes();
-    } catch (error) {
-      console.error('Error fetching dashboard data:', error);
-    }
-
-    try {
-      this.schemesList = await this.apiService.getSaplingRequest();
-    } catch (error) {
-      console.error('Error fetching schemes list:', error);
-    }
-
+    
     try {
       const totalUserData: QueryParam = {
         "index": 0,
@@ -113,5 +104,25 @@ export class DashboardComponent implements OnInit {
       console.error('Error fetching sapling planting list:', error);
     }
 
+  }
+
+  async getScheme(){
+    try {
+      this.loading = true;
+      this.dashBoardDetails = await this.apiService.getUpcomingschemes();
+      this.loading = false;
+    } catch (error) {
+      console.error('Error fetching dashboard data:', error);
+    }
+  }
+
+  async getSapling(){
+    try {
+      this.loading = true;
+      this.schemesList = await this.apiService.getSaplingRequest();
+      this.loading = false;
+    } catch (error) {
+      console.error('Error fetching schemes list:', error);
+    }
   }
 }

@@ -13,7 +13,7 @@ import { AlertService } from "@app/Services/alert.service";
 })
 export class LayoutComponent implements OnInit {
 handleAlertClick($event: any) {
-throw new Error('Method not implemented.');
+
 }
 
   // alert bar
