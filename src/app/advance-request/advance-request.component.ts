@@ -6,6 +6,7 @@ import { QueryParam } from '@app/Interface/query-param';
 import { AdvanceSaplingsTableResponse } from '@app/Interface/schemes-table-response';
 import { SaplingServiceService } from '@app/Services/sapling-service.service';
 import { AuthService } from '@app/Services/auth.service';
+import { LoginComponent } from '@app/Login/Login.component';
 
 @Component({
   selector: 'app-advance-request',
@@ -22,7 +23,9 @@ export class AdvanceRequestComponent implements OnInit{
     const saplingId = event?.
     saplingRequestId; // Using optional chaining in case event is undefined
     if (saplingId) {
+      this.loading = true;
       this.saplingService.setSaplingId(saplingId);
+      this.loading=false;
       console.log("Navigating to saplingdetails");
       console.log("saplingId",saplingId);
       
@@ -31,7 +34,7 @@ export class AdvanceRequestComponent implements OnInit{
       console.error("saplingId not found in event:", event);
     }
   }
-
+loading:boolean=false;
   // tab list
   tabList = [
     {
@@ -145,12 +148,15 @@ export class AdvanceRequestComponent implements OnInit{
     this.queryOptions.index = index
     this.queryOptions.filters[0].fieldValue = executedStatus
     this.queryOptions.filters[1].fieldValue = searchBy
-
+this.loading=true;
     const response = await this.apiService.getadvanceRequest(this.queryOptions)
     if (response) {
+      this.loading = false;
       this.dataList = response.saplingRequestsList
       this.total = response.total
       this.cdr.detectChanges()
+      console.log("dsgh",this.dataList);
+      
     }
   }
 
@@ -316,22 +322,24 @@ export class AdvanceRequestComponent implements OnInit{
 
 
   }
-  async getList(payload1: QueryParam) {
-    try {
-      const response = await this.apiService.getadvanceRequest(payload1);
-      if (response && response.saplingRequestsList) {
-        this.dataList = response.saplingRequestsList;
-        this.cdr.detectChanges();
-        console.log("payloaddd", payload1);
-        console.log("dataList", this.dataList);
-      } else {
-        console.error('Error: Sapling requests list not found in API response');
-      }
-    } catch (error) {
-      console.error('Error fetching dashboard data:', error);
-      // Handle error if needed
-    }
-  }
+  // async getList(payload1: QueryParam) {
+  //   try {
+  //     this.loading = true;
+  //     const response = await this.apiService.getadvanceRequest(payload1);
+  //     if (response && response.saplingRequestsList) {
+  //       this.loading = false;
+  //       this.dataList = response.saplingRequestsList;
+  //       this.cdr.detectChanges();
+  //       console.log("payloaddd", payload1);
+  //       console.log("dataList", this.dataList);
+  //     } else {
+  //       console.error('Error: Sapling requests list not found in API response');
+  //     }
+  //   } catch (error) {
+  //     console.error('Error fetching dashboard data:', error);
+  //     // Handle error if needed
+  //   }
+  // }
 
 
 

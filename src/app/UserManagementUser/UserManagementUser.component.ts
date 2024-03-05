@@ -5,6 +5,7 @@ import { HttpClient } from "@angular/common/http";
 import { ApiService } from "@app/api.service";
 import { Subscription, tap } from "rxjs";
 import { DetailService } from "@app/Services/detail.service";
+import { AuthService } from "@app/Services/auth.service";
 
 interface User {
   id: any;
@@ -37,14 +38,14 @@ export class UserManagementUserComponent implements OnInit{
   dataList: any;
   totalCount: number = 0;
   search_user_type_id : number | undefined
-  search_by : string | undefined
+  search_by : any
   getIndex:number=0;
   pageNo : number =0;
   pageSize : number = 10;
-
-
+  filter:boolean = false;
+  loading: boolean = false;
   private subscription: Subscription = new Subscription;
-  constructor(private router: Router, private http: HttpClient, public apiService: ApiService, public detailService: DetailService) {
+  constructor(private router: Router, private http: HttpClient, public apiService: ApiService, public detailService: DetailService, private authservice: AuthService) {
   }
 
   ngOnInit(): void {
@@ -72,9 +73,12 @@ export class UserManagementUserComponent implements OnInit{
     } catch (error) {
       // console.error('Error activeIndividualsCount:', error);
     }
-    
+    await this.getUserData();
+  }
 
+  async getUserData(){
     try {
+      
       const userData = {
         "index": this.getIndex,
         "limit": 10,
@@ -92,8 +96,20 @@ export class UserManagementUserComponent implements OnInit{
             }
         ]
       }
+      if(this.filter && this.search_by){
+        const newdata = {
+          "tableName": "users",
+          "fieldName": "fullName",
+          "operator": "like",
+          "fieldValue": this.search_by 
+        }
+        userData.filters.push(newdata);
+      }
+      this.getUsers = [];
+      this.loading = true;
       const totalDtata = await this.apiService.getUsersList(userData);
       this.totalCount = totalDtata.total;
+      this.loading = false;
       let userValue = totalDtata.usersList;            
       userValue.forEach((data:any)=>{
         const newObj: User = {
@@ -121,7 +137,7 @@ export class UserManagementUserComponent implements OnInit{
   async actionDelete(event:any){
     let date = new Date();
     let formattedDate = date.toISOString().slice(0, 19).replace('T', ' ');
-    let admin_Id = 3
+    let admin_Id = this.authservice.getUserData().adminsDetail.adminId;
     let dltData = {
       "is_deleted": true, //true
       "updated_by": admin_Id  , // admin id
@@ -130,6 +146,7 @@ export class UserManagementUserComponent implements OnInit{
     let id = event.data.id;
     try{
       let deleteData = await this.apiService.updateUser(id,dltData);
+       this.getData();
        
     }catch(error){
       console.error(error,'error');
@@ -140,17 +157,16 @@ export class UserManagementUserComponent implements OnInit{
 
   detailsPageLoad(event:any){
     const type = "User page Details";
-      this.detailService.UserDetails(event, type);
+      this.detailService.UserDetails(event, type, null);
       this.router.navigate(["/layout/userdetails"]);         
   }
 
-  tableOnSearch(event: any) {
-    this.search_by= event;
-    this.subscription.add(this.apiService.getFliterUser(event.target.value).subscribe((data) => {
-      this.userManagementUserDetails = data;
-    }));
-
-
+  async tableOnSearch(event: any) {
+    this.search_by= event.target.value;
+    if(this.search_by){
+      this.filter = true;
+      await this.getUserData();
+    }
   }
   editIconClick(event: any) { }
   rowCheck(event: any) {
@@ -201,7 +217,7 @@ export class UserManagementUserComponent implements OnInit{
         isSorting: false,
       },
       {
-        type: "email",
+        type: "text",
         columnName: "Email",
         dataField: "email",
         isSorting: true,
@@ -214,7 +230,7 @@ export class UserManagementUserComponent implements OnInit{
       },
       {
         type: "badge",
-        columnName: "Approval Status",
+        columnName: "Status",
         dataField: "is_active",
         columnIcon: "",
         isSorting: true,

@@ -300,6 +300,28 @@ console.log("eventEndDate",eventEndDatee);
   cancelOnClick(event: any) {
     this.router.navigate(['layout/advancerequest']);
     }
+  //   getLabelColor(executedStatus: string): string {
+  //     switch (executedStatus) {
+  //         case "Approved":
+  //             return "text-green-600" ;
+  //         case "Rejected":
+  //             return "text-red-600";
+  //         case "Pending":
+  //             return "text-orange-600";
+  //         case "Transfer to Ro":
+  //             return "text-indigo-700";
+  //         default:
+  //             return "";
+  //     }
+  // }
+  executedStatus: string = ''; 
+  autoApproved:string="";
+  // getLabelSize(executedStatus: string): string {
+  //     // You can define the font size logic based on executedStatus if needed
+  //     // For simplicity, let's return "sm" for all cases
+  //     return "sm";
+  // }
+  
 
 
 

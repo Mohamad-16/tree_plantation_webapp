@@ -222,11 +222,8 @@ throw new Error('Method not implemented.');
       this.router.navigate([event.href]);
     }
     if (event.label === "Logout") {
-      localStorage.removeItem("activeMenu");
-
+      sessionStorage.removeItem('activeMenu');
       this.router.navigate([event.href]);
-
-
     }
   }
 

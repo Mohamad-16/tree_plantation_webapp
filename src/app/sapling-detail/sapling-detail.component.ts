@@ -228,7 +228,7 @@ export class SaplingDetailComponent {
     const eventStartTimeValue = saplingData.eventStartTime ? this.timeFormat.formatTime(saplingData.eventStartTime) : '';
     const eventEndTimeValue = saplingData.eventEndTime ? this.timeFormat.formatTime(saplingData.eventEndTime) : '';
 
-
+    const collecteddate = saplingData.collectedDate?this.timeFormat.formatDate(saplingData.collectedDate):'';
     const baseUrl = this.apiService.getApiUrl()
 
 
@@ -257,7 +257,7 @@ export class SaplingDetailComponent {
       executedStatus: saplingData.executedStatus || '',
       approvedBy: saplingData.approvedBy || '',
       approvedOn: saplingData.approvedOn || null,
-      collectedDate: saplingData.collectedDate || null,
+      collectedDate: collecteddate,
       currentBooking: saplingData.currentBooking || false,
       description: saplingData.description || '',
       saplingTotalCount: saplingData.saplingTotalCount || 0,

@@ -38,6 +38,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   getIndex:number=0;
   editSenario:boolean= false;
   searchValue="";
+  loading:boolean = false;
   saplingDataList:any[]=[];
   adminID: number = 0;
   required_pincode:boolean = false;
@@ -229,21 +230,22 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
             {
                 "tableName": "nurseries",
                 "fieldName": "nurseryName",
-                "operator": "like",
+                "operator": "Ilike",
                 "fieldValue": this.searchValue ? this.searchValue : ""
             },
             {
                 "tableName": "nurseries",
                 "fieldName": "owner",
-                "operator": "like",
+                "operator": "Ilike",
                 "fieldValue": this.searchValue ? this.searchValue : ""
             }
         ]
       }
-
+      this.loading = true;
       const totalData = await this.apiService.getNurseryList(payload);
       let nurseryValue = totalData.nurseriesList;        
       this.total = totalData.total; 
+      this.loading = false;
       if (nurseryValue && Array.isArray(nurseryValue)) {
         nurseryValue.forEach((data:any)=>{
           const city = data.city || ''; 
@@ -378,23 +380,27 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     //delete senario
 
     if(event.type === "delete"){
+      console.log(event,'delete');
+      
       const id = event.data.nurseryID;
-      let payload = {
-        "nursery_name": event.data.nursery_name,   // m
-        "nursery_name_tamil": event.data.nurseryNameTamil,
-        "owner": event.data.owner,
-        "email_id": event.data.email,
-        "mobile_number": event.data.mobile_number,
-        "address_line1": event.data.addressLine1,
-        "address_line2": event.data.addressLine2,
-        "work_location_pincode": event.data.workLocationPincode,   // m
-        "area": event.data.area, // m
-        "district": event.data.district, // m
-        "range_officer_id": event.data.adminId , // m
-        "updated_by": this.adminID  // get from admin details  - admin id
-      }
-      let deleteFunction = await this.apiService.nurseryDelete(id,payload);
-      // console.log(deleteFunction,'deleted the data');
+      // let payload = {
+      //   "nursery_name": event.data.nurseryName || "",   // m
+      //   "nursery_name_tamil": event.data.nurseryNameTamil || "",
+      //   "owner": event.data.owner || "",
+      //   "email_id": event.data.email || "",
+      //   "mobile_number": Number(event.data.mobileNumber),
+      //   "address_line1": event.data.addressLine1 || "",
+      //   "address_line2": event.data.addressLine2 || "",
+      //   "work_location_pincode": Number(event.data.workLocationPincode),   // m
+      //   "area": event.data.area || "", // m
+      //   "district": event.data.district || "", // m
+      //   "range_officer_id": Number(event.data.adminId), // m
+      //   "updated_by": this.adminID  // get from admin details  - admin id
+      // }
+      // console.log(payload,'delete payload');
+      
+      let deleteFunction = await this.apiService.nurseryDelete(id);
+      console.log(deleteFunction,'deleted the data');
       await this.getList();
     }
     

@@ -13,6 +13,7 @@ export class UserdetailsComponent implements OnInit{
   userDetails:any;
   userDetailsData:any;
   userROdetails:any;
+  userRoareas:any;
   userROdetailsData:any;
   userDFOdetails:any;
   userDFOdetailsData:any;
@@ -53,6 +54,7 @@ export class UserdetailsComponent implements OnInit{
     // this.userROdetails = this.detailService.userROdata;    
     if (this.userROdetails && this.userROdetails.length > 0) {
       this.userROdetailsData = this.userROdetails[0].event;
+      this.userRoareas = this.userROdetails[0].areas;
       this.userROdetails.is_active = this.userROdetailsData?.isActive ? "Active" : "Inactive";
     } else {
       console.error("User details not found or empty.");
