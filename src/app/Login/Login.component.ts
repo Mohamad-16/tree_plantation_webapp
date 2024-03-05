@@ -132,7 +132,6 @@ export class LoginComponent {
   ngOnInit() {
     // this.checkEmailValidity(data) 
     const email = history.state.email;
-    console.log("dfvdf",email);
     
     if (email) {
       this.form1.patchValue({ username: email });
@@ -174,7 +173,6 @@ export class LoginComponent {
   // Prepare payload for login
   async onSubmit(data: FormGroup) {
     if (data.valid) {
-      console.log("datatta",data);
       
       const enteredEmail = data.value.username;
       const enteredPassword = data.value.password;
@@ -186,7 +184,6 @@ export class LoginComponent {
           this.authService.removeUserData()
           this.authService.storeUserData(response)
 
-          console.log(response)
           // if (this.rememberMe) {
           //   localStorage.setItem('username', this.form.value.username);
           //   localStorage.setItem('password', this.form.value.password);
@@ -199,7 +196,7 @@ export class LoginComponent {
 
           const messageType = 'successNew'; // Example message type
           const position = 'topCenter'; // Example position
-          const message = "Login successful 🎉"; // Dynamic message
+          const message = "Login successful"; // Dynamic message
           this.alertService.show(messageType, position, message, 5000);
         } else {
           this.errorMessage = 'Invalid email or password. Please try again.';
@@ -244,13 +241,11 @@ export class LoginComponent {
     }
   }
   async onSubmit1(data1: FormGroup) {
-    console.log("dataaa1",data1);
     
     if (data1.valid) {
        const enteredEmail = this.emailaddress;
 
       const enterednewPassword = data1.value.newPassword;
-      console.log("eeee",enteredEmail);
       
       const payload1 = { emailId: this.emailaddress, password: enterednewPassword };
   
@@ -281,12 +276,9 @@ export class LoginComponent {
   }
   
   async checkEmailValidity(data: FormGroup) {
-    console.log("form2",data);
     
     // if (data.valid) {
-      console.log("formm2");
       const enteredEmail= data.value.username;
-      console.log("usernameres",enteredEmail);
       
       //  const enteredEmail = response.ad
       try {
@@ -294,21 +286,16 @@ export class LoginComponent {
         const response = await this.apiService.emailcheck(this.payloads);
         if (response && response.adminsList.length > 0) {
           this.forgotPasswordMode = !this.forgotPasswordMode ,{ state: { email: enteredEmail } };
-console.log("sss",{state:{email:enteredEmail}});
-this.emailaddress = enteredEmail;
+          this.emailaddress = enteredEmail;
            data.patchValue({ username: enteredEmail });
            data.get('username')?.disable();
-          console.log("responseee",response);      
         } else {
           this.emailError = 'Invalid email. Please try again.';
-          console.log("else");
           
         }
       } catch (error: any) {
         console.error('An error occurred while checking email validity:', error);
-        this.emailError = 'An error occurred while checking email validity. Please try again.';
-        console.log("catch");
-        
+        this.emailError = 'An error occurred while checking email validity. Please try again.';        
       }
     // }
   }
