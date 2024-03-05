@@ -18,13 +18,17 @@ export class AlertService {
   private messageSource = new BehaviorSubject<string>(''); // Add default message
   message$ = this.messageSource.asObservable();
 
+  private timeoutSource = new BehaviorSubject<number>(3000); // Add time out message
+  timeout$ = this.timeoutSource.asObservable();
+
   constructor() {}
 
-  show(messageType: string, position: string, message: string,show:boolean) {
+  show(messageType: string, position: string, message: string, timeout: number ) {
     this.messageTypeSource.next(messageType);
     this.positionSource.next(position);
     this.messageSource.next(message); // Pass dynamic message
-    this.showAlertSource.next(show);
+    this.showAlertSource.next(true);
+    this.timeoutSource.next(timeout)
   }
 
   hide() {

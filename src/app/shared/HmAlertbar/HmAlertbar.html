@@ -23,7 +23,7 @@
 
     <div class="ml-auto   -my-1.5 justify-center items-center">
 
-      <HmIcon icon="i-[hm--xclose]" (click)="clearIconClick($event)" size="sm" class="text-black">
+      <HmIcon icon="i-[hm--xclose]" (click)="clearIconClick($event)" size="sm" [ngClass]="alertTypes[type]">
       </HmIcon>
 
     </div>

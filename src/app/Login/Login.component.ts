@@ -125,7 +125,6 @@ export class LoginComponent {
 
   onToggleShowPassword() {
     this.showPassword = !this.showPassword;
-    console.log("showpass", this.showPassword);
 
   }
 
@@ -166,7 +165,6 @@ export class LoginComponent {
           this.authService.removeUserData()
           this.authService.storeUserData(response)
 
-          console.log(response)
           if (this.rememberMe) {
             localStorage.setItem('username', this.form.value.username);
             localStorage.setItem('password', this.form.value.password);
@@ -175,13 +173,12 @@ export class LoginComponent {
             localStorage.removeItem('password');
           }
           // handle successful response
-          console.log('Credentials matched. Navigating to dashboard...');
           this.router.navigate(['/layout/dashboard']); // Example navigation
 
-          const messageType = 'success1'; // Example message type
+          const messageType = 'successNew'; // Example message type
           const position = 'topCenter'; // Example position
-          const message = 'Login successful.'; // Dynamic message
-          this.alertService.show(messageType, position, message,true);
+          const message = "Login successful 🎉"; // Dynamic message
+          this.alertService.show(messageType, position, message, 5000);
         } else {
           this.errorMessage = 'Invalid email or password. Please try again.';
         }
@@ -241,7 +238,6 @@ export class LoginComponent {
     if (this.errorMessage) {
       // If there's an error message from the server, display it
       this.emailError = this.errorMessage;
-      // console.log("this.emailerror",this.emailError)
 
     } else {
       // Otherwise, check for form validation errors

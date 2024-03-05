@@ -43,7 +43,7 @@ interface IpositionType {
 })
 export class HmAlertbar implements OnInit {
   actionIcon: string = '';
-  @Input() timeoutDuration: number = 5000;
+  @Input() timeoutDuration: number = 3000;
   @Input() type: string = 'plain'; // info | danger | success | warning | darkAlert
   @Input() message: string = ''; // alert bar content
   // @Input() borderedType: string = 'borderedInfo'; //bordededInfo | bordededDanger | bordededSuccess | bordededWarning | bordededDarkAlert
@@ -91,11 +91,11 @@ export class HmAlertbar implements OnInit {
       'text-gray-800 rounded-lg bg-gray-50 dark:bg-darkhmc-800 dark:text-darkhmc-300',
 
     plain: "bg-white",
-    danger1:
+    dangerNew:
       'text-red-800 rounded-lg   dark:bg-darkhmc-800 dark:text-red-800    bg-red-50 dark:bg-red-50 dark:text-red-300',
-    success1:
-      'text-green-800 rounded-lg   dark:bg-darkhmc-800 dark:text-green-800    bg-yellow-50 dark:bg-green-50 dark:text-green-300',
-    warning1:
+    successNew:
+      'text-green-800 rounded-lg   dark:bg-darkhmc-800 dark:text-green-800    bg-green-50 dark:bg-green-50 dark:text-green-300',
+    warningNew:
       'text-yellow-800 rounded-lg   dark:bg-darkhmc-800 dark:text-yellow-800    bg-yellow-50 dark:bg-yellow-50 dark:text-yellow-300',
   };
 
@@ -106,9 +106,9 @@ export class HmAlertbar implements OnInit {
     warning: 'border border-yellow-300',
     darkAlert: 'border border-gray-300',
     plain: "bg-[#ffffffff] border-gray-300 border-[1px]",
-    danger1: 'border border-red-300',
-    success1: 'border border-green-300',
-    warning1: 'border border-yellow-300',
+    dangerNew: 'border border-red-300',
+    successNew: 'border border-green-300',
+    warningNew: 'border border-yellow-300',
   };
 
   dismissalIconStyles: IdismissalIcon = {
