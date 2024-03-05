@@ -178,7 +178,10 @@ export class LoginComponent {
           console.log('Credentials matched. Navigating to dashboard...');
           this.router.navigate(['/layout/dashboard']); // Example navigation
 
-         
+          const messageType = 'success1'; // Example message type
+          const position = 'topCenter'; // Example position
+          const message = 'Login successful.'; // Dynamic message
+          this.alertService.show(messageType, position, message,true);
         } else {
           this.errorMessage = 'Invalid email or password. Please try again.';
         }
