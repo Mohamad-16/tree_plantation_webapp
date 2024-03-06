@@ -1,6 +1,6 @@
-import { SchemesSaplingsList } from "./schemes-saplings-list";
+import { schemesSaplingsList } from "./schemesSaplingsList";
 
-export interface CreateSchemes {
+export interface createSchemes {
     schemeName: string,
     attachment?: string,
     description?: string,
@@ -18,16 +18,6 @@ export interface CreateSchemes {
     organizerMobileNumber?: number,
     isActive?: boolean,
     createdBy: number,
-    saplingDetails: SchemesSaplingsList[]
+    saplingDetails: schemesSaplingsList[]
 }
-
-export interface schemeAttachment {
-    attachment: string,
-    profileImage: string,
-}
-
-export interface schemeTime {
-    schemeStartTime:string,
-    schemeEndTime:string,
-     
-}
+ 

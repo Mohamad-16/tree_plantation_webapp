@@ -1,7 +1,6 @@
 import { Component, OnInit } from "@angular/core";
-import { CommonModule } from "@angular/common";
+import { QueryParam } from "@app/Interface/QueryParams/query-param";
 import { ApiService } from "@app/api.service";
-import { QueryParam } from "@app/Interface/query-param";
 
 @Component({
   selector: "dashboard-component, DashboardComponent",

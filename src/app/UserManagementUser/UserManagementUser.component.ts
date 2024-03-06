@@ -1,9 +1,8 @@
 import { Component, EventEmitter, OnInit, Output } from "@angular/core";
-import { CommonModule } from "@angular/common";
-import { Router, NavigationEnd } from '@angular/router';
+import { Router } from '@angular/router';
 import { HttpClient } from "@angular/common/http";
 import { ApiService } from "@app/api.service";
-import { Subscription, tap } from "rxjs";
+import { Subscription } from "rxjs";
 import { DetailService } from "@app/Services/detail.service";
 import { AuthService } from "@app/Services/auth.service";
 
@@ -14,35 +13,36 @@ interface User {
   mobileNo: any;
   email: any;
   type: any;
-  dob:any;
-  pincode:any;
-  area:any;
-  district:any;
-  gender:any;
+  dob: any;
+  pincode: any;
+  area: any;
+  district: any;
+  gender: any;
   is_active: any;
-  state:any;
+  state: any;
 }
 
 @Component({
   selector: "user-management-user-component, UserManagementUserComponent",
-  templateUrl: './UserManagementUser.component.html', styleUrls: ['./UserManagementUser.component.css']
+  templateUrl: './UserManagementUser.component.html',
+  styleUrls: ['./UserManagementUser.component.css']
 })
-export class UserManagementUserComponent implements OnInit{
-  activeFarmerCount:Number=0;
-  activeVolunteerCount:Number=0;
-  activeIndividualsCount:Number=0;
-  getUsers: User[]=[];
+export class UserManagementUserComponent implements OnInit {
+  activeFarmerCount: Number = 0;
+  activeVolunteerCount: Number = 0;
+  activeIndividualsCount: Number = 0;
+  getUsers: User[] = [];
 
   @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
   public userManagementUserDetails: any;
   dataList: any;
   totalCount: number = 0;
-  search_user_type_id : number | undefined
-  search_by : any
-  getIndex:number=0;
-  pageNo : number =0;
-  pageSize : number = 10;
-  filter:boolean = false;
+  search_user_type_id: number | undefined
+  search_by: any
+  getIndex: number = 0;
+  pageNo: number = 0;
+  pageSize: number = 10;
+  filter: boolean = false;
   loading: boolean = false;
   private subscription: Subscription = new Subscription;
   constructor(private router: Router, private http: HttpClient, public apiService: ApiService, public detailService: DetailService, private authservice: AuthService) {
@@ -76,9 +76,9 @@ export class UserManagementUserComponent implements OnInit{
     await this.getUserData();
   }
 
-  async getUserData(){
+  async getUserData() {
     try {
-      
+
       const userData = {
         "index": this.getIndex,
         "limit": 10,
@@ -87,21 +87,21 @@ export class UserManagementUserComponent implements OnInit{
         "sort": "DESC",
         "aggregator": "and",
         "filters": [
-            
-            {
-                "tableName": "users",
-                "fieldName": "is_deleted",
-                "operator": "=",
-                "fieldValue": false
-            }
+
+          {
+            "tableName": "users",
+            "fieldName": "is_deleted",
+            "operator": "=",
+            "fieldValue": false
+          }
         ]
       }
-      if(this.filter && this.search_by){
+      if (this.filter && this.search_by) {
         const newdata = {
           "tableName": "users",
           "fieldName": "fullName",
           "operator": "like",
-          "fieldValue": this.search_by 
+          "fieldValue": this.search_by
         }
         userData.filters.push(newdata);
       }
@@ -110,8 +110,8 @@ export class UserManagementUserComponent implements OnInit{
       const totalDtata = await this.apiService.getUsersList(userData);
       this.totalCount = totalDtata.total;
       this.loading = false;
-      let userValue = totalDtata.usersList;            
-      userValue.forEach((data:any)=>{
+      let userValue = totalDtata.usersList;
+      userValue.forEach((data: any) => {
         const newObj: User = {
           id: data.userId,
           name: data.fullName,
@@ -121,49 +121,49 @@ export class UserManagementUserComponent implements OnInit{
           type: data.userType,
           is_active: data.isActive,
           address: data.addressLine1,
-          dob:new Date(data.dateOfBirth).toLocaleDateString('en-GB').split('/').join('-'),
+          dob: new Date(data.dateOfBirth).toLocaleDateString('en-GB').split('/').join('-'),
           district: data.district,
           pincode: data.pincode,
           state: data.state ? data.state : "Tamil Nadu",
-          gender: Number(data.gender) === 0 ? "Male": "Female"
+          gender: Number(data.gender) === 0 ? "Male" : "Female"
         }
         this.getUsers.push(newObj);
-      })    
+      })
     } catch (error) {
       console.error('Error fetching tatal user data:', error);
     }
   }
 
-  async actionDelete(event:any){
+  async actionDelete(event: any) {
     let date = new Date();
     let formattedDate = date.toISOString().slice(0, 19).replace('T', ' ');
     let admin_Id = this.authservice.getUserData().adminsDetail.adminId;
     let dltData = {
       "is_deleted": true, //true
-      "updated_by": admin_Id  , // admin id
+      "updated_by": admin_Id, // admin id
       "updated_on": formattedDate
     }
     let id = event.data.id;
-    try{
-      let deleteData = await this.apiService.updateUser(id,dltData);
-       this.getData();
-       
-    }catch(error){
-      console.error(error,'error');
-      
+    try {
+      let deleteData = await this.apiService.updateUser(id, dltData);
+      this.getData();
+
+    } catch (error) {
+      console.error(error, 'error');
+
     }
 
   }
 
-  detailsPageLoad(event:any){
+  detailsPageLoad(event: any) {
     const type = "User page Details";
-      this.detailService.UserDetails(event, type, null);
-      this.router.navigate(["/layout/userdetails"]);         
+    this.detailService.UserDetails(event, type, null);
+    this.router.navigate(["/layout/userdetails"]);
   }
 
   async tableOnSearch(event: any) {
-    this.search_by= event.target.value;
-    if(this.search_by){
+    this.search_by = event.target.value;
+    if (this.search_by) {
       this.filter = true;
       await this.getUserData();
     }
@@ -173,9 +173,9 @@ export class UserManagementUserComponent implements OnInit{
 
   }
   deleteIconClick(event: any) { }
-  async pageOnChange(event: any) {    
-      this.getIndex = (event.activePage - 1) * event.listPerPage;
-      await this.getData();    
+  async pageOnChange(event: any) {
+    this.getIndex = (event.activePage - 1) * event.listPerPage;
+    await this.getData();
   }
 
   tablist = [
@@ -196,54 +196,54 @@ export class UserManagementUserComponent implements OnInit{
     },
   ];
 
-    columnList = [      
-      {
-        columnName: "UserId",
-        dataField: "id",
-        type: "text",
-        isSorting: false,
-      },
-      {
-        columnName: "User Name",
-        dataField: "name",
-        type: "text",
-        isSorting: false,
-      },
-  
-      {
-        columnName: "Mobile No",
-        dataField: "mobileNo",
-        type: "number",
-        isSorting: false,
-      },
-      {
-        type: "text",
-        columnName: "Email",
-        dataField: "email",
-        isSorting: true,
-      },
-      {
-        columnName: "Type",
-        dataField: "type",
-        type: "text",
-        isSorting: false,
-      },
-      {
-        type: "badge",
-        columnName: "Status",
-        dataField: "is_active",
-        columnIcon: "",
-        isSorting: true,
-        isAction: true,
-      },
-      {
-        type: "Action",
-        columnName: "Action",
-        dataField: "multiIcon",
-        columnIcon: "",
-        isSorting: true,
-      },
-    ];
+  columnList = [
+    {
+      columnName: "UserId",
+      dataField: "id",
+      type: "text",
+      isSorting: false,
+    },
+    {
+      columnName: "User Name",
+      dataField: "name",
+      type: "text",
+      isSorting: false,
+    },
+
+    {
+      columnName: "Mobile No",
+      dataField: "mobileNo",
+      type: "number",
+      isSorting: false,
+    },
+    {
+      type: "text",
+      columnName: "Email",
+      dataField: "email",
+      isSorting: true,
+    },
+    {
+      columnName: "Type",
+      dataField: "type",
+      type: "text",
+      isSorting: false,
+    },
+    {
+      type: "badge",
+      columnName: "Status",
+      dataField: "is_active",
+      columnIcon: "",
+      isSorting: true,
+      isAction: true,
+    },
+    {
+      type: "Action",
+      columnName: "Action",
+      dataField: "multiIcon",
+      columnIcon: "",
+      isSorting: true,
+    },
+  ];
 
   isSelectOrMultiSelect: boolean = false
 

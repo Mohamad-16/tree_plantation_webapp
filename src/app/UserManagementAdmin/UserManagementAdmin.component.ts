@@ -1,16 +1,15 @@
 import { ChangeDetectorRef, Component, EventEmitter, Output } from "@angular/core";
-import { CommonModule } from "@angular/common";
 import { Router } from "@angular/router";
 import { HttpClient } from '@angular/common/http';
 import { ApiService } from "@app/api.service";
 import { Subscription } from "rxjs";
 import { ValidateService } from "@app/Services/validate.service";
-import { QueryParam } from "@app/Interface/query-param";
-import { addDFO } from "@app/Interface/add-dfo";
-import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators } from "@angular/forms";
+import { FormBuilder, FormGroup, ValidationErrors,  Validators } from "@angular/forms";
 import { AuthService } from "@app/Services/auth.service";
 import { CommonService } from "@app/Services/common.service";
 import { DetailService } from "@app/Services/detail.service";
+import { QueryParam } from "@app/Interface/QueryParams/query-param";
+import { addDFO } from "@app/Interface/Dfo/addDFO";
 
 
 @Component({

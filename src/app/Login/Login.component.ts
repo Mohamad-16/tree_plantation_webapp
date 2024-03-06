@@ -1,14 +1,10 @@
-import { HttpClient } from '@angular/common/http';
 import { Component, EventEmitter, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiService } from '@app/api.service';
-import { dataTool } from 'echarts';
-import { FormGroup, FormBuilder, FormControl, Validators, AbstractControl, ValidatorFn } from '@angular/forms';
-import { QueryParam1 } from '@app/Interface/query-param';
+import { FormGroup, FormBuilder, FormControl, Validators } from '@angular/forms';
 import { AuthService } from '@app/Services/auth.service';
-import { ReactiveFormsModule } from '@angular/forms';
-import { FormsModule } from '@angular/forms';
 import { AlertService } from '@app/Services/alert.service';
+import { QueryParam } from '@app/Interface/QueryParams/query-param';
 
 
 @Component({
@@ -22,7 +18,7 @@ export class LoginComponent {
   checkBox(data: any) {
     this.rememberMe = !this.rememberMe;
   }
-  payloads:any={
+  payloads:QueryParam={
       "index": 0,
       "limit": 10,
       "orderByTable": "admins",

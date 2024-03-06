@@ -17,14 +17,14 @@ import { SaplingManagementComponent } from './SaplingManagement/SaplingManagemen
 import { AppRoutingModule } from './app-routing.module';
 import { LoginComponent } from './Login/Login.component';
 import { ApiService } from '@app/api.service';
-import { AdvanceRequestComponent } from './advance-request/advance-request.component';
 import { ProfileComponent } from './Profile/Profile.component';
 import { SchemesDetailComponent } from './SchemesDetail/SchemesDetail.component';
 import { NurseryDetailComponent } from './NurseryDetail/NurseryDetail.component';
 import { UserdetailsComponent } from './UserManagementUser/common/userdetails/userdetails.component';
 import { HmLoader } from './shared/HmLoader/HmLoader';
-import { SaplingDetailComponent } from './sapling-detail/sapling-detail.component';
-import { AdvanceSaplingDetailComponent } from './advance-sapling-detail/advance-sapling-detail.component';
+import { SaplingDetailComponent } from './SaplingDetailPage/sapling-detail.component';
+import { AdvanceSaplingDetailComponent } from './AdvanceRequestDetail/advance-sapling-detail.component';
+import { AdvanceRequestComponent } from './AdvanceRequest/advance-request.component';
 
 
 

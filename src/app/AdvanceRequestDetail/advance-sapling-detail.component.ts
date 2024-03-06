@@ -1,9 +1,8 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
-import { QueryParam } from '@app/Interface/query-param';
-import { SaplingList } from '@app/Interface/schemes-saplings-table-list';
-import { AdvancesaplingServiceService } from '@app/Services/advancesapling-service.service';
+import { QueryParam } from '@app/Interface/QueryParams/query-param';
+import { saplingList } from '@app/Interface/SaplingRequest/saplingList';
 import { AuthService } from '@app/Services/auth.service';
 import { CommonService } from '@app/Services/common.service';
 import { SaplingServiceService } from '@app/Services/sapling-service.service';
@@ -34,7 +33,7 @@ export class AdvanceSaplingDetailComponent implements OnInit {
   badgeVarient: string = 'noIssue'
   bageValue: string = 'text'
 
-  saplingDataList: SaplingList[] = []
+  saplingDataList: saplingList[] = []
 
   saplingDetailForm!: FormGroup;
 advSaplingList: any;

@@ -1,6 +1,0 @@
- 
-interface UploadedFile {
-  fileName: string;
-}
-
- 

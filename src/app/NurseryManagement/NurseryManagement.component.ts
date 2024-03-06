@@ -5,8 +5,8 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { NurseryService } from "@app/Services/nursery.service";
 import { Router } from "@angular/router";
 import { AuthService } from "@app/Services/auth.service";
-import { QueryParam } from "@app/Interface/query-param";
 import { CommonService } from "@app/Services/common.service";
+import { QueryParam } from "@app/Interface/QueryParams/query-param";
 
 interface PincodeData {
   pincode: number;
@@ -772,12 +772,12 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
         "updated_on": currentDate // time stamp format
       }
       if (schemeSaplingId != 0) {
-        const response = await this.apiService.deleteSchemes(deletePayload, schemeSaplingId)
-        if (response && response['error'] == false) {
-          this.nurserySaplingDataList = updatedList;
-          // this.cdr.detectChanges()
-          return
-        }
+        // const response = await this.apiService.deleteSchemes(deletePayload, schemeSaplingId)
+        // if (response && response['error'] == false) {
+        //   this.nurserySaplingDataList = updatedList;
+        //   // this.cdr.detectChanges()
+        //   return
+        // }
       }
       this.nurserySaplingDataList = updatedList;
       // this.cdr.detectChanges()

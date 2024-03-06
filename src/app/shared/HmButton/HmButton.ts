@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output, forwardRef } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
-import { FileDown } from '@app/Interface/file';
+import { fileUploadDownload } from '@app/Interface/Common/fileUploadDownload';
 import { HmIcon } from '@app/shared/HmIcon/HmIcon';
 
 @Component({
@@ -39,8 +39,8 @@ export class HmButton implements OnInit {
   @Input() gap: string = '[20px]'
   @Input() customWidth: string = ''
   @Input() justifyContent: string = 'justify-center';
-  @Input() fileData: FileDown[] = [];
-  @Output() filePathClicked: EventEmitter<FileDown> = new EventEmitter<FileDown>();
+  @Input() fileData: fileUploadDownload[] = [];
+  @Output() filePathClicked: EventEmitter<fileUploadDownload> = new EventEmitter<fileUploadDownload>();
 
 
 
@@ -80,7 +80,7 @@ export class HmButton implements OnInit {
       this.onClick.emit(event);
   }
 
-  handleFileClick(file: FileDown) {
+  handleFileClick(file: fileUploadDownload) {
     
     if (!this.disable)
       this.filePathClicked.emit(file);

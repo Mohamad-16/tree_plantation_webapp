@@ -3,12 +3,13 @@
 import { Injectable } from "@angular/core";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { BehaviorSubject, Observable, catchError, tap } from "rxjs";
-import { QueryParam, multiApproval, multiReject } from "./Interface/query-param";
-import { CreateSchemes } from "./Interface/create-schemes";
-import { QueryDeleteParam } from "./Interface/query-delete-param";
-import { addDFO, addRO } from "./Interface/add-dfo";
+import { QueryParam, multiApproval, multiReject } from "./Interface/QueryParams/query-param";
+import { QueryDeleteParam } from "./Interface/QueryParams/query-delete-param";
 import { AuthService } from "./Services/auth.service";
 import CryptoJS from 'crypto-js';
+import { addDFO } from "./Interface/Dfo/addDFO";
+import { addRO } from "./Interface/Ro/addRo";
+import { createSchemes } from "./Interface/Schemes/createSchemes";
 
 @Injectable({
   providedIn: "root",
@@ -409,10 +410,43 @@ export class ApiService {
       throw error;
     }
   }
+  async getSablingListDetail(payload: QueryParam): Promise<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.post<any>(this.apiUrl + `saplingRequestDetails/list`, payload, {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      console.error('Error getting sapling list:', error);
+      throw error; 
+    }
+  }
 
 
 
+  async getSaplingById(value: number): Promise<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
 
+    try {
+      const response = await this.http.get<any>(this.apiUrl + `saplingRequests/${value}`, {
+        headers: headers,
+      }).toPromise();
+      // console.log(response,"response id scheme");
+      
+      return response;
+    } catch (error) {
+      console.error('Error get scheme by id:', error);
+      throw error;  
+    }
+  }
 
 
 
@@ -687,7 +721,7 @@ export class ApiService {
   }
 
 
-  async getSaplingsTableList(payload: any) {
+  async getSaplingsTableList(payload: any): Promise<any>  {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
@@ -848,130 +882,6 @@ export class ApiService {
     }
   }
 
-  async creatScheme(payload: CreateSchemes) {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http.post<any>(this.apiUrl + `webAdmin/schemeAdd`, payload, {
-        headers: headers,
-      }).toPromise();
-      return response;
-    } catch (error) {
-      console.error('Error creating schemes:', error);
-      throw error;
-    }
-  }
-
-  async updateScheme(payload: CreateSchemes, id: number) {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http.put<any>(this.apiUrl + `webAdmin/schemeEdit/${id}`, payload, {
-        headers: headers,
-      }).toPromise();
-      return response;
-    } catch (error) {
-      console.error('Error upadating the scheme:', error);
-      throw error; 
-    }
-  }
-
-
-  async getSchemeById(value: number): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http.get<any>(this.apiUrl + `schemes/${value}`, {
-        headers: headers,
-      }).toPromise();
-      // console.log(response,"response id scheme");
-      
-      return response;
-    } catch (error) {
-      console.error('Error get scheme by id:', error);
-      throw error;  
-    }
-  }
-  async getSaplingById(value: number): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http.get<any>(this.apiUrl + `saplingRequests/${value}`, {
-        headers: headers,
-      }).toPromise();
-      // console.log(response,"response id scheme");
-      
-      return response;
-    } catch (error) {
-      console.error('Error get scheme by id:', error);
-      throw error;  
-    }
-  }
-
-  async getSchemesSablingList(payload: QueryParam): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http.post<any>(this.apiUrl + `schemeSaplings/list`, payload, {
-        headers: headers,
-      }).toPromise();
-      return response;
-    } catch (error) {
-      console.error('Error getting sapling list:', error);
-      throw error; 
-    }
-  }
-
-  async getSablingListDetail(payload: QueryParam): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http.post<any>(this.apiUrl + `saplingRequestDetails/list`, payload, {
-        headers: headers,
-      }).toPromise();
-      return response;
-    } catch (error) {
-      console.error('Error getting sapling list:', error);
-      throw error; 
-    }
-  }
-
-
-  async deleteSchemes(payload: QueryDeleteParam, id: number): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http.put<any>(this.apiUrl + `schemes/${id}`, payload, {
-        headers: headers,
-      }).toPromise();
-      return response;
-    } catch (error) {
-      
-      console.error('Error deleting scheme:', error);
-      throw error; 
-    }
-  }
 
   async deleteRO(payload:any, id: number): Promise<any> {
     const headers = new HttpHeaders({

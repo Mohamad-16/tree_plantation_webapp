@@ -1,17 +1,17 @@
 import { ChangeDetectorRef, Component, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
-import { FormBuilder, FormGroup, ValidationErrors, Validators } from "@angular/forms";
+import { FormBuilder, FormGroup, } from "@angular/forms";
 import { CommonService } from "@app/Services/common.service";
 import { ValidateService } from "@app/Services/validate.service";
 import { AuthService } from "@app/Services/auth.service";
 import { TimeFormatService } from "@app/Services/time-formate.service";
 import { ApiService } from "@app/api.service";
-import { SchemeService } from "@app/Services/scheme.service";
-import { QueryParam } from "@app/Interface/query-param";
-import { SchemesSaplingsTableList } from "@app/Interface/schemes-saplings-table-list";
+import { SchemeService } from "@app/Services/Schemes/scheme.service";
 import { environment } from "environments/environment";
-import { FileDown } from "@app/Interface/file";
 import { FileDownloaderService } from "@app/Services/file-downloader.service";
+import { QueryParam } from "@app/Interface/QueryParams/query-param";
+import { schemesSaplingsTableList } from "@app/Interface/Schemes/schemesSaplingsTableList";
+import { fileUploadDownload } from "@app/Interface/Common/fileUploadDownload";
 
 @Component({
   selector: "schemesDetail-component, SchemesDetailComponent",
@@ -19,8 +19,7 @@ import { FileDownloaderService } from "@app/Services/file-downloader.service";
   styleUrls: ['./SchemesDetail.component.css']
 })
 export class SchemesDetailComponent implements OnInit {
-  iconEvent($event: Event) {
-    throw new Error('Method not implemented.');
+  iconEvent(event: Event) {
   }
 
 
@@ -47,7 +46,7 @@ export class SchemesDetailComponent implements OnInit {
   bageValue: string = 'text'
 
   // Sapling Table
-  saplingDataList: SchemesSaplingsTableList[] = []
+  saplingDataList: schemesSaplingsTableList[] = []
 
 
   schemesDetailForm!: FormGroup
@@ -97,7 +96,7 @@ export class SchemesDetailComponent implements OnInit {
   async getSchemesDetailById() {
     const schemeId = await this.schemesService.getSchemeId();
     if (schemeId !== null) {
-      const response = await this.apiService.getSchemeById(schemeId);
+      const response = await this.schemesService.getSchemeById(schemeId);
       this.assignValuesToSchemeDetails(response.schemesDetail);
     } else {
       console.log("Scheme ID is null");
@@ -111,7 +110,7 @@ export class SchemesDetailComponent implements OnInit {
 
       if (schemeId !== null) {
         this.querySchemeSaplingList.filters[0].fieldValue = schemeId;
-        const response = await this.apiService.getSchemesSablingList(this.querySchemeSaplingList);
+        const response = await this.schemesService.getSchemesSablingList(this.querySchemeSaplingList);
         this.saplingDataList = [];
         this.assignSchemesSaplingDataList(this.mapToSchemesSaplingsTableList(response.schemeSaplingsList));
       } else {
@@ -123,7 +122,7 @@ export class SchemesDetailComponent implements OnInit {
   }
 
 
-  mapToSchemesSaplingsTableList(data: any[]): SchemesSaplingsTableList[] {
+  mapToSchemesSaplingsTableList(data: any[]): schemesSaplingsTableList[] {
     if (!Array.isArray(data)) {
       console.error('Data is not an array:', data);
       return [];
@@ -138,7 +137,7 @@ export class SchemesDetailComponent implements OnInit {
   }
 
 
-  assignSchemesSaplingDataList(value: SchemesSaplingsTableList[]): void {
+  assignSchemesSaplingDataList(value: schemesSaplingsTableList[]): void {
     this.saplingDataList = value;
     this.cdr.detectChanges()
   }
@@ -259,14 +258,12 @@ export class SchemesDetailComponent implements OnInit {
 
 
 
-  onFilePathClicked(file: FileDown): void {
+  onFilePathClicked(file: fileUploadDownload): void {
     const baseUrl = environment.imageApiUrl;
 
-    // const fileUrl = baseUrl+file.filePath;
 
     const fileUrl = 'https://tsserver.hakunamatatatech.io/uploads/67b1281e-6326-4760-ae2a-e7a040a23f7c.pdf';
 
-    // const fileUrl =environment.imageApiUrl + file.filePath
     const filename = this.getFilenameFromUrl(fileUrl);
     
     this.fileDownloader.downloadFile(fileUrl).subscribe(blob => {

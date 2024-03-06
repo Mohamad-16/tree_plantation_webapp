@@ -1,16 +1,14 @@
 import { ChangeDetectorRef, Component, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
-import { FormBuilder, FormGroup, ValidationErrors, Validators } from "@angular/forms";
+import { FormBuilder, FormGroup  } from "@angular/forms";
 import { CommonService } from "@app/Services/common.service";
 import { ValidateService } from "@app/Services/validate.service";
 import { AuthService } from "@app/Services/auth.service";
 import { TimeFormatService } from "@app/Services/time-formate.service";
 import { ApiService } from "@app/api.service";
-import { SchemeService } from "@app/Services/scheme.service";
-import { QueryParam } from "@app/Interface/query-param";
-import { SchemesSaplingsTableList } from "@app/Interface/schemes-saplings-table-list";
 import { NurseryService } from "@app/Services/nursery.service";
-import { NurserySaplingList } from "@app/Interface/nursery-sapling-list";
+import { QueryParam } from "@app/Interface/QueryParams/query-param";
+import { nurserySaplingList } from "@app/Interface/Nursery/nursery-sapling-list";
 
 @Component({
   selector: "schemesDetail-component, SchemesDetailComponent",
@@ -44,7 +42,7 @@ export class NurseryDetailComponent implements OnInit {
   bageValue: string = ''
 
   // Sapling Table
-  saplingDataList: NurserySaplingList[] = []
+  saplingDataList: nurserySaplingList[] = []
 
 
   nurseryDetailForm!: FormGroup
@@ -122,7 +120,7 @@ export class NurseryDetailComponent implements OnInit {
     }
   }
   
-  mapToNurserySaplingsTableList(data: any[]): NurserySaplingList[] {
+  mapToNurserySaplingsTableList(data: any[]): nurserySaplingList[] {
     if (!Array.isArray(data)) {
       console.error('Data is not an array:', data);
       return [];
@@ -137,7 +135,7 @@ export class NurseryDetailComponent implements OnInit {
   }
 
 
-  assignNurserySaplingDataList(value: NurserySaplingList[]): void {
+  assignNurserySaplingDataList(value: nurserySaplingList[]): void {
     this.saplingDataList = value;
     console.log("sapling data list", this.saplingDataList);
 

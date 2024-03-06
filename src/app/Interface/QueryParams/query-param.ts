@@ -1,4 +1,4 @@
-import { Filter } from "./filter";
+import { filter } from "./filter";
 
 export interface QueryParam {
     index?: number;
@@ -8,7 +8,7 @@ export interface QueryParam {
     sort?: 'asc' | 'desc' | 'DESC';
 
     aggregator: 'and' | 'or';
-    filters: Filter[];
+    filters: filter[];
 }
 
 export interface QueryParam1
@@ -17,14 +17,18 @@ export interface QueryParam1
         password: string
     }
 
+
     export interface multiApproval
     {
         saplingRequestIds: [];
     }
+
+
 export interface multiReject{
     saplingRequestIds: [];
     rejectedResaon: string;
 }
+
 export interface QueryParam2 {
     searchBy?:string;
     index?: number;
@@ -34,5 +38,5 @@ export interface QueryParam2 {
     sort?: 'asc' | 'desc' | 'DESC';
 
     aggregator: 'and' | 'or';
-    filters: Filter[];
+    filters: filter[];
 }

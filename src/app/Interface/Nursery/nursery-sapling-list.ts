@@ -1,4 +1,4 @@
-export interface NurserySaplingList {
+export interface nurserySaplingList {
   saplingId: number,
   saplingName: string,
   totalQuantity: number,

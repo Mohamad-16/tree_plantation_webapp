@@ -1,8 +1,9 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
-import { QueryParam, QueryParam2 } from '@app/Interface/query-param';
-import { SaplingList } from '@app/Interface/schemes-saplings-table-list';
+import { QueryParam } from '@app/Interface/QueryParams/query-param';
+import { saplingList } from '@app/Interface/SaplingRequest/saplingList';
+ 
 import { AuthService } from '@app/Services/auth.service';
 import { CommonService } from '@app/Services/common.service';
 import { SaplingServiceService } from '@app/Services/sapling-service.service';
@@ -39,7 +40,7 @@ export class SaplingDetailComponent {
   bageValue: string = 'text'
 
 
-  saplingDataList: SaplingList[] = []
+  saplingDataList: saplingList[] = []
 
   saplingDetailForm!: FormGroup;
 
@@ -190,7 +191,7 @@ export class SaplingDetailComponent {
       console.error('Error fetching sAPLING table list:', error);
     }
   }
-  mapToSaplingsTableList(data: any[]): SaplingList[] {
+  mapToSaplingsTableList(data: any[]): saplingList[] {
     if (!Array.isArray(data)) {
       // If data is not an array, return an empty array or handle the error accordingly
       console.error('Data is not an array:', data);
@@ -206,7 +207,7 @@ export class SaplingDetailComponent {
     }));
   }
 
-  assignSaplingDataList(value: SaplingList[]): void {
+  assignSaplingDataList(value: saplingList[]): void {
     this.saplingDataList = value;
     console.log("sapling data list", this.saplingDataList);
 

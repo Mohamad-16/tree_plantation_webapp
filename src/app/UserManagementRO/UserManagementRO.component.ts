@@ -1,18 +1,14 @@
 import { ChangeDetectorRef, Component, EventEmitter, Output } from "@angular/core";
-import { CommonModule } from "@angular/common";
 import { Router } from "@angular/router";
 import { ApiService } from "@app/api.service";
 import { Subscription } from "rxjs";
-import { addRO } from "@app/Interface/add-dfo";
-// import { FormBuilder, FormGroup, Validators,ValidationErrors } from "@angular/forms";
-import { number } from "echarts";
-import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators } from "@angular/forms";
+import { FormBuilder, FormGroup, ValidationErrors, Validators } from "@angular/forms";
 import { CommonService } from "@app/Services/common.service";
 import { ValidateService } from "@app/Services/validate.service";
 import { AuthService } from "@app/Services/auth.service";
-import {   area } from "@app/Interface/area";
 import { DetailService } from "@app/Services/detail.service";
-import { HmLoader } from "@app/shared/HmLoader/HmLoader";
+import { addRO } from "@app/Interface/Ro/addRo";
+import { area } from "@app/Interface/Ro/area";
 
 @Component({
   selector: "user-management-ro-component, UserManagementROComponent",
@@ -23,14 +19,14 @@ export class UserManagementROComponent {
   isIconOpen: boolean = false
   icon: string = 'i-[hm--eyeoff]'
   inputtype: string = 'password';
-  limit:number = 10;
-  index:number = 0;
-  search_by:string | null='';
+  limit: number = 10;
+  index: number = 0;
+  search_by: string | null = '';
   pincode!: number;
-  areas:area|null = null;  
+  areas: area | null = null;
   getUserManagementRO: any;
   dataList: any;
-  ListOfArea:area[]=[];
+  ListOfArea: area[] = [];
   isSlideOverVisible = false;
   isEditScenario = false;
   roForm!: FormGroup;
@@ -40,31 +36,31 @@ export class UserManagementROComponent {
   @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
   addROAreas($event: any) {
 
-   if(this.areas!= null ){
-    if(this.isEditScenario){
-      const newarea = {
-        pincode:this.areas.pincode,
-        area:this.areas.area,
-        district:this.areas.district,
-        officerAreaId:0
-      };
-      this.ListOfArea.push(newarea);
-      this.cdr.detectChanges();
-      this.areas = null;
-      return;
-    }else{
-      const newarea = {
-        pincode:this.areas.pincode,
-        area:this.areas.area,
-        district:this.areas.district,
-      };
-      this.ListOfArea.push(newarea);
-      this.cdr.detectChanges();
-      this.areas = null;
+    if (this.areas != null) {
+      if (this.isEditScenario) {
+        const newarea = {
+          pincode: this.areas.pincode,
+          area: this.areas.area,
+          district: this.areas.district,
+          officerAreaId: 0
+        };
+        this.ListOfArea.push(newarea);
+        this.cdr.detectChanges();
+        this.areas = null;
+        return;
+      } else {
+        const newarea = {
+          pincode: this.areas.pincode,
+          area: this.areas.area,
+          district: this.areas.district,
+        };
+        this.ListOfArea.push(newarea);
+        this.cdr.detectChanges();
+        this.areas = null;
+      }
+
     }
-    
-   }
-   
+
   }
   roleList: any = [{
     roleId: 2,
@@ -179,7 +175,7 @@ export class UserManagementROComponent {
   ];
 
 
- 
+
 
 
 
@@ -205,8 +201,8 @@ export class UserManagementROComponent {
     ],
     is_active: true,
     workLocationAddress: "",
-  
-    
+
+
   }
   userManagementRoDetails: any;
   districtList: any;
@@ -217,12 +213,12 @@ export class UserManagementROComponent {
   pageNo: number = 0;
   pageSize: number = 10;
 
-  areaList: any[]=[];
+  areaList: any[] = [];
 
   private subscription: Subscription = new Subscription;
 
 
-  constructor(private router: Router, private apiService: ApiService, private cdr: ChangeDetectorRef,private commonService:CommonService,private validService :ValidateService, private authservice: AuthService,private detailService: DetailService) {
+  constructor(private router: Router, private apiService: ApiService, private cdr: ChangeDetectorRef, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private detailService: DetailService) {
 
   }
   async createRO(payload: addRO): Promise<boolean> {
@@ -239,21 +235,21 @@ export class UserManagementROComponent {
   closeSlideover(event: any) {
     this.isSlideOverVisible = false;
   }
-  
+
   async detailsPageLoad(event: any) {
-      const type = "User RO page Details";
-      const roId = event.admin_id
-      await this.areaListPayload(roId)
-      this.detailService.UserDetails(event, type, this.ListOfArea);
-      this.router.navigate(["/layout/userdetails"]);   
+    const type = "User RO page Details";
+    const roId = event.admin_id
+    await this.areaListPayload(roId)
+    this.detailService.UserDetails(event, type, this.ListOfArea);
+    this.router.navigate(["/layout/userdetails"]);
   }
 
 
- // Forms
- initROFrom(){
-  const adminId = this.authservice.getUserData()?.adminsDetail?.adminId
-  // date with time : 2024-02-20 17:37:40  
-  const currentDate = this.commonService.getCurrentDateTime(1)
+  // Forms
+  initROFrom() {
+    const adminId = this.authservice.getUserData()?.adminsDetail?.adminId
+    // date with time : 2024-02-20 17:37:40  
+    const currentDate = this.commonService.getCurrentDateTime(1)
 
 
 
@@ -261,18 +257,18 @@ export class UserManagementROComponent {
       roleId: [2, Validators.required],
       firstName: ['', Validators.required],
       lastName: [''],
-      workLocationPincode:[''],
+      workLocationPincode: [''],
       mobileNumber: ['', [Validators.required, this.validService.indianMobileValidator()]],
       emailId: ['', [Validators.required, Validators.email]],
       department: ['Tamil Nadu Forest Department'],
       workLocationDistrict: [''],
-      departmentId:[null],
-      workLocationArea:[''],
+      departmentId: [null],
+      workLocationArea: [''],
       workLocationAddress: [''],
       updated_on: [currentDate],
-      isActive:[true],
-      updated_by:[adminId],
-      adminId:[null]
+      isActive: [true],
+      updated_by: [adminId],
+      adminId: [null]
     });
     this.roForm.markAsPristine();
     this.roForm.markAsUntouched();
@@ -283,7 +279,7 @@ export class UserManagementROComponent {
 
   assignValuesToRoForm(obj: any) {
     const adminId1 = this.authservice.getUserData().adminsDetail.adminId
-    const currentDate = this.commonService.getCurrentDateTime(1)    
+    const currentDate = this.commonService.getCurrentDateTime(1)
     const district = obj.workLocationDistrict;
     const area = obj.workLocationArea;
 
@@ -300,7 +296,7 @@ export class UserManagementROComponent {
       workLocationPincode: null,
       workLocationAddress: obj.workLocationAddress || '',
       isActive: obj.isActive || false,
-      departmentId:obj.departmentId,
+      departmentId: obj.departmentId,
       updated_on: currentDate,
       updated_by: adminId1
     });
@@ -314,12 +310,12 @@ export class UserManagementROComponent {
       password: ['ooo', [Validators.required, this.validService.passwordValidator()]],
     });
   }
-  async getRODetails(data:any) {
+  async getRODetails(data: any) {
     try {
       const response = await this.apiService.getFieldOfficer(data);
 
       const roDetail = response.officerAreasList
-      
+
       // this.assignValuesToRoForm(roDetail)
       this.cdr.detectChanges()
 
@@ -352,7 +348,7 @@ export class UserManagementROComponent {
     }
   }
 
-  async areaListPayload(data:any){
+  async areaListPayload(data: any) {
     const payload = {
       "index": 0,
       "limit": 10,
@@ -361,19 +357,19 @@ export class UserManagementROComponent {
       "sort": "asc",
       "aggregator": "and",
       "filters": [
-          {
-              "tableName": "officerAreas",
-              "fieldName": "adminId",
-              "operator": "=",
-              "fieldValue": Number(data)
-          }
+        {
+          "tableName": "officerAreas",
+          "fieldName": "adminId",
+          "operator": "=",
+          "fieldValue": Number(data)
+        }
       ]
     }
     await this.getDistrictArea(payload);
   }
 
   async onDeleteRO(id: number) {
-    let payload ={
+    let payload = {
       "index": 0,
       "limit": 10,
       "orderByTable": "admins",
@@ -390,7 +386,7 @@ export class UserManagementROComponent {
       ]
     }
     try {
-      const response = await this.apiService.deleteRO(payload,id);
+      const response = await this.apiService.deleteRO(payload, id);
       this.isSlideOverVisible = false
       this.getROList(10, 0, null)
     } catch (error) {
@@ -435,7 +431,7 @@ export class UserManagementROComponent {
     try {
       this.loading = true;
       const res = await this.apiService.getUserManagementRO(limit, index, search_by);
-      if(!res.error){
+      if (!res.error) {
         this.dataList = res.adminsList
         this.loading = false;
         console.error(res, "res", "data", this.dataList);
@@ -454,7 +450,7 @@ export class UserManagementROComponent {
       this.areaList = []
       if (response && response.pincodesDetail) {
         this.districtList = response.pincodesDetail.districtList.map((district: any) => ({ key: district, value: district }));
-        this.areaList = response.pincodesDetail.areaList.map((area: any) => ({ key: area, value: area }));        
+        this.areaList = response.pincodesDetail.areaList.map((area: any) => ({ key: area, value: area }));
       } else {
         console.error('Invalid or missing pincodesDetail property in API response');
       }
@@ -465,13 +461,13 @@ export class UserManagementROComponent {
     }
   }
 
-  async getDistrictArea(data:any) {
+  async getDistrictArea(data: any) {
     try {
       const response = await this.apiService.getFieldOfficer(data);
       // Check if response is defined and contains saplinglist
       this.ListOfArea = []
       if (response && response.officerAreasList && Array.isArray(response.officerAreasList)) {
-        response.officerAreasList.forEach((ele:any) => {
+        response.officerAreasList.forEach((ele: any) => {
           const obj = {
             pincode: Number(ele.pincode),
             district: ele.district,
@@ -483,7 +479,7 @@ export class UserManagementROComponent {
 
         });
       } else {
-          console.error('Invalid or missing officerAreasList property in API response');
+        console.error('Invalid or missing officerAreasList property in API response');
       }
     } catch (error) {
       // Handle error here
@@ -539,7 +535,7 @@ export class UserManagementROComponent {
     this.isEditScenario = false;
     this.isSlideOverVisible = true
   }
-  
+
   tabChange(event: any) {
     this.onSelectTabs.emit(event);
     this.router.navigate([event.routerLink])
@@ -549,19 +545,19 @@ export class UserManagementROComponent {
     this.getROList(this.limit, this.index, this.search_by)
   }
 
-  
+
   editIconClick(event: any) {
     this.isEditScenario = true;
     this.isSlideOverVisible = !this.isSlideOverVisible;
   }
 
   pincodeChange(event: any) {
-    
+
     if (event.toString().length == 6) {
       this.areas = {
         pincode: event,
         district: "",
-        area:""
+        area: ""
 
       };
       this.updateAddButtonState();
@@ -570,7 +566,7 @@ export class UserManagementROComponent {
   }
   isValid(): boolean {
 
-    return !!this.areas && this.pincode!== null && this.pincode > 0;
+    return !!this.areas && this.pincode !== null && this.pincode > 0;
   }
   private updateAddButtonState(): void {
     // Update the disabled state of the "Add" button
@@ -579,8 +575,8 @@ export class UserManagementROComponent {
       addButton.disabled = !this.isValid();
     }
   }
-  
-   PasswordIconClick(event: any) {
+
+  PasswordIconClick(event: any) {
 
     this.isIconOpen = !this.isIconOpen
 
@@ -609,11 +605,11 @@ export class UserManagementROComponent {
     this.roForm.get('isActive')?.setValue(event);
   }
 
-  async deleteOnClick(event: any) { 
+  async deleteOnClick(event: any) {
     const id = this.roForm.value.adminId
     this.onDeleteRO(id);
   }
-  
+
   onPageChange(event: any) {
 
     const index = (event.activePage - 1) * 10
@@ -632,7 +628,7 @@ export class UserManagementROComponent {
     if (!this.isChangepwdNotClick) {
       this.roPassword.get('password')?.setValue('')
     }
-    
+
   }
   async changePassword(payload: any, id: number): Promise<boolean> {
     try {
@@ -661,15 +657,15 @@ export class UserManagementROComponent {
     }
   }
   async deleteButtonClick(event: any) {
-    const { district, area, pincode,officerAreaId } = event.data;
+    const { district, area, pincode, officerAreaId } = event.data;
 
     // Filter out the item that matches the provided saplingId, saplingName, and quantity
     const updatedList = this.ListOfArea.filter(item =>
       item.pincode !== pincode ||
-      item.area!== area ||
-      item.district!== district
+      item.area !== area ||
+      item.district !== district
     );
-      
+
     if (event.type === 'delete') {
       const adminID = this.authservice.getUserData().adminId
       const currentDate = this.commonService.getCurrentDateTime(1)
@@ -679,7 +675,7 @@ export class UserManagementROComponent {
         "updated_by": adminID,   // admin id 
         "updated_on": currentDate // time stamp format
       }
-      if (officerAreaId!= 0) {
+      if (officerAreaId != 0) {
         const response = await this.apiService.userROareaDelete(officerAreaId, payload)
         if (response && response['error'] == false) {
           this.ListOfArea = updatedList;
@@ -698,10 +694,10 @@ export class UserManagementROComponent {
       this.areas = {
         pincode: pincode,
         area: area,
-        district:district,
+        district: district,
 
       }
-      
+
     }
   }
 
@@ -710,24 +706,24 @@ export class UserManagementROComponent {
   roleChange(event: any) { }
   areaChange(event: any) {
     if (this.areas !== null) {
-        // Assuming 'event' contains the selected area object
-        this.areas!.area = event.valuekey;
-                this.updateAddButtonState();
-        // this.getDistrictArea(event);
-    }
-}
-
-  
-    districtChange(event: any) {
-      // Assuming 'event' contains the selected district object
-      if (this.areas !== null) {
-        // Assuming 'event' contains the selected area object
-        this.areas!.district = event.valuekey;
+      // Assuming 'event' contains the selected area object
+      this.areas!.area = event.valuekey;
       this.updateAddButtonState();
       // this.getDistrictArea(event);
     }
   }
-    
+
+
+  districtChange(event: any) {
+    // Assuming 'event' contains the selected district object
+    if (this.areas !== null) {
+      // Assuming 'event' contains the selected area object
+      this.areas!.district = event.valuekey;
+      this.updateAddButtonState();
+      // this.getDistrictArea(event);
+    }
+  }
+
   addressChange(event: any) { }
   deleteonClick(event: any) { }
   cancelOnClick($event: any) {
@@ -770,12 +766,12 @@ export class UserManagementROComponent {
     this.roForm.markAllAsTouched();
 
     if (!this.isEditScenario) {
-      
+
       if (this.roForm.valid) {
         const payload = this.mapDataToPostFormat(this.roForm.value);
-        
+
         const isSuccess = await this.createRO(payload);
-        
+
         if (!isSuccess) {
           this.isSlideOverVisible = false;
           this.roForm.reset();
@@ -784,15 +780,15 @@ export class UserManagementROComponent {
       }
     }
     if (this.roForm.valid) {
-      
+
       const id = this.roForm.value.adminId
       const payload = this.mapupdateFormat(this.roForm.value);
-      
+
       const isSuccess = await this.editRO(payload, id)
       if (isSuccess) {
         this.isSlideOverVisible = false;
         this.roForm.reset();
-        this.ListOfArea=[]
+        this.ListOfArea = []
         this.getROList(10, 0, null)
       }
     }
@@ -804,14 +800,14 @@ export class UserManagementROComponent {
       this.loading = true;
       const response = await this.apiService.editRO(payload, id);
       this.loading = false;
-      if(!response.error){
+      if (!response.error) {
         this.isSlideOverVisible = false;
         this.ListOfArea = [];
         this.getROList(10, 0, null);
       }
-      else{
-        console.error(response.error,'cannot update');
-        
+      else {
+        console.error(response.error, 'cannot update');
+
       }
       return response && response.error === false;
     } catch (error) {

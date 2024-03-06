@@ -1,24 +1,18 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from "@angular/core";
-import { CommonModule } from "@angular/common";
-import { Subject, Subscription, } from "rxjs";
-import { HttpClient } from "@angular/common/http";
 import { ApiService } from "@app/api.service";
-import { QueryParam } from "@app/Interface/query-param";
-import { SchemesTableResponse } from "@app/Interface/schemes-table-response";
-import { SaplingsTableResponse } from "@app/Interface/saplings-table-response";
-import { PincodeResponse } from "@app/Interface/pincode-response";
-import { SchemesSaplingsTableList, SchemesSaplingsTableListSelect } from "@app/Interface/schemes-saplings-table-list";
-import { CreateSchemes, schemeAttachment, schemeTime } from "@app/Interface/create-schemes";
 import { AbstractControl, FormArray, FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators } from "@angular/forms";
-import { QueryDeleteParam } from "@app/Interface/query-delete-param";
-import { CommonService } from "@app/Services/common.service";
-import { ValidateService } from "@app/Services/validate.service";
 import { AuthService } from "@app/Services/auth.service";
 import { TimeFormatService } from "@app/Services/time-formate.service";
 import { Router } from "@angular/router";
-import { SchemeService } from "@app/Services/scheme.service";
 import { environment } from "environments/environment";
 import { AlertService } from "@app/Services/alert.service";
+import { QueryParam } from "@app/Interface/QueryParams/query-param";
+import { createSchemes } from "@app/Interface/Schemes/createSchemes";
+import { CommonService } from "@app/Services/common.service";
+import { ValidateService } from "@app/Services/validate.service";
+import { schemesSaplingsTableList } from "@app/Interface/Schemes/schemesSaplingsTableList";
+import { schemesSaplingsTableListSelect } from "@app/Interface/Schemes/schemesSaplingsTableListSelect";
+import { SchemeService } from "@app/Services/Schemes/scheme.service";
 
 @Component({
   selector: "schemes-component, SchemesComponent",
@@ -117,12 +111,11 @@ export class SchemesComponent implements OnInit {
   fb: FormBuilder = new FormBuilder();
   schemesForm!: FormGroup
   imageForm!: FormGroup
-  schemeAttachments: schemeAttachment | null = null
-  schemeTime: schemeTime | null = null
+
 
   // selectedSapling: SchemesSaplingsTableList ;
-  schemesSaplingDataList: SchemesSaplingsTableList[] = []; // Assuming you have the sapling data list
-  selectedSapling: SchemesSaplingsTableListSelect | null = null;
+  schemesSaplingDataList: schemesSaplingsTableList[] = [];
+  selectedSapling: schemesSaplingsTableListSelect | null = null;
   quantity: number | null = null;
 
 
@@ -276,7 +269,7 @@ export class SchemesComponent implements OnInit {
   index: number = 0;
   searchBy: string = ''
 
-  constructor(private route: Router, public apiService: ApiService,private alertService:AlertService, private authService: AuthService, private schemesService: SchemeService, private timeFormat: TimeFormatService, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private cdr: ChangeDetectorRef) {
+  constructor(private route: Router, public apiService: ApiService, private alertService: AlertService, private authService: AuthService, private schemesService: SchemeService, private timeFormat: TimeFormatService, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private cdr: ChangeDetectorRef) {
 
   }
 
@@ -373,11 +366,11 @@ export class SchemesComponent implements OnInit {
   }
 
   // add schemes
-  async addScheme(payload: CreateSchemes) {
+  async addScheme(payload: createSchemes) {
 
 
     try {
-      const response = await this.apiService.creatScheme(payload);
+      const response = await this.schemesService.creatScheme(payload);
       console.log('Scheme added successfully:', response);
       // Handle success here
       return response;
@@ -387,10 +380,10 @@ export class SchemesComponent implements OnInit {
     }
   }
   // edit schemes
-  async editScheme(payload: CreateSchemes, id: number) {
+  async editScheme(payload: createSchemes, id: number) {
 
     try {
-      const response = await this.apiService.updateScheme(payload, id);
+      const response = await this.schemesService.updateScheme(payload, id);
       console.log('Scheme update successfully:', response);
       // Handle success here
       return response;
@@ -403,7 +396,7 @@ export class SchemesComponent implements OnInit {
   async getSchemeById(id: number) {
     try {
       this.querySchemeSaplingList.filters[0].fieldValue = id;
-      let scheme = await this.apiService.getSchemeById(id);
+      let scheme = await this.schemesService.getSchemeById(id);
 
 
       await this.assignValuesToSchemeForm(scheme.schemesDetail);
@@ -417,7 +410,7 @@ export class SchemesComponent implements OnInit {
 
   async getSchemeSablingList(payload: QueryParam) {
     try {
-      const response = await this.apiService.getSchemesSablingList(payload);
+      const response = await this.schemesService.getSchemesSablingList(payload);
       console.log("Response", response);
       this.schemesSaplingDataList = [];
 
@@ -536,7 +529,7 @@ export class SchemesComponent implements OnInit {
 
 
 
-  assignSchemesSaplingDataList(value: SchemesSaplingsTableList[]): void {
+  assignSchemesSaplingDataList(value: schemesSaplingsTableList[]): void {
     this.schemesSaplingDataList = value;
     this.cdr.detectChanges()
   }
@@ -548,7 +541,7 @@ export class SchemesComponent implements OnInit {
     return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
   }
 
-  mapToSchemesSaplingsTableList(data: any[]): SchemesSaplingsTableList[] {
+  mapToSchemesSaplingsTableList(data: any[]): schemesSaplingsTableList[] {
     if (!Array.isArray(data)) {
       console.error('Data is not an array:', data);
       return [];
@@ -623,7 +616,7 @@ export class SchemesComponent implements OnInit {
 
   addOnClick(event: any) {
 
-   
+
 
     this.isSlideOverVisible = !this.isSlideOverVisible;
     this.initSchmesForm()
@@ -789,7 +782,7 @@ export class SchemesComponent implements OnInit {
       }
 
       if (schemeSaplingId != 0) {
-        const response = await this.apiService.deleteSchemes(deletePayload, schemeSaplingId)
+        const response = await this.schemesService.deleteSchemes(deletePayload, schemeSaplingId)
         if (response && response['error'] == false) {
           this.schemesSaplingDataList = updatedList;
           this.cdr.detectChanges()
@@ -872,14 +865,14 @@ export class SchemesComponent implements OnInit {
 
         this.addScheme(schemeDataWithSaplingDetails)
           .then(response => {
-            
+
 
             if (response && response['error'] === false) {
               this.loading = false
               const messageType = 'successNew';
               const position = 'topCenter';
-              const message = "New scheme added successful 🎉";
-              this.alertService.show(messageType, position, message,3000);
+              const message = "New scheme added successful";
+              this.alertService.show(messageType, position, message, 3000);
 
               this.isSlideOverVisible = false;
               this.limit = 10;
@@ -894,8 +887,8 @@ export class SchemesComponent implements OnInit {
           .catch(error => {
             const messageType = 'dangerNew';
             const position = 'topCenter';
-            const message = "New Scheme add failed. Try again. 🚫";
-            this.alertService.show(messageType, position, message,3000);
+            const message = "New Scheme add failed. Try again.";
+            this.alertService.show(messageType, position, message, 3000);
 
             console.error('Error:', error);
           });
@@ -922,36 +915,36 @@ export class SchemesComponent implements OnInit {
       // })
 
       this.editScheme(schemeDataWithSaplingDetails, id)
-      .then(response => {
+        .then(response => {
           this.loading = false;
           if (response && response['error'] == false) {
-              const messageType = 'successEdit';
-              const position = 'topCenter';
-              const message = "Scheme edited successfully 🎉";
-              this.alertService.show(messageType, position, message,3000);
-              
-              this.isSlideOverVisible = false;
-              this.limit = 10;
-              this.index = 0;
-              this.searchBy = '';
-              this.getSchemeTableData(this.limit, this.index, this.searchBy);
-              this.initSchmesForm();
-              this.cdr.detectChanges();
+            const messageType = 'successEdit';
+            const position = 'topCenter';
+            const message = "Scheme edited successfully";
+            this.alertService.show(messageType, position, message, 3000);
+
+            this.isSlideOverVisible = false;
+            this.limit = 10;
+            this.index = 0;
+            this.searchBy = '';
+            this.getSchemeTableData(this.limit, this.index, this.searchBy);
+            this.initSchmesForm();
+            this.cdr.detectChanges();
 
           } else {
-              const messageType = 'dangerEdit';
-              const position = 'topCenter';
-              const message = "Failed to edit scheme. Please try again. 🚫";
-              this.alertService.show(messageType, position, message ,3000);
+            const messageType = 'dangerEdit';
+            const position = 'topCenter';
+            const message = "Failed to edit scheme. Please try again.";
+            this.alertService.show(messageType, position, message, 3000);
           }
-      })
-      .catch(error => {
+        })
+        .catch(error => {
           const messageType = 'dangerEdit';
           const position = 'topCenter';
-          const message = "Failed to edit scheme. Please try again. 🚫";
-          this.alertService.show(messageType, position, message,3000 );
+          const message = "Failed to edit scheme. Please try again.";
+          this.alertService.show(messageType, position, message, 3000);
           console.error('Error:', error);
-      });
+        });
 
     }
 
@@ -1007,7 +1000,7 @@ export class SchemesComponent implements OnInit {
         updated_on: this.commonService.getCurrentDateTime(1),
         is_deleted: true
       }
-      this.apiService.deleteSchemes(queryDeleteParams, schemeId)
+      this.schemesService.deleteSchemes(queryDeleteParams, schemeId)
 
       this.limit = 10;
       this.index = 0
