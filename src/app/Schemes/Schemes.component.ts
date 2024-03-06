@@ -622,6 +622,9 @@ export class SchemesComponent implements OnInit {
 
 
   addOnClick(event: any) {
+
+   
+
     this.isSlideOverVisible = !this.isSlideOverVisible;
     this.initSchmesForm()
     this.initImageForm()
@@ -876,7 +879,7 @@ export class SchemesComponent implements OnInit {
               const messageType = 'successNew';
               const position = 'topCenter';
               const message = "New scheme added successful 🎉";
-              this.alertService.show(messageType, position, message, 5000);
+              this.alertService.show(messageType, position, message,3000);
 
               this.isSlideOverVisible = false;
               this.limit = 10;
@@ -892,7 +895,7 @@ export class SchemesComponent implements OnInit {
             const messageType = 'dangerNew';
             const position = 'topCenter';
             const message = "New Scheme add failed. Try again. 🚫";
-            this.alertService.show(messageType, position, message, 5000);
+            this.alertService.show(messageType, position, message,3000);
 
             console.error('Error:', error);
           });
@@ -925,7 +928,7 @@ export class SchemesComponent implements OnInit {
               const messageType = 'successEdit';
               const position = 'topCenter';
               const message = "Scheme edited successfully 🎉";
-              this.alertService.show(messageType, position, message, 5000);
+              this.alertService.show(messageType, position, message,3000);
               
               this.isSlideOverVisible = false;
               this.limit = 10;
@@ -939,14 +942,14 @@ export class SchemesComponent implements OnInit {
               const messageType = 'dangerEdit';
               const position = 'topCenter';
               const message = "Failed to edit scheme. Please try again. 🚫";
-              this.alertService.show(messageType, position, message, 5000);
+              this.alertService.show(messageType, position, message ,3000);
           }
       })
       .catch(error => {
           const messageType = 'dangerEdit';
           const position = 'topCenter';
           const message = "Failed to edit scheme. Please try again. 🚫";
-          this.alertService.show(messageType, position, message, 5000);
+          this.alertService.show(messageType, position, message,3000 );
           console.error('Error:', error);
       });
 

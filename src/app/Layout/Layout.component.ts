@@ -21,6 +21,7 @@ handleAlertClick($event: any) {
   messageType: string = '';
   position: string = '';
   message: string = '';
+  alertTimeout: number = 5000;
 
 
   dropdownData: any
@@ -56,6 +57,10 @@ handleAlertClick($event: any) {
     this.alertService.messageType$.subscribe(messageType => this.messageType = messageType);
     this.alertService.position$.subscribe(position => this.position = position);
     this.alertService.message$.subscribe(message => this.message = message);
+    this.alertService.timeoutDuration$.subscribe(time=> this.alertTimeout= time)
+
+    this.cdr.detectChanges()
+    
   }
   
   assignProfileImage() {

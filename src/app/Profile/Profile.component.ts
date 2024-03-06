@@ -8,6 +8,7 @@ import { TimeFormatService } from "@app/Services/time-formate.service";
 import { ApiService } from "@app/api.service";
 import { HmTextarea } from "@app/shared/HmTextarea/HmTextarea";
 import { environment } from "environments/environment";
+import { AlertService } from "@app/Services/alert.service";
 
 @Component({
   selector: "editprofile-component, EditprofileComponent",
@@ -57,7 +58,7 @@ export class ProfileComponent implements OnInit {
   ];
 
 
-  constructor(private apiService: ApiService,   private authService: AuthService,private router: Router, private fb: FormBuilder, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private timeFormat: TimeFormatService, private cdr: ChangeDetectorRef) { }
+  constructor(private apiService: ApiService, private alertService:AlertService,  private authService: AuthService,private router: Router, private fb: FormBuilder, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private timeFormat: TimeFormatService, private cdr: ChangeDetectorRef) { }
 
   ngOnInit(): void {
     this.initAdminDetails()
@@ -283,6 +284,7 @@ export class ProfileComponent implements OnInit {
 
   async editOnClick(event: any) {
     this.isEditSenario = true;
+     
   }
   ViewDetailsClick(event: any) { }
   settingsClick(event: any) { }
@@ -310,19 +312,55 @@ export class ProfileComponent implements OnInit {
 
   }
 
+  // async updateOnClick(event: any) {
+  //   try {
+  //     this.profileForm.markAllAsTouched();
+
+  //     if (this.profileForm.valid) {
+  //       const image = this.profileForm.value.photo
+  //       const baseUrl = this.apiService.getApiUrl()
+
+  //       const imageConverted = this.commonService.removePrefix(image, baseUrl)
+
+  //       this.profileForm.get('photo')?.setValue(imageConverted)
+  //       const editPayload = this.profileForm.value
+  //       delete editPayload.role
+
+  //       let response;
+
+  //       if (this.roleId == 3) {
+  //         response = await this.apiService.updateSuperAdmin(editPayload, this.adminId);
+  //       } else {
+  //         response = await this.apiService.editDFO(this.profileForm.value, this.adminId);
+  //       }
+
+  //       if (response && response['error'] === false) {
+  //         this.isEditSenario = false;
+  //         this.fillProfileForm()
+  //         this.isChangepwdClick = false
+  //         this.setPassword()
+
+  //       }
+  //     }
+  //   } catch (error) {
+  //     // Handle errors here
+  //     console.error("An error occurred:", error);
+  //   }
+  // }
+
   async updateOnClick(event: any) {
     try {
       this.profileForm.markAllAsTouched();
 
       if (this.profileForm.valid) {
-        const image = this.profileForm.value.photo
-        const baseUrl = this.apiService.getApiUrl()
+        const image = this.profileForm.value.photo;
+        const baseUrl = this.apiService.getApiUrl();
 
-        const imageConverted = this.commonService.removePrefix(image, baseUrl)
+        const imageConverted = this.commonService.removePrefix(image, baseUrl);
 
-        this.profileForm.get('photo')?.setValue(imageConverted)
-        const editPayload = this.profileForm.value
-        delete editPayload.role
+        this.profileForm.get('photo')?.setValue(imageConverted);
+        const editPayload = this.profileForm.value;
+        delete editPayload.role;
 
         let response;
 
@@ -333,11 +371,22 @@ export class ProfileComponent implements OnInit {
         }
 
         if (response && response['error'] === false) {
+          // Success message
+          const successMessageType = 'successNew';
+          const successMessagePosition = 'topCenter';
+          const successMessage = 'Profile update successful';
+          this.alertService.show(successMessageType, successMessagePosition, successMessage, 3000);
+          
           this.isEditSenario = false;
-          this.fillProfileForm()
-          this.isChangepwdClick = false
-          this.setPassword()
-
+          this.fillProfileForm();
+          this.isChangepwdClick = false;
+          this.setPassword();
+        } else {
+          // Failed message
+          const failedMessageType = 'dangerNew';
+          const failedMessagePosition = 'topCenter';
+          const failedMessage = 'Profile update failed';
+          this.alertService.show(failedMessageType, failedMessagePosition, failedMessage, 3000);
         }
       }
     } catch (error) {
@@ -345,7 +394,6 @@ export class ProfileComponent implements OnInit {
       console.error("An error occurred:", error);
     }
   }
-
 
   PasswordIconClick(event: any) {
     if (this.isChangepwdClick) {
