@@ -7,6 +7,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { createSchemes } from '@app/Interface/Schemes/createSchemes';
 import { AuthService } from '../Common/auth.service';
 import { QueryDeleteParam } from '@app/Interface/QueryParams/query-delete-param';
+import { Observable, catchError, throwError } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -17,7 +18,7 @@ export class SchemeService implements OnInit{
   private readonly apiUrl = environment.baseApiUrl;
 
 
-  private token: string = ''
+  private  token: string = ''
 
   constructor(private http: HttpClient, private authservice: AuthService) { }
  
@@ -50,102 +51,85 @@ export class SchemeService implements OnInit{
   }
 
   // schemes api
-  async creatScheme(payload: createSchemes) {
+
+
+
+  createScheme(payload: any): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
 
-    try {
-      const response = await this.http.post<any>(this.apiUrl + `webAdmin/schemeAdd`, payload, {
-        headers: headers,
-      }).toPromise();
-      return response;
-    } catch (error) {
-      console.error('Error creating schemes:', error);
-      throw error;
-    }
+    return this.http.post<any>(this.apiUrl + `webAdmin/schemeAdd`, payload, { headers: headers });
   }
 
-  async updateScheme(payload: createSchemes, id: number) {
+  updateScheme(payload: any, id: number): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
 
-    try {
-      const response = await this.http.put<any>(this.apiUrl + `webAdmin/schemeEdit/${id}`, payload, {
-        headers: headers,
-      }).toPromise();
-      return response;
-    } catch (error) {
-      console.error('Error upadating the scheme:', error);
-      throw error; 
-    }
+    return this.http.put<any>(this.apiUrl + `webAdmin/schemeEdit/${id}`, payload, { headers: headers });
   }
 
-
-  async getSchemeById(value: number): Promise<any> {
+  getSchemeById(value: number): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
 
-    try {
-      const response = await this.http.get<any>(this.apiUrl + `schemes/${value}`, {
-        headers: headers,
-      }).toPromise();
-      // console.log(response,"response id scheme");
-      
-      return response;
-    } catch (error) {
-      console.error('Error get scheme by id:', error);
-      throw error;  
-    }
+    return this.http.get<any>(this.apiUrl + `schemes/${value}`, { headers: headers });
   }
+
+  getSchemesSablingList(payload: any): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    return this.http.post<any>(this.apiUrl + `schemeSaplings/list`, payload, { headers: headers });
+  }
+
+  deleteSchemes(payload: any, id: number): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    return this.http.put<any>(this.apiUrl + `schemes/${id}`, payload, { headers: headers });
+  }
+
+
+  getSablingsList(payload: QueryParam): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    return this.http.post<any>(this.apiUrl + 'saplings/list', payload, { headers: headers })
+      .pipe(
+        catchError(error => {
+          console.error('Error in get sapling list:', error);
+          return throwError(error);
+        })
+      );
+  }
+
+
+
  
 
-  async getSchemesSablingList(payload: QueryParam): Promise<any> {
+  getSchemesTableList(payload : QueryParam):Observable<any>{
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
-
-    try {
-      const response = await this.http.post<any>(this.apiUrl + `schemeSaplings/list`, payload, {
-        headers: headers,
-      }).toPromise();
-      return response;
-    } catch (error) {
-      console.error('Error getting sapling list:', error);
-      throw error; 
-    }
+    return this.http.post<any>(this.apiUrl + `schemes/list`, payload, { headers: headers })
+    .pipe(
+      catchError(error => {
+        console.error('Error in get schemes list:', error);
+        return throwError(error);
+      })
+    );
   }
-
-
-
-  async deleteSchemes(payload: QueryDeleteParam, id: number): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http.put<any>(this.apiUrl + `schemes/${id}`, payload, {
-        headers: headers,
-      }).toPromise();
-      return response;
-    } catch (error) {
-      
-      console.error('Error deleting scheme:', error);
-      throw error; 
-    }
-  }
-
-
-
-
-
-
-
 }

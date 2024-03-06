@@ -738,29 +738,7 @@ export class ApiService {
       throw error;
     }
   }
-
-
-
-
-  // Schemes Module
-  async getSchemesTableList(payload: QueryParam): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http.post<any>(this.apiUrl + `schemes/list`, payload, {
-        headers: headers,
-      }).toPromise();
-      return response;
-    } catch (error) {
-       
-      console.error('Error getting the schemetable list:', error);
-      throw error;  
-    }
-  }
-
+ 
   async getSablingsList(payload: QueryParam): Promise<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
