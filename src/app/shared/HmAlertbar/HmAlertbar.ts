@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { HmButton } from '../HmButton/HmButton';
 import { HmIcon } from '../HmIcon/HmIcon';
+import { AlertService } from '@app/Services/alert.service';
 interface IalertType {
   [info: string]: string;
   danger: string;
@@ -41,9 +42,9 @@ interface IpositionType {
   standalone: true,
   imports: [CommonModule, HmButton, HmIcon],
 })
-export class HmAlertbar implements OnInit {
+export class HmAlertbar implements OnInit, OnChanges {
   actionIcon: string = '';
-  @Input() timeoutDuration: number = 3000;
+  @Input() timeoutDuration: number = 0;
   @Input() type: string = 'plain'; // info | danger | success | warning | darkAlert
   @Input() message: string = ''; // alert bar content
   // @Input() borderedType: string = 'borderedInfo'; //bordededInfo | bordededDanger | bordededSuccess | bordededWarning | bordededDarkAlert
@@ -52,24 +53,33 @@ export class HmAlertbar implements OnInit {
   @Output() onClick: EventEmitter<any> = new EventEmitter();
   @Input() showAlert: boolean = false;
 
-  constructor() { }
+  constructor(private alertServce: AlertService) { }
+
 
   ngOnInit(): void {
-    this.iconset()
-    this.toggleAlertAfterTimeout(); 
-    
+
   }
+
+  ngOnChanges(changes: SimpleChanges): void {
+
+    this.iconset();
+    if (changes['showAlert'] && !changes['showAlert'].firstChange && changes['showAlert'].currentValue) {
+      this.toggleAlertAfterTimeout();
+    }
+  }
+
+
 
   iconset() {
     switch (this.type) {
 
-      case 'danger1':
+      case 'dangerNew':
         this.actionIcon = 'i-[hm--outlinedanger]'
         break;
-      case 'success1':
+      case 'successNew':
         this.actionIcon = 'i-[hm--check]'
         break;
-      case 'warning1':
+      case 'warningNew':
         this.actionIcon = 'i-[hm--infocircle]'
 
         break;
@@ -78,6 +88,19 @@ export class HmAlertbar implements OnInit {
     }
 
   }
+
+  clearIconClick(event: any) {
+    this.showAlert = false
+  }
+
+  
+  toggleAlertAfterTimeout() {
+    setTimeout(() => {
+      this.showAlert = false;
+      this.alertServce.hide();
+    }, this.timeoutDuration);
+  }
+
 
   alertTypes: IalertType = {
     info: 'text-blue-800 rounded-lg bg-blue-50 dark:bg-darkhmc-800 dark:text-blue-400',
@@ -137,16 +160,8 @@ export class HmAlertbar implements OnInit {
     centerRight: 'fixed inset-y-0 right-0 w-3/5',
   };
 
- 
 
-  clearIconClick(event: any) {
-    this.showAlert = false
-  }
 
-  toggleAlertAfterTimeout() {
-    setTimeout(() => {
-      this.showAlert = false;
-      // this.onClick.emit(this.showAlert);
-    }, this.timeoutDuration);
-  }
+
+
 }
