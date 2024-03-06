@@ -2,6 +2,7 @@ import {
   Component,
   ElementRef,
   EventEmitter,
+  HostListener,
   Input,
   OnInit,
   Output,
@@ -44,6 +45,14 @@ export class HmDatePickerN implements OnInit {
     this.customDate = value;
   }
 
+  @HostListener('document:click', ['$event'])
+  onClickOutside(event: MouseEvent) {
+    if (!this.elementRef.nativeElement.contains(event.target)) {
+      this.isShow = false;
+    }
+  }
+
+
   registerOnChange(fn: any): void {
     this.onChange = fn;
   }
@@ -58,7 +67,7 @@ export class HmDatePickerN implements OnInit {
   @ViewChild("inputBox") inputBox!: ElementRef;
   private renderer!: Renderer2;
 
-  constructor() {
+  constructor(private elementRef: ElementRef) {
     dayjs.extend(weekdayPlugin);
     dayjs.extend(objectPlugin);
     dayjs.extend(isTodayPlugin);
