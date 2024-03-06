@@ -9,7 +9,7 @@ import CryptoJS from 'crypto-js';
 import { addDFO } from "./Interface/Dfo/addDFO";
 import { addRO } from "./Interface/Ro/addRo";
 import { createSchemes } from "./Interface/Schemes/createSchemes";
-import { AuthService } from "./Services/auth.service";
+import { AuthService } from "./Services/Common/auth.service";
 
 @Injectable({
   providedIn: "root",

@@ -3,8 +3,8 @@ import { Router } from '@angular/router';
 import { HttpClient } from "@angular/common/http";
 import { ApiService } from "@app/api.service";
 import { Subscription } from "rxjs";
-import { DetailService } from "@app/Services/detail.service";
-import { AuthService } from "@app/Services/auth.service";
+import { DetailService } from "@app/Services/UsersMgnt/Common/detail.service";
+import { AuthService } from "@app/Services/Common/auth.service";
 
 interface User {
   id: any;

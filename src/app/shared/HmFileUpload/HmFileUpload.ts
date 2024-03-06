@@ -7,7 +7,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, forwardRef } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
-import { CommonService } from '@app/Services/common.service';
+import { CommonService } from '@app/Services/Common/common.service';
 import { ApiService } from '@app/api.service';
 import { HmIcon } from '@app/shared/HmIcon/HmIcon';
 import { HmLabel } from '@app/shared/HmLabel/HmLabel';

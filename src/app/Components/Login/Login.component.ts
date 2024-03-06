@@ -2,8 +2,8 @@ import { Component, EventEmitter, Output } from "@angular/core";
 import { FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
 import { Router } from "@angular/router";
 import { QueryParam } from "@app/Interface/QueryParams/query-param";
-import { AlertService } from "@app/Services/alert.service";
-import { AuthService } from "@app/Services/auth.service";
+import { AlertService } from "@app/Services/Common/alert.service";
+import { AuthService } from "@app/Services/Common/auth.service";
 import { ApiService } from "@app/api.service";
 
  

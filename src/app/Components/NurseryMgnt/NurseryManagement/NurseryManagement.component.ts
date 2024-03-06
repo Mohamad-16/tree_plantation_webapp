@@ -2,11 +2,11 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { ApiService } from "@app/api.service";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { NurseryService } from "@app/Services/nursery.service";
 import { Router } from "@angular/router";
-import { AuthService } from "@app/Services/auth.service";
-import { CommonService } from "@app/Services/common.service";
+import { AuthService } from "@app/Services/Common/auth.service";
+import { CommonService } from "@app/Services/Common/common.service";
 import { QueryParam } from "@app/Interface/QueryParams/query-param";
+import { NurseryService } from "@app/Services/NurseryMgnt/nursery.service";
 
 interface PincodeData {
   pincode: number;

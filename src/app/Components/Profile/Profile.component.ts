@@ -1,14 +1,14 @@
 import { ChangeDetectorRef, Component, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
 import { FormBuilder, FormGroup, ValidationErrors, Validators } from "@angular/forms";
-import { CommonService } from "@app/Services/common.service";
-import { ValidateService } from "@app/Services/validate.service";
-import { AuthService } from "@app/Services/auth.service";
-import { TimeFormatService } from "@app/Services/time-formate.service";
+import { CommonService } from "@app/Services/Common/common.service";
+import { ValidateService } from "@app/Services/Common/validate.service";
+import { AuthService } from "@app/Services/Common/auth.service";
 import { ApiService } from "@app/api.service";
 import { HmTextarea } from "@app/shared/HmTextarea/HmTextarea";
 import { environment } from "environments/environment";
-import { AlertService } from "@app/Services/alert.service";
+import { AlertService } from "@app/Services/Common/alert.service";
+import { TimeFormatService } from "@app/Services/Common/time-formate.service";
 
 @Component({
   selector: "editprofile-component, EditprofileComponent",

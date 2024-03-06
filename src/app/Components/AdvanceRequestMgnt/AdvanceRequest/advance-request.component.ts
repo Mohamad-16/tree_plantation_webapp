@@ -1,8 +1,8 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ApiService } from "@app/api.service";
 import { ActivatedRoute,  Router } from "@angular/router";
-import { SaplingServiceService } from '@app/Services/sapling-service.service';
-import { AuthService } from '@app/Services/auth.service';
+import { SaplingServiceService } from '@app/Services/SaplingRequest/sapling-service.service';
+import { AuthService } from '@app/Services/Common/auth.service';
 import { QueryParam } from '@app/Interface/QueryParams/query-param';
 
 @Component({

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { DetailService } from '@app/Services/detail.service';
+import { DetailService } from '@app/Services/UsersMgnt/Common/detail.service';
 import * as CryptoJS from 'crypto-js';
 
 @Component({

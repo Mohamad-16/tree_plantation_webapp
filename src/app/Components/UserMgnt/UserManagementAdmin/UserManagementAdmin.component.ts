@@ -3,11 +3,11 @@ import { Router } from "@angular/router";
 import { HttpClient } from '@angular/common/http';
 import { ApiService } from "@app/api.service";
 import { Subscription } from "rxjs";
-import { ValidateService } from "@app/Services/validate.service";
+import { ValidateService } from "@app/Services/Common/validate.service";
 import { FormBuilder, FormGroup, ValidationErrors,  Validators } from "@angular/forms";
-import { AuthService } from "@app/Services/auth.service";
-import { CommonService } from "@app/Services/common.service";
-import { DetailService } from "@app/Services/detail.service";
+import { AuthService } from "@app/Services/Common/auth.service";
+import { CommonService } from "@app/Services/Common/common.service";
+import { DetailService } from "@app/Services/UsersMgnt/Common/detail.service";
 import { QueryParam } from "@app/Interface/QueryParams/query-param";
 import { addDFO } from "@app/Interface/Dfo/addDFO";
 

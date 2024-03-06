@@ -1,14 +1,14 @@
 import { ChangeDetectorRef, Component, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
 import { FormBuilder, FormGroup  } from "@angular/forms";
-import { CommonService } from "@app/Services/common.service";
-import { ValidateService } from "@app/Services/validate.service";
-import { AuthService } from "@app/Services/auth.service";
-import { TimeFormatService } from "@app/Services/time-formate.service";
+import { CommonService } from "@app/Services/Common/common.service";
+import { ValidateService } from "@app/Services/Common/validate.service";
+import { AuthService } from "@app/Services/Common/auth.service";
 import { ApiService } from "@app/api.service";
-import { NurseryService } from "@app/Services/nursery.service";
 import { QueryParam } from "@app/Interface/QueryParams/query-param";
 import { nurserySaplingList } from "@app/Interface/Nursery/nursery-sapling-list";
+import { TimeFormatService } from "@app/Services/Common/time-formate.service";
+import { NurseryService } from "@app/Services/NurseryMgnt/nursery.service";
 
 @Component({
   selector: "schemesDetail-component, SchemesDetailComponent",

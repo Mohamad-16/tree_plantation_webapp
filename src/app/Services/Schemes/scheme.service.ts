@@ -5,7 +5,7 @@ import * as CryptoJS from 'crypto-js';
 import { QueryParam } from '@app/Interface/QueryParams/query-param';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { createSchemes } from '@app/Interface/Schemes/createSchemes';
-import { AuthService } from '../auth.service';
+import { AuthService } from '../Common/auth.service';
 import { QueryDeleteParam } from '@app/Interface/QueryParams/query-delete-param';
 
 @Injectable({

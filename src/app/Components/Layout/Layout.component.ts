@@ -3,8 +3,8 @@ import { CommonModule } from "@angular/common";
 import { ActivatedRoute, NavigationEnd, Router } from "@angular/router";
 import { ApiService } from "@app/api.service";
 import { filter } from "rxjs";
-import { AuthService } from "@app/Services/auth.service";
-import { AlertService } from "@app/Services/alert.service";
+import { AuthService } from "@app/Services/Common/auth.service";
+import { AlertService } from "@app/Services/Common/alert.service";
 
 
 @Component({

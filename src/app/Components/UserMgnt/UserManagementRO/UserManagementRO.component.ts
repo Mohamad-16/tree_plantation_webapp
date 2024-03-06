@@ -12,11 +12,11 @@ import {
   ValidationErrors,
   Validators,
 } from "@angular/forms";
-import { CommonService } from "@app/Services/common.service";
-import { ValidateService } from "@app/Services/validate.service";
-import { AuthService } from "@app/Services/auth.service";
-import { DetailService } from "@app/Services/detail.service";
-import { AlertService } from "@app/Services/alert.service";
+import { CommonService } from "@app/Services/Common/common.service";
+import { ValidateService } from "@app/Services/Common/validate.service";
+import { AuthService } from "@app/Services/Common/auth.service";
+import { DetailService } from "@app/Services/UsersMgnt/Common/detail.service";
+import { AlertService } from "@app/Services/Common/alert.service";
 import { area } from "@app/Interface/Ro/area";
 import { addRO } from "@app/Interface/Ro/addRo";
 

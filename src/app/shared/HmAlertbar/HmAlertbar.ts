@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { HmButton } from '../HmButton/HmButton';
 import { HmIcon } from '../HmIcon/HmIcon';
-import { AlertService } from '@app/Services/alert.service';
+import { AlertService } from '@app/Services/Common/alert.service';
 interface IalertType {
   [info: string]: string;
   danger: string;

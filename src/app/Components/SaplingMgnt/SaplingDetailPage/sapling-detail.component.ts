@@ -4,12 +4,12 @@ import { Router } from '@angular/router';
 import { QueryParam } from '@app/Interface/QueryParams/query-param';
 import { saplingList } from '@app/Interface/SaplingRequest/saplingList';
  
-import { AuthService } from '@app/Services/auth.service';
-import { CommonService } from '@app/Services/common.service';
-import { SaplingServiceService } from '@app/Services/sapling-service.service';
-import { TimeFormatService } from '@app/Services/time-formate.service';
-import { ValidateService } from '@app/Services/validate.service';
+import { AuthService } from '@app/Services/Common/auth.service';
+import { CommonService } from '@app/Services/Common/common.service';
+import { SaplingServiceService } from '@app/Services/SaplingRequest/sapling-service.service';
+import { ValidateService } from '@app/Services/Common/validate.service';
 import { ApiService } from '@app/api.service';
+import { TimeFormatService } from '@app/Services/Common/time-formate.service';
 
 @Component({
   selector: 'app-sapling-detail',

@@ -1,17 +1,17 @@
 import { ChangeDetectorRef, Component, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
 import { FormBuilder, FormGroup, } from "@angular/forms";
-import { CommonService } from "@app/Services/common.service";
-import { ValidateService } from "@app/Services/validate.service";
-import { AuthService } from "@app/Services/auth.service";
-import { TimeFormatService } from "@app/Services/time-formate.service";
+import { CommonService } from "@app/Services/Common/common.service";
+import { ValidateService } from "@app/Services/Common/validate.service";
+import { AuthService } from "@app/Services/Common/auth.service";
 import { ApiService } from "@app/api.service";
 import { SchemeService } from "@app/Services/Schemes/scheme.service";
 import { environment } from "environments/environment";
-import { FileDownloaderService } from "@app/Services/file-downloader.service";
+import { FileDownloaderService } from "@app/Services/Common/file-downloader.service";
 import { QueryParam } from "@app/Interface/QueryParams/query-param";
 import { schemesSaplingsTableList } from "@app/Interface/Schemes/schemesSaplingsTableList";
 import { fileUploadDownload } from "@app/Interface/Common/fileUploadDownload";
+import { TimeFormatService } from "@app/Services/Common/time-formate.service";
 
 @Component({
   selector: "schemesDetail-component, SchemesDetailComponent",
