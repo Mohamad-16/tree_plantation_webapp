@@ -13,6 +13,7 @@ import { AuthService } from "@app/Services/auth.service";
 import {   area } from "@app/Interface/area";
 import { DetailService } from "@app/Services/detail.service";
 import { HmLoader } from "@app/shared/HmLoader/HmLoader";
+import { AlertService } from "@app/Services/alert.service";
 
 @Component({
   selector: "user-management-ro-component, UserManagementROComponent",
@@ -222,7 +223,7 @@ export class UserManagementROComponent {
   private subscription: Subscription = new Subscription;
 
 
-  constructor(private router: Router, private apiService: ApiService, private cdr: ChangeDetectorRef,private commonService:CommonService,private validService :ValidateService, private authservice: AuthService,private detailService: DetailService) {
+  constructor(private router: Router, private apiService: ApiService, private cdr: ChangeDetectorRef,private commonService:CommonService,private validService :ValidateService, private authservice: AuthService,private detailService: DetailService, private alertService: AlertService) {
 
   }
   async createRO(payload: addRO): Promise<boolean> {
@@ -230,6 +231,10 @@ export class UserManagementROComponent {
       this.loading = true;
       const response = await this.apiService.addRO(payload)
       this.loading = false;
+      const messageType = 'successNew';
+      const position = 'topCenter';
+      const message = "New Range Officer added successful 🎉";
+      this.alertService.show(messageType, position, message, 5000);
       return response && response.total > 0;
     } catch (error) {
       console.error('Error checking if email exists:', error);
@@ -401,10 +406,6 @@ export class UserManagementROComponent {
   ngOnInit() {
     this.getROList(10, 0, null);
     this.initROFrom();
-    // this.loading = true;
-    // setTimeout(() => {
-    //   this.loading = false;
-    // }, 5000);
   }
 
 
