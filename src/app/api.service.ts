@@ -5,11 +5,11 @@ import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { BehaviorSubject, Observable, catchError, tap } from "rxjs";
 import { QueryParam, multiApproval, multiReject } from "./Interface/QueryParams/query-param";
 import { QueryDeleteParam } from "./Interface/QueryParams/query-delete-param";
-import { AuthService } from "./Services/auth.service";
 import CryptoJS from 'crypto-js';
 import { addDFO } from "./Interface/Dfo/addDFO";
 import { addRO } from "./Interface/Ro/addRo";
 import { createSchemes } from "./Interface/Schemes/createSchemes";
+import { AuthService } from "./Services/auth.service";
 
 @Injectable({
   providedIn: "root",
