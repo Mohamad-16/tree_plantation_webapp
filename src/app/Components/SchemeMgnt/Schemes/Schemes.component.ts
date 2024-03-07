@@ -329,6 +329,8 @@ export class SchemesComponent implements OnInit {
     this.schemesService.getSablingsList(payload).subscribe(
       (response) => {
         if (response) {
+          console.log("sapling list",response);
+          
           this.saplingDataList = [];
           this.saplingDataList = response.saplingsList;
 
@@ -539,6 +541,7 @@ export class SchemesComponent implements OnInit {
         "" || null,
         [Validators.required, this.validService.pincodeValidator()],
       ],
+      circle:['',Validators.required],
       area: ["", Validators.required],
       district: ["", Validators.required],
       schemeStartDate: ["", Validators.required],
