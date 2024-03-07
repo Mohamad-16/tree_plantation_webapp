@@ -2,11 +2,6 @@
 
 import { Injectable } from "@angular/core";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
-<<<<<<< HEAD
-import { Observable } from "rxjs";
-import { BehaviorSubject, catchError, tap } from "rxjs";
-import CryptoJS from 'crypto-js';
-=======
 import { BehaviorSubject, Observable, catchError, tap } from "rxjs";
 import { QueryParam, multiApproval, multiReject } from "./Interface/QueryParams/query-param";
 import { QueryDeleteParam } from "./Interface/QueryParams/query-delete-param";
@@ -15,7 +10,6 @@ import { addDFO } from "./Interface/Dfo/addDFO";
 import { addRO } from "./Interface/Ro/addRo";
 import { createSchemes } from "./Interface/Schemes/createSchemes";
 import { AuthService } from "./Services/Common/auth.service";
->>>>>>> working
 
 @Injectable({
   providedIn: "root",
@@ -33,64 +27,7 @@ export class ApiService {
 
   constructor(private http: HttpClient, private authservice: AuthService) {
 
-<<<<<<< HEAD
-  private currentTitleSubject = new BehaviorSubject<string>('');
-  currentTitle$: Observable<string> = this.currentTitleSubject.asObservable();
-
-
-// dashboard GET request
-
-getDashboardUserCount(): Observable<any> {
-  const headers = new HttpHeaders({
-    "content-type": "application/json",
-    Authorization: `Bearer ${this.token}`,
-  });
-  return this.http.get<any>(this.apiUrl + "users/list", {
-    headers: headers,
-  });
-}
-
-
-setCurrentTitle(title: string) {
-  this.currentTitleSubject.next(title);
-  const encryptedTitle = CryptoJS.AES.encrypt(title, 'secret passphrase').toString();
-  localStorage.setItem('activeMenu', encryptedTitle);
-}
-
-getCurrentTitle(): Observable<string> {
-  return this.currentTitle$;
-}
-
-
-
-
-
-
-
-
-  // GET request
-  getDashboardDetails(): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-    return this.http.get<any>(this.apiUrl + "apiserver/web/dashboard", {
-      headers: headers,
-    });
-  }
-  
-  // GET request
-  getDashboardschemes(): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-    return this.http.get<any>(this.apiUrl + "webAdmin/monthSchemeList?district", {
-      headers: headers,
-    });
-=======
    this.token= "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbklkIjoiMzMiLCJpYXQiOjE3MDkwMjcxNjZ9.EOVO1H_TI1gNS4augvO1ly3j21e1cmHTrAnZAzE8nvY";
->>>>>>> working
   }
 
   private currentTitleSubject = new BehaviorSubject<string>('');
@@ -710,10 +647,6 @@ getCurrentTitle(): Observable<string> {
   }
 
   getFliterUser(value: any): Observable<any> {
-<<<<<<< HEAD
-    // console.log("value_for_Filter", value);
-=======
->>>>>>> working
 
     const headers = new HttpHeaders({
       "content-type": "application/json",
@@ -728,10 +661,6 @@ getCurrentTitle(): Observable<string> {
 
   }
   getFliterRO(value: any): Observable<any> {
-<<<<<<< HEAD
-    // console.log("value_for_Filter", value);
-=======
->>>>>>> working
 
     const headers = new HttpHeaders({
       "content-type": "application/json",
@@ -765,10 +694,6 @@ getCurrentTitle(): Observable<string> {
   }
 
   getFliterAdmin(role_type_id: number, limit: number, offset: number, search_by: any, search_role_type_id: number): Observable<any> {
-<<<<<<< HEAD
-    // console.log("value_for_Filter", search_by);
-=======
->>>>>>> working
 
     const headers = new HttpHeaders({
       "content-type": "application/json",
@@ -981,31 +906,8 @@ getCurrentTitle(): Observable<string> {
   // }
 
 
-<<<<<<< HEAD
-  getUserManagementDetails(role_type_id: number, limit: number, offset: number, search_by: any | null|undefined, search_role_type_id: number | undefined): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-    // console.log("Get_User_list_BY,Roleid", role_type_id, limit, offset);
-    return this.http.get<any>(this.apiUrl + `apiserver/web/userManagement?role_type_id=${role_type_id}&limit=${limit}&offset=${offset}&search_by=${search_by ? search_by : ""}&search_role_type_id=${search_role_type_id ? search_role_type_id : ""}`, {
-      headers: headers,
-    });
-  }
-  // getUserManagementAdminDetails(): Observable<any> {
-  //   const headers = new HttpHeaders({
-  //     "content-type": "application/json",
-  //     Authorization: `Bearer ${this.token}`,
-  //   });
-
-
-  //   return this.http.get(this.apiUrl + `apiserver/web/userManagement?role_type_id=1&limit=2&offset=0&search_by=&search_role_type_id=`, {
-  //     headers: headers,
-  //   })
-=======
   // getlogin(payload1: any): Observable<any> {
   //   return this.http.post<any>(this.apiUrl + 'webAdmin/adminlogin', payload1);
->>>>>>> working
   // }
 
 
@@ -1014,10 +916,6 @@ getCurrentTitle(): Observable<string> {
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
-<<<<<<< HEAD
-    // console.log(area, 'aresssss');
-=======
->>>>>>> working
 
     return this.http.get(this.apiUrl + `crud/public/officer_areas?fields[officer_areas]=officer_area_id,pincode,area,district&timezone=Asia/kolkata&fields[admins]=user_name&filters={"aggregator": "and","conditions": [{"field": "officer_areas.pincode","operator": "equal","value": 626001},{"field": "officer_areas.area","operator": "equal","value":${area} },{"field": "admins.is_active","operator": "equal","value":true },{"field": "admins.is_deleted","operator": "equal","value":false}]}`, {
       headers: headers,
