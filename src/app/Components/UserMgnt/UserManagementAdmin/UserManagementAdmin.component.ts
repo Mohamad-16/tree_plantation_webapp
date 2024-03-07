@@ -551,6 +551,12 @@ divisionalList: any[] =[];
     this.getDFOTableData(this.limit, this.index, null)
   }
 
+  onPerpagechange(event:any){
+    const index = 0;
+    this.limit = event.listPerPage;
+    this.getDFOTableData(this.limit, index, null);
+  }
+
   onMultiIconClink(event: any) {
     this.initDFOFrom()
     this.initDFOPasswordForm()

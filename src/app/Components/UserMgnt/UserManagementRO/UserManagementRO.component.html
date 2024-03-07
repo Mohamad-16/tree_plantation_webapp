@@ -33,7 +33,7 @@
         <!-- Pagination for the table data -->
         <HmPagination class="flex-row shrink-0 justify-between items-center self-stretch" [total]="total"
           [pageList]="pageList" leftText="Previous" rightText="Next" paginationVariant="primary" variant="secondary"
-          (onPageEvent)="onPageChange($event)"></HmPagination>
+          (onPageEvent)="onPageChange($event)" (onPageChange)="onPerpagechange($event)"></HmPagination>
 
       </div>
     </div>
@@ -217,11 +217,11 @@
 
                   
                   <div
-                    class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                    class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start">
                     <HmDropdown label="Range" [dataList]="pageList" placeHolder="Select the Range"
                       [isRequired]="controlHasErrors('workLocationRange' )"
                       [requiredMsg]="getErrorMessageForControl('workLocationRange')"
-                      class="flex-col shrink-0 justify-start items-start flex-grow-1 w-full" listDisplayKey="value"
+                      class="flex-col shrink-0 justify-start items-start w-full" listDisplayKey="value"
                       listValueKey="key" formControlName="workLocationRange">
                     </HmDropdown>
 
