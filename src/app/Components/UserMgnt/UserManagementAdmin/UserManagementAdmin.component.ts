@@ -105,7 +105,7 @@ export class UserManagementAdminComponent {
 
   // role drop down
   roleList: any = [{
-    roleId: 2,
+    roleId: 1,
     roleName: "Admin ( DFO )"
   }]
   // district drop down
@@ -160,6 +160,10 @@ export class UserManagementAdminComponent {
   submitted: boolean = false;
   changePasswordBtn: string = 'Change Password';
   inputtype: string = 'password';
+
+
+circleList: any[] = [];
+divisionalList: any[] =[];
 
 
 
@@ -315,7 +319,7 @@ export class UserManagementAdminComponent {
       mobileNumber: ['', [Validators.required, this.validService.indianMobileValidator()]],
       emailId: ['', [Validators.email, Validators.required]],
       department: ['Tamil Nadu Forest Department'],
-      workLocationDistrict: ['', Validators.required],
+      workLocationCircle: ['', Validators.required],
       workLocationPincode: ['', [Validators.required, this.validService.pincodeValidator()]],
       workLocationAddress: [''],
       departmentId: [''],
@@ -353,9 +357,10 @@ export class UserManagementAdminComponent {
       mobileNumber: obj.mobileNumber || null,
       emailId: obj.emailId || '',
       department: obj.department || 'Tamil Nadu Forest Department',
-      workLocationDistrict: obj.workLocationDistrict || '',
-      workLocationPincode: obj.workLocationPincode || null,
+      workLocationCircle: obj.workLocationCircle || '',
+      workLocationDivision: obj.workLocationDivision || '',
       workLocationAddress: obj.workLocationAddress || '',
+      workLocationRange:obj.workLocationRange || '',
       departmentId: obj.departmentId || '',
       isActive: obj.isActive || false,
       updated_on: currentDate,
@@ -375,9 +380,10 @@ export class UserManagementAdminComponent {
       mobileNumber: inputData.mobileNumber,
       emailId: inputData.emailId,
       department: inputData.department || '',
-      workLocationDistrict: inputData.workLocationDistrict,
+      workLocationCircle: inputData.workLocationCircle,
       workLocationAddress: inputData.workLocationAddress || '',
-      workLocationPincode: inputData.workLocationPincode
+      workLocationDivision: inputData.workLocationDivision,
+      workLocationRange: inputData.workLocationRange
 
     };
   }

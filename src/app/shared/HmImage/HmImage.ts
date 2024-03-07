@@ -34,6 +34,7 @@ export class HmImage implements ControlValueAccessor, OnInit {
   @Input() showClearIcon:boolean = false
   @Output() onClick: EventEmitter<any> = new EventEmitter();
   @Output() onClearClick: EventEmitter<any> = new EventEmitter();
+  @Input()  mxauto = "mx-auto"
   onChange: any = () => {};
   onTouched: any = () => {};
 

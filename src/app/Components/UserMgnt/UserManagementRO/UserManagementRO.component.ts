@@ -99,6 +99,7 @@ export class UserManagementROComponent {
     is_active: true,
     workLocationAddress: "",
   };
+divisionalList: any[]=[];
   constructor(
     private router: Router,
     private apiService: ApiService,

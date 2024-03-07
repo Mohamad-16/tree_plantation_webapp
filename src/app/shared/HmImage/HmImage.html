@@ -1,6 +1,6 @@
 <ng-container *ngIf="src">
   <div class="relative"> <!-- Add a container with relative positioning -->
-    <img class="mx-auto"
+    <img [ngClass]='[mxauto]'
       (click)="emitData($event)"
       [ngClass]="[radiusSizes[radius] ? radiusSizes[radius] : 'rounded-none', objectFitTypes[objectFit] ? objectFitTypes[objectFit] : 'object-none', roundingSides[roundingSide] ? roundingSides[roundingSide] : '', roundingCorner[roundingCorners] ? roundingCorner[roundingCorners] : '']"
       [src]="src"

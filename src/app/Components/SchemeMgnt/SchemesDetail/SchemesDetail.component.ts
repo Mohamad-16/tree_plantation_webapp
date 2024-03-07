@@ -19,7 +19,12 @@ import { catchError, throwError } from "rxjs";
   templateUrl: "./SchemesDetail.component.html",
   styleUrls: ["./SchemesDetail.component.css"],
 })
+
+
 export class SchemesDetailComponent implements OnInit {
+
+
+  
   iconEvent(event: Event) {}
 
   // title style
@@ -236,9 +241,11 @@ export class SchemesDetailComponent implements OnInit {
       ? this.timeFormat.formatTime(schemeData.schemeEndTime)
       : "";
     const baseUrl = environment.imageApiUrl;
-    const profileImageUrl = schemeData.profileImage
-      ? baseUrl + schemeData.profileImage
-      : "assets/forest1.png";
+    // const profileImageUrl = schemeData.profileImage
+    //   ? baseUrl + schemeData.profileImage
+    //   : "assets/forest1.png";
+
+    const profileImageUrl =  "assets/forest1.png"
 
     // const fileList = schemeData.attachment.map((file: FileDown, index: number) => {
     //   return {
@@ -327,4 +334,7 @@ export class SchemesDetailComponent implements OnInit {
   private getFilenameFromUrl(url: string): string {
     return url.substring(url.lastIndexOf("/") + 1);
   }
+  
+
+  
 }

@@ -6,7 +6,9 @@ import {
   OnInit,
   ViewChild,
 } from "@angular/core";
+
 import { ApiService } from "@app/api.service";
+
 import {
   AbstractControl,
   FormArray,
@@ -16,6 +18,7 @@ import {
   ValidatorFn,
   Validators,
 } from "@angular/forms";
+
 import { AuthService } from "@app/Services/Common/auth.service";
 import { Router } from "@angular/router";
 import { environment } from "environments/environment";
@@ -295,37 +298,32 @@ export class SchemesComponent implements OnInit {
     this.initSchmesForm();
   }
 
- 
-
   getSchemeTableData(limit: number, index: number, searchBy: string) {
-    
-      this.queryOptionsSchemes.limit = limit;
-      this.queryOptionsSchemes.index = index;
-      this.queryOptionsSchemes.filters[0].fieldValue = searchBy;
-  
-      this.loading = true;
-  
-      this.schemeTableListSubscription = this.schemesService.getSchemesTableList(this.queryOptionsSchemes)
-        .subscribe(
-          (response: any) => {
-            if (response && response.schemesList) {
-              this.loading = false;
-  
-              this.dataList = response.schemesList;
-              this.total = response.total;
-              this.cdr.detectChanges();
-            } else {
-              console.error("Invalid response format");
-            }
-          },
-          (error: any) => {
-            console.error("Error fetching schemes table list:", error);
-          }
-        );
-  
-  }
+    this.queryOptionsSchemes.limit = limit;
+    this.queryOptionsSchemes.index = index;
+    this.queryOptionsSchemes.filters[0].fieldValue = searchBy;
 
- 
+    this.loading = true;
+
+    this.schemeTableListSubscription = this.schemesService
+      .getSchemesTableList(this.queryOptionsSchemes)
+      .subscribe(
+        (response: any) => {
+          if (response && response.schemesList) {
+            this.loading = false;
+
+            this.dataList = response.schemesList;
+            this.total = response.total;
+            this.cdr.detectChanges();
+          } else {
+            console.error("Invalid response format");
+          }
+        },
+        (error: any) => {
+          console.error("Error fetching schemes table list:", error);
+        }
+      );
+  }
 
   getSaplingList(payload: QueryParam) {
     this.schemesService.getSablingsList(payload).subscribe(
@@ -422,7 +420,6 @@ export class SchemesComponent implements OnInit {
     );
   }
 
- 
   editScheme(payload: createSchemes, id: number) {
     this.loading = true;
     this.schemesService.updateScheme(payload, id).subscribe(
@@ -470,8 +467,6 @@ export class SchemesComponent implements OnInit {
     );
   }
 
- 
-
   getSchemeById(id: number) {
     this.querySchemeSaplingList.filters[0].fieldValue = id;
     this.schemesService
@@ -491,8 +486,6 @@ export class SchemesComponent implements OnInit {
         }
       );
   }
-
-  
 
   getSchemeSablingList(payload: QueryParam) {
     this.schemesService
@@ -826,7 +819,7 @@ export class SchemesComponent implements OnInit {
     // Return true if the sapling already exists, otherwise return false
     return !!existingSapling;
   }
- 
+
   deleteButtonClick(event: any) {
     const { saplingId, saplingName, quantity, schemeSaplingId } = event.data;
 
