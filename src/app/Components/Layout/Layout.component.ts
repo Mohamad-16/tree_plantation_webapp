@@ -260,7 +260,7 @@ handleAlertClick($event: any) {
   closePopover() {
     this.ispopoveropen = false
   }
-  iconEvent($event: Event) {
+  iconEvent(event: any) {
     this.ispopoveropen = !this.ispopoveropen;
   }
   showOptions(ev: any) {
@@ -269,7 +269,7 @@ handleAlertClick($event: any) {
 
   markAsread(event:any){
     // console.log(event,'notification');
-    // this.ispopoveropen = !this.ispopoveropen;
+    this.ispopoveropen = !this.ispopoveropen;
   }
   notificationRow(event:any){
     // console.log(event,'readdd');

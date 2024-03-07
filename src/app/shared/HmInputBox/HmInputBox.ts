@@ -58,6 +58,7 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
   @Input() requiredMsg: any = ''
   @Input() minLength!: any;
   @Input() maxLength!: any;
+  @Input() autoComplete: string = 'on';
   @Input() disable: boolean = false;
   @Output() onKeyup = new EventEmitter();
   @Output() onKeychange = new EventEmitter();

@@ -94,7 +94,7 @@
 
                 <div class="py-2">
                   <HmInputBox label="New Password" color="text-white" placeHolder="Enter the password"
-                    [inputType]="showPassword?'text':'password'" formControlName="newPassword"
+                    [inputType]="showPassword?'text':'password'" formControlName="newPassword" autoComplete="off"
                     class="flex-row shrink-0 py-2 w-[100%] justify-start items-start"
                     (onKeyInput)="ValidationForNewPassword()" (onIconClicked)="onToggleShowPassword()"
                     [trailingIcon]="showPassword ? 'i-[hm--eye]' : 'i-[hm--eyeoff]'">

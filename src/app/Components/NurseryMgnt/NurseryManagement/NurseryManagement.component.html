@@ -169,13 +169,19 @@
             </div>
             <div
               class="gap-[24px] flex flex-row w-[100%] min-h-[57px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-              <HmInputBox label=" Pin Code" placeHolder="Enter a pincode"
+              <!-- <HmInputBox label=" Pin Code" placeHolder="Enter a pincode"
                 class="flex-col shrink-0 w-80 justify-start items-start" name="pinCode" formControlName="pinCode"
                 [maxLength]="pincodeVal" [minlength]="pincodeVal"
                 [isRequired]="isFormControlCheck('pinCode', 'Pincode')" [requiredMsg]="requiredMsgPincode"
-                (onInputvalueChange)="pincode($event)"></HmInputBox>
-              <HmDropdown label="District" placeHolder="Select the District"
-                class="flex-col shrink-0 justify-start items-start" formControlName="district" name="district"
+                (onInputvalueChange)="pincode($event)"></HmInputBox> -->
+              <HmDropdown label="Circle" placeHolder="Select the Circle"
+                class="flex-col shrink-0 justify-start items-start w-[40%]" formControlName="circle" name="circle"
+                (ngModelChange)="circleChange($event)" [isRequired]="isFormControlCheck('circle', 'Circle')"
+                [requiredMsg]="requiredMsgDistrict" listValueKey="key" listDisplayKey="value" [dataList]="districtList">
+              </HmDropdown>
+
+              <HmDropdown label="Division" placeHolder="Select the Division"
+                class="flex-col shrink-0 justify-start items-start w-[40%]" formControlName="district" name="district"
                 (ngModelChange)="districtChange($event)" [isRequired]="isFormControlCheck('district', 'District')"
                 [requiredMsg]="requiredMsgDistrict" listValueKey="key" listDisplayKey="value" [dataList]="districtList">
               </HmDropdown>
@@ -183,24 +189,25 @@
             </div>
             <div
               class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-              <HmDropdown label="Area" placeHolder="Select the Area" class="flex-col shrink-0 justify-start items-start"
+              <HmDropdown label="Range" placeHolder="Select the Range" class="w-[40%] flex-col shrink-0 justify-start items-start"
                 formControlName="area" name="area" (ngModelChange)="areaChange($event,'external')"
                 [isRequired]="isFormControlCheck('area', 'Area')" [requiredMsg]="requiredMsgArea" listValueKey="key"
                 listDisplayKey="value" [dataList]="areaList"></HmDropdown>
 
-              <HmInputBox label="Lat Lng" placeHolder="Enter Lat & Lng"
-                class="flex-col shrink-0 w-80 justify-start items-start" name="latLng" formControlName="latLng"
-                [isRequired]="isFormControlCheck('latLng', 'Lat Lng')" [requiredMsg]="requiredlatlng"
-                (onInputvalueChange)="latlngCheck($event)"></HmInputBox>
+              
             </div>
             <div
-              class="gap-[10px] flex flex-col w-[100%] min-h-[55px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+              class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+              <HmInputBox label="Lat Lng" placeHolder="Enter Lat & Lng"
+                class="flex-col shrink-0 w-80 justify-start items-start w[40%]" name="latLng" formControlName="latLng"
+                [isRequired]="isFormControlCheck('latLng', 'Lat Lng')" [requiredMsg]="requiredlatlng"
+                (onInputvalueChange)="latlngCheck($event)"></HmInputBox>
               <HmInputBox label="Address" placeHolder="Enter address"
-                class="flex-col shrink-0 justify-start w-[50%] items-start self-stretch" name="address"
+                class="flex-col shrink-0 justify-start w-[40%] items-start self-stretch" name="address"
                 formControlName="address"></HmInputBox>
             </div>
           </div>
-          <div
+          <!-- <div
             class="gap-[12px] flex flex-col w-[100%] min-h-[92px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
             <div
               class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
@@ -217,7 +224,7 @@
                 [requiredMsg]="requiredMsgRangeOfficer" name="rangeOfficer" listValueKey="key" listDisplayKey="value"
                 [dataList]="rangeOfficerList"></HmDropdown>
             </div>
-          </div>
+          </div> -->
 
           <div
             class="gap-[12px] flex flex-col w-[100%] min-h-[92px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">

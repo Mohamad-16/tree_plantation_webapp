@@ -7,6 +7,7 @@ import { AuthService } from "@app/Services/Common/auth.service";
 import { CommonService } from "@app/Services/Common/common.service";
 import { QueryParam } from "@app/Interface/QueryParams/query-param";
 import { NurseryService } from "@app/Services/NurseryMgnt/nursery.service";
+import { AlertService } from "@app/Services/Common/alert.service";
 
 interface PincodeData {
   pincode: number;
@@ -54,7 +55,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   nurserySaplingDataList:any[]=[];
   quantity: number | null = null;
   submitted: boolean =false;
-  constructor(private http: HttpClient, private apiService: ApiService, private route : Router,private fb: FormBuilder,private nurseryService : NurseryService, private authservice : AuthService, private commonService: CommonService) {
+  constructor(private http: HttpClient, private apiService: ApiService, private route : Router,private fb: FormBuilder,private nurseryService : NurseryService, private authservice : AuthService, private commonService: CommonService, private alertService: AlertService) {
     this.myForm = this.fb.group({
       nurseryName: ['', Validators.required],
       is_active: [true],
@@ -178,7 +179,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     },
     
   ];
-
+  limit = 10;
   pageList = [10, 25, 50, 75, 100];
   total = 0;
   tableOnSearch(event: any) {
@@ -221,7 +222,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
 
       const payload = {
         "index": this.getIndex,
-        "limit": 10,
+        "limit": this.limit,
         "orderByTable": "nurseries",
         "orderByField": "nurseryId",
         "sort": "desc",
@@ -382,30 +383,29 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     if(event.type === "delete"){
       
       const id = event.data.nurseryID;
-      // let payload = {
-      //   "nursery_name": event.data.nurseryName || "",   // m
-      //   "nursery_name_tamil": event.data.nurseryNameTamil || "",
-      //   "owner": event.data.owner || "",
-      //   "email_id": event.data.email || "",
-      //   "mobile_number": Number(event.data.mobileNumber),
-      //   "address_line1": event.data.addressLine1 || "",
-      //   "address_line2": event.data.addressLine2 || "",
-      //   "work_location_pincode": Number(event.data.workLocationPincode),   // m
-      //   "area": event.data.area || "", // m
-      //   "district": event.data.district || "", // m
-      //   "range_officer_id": Number(event.data.adminId), // m
-      //   "updated_by": this.adminID  // get from admin details  - admin id
-      // }
-      // console.log(payload,'delete payload');
       
-      let deleteFunction = await this.apiService.nurseryDelete(id);
+      let deleted = await this.apiService.nurseryDelete(id);
+      if(!deleted.error){
+        this.myForm.reset();
+        const messageType = "successNew"; // Example message type
+        const position = "topCenter"; // Example position
+        const message = "Delete nursery successfully."; // Dynamic message
+        this.alertService.show(messageType, position, message, 3000);
+      }
+      else{
+        const messageType = "dangerNew"; // Example message type
+        const position = "topCenter"; // Example position
+        const message = "Failed to delete nursery. Try again."; // Dynamic message
+        this.alertService.show(messageType, position, message, 5000);
+      }
       await this.getList();
     }
     
   }
 
-  async pageOnChange(event: any) { 
+  async pageOnChange(event: any) {     
     this.getIndex = (event.activePage - 1) * event.listPerPage;
+    this.limit = event.listPerPage;
     await this.getList();    
   }
 
@@ -510,8 +510,20 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
         "saplingDetails": this.nurserySaplingDataList
       };
       try {
-        let addNew = await this.apiService.addNursery(payload);
-        this.myForm.reset();
+        let addNew = await this.apiService.addNursery(payload);        
+        if(!addNew.error){
+          this.myForm.reset();
+          const messageType = "successNew"; // Example message type
+          const position = "topCenter"; // Example position
+          const message = "New nursery added successfully."; // Dynamic message
+          this.alertService.show(messageType, position, message, 3000);
+        }
+        else{
+          const messageType = "dangerNew"; // Example message type
+          const position = "topCenter"; // Example position
+          const message = "Failed to add nursery. Try again."; // Dynamic message
+          this.alertService.show(messageType, position, message, 5000);
+        }
         this.isSlideOverVisible = false;
         this.cancelOnClick(addNew);
         await this.getList();
@@ -582,6 +594,10 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       }
     }
     return false;
+  }
+
+  circleChange(event:any){
+    
   }
 
   async pincode(event: any) {
@@ -674,6 +690,19 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       };
       try {
         let addNew = await this.apiService.nurseryUpdate(this.editID,payload);
+        if(addNew.error){
+          this.myForm.reset();
+          const messageType = "successNew"; // Example message type
+          const position = "topCenter"; // Example position
+          const message = "Update nursery successfully."; // Dynamic message
+          this.alertService.show(messageType, position, message, 3000);
+        }
+        else{
+          const messageType = "dangerNew"; // Example message type
+          const position = "topCenter"; // Example position
+          const message = "Failed to update nursery. Try again."; // Dynamic message
+          this.alertService.show(messageType, position, message, 5000);
+        }
         this.myForm.reset();
         this.isSlideOverVisible = false;
         this.cancelOnClick(addNew);
