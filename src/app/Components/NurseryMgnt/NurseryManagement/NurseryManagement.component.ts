@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import { Component, OnInit } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { ApiService } from "@app/api.service";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
@@ -16,7 +16,7 @@ interface PincodeData {
   district: string;
   state: string;
   isActive: boolean;
-  districtList: string[]; // Define districtList as an array of strings
+  districtList: string[];
   areaList: string[];
 }
 
@@ -25,7 +25,7 @@ interface PincodeData {
   templateUrl: "./NurseryManagement.component.html",
   styleUrls: ["./NurseryManagement.component.css"],
 })
-export class NurseryManagementComponent implements OnDestroy, OnInit {
+export class NurseryManagementComponent implements OnInit {
   isSlideOverVisible = false;
   myForm!: FormGroup;
   pincodeData: PincodeData | null = null;
@@ -34,8 +34,6 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   dataList:any[] = [];
   areaValue:any;
   editID:any;
-  pincodeVal = 6;
-  mobileLength = 10;
   getIndex:number=0;
   editSenario:boolean= false;
   searchValue="";
@@ -43,7 +41,6 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   saplingDataList:any[]=[];
   adminID: number = 0;
   required_pincode:boolean = false;
-  required_area:boolean =false;
   requiredMsg: any='';
   requiredMsgPincode: any='';
   requiredMsgDistrict:any='';
@@ -55,6 +52,10 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   nurserySaplingDataList:any[]=[];
   quantity: number | null = null;
   submitted: boolean =false;
+  limit = 10;
+  pageList = [10, 25, 50, 75, 100];
+  total = 0;
+
   constructor(private http: HttpClient, private apiService: ApiService, private route : Router,private fb: FormBuilder,private nurseryService : NurseryService, private authservice : AuthService, private commonService: CommonService, private alertService: AlertService) {
     this.myForm = this.fb.group({
       nurseryName: ['', Validators.required],
@@ -70,45 +71,10 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       rangeOfficer: ['', Validators.required]
     });
   }
-    payload:any = {
-      "index": 0,
-      "limit": 100,
-      "orderByTable": "saplings",
-      "orderByField": "saplingId",
-      "sort": "asc",
-      "aggregator": "and",
-      "filters": [
-          {
-              "tableName": "saplings",
-              "fieldName": "isActive",
-              "operator": "=",
-              "fieldValue": true
-          }
-      ]
-    }
-  AddNurseryClick(event: any) {
-    this.isSlideOverVisible = !this.isSlideOverVisible;
-    this.getSaplingList(this.payload);    
-  }
 
-  queryNurserySaplingList: QueryParam = {
-    "index": 0,
-    "limit": 30,
-    "orderByTable": "nurserySaplings",
-    "orderByField": "nurseryId",
-    "sort": "asc",
-    "aggregator": "and",
-    "filters": [
-        {
-            "tableName": "nurserySaplings",
-            "fieldName": "nurseryId",
-            "operator": "=",
-            "fieldValue": 0
-        }
-    ]
-  }
+  // Sapling Table column List
 
-  columnList2 = [
+  saplingList = [
 
     {
       columnName: "Name",
@@ -135,6 +101,8 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       subStatus: "icon",
     },
   ];
+
+  // Table column Array
 
   columnList = [
     {
@@ -179,44 +147,17 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     },
     
   ];
-  limit = 10;
-  pageList = [10, 25, 50, 75, 100];
-  total = 0;
-  tableOnSearch(event: any) {
-    this.searchValue = event.target.value;
-    this.getList();
-  }
 
-  moreIconClick(event: any) { }
-  onPageChange(event: any) { }
-  districtChange(event: any) {
-  }
-
-  areaChange(event: any, subName:any) {
-    if(subName == 'internal'){
-      if(event?.value != ''){
-        this.required_area = false;
-        this.areaValue = event?.value;
-        this.rangeOfficer();
-      }
-      return;
-    }
-    this.areaValue = event;
-    this.rangeOfficer();
-    this.isFormControlCheck('area', 'Area');
-  } 
-
-  latlngCheck(event:any){
-    // console.log(event.target.value);
-    
-  }
+  // ngOnInit Function call
 
   ngOnInit(): void {
     this.adminID = this.authservice.getUserData().adminsDetail.adminId
-    this.getList();
+    this.getNurseryList();
   }
 
-  async getList(){
+  // Get Nursery List Function
+
+  async getNurseryList(){
     this.dataList = [];
     try{
 
@@ -283,6 +224,60 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       console.error(error,'error');
     }
   }
+  
+  // Add nursery Event
+
+  AddNurseryClick(event: any) {
+    this.isSlideOverVisible = !this.isSlideOverVisible;
+    let payload: QueryParam = {
+      "index": 0,
+      "limit": 100,
+      "orderByTable": "saplings",
+      "orderByField": "saplingId",
+      "sort": "asc",
+      "aggregator": "and",
+      "filters": [
+          {
+              "tableName": "saplings",
+              "fieldName": "isActive",
+              "operator": "=",
+              "fieldValue": true
+          }
+      ]
+    }
+    this.getSaplingList(payload);    
+  }
+
+  // Search Event
+
+  tableOnSearch(event: any) {
+    this.searchValue = event.target.value;
+    this.getNurseryList();
+  }
+
+  // area change event
+
+  areaChange(event: any, subName:any) {
+    if(subName == 'internal'){
+      if(event?.value != ''){
+        this.areaValue = event?.value;
+        this.rangeOfficer();
+      }
+      return;
+    }
+    this.areaValue = event;
+    this.rangeOfficer();
+    this.isFormControlCheck('area', 'Area');
+  } 
+
+  // Lat and Lng Event
+
+  latlngCheck(event:any){
+    // console.log(event.target.value);
+    
+  }
+
+  // Edit and Delete button
 
   async buttonClick(event:any){
     
@@ -374,7 +369,6 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
           this.nurserySaplingDataList.push(obj)
         });
       }
-      
       return;
     }
 
@@ -398,22 +392,26 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
         const message = "Failed to delete nursery. Try again."; // Dynamic message
         this.alertService.show(messageType, position, message, 5000);
       }
-      await this.getList();
+      await this.getNurseryList();
     }
     
   }
 
+  // pagination function
+
   async pageOnChange(event: any) {     
     this.getIndex = (event.activePage - 1) * event.listPerPage;
     this.limit = event.listPerPage;
-    await this.getList();    
+    await this.getNurseryList();    
   }
 
   onPerpagechange(event:any){
     this.getIndex = 0;
     this.limit = event.listPerPage;
-    this.getList();
+    this.getNurseryList();
   }
+
+  // Range Officer
 
   async rangeOfficer() {
     let payload = {  
@@ -467,38 +465,18 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     }
     
   }
-  
-  cancelOnClick(event: any) {
-    this.myForm.get('nurseryName')?.setValue('');
-    this.myForm.get('is_active')?.setValue('');
-    this.myForm.get('ownerName')?.setValue('');
-    this.myForm.get('mobileNumber')?.setValue('');
-    this.myForm.get('email')?.setValue('');
-    this.myForm.get('pinCode')?.setValue('');
-    this.myForm.get('district')?.setValue('');
-    this.myForm.get('area')?.setValue('');
-    this.myForm.get('address')?.setValue('');
-    this.myForm.get('rangeOfficer')?.setValue('');
-    this.myForm.markAsPristine();
-    this.myForm.markAsUntouched();
-    this.submitted = false; 
-    this.requiredMsg = '';
-    this.requiredMsgPincode = '';
-    this.requiredMsgDistrict = '';
-    this.requiredMsgArea = '';
-    this.requiredMsgRangeOfficer = '';
-    this.isSlideOverVisible = false;
-  }
+
+  // Add Nursery Function
 
   async onSubmit() {
     this.submitted = true;
     let newArray = this.nurserySaplingDataList.map((item:any) => {
       const { saplingName, ...rest } = item;
       return rest;
-  });
-  this.nurserySaplingDataList = [];
-  // this.nurserySaplingDataList.push(newArray)
-  this.nurserySaplingDataList = newArray.flat();
+    });
+    this.nurserySaplingDataList = [];
+    // this.nurserySaplingDataList.push(newArray)
+    this.nurserySaplingDataList = newArray.flat();
     
     if (this.myForm.valid) {
       let payload = {
@@ -532,12 +510,14 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
         }
         this.isSlideOverVisible = false;
         this.cancelOnClick(addNew);
-        await this.getList();
+        await this.getNurseryList();
       } catch (error) {
         console.error(error);
       }
     }
   }
+
+  // Form control check function
 
   isFormControlCheck(key: string, name: string): boolean {
     const control = this.myForm.get(key);
@@ -656,8 +636,31 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     this.isSlideOverVisible = false;
   }
 
-  ngOnDestroy(): void {
+  // cancel button function
+
+  cancelOnClick(event: any) {
+    this.myForm.get('nurseryName')?.setValue('');
+    this.myForm.get('is_active')?.setValue('');
+    this.myForm.get('ownerName')?.setValue('');
+    this.myForm.get('mobileNumber')?.setValue('');
+    this.myForm.get('email')?.setValue('');
+    this.myForm.get('pinCode')?.setValue('');
+    this.myForm.get('district')?.setValue('');
+    this.myForm.get('area')?.setValue('');
+    this.myForm.get('address')?.setValue('');
+    this.myForm.get('rangeOfficer')?.setValue('');
+    this.myForm.markAsPristine();
+    this.myForm.markAsUntouched();
+    this.submitted = false; 
+    this.requiredMsg = '';
+    this.requiredMsgPincode = '';
+    this.requiredMsgDistrict = '';
+    this.requiredMsgArea = '';
+    this.requiredMsgRangeOfficer = '';
+    this.isSlideOverVisible = false;
   }
+
+  // get sapling function
 
   async getSaplingList(payload: QueryParam) {
     try {
@@ -675,6 +678,8 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       console.error('Error fetching sapling table list:', error);
     }
   }
+
+  // Update Nursery function
 
   async updateData(){    
     this.submitted = true;
@@ -712,13 +717,15 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
         this.myForm.reset();
         this.isSlideOverVisible = false;
         this.cancelOnClick(addNew);
-        await this.getList();
+        await this.getNurseryList();
       } catch (error) {
         console.error(error);
       }
     }
 
   }
+
+  // Detail view function
 
   detailviewOnClick(event : any){
     const nurseryId = event.nurseryID
@@ -727,6 +734,8 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     
     this.route.navigate(['layout/nurseryDetail'])
   }
+
+  // Sapling name change function
 
   saplingNameChange(event: any) {
 
@@ -741,6 +750,8 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
 
   }
 
+  // Quantity change function
+
   quantityChange(event: any) {
 
     // Check if the event is a KeyboardEvent
@@ -752,6 +763,8 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
       // this.updateAddButtonState();
     }
   }
+
+  // add Sapling function
 
   addSapling($event: any) {
     if (this.selectedSapling && this.quantity !== null && this.quantity > 0) {
@@ -777,7 +790,6 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     return !!this.selectedSapling && this.quantity !== null && this.quantity > 0;
   }
 
-
   isExisting(): boolean {
     // Check if the selected sapling is already present in the scheme sapling list
     const existingSapling = this.nurserySaplingDataList.find((item:any) =>
@@ -786,6 +798,8 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     // Return true if the sapling already exists, otherwise return false
     return !!existingSapling;
   }
+
+  // sapling delete function
 
   async deleteButtonClick(event: any) {
     // console.log("table", event);
