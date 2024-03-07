@@ -941,6 +941,12 @@ export class SchemesComponent implements OnInit {
     this.getSchemeTableData(this.limit, this.index, this.searchBy);
   }
 
+  onPerpagechange(event:any){
+    this.index = 0;
+    this.limit = event.listPerPage;
+    this.getSchemeTableData(this.limit, this.index, this.searchBy);
+  }
+
   multiIconClick(event: any) {
     this.initSchmesForm();
 

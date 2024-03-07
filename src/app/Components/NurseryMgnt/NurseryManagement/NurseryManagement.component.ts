@@ -409,6 +409,12 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
     await this.getList();    
   }
 
+  onPerpagechange(event:any){
+    this.getIndex = 0;
+    this.limit = event.listPerPage;
+    this.getList();
+  }
+
   async rangeOfficer() {
     let payload = {  
       "index": 0,
@@ -597,7 +603,7 @@ export class NurseryManagementComponent implements OnDestroy, OnInit {
   }
 
   circleChange(event:any){
-    
+
   }
 
   async pincode(event: any) {

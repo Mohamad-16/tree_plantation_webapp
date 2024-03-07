@@ -64,7 +64,7 @@ export class UserManagementROComponent {
   fb: FormBuilder = new FormBuilder();
   isChangepwdNotClick: boolean = false;
   tabVariant = "";
-  pageList = [5, 10, 25, 50, 75, 100];
+  pageList = [10, 25, 50, 75, 100];
   total = 10;
   userManagementRoDetails: any;
   districtList: any;
@@ -647,8 +647,14 @@ divisionalList: any[]=[];
 
   onPageChange(event: any) {
     const index = (event.activePage - 1) * 10;
-    const limit = event.listPerPage;
-    this.getROList(limit, index, null);
+    this.limit = event.listPerPage;
+    this.getROList(this.limit, index, null);
+  }
+
+  onPerpagechange(event:any){
+    const index = 0;
+    this.limit = event.listPerPage;
+    this.getROList(this.limit, index, null);
   }
 
   // delete function

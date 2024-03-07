@@ -152,7 +152,7 @@ export class HmPagination implements OnInit,OnChanges {
       "listPerPage": this.activePerPage,
       
     }
-    this.onPageEvent.emit(response);
+    this.onPageChange.emit(response);
   }
 
   counter(i: number) {

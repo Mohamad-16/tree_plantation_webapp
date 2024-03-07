@@ -32,7 +32,7 @@
       <HmPagination [total]="total" [pageList]="pageList" pad_bottom="2px"
         class="flex-row shrink-0 justify-between items-center self-stretch"
         leftSourceImage="../assets/images/arrow-left.svg" rightSourceImage="../assets/images/arrow-right.svg"
-        leftText="Previous" rightText="Next" paginationVariant="primary" (onPageEvent)="pageOnChange($event)"
+        leftText="Previous" rightText="Next" paginationVariant="primary" (onPageEvent)="pageOnChange($event)" (onPageChange)="onPerpagechange($event)"
         variant="plain"></HmPagination>
     </div>
   </div>
