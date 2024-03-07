@@ -24,7 +24,10 @@ export class HmTexteditor{
 
   change(){
     this.onChangeEmit.emit(this.html)
+<<<<<<< HEAD
     // console.log(this.html);
+=======
+>>>>>>> working
     
   }
     

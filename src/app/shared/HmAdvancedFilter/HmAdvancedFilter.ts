@@ -175,27 +175,40 @@ export class HmAdvancedFilter implements OnInit {
 
   ngOnInit(): void {
     this.constantColData=this.columnList;
+<<<<<<< HEAD
     // console.log(this.constantColData);
+=======
+>>>>>>> working
     
     this.colData=this.columnList;
   }
 
   searchColumn(event:any){
+<<<<<<< HEAD
     // console.log(event);
     this.colData=this.constantColData.filter((data:any)=>{
       // console.log(data);
       // console.log(event.target.value);
+=======
+    this.colData=this.constantColData.filter((data:any)=>{
+>>>>>>> working
       
       if (data.columnName.toLowerCase().includes(event.target.value.toLowerCase())) {
         return data
       }
     })
+<<<<<<< HEAD
     // console.log(this.colData);
+=======
+>>>>>>> working
     
   }
 
   clickCol(col:any){
+<<<<<<< HEAD
     // console.log(col);
+=======
+>>>>>>> working
     let obj
     switch (col.type) {
       case "text" || "email":
@@ -266,9 +279,13 @@ export class HmAdvancedFilter implements OnInit {
       if (data.columnName != col.columnName) {
         return data
       }
+<<<<<<< HEAD
     })
     // console.log(this.selectedColumn);
     
+=======
+    })    
+>>>>>>> working
     this.showParentFilter=!this.showParentFilter
   }
 
@@ -299,7 +316,10 @@ export class HmAdvancedFilter implements OnInit {
   }
 
   removeCol(removeCol:any){
+<<<<<<< HEAD
     // console.log(1);
+=======
+>>>>>>> working
     this.filterSelectData='';
     this.selectedColumn=this.selectedColumn.filter((data:any)=>{
       if (removeCol.columnName != data.columnName) {
@@ -307,14 +327,19 @@ export class HmAdvancedFilter implements OnInit {
       }
     })
     const currentObj=this.constantColData.filter((data:any)=>{
+<<<<<<< HEAD
       // console.log(data);
       // console.log(removeCol);
+=======
+
+>>>>>>> working
       
       
       if (data.columnName == removeCol.columnName) {
         return data
       }
     })
+<<<<<<< HEAD
     // console.log(currentObj);
     
     this.colData.push(currentObj[0])
@@ -324,6 +349,13 @@ export class HmAdvancedFilter implements OnInit {
   clickFilter(selectCol:any,selectColData:any){
     // console.log(selectCol);
     // console.log(selectColData);
+=======
+    
+    this.colData.push(currentObj[0])
+  }
+
+  clickFilter(selectCol:any,selectColData:any){
+>>>>>>> working
     
     this.selectedColumn=this.selectedColumn.map((data:any)=>{
       if (data.columnName == selectCol.columnName) {
@@ -346,8 +378,12 @@ export class HmAdvancedFilter implements OnInit {
   }
 
   removeFieldValue(selectCol:any){
+<<<<<<< HEAD
     // console.log(selectCol);
     // console.log(this.selectedColumn);
+=======
+
+>>>>>>> working
     
     this.selectedColumn=this.selectedColumn.map((data:any)=>{
       if (data.columnName == selectCol.columnName) {
@@ -355,7 +391,10 @@ export class HmAdvancedFilter implements OnInit {
       }
       else return data
     })
+<<<<<<< HEAD
     // console.log(this.selectedColumn);
+=======
+>>>>>>> working
     
   }
   clear(){

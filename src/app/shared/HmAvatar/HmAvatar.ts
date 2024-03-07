@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, Output, SimpleChanges, forwardRef } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { HmImage } from '@app/shared/HmImage/HmImage';
 interface size {
   [key: string]: string;
@@ -40,10 +41,20 @@ interface notifyPlacements {
   templateUrl: './HmAvatar.html',
   styleUrls: ['./HmAvatar.css'],
   standalone: true,
-  imports: [CommonModule, HmImage]
+  imports: [CommonModule, HmImage],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => HmAvatar),
+      multi: true
+    }
+  ],
 })
-export class HmAvatar {
+export class HmAvatar implements ControlValueAccessor {
   constructor() { }
+  @Input() widhtImg : string = '40px'
+  @Input() heightImg : string = '40px'
+
   @Input() sourceImage: any = {}; // for the source image
   @Input() variant: string = ''; //for the shape {ex. circle | round}
   @Input() size: string = 'md'; //for the size of {ex. xs |sm | md | lg | xl}
@@ -52,6 +63,29 @@ export class HmAvatar {
   @Input() notifyPlacement: string = 'top'; //for status position {ex. top || bottom}
   @Input() isSourceImage: boolean = true; // for source image availability check {ex. true | false}
   @Output() onClick: EventEmitter<any> = new EventEmitter(); // emit the click event
+
+  onChange: any = () => {};
+  onTouch: any = () => {};
+
+  // Write value
+  writeValue(obj: any): void {
+    this.sourceImage = obj;
+  }
+
+  // Register on change
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  // Register on touched
+  registerOnTouched(fn: any): void {
+    this.onTouch = fn;
+  }
+
+  // Set disabled state
+  setDisabledState?(isDisabled: boolean): void {
+    // Implement if needed
+  }
 
   /**
    * Sizes  of hm avatar component
@@ -100,6 +134,7 @@ export class HmAvatar {
     bottom: 'bottom-0',
   };
   ngOnInit(): void {
+<<<<<<< HEAD
     // console.log(this.sourceImage);
     // console.log('isSourceImage:', this.isSourceImage);
     // console.log("hameed");
@@ -107,6 +142,11 @@ export class HmAvatar {
    }
    ngOnChanges(changes: SimpleChanges): void {
     // console.log(this.sourceImage);
+=======
+    
+   }
+   ngOnChanges(changes: SimpleChanges): void {
+>>>>>>> working
    }
    
   /**

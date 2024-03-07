@@ -37,10 +37,15 @@ import { HmDatePicker } from "@app/shared/HmDatePicker/HmDatePicker";
 import { HmModal } from "@app/shared/HmModal/HmModal";
 import { HmSlideOver } from "@app/shared/HmSlideOver/HmSlideOver";
 import { HmPopover } from "./HmPopover/HmPopover";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { HmDatePickerN } from "./HmDatePickerN/HmDatePickerN";
+import { LabelText } from "./LabelText/LabelText";
+import { CustomPop } from "./CustomPop/CustomPop";
 
 @NgModule({
   declarations: [],
   imports: [
+    FormsModule, ReactiveFormsModule,
     CommonModule,
     HmAdvancedFilter,
     HmAutocomplete,
@@ -77,6 +82,10 @@ import { HmPopover } from "./HmPopover/HmPopover";
     HmModal,
     HmSlideOver,
     HmPopover,
+    HmDatePickerN,
+    LabelText,
+    CustomPop,
+
   ],
   exports: [
     HmAdvancedFilter,
@@ -114,6 +123,9 @@ import { HmPopover } from "./HmPopover/HmPopover";
     HmModal,
     HmSlideOver,
     HmPopover,
+    LabelText,
+    HmDatePickerN,
+    CustomPop,
   ],
 })
-export class SharedModule {}
+export class SharedModule { }

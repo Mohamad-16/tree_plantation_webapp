@@ -5,7 +5,7 @@
  * @author COE
  */
 import { CommonModule } from '@angular/common';
-import { Component, forwardRef } from '@angular/core';
+import { ChangeDetectorRef, Component, forwardRef } from '@angular/core';
 import {
   EventEmitter,
   Input,
@@ -30,7 +30,8 @@ import { HmDropdown } from '../HmDropdown/HmDropdown';
     }
   ]
 })
-export class HmInputBox implements OnInit ,ControlValueAccessor{
+export class HmInputBox implements OnInit, ControlValueAccessor {
+
 
   writeValue(value: any) {
     this.value = value;
@@ -45,46 +46,78 @@ export class HmInputBox implements OnInit ,ControlValueAccessor{
   }
 
   @Input() inputType = "text"; // text | date | number | email | password -its defines input type
-  @Input() label: string = ''; // It contains a lable text
+  @Input() label: string = '';
+  @Input() color: string = 'text-gray-700';// It contains a lable text
   @Input() borderColor: string = ''; // Border color
   @Input() placeHolder: string = ''; // It contains a placeholder text
   @Input() helpText: string = ''; // It contains extra details about onKeyup
   @Input() leadingIcon: string = ''; // It contains a icon
   @Input() trailingIcon: string = ''; // It contains a icon
   @Input() value: any;
-  @Input() isRequired: boolean =false;
+  @Input() isRequired: boolean = false;
   @Input() requiredMsg: any = ''
   @Input() minLength!: any;
   @Input() maxLength!: any;
-  @Input() disable:boolean = false;
+  @Input() autoComplete: string = 'on';
+  @Input() disable: boolean = false;
   @Output() onKeyup = new EventEmitter();
+  @Output() onKeychange = new EventEmitter();
   @Output() onFocus = new EventEmitter();
   @Output() onBlur = new EventEmitter();
+  @Output() onKeyInput = new EventEmitter();
+  @Output() onInputvalueChange = new EventEmitter();
+  @Output() onIconClicked = new EventEmitter();
 
 
   onChange: (newValue: Object | string) => void = () => { };
   onTouch: (newValue: Object | string) => void = () => { };
 
+  constructor(private cdr: ChangeDetectorRef) { }
+
+  showPassword: boolean = false;
 
   ngOnInit() {
   }
 
   /**
    * Determines whether value change on
-   * @param [newValue] 
+
    */
+
+  // onValueChange(newValue: any) {
+
+  //   if (newValue === undefined) {
+  //     this.onChange(this.value);
+  //   } else {
+  //     this.onChange(newValue);
+  //     this.value = newValue;
+  //   }
+  //   this.onInputvalueChange.emit(newValue);
+  // }
+
   onValueChange(newValue: any) {
-   
-    if (newValue === undefined) {
-      this.onChange(this.value);
-    } else if(newValue.length <= 6 ) {
-      this.onChange(newValue);
-      this.value = newValue;
+    let convertedValue: number | null;
+
+    if (this.inputType === 'number') {
+      if (typeof newValue === 'string' && !isNaN(parseFloat(newValue))) {
+        convertedValue = parseFloat(newValue);
+      } else {
+        convertedValue = null; // Invalid input for number type
+      }
+    } else {
+      convertedValue = newValue;
     }
-    this.onKeyup.emit(newValue);
+
+
+    this.onChange(convertedValue as string | Object);
+    this.value = convertedValue;
+    this.onInputvalueChange.emit(convertedValue as string | Object);
+
   }
+
   onKeyupChange(events: any) {
     this.onKeyup.emit(events);
+    this.cdr.detectChanges();
   }
   onBlurChange(events: any) {
     this.onBlur.emit(events);
@@ -92,4 +125,18 @@ export class HmInputBox implements OnInit ,ControlValueAccessor{
   onFocusChange(events: any) {
     this.onFocus.emit(events)
   }
+  onInputChange(event: any) {
+    this.onKeyInput.emit(event);
+  }
+
+  iconClick(event: Event) {
+    event.stopPropagation()
+    this.onIconClicked.emit(event)
+    this.showPassword = !this.showPassword;
+  }
+  onClickIcon(event:Event): void {
+    console.log('Clicked on eye icon');
+    this.showPassword = !this.showPassword;
+  }
+  
 }

@@ -61,8 +61,10 @@ export class HmBadge {
     secondary: 'bg-red-100 text-red-500 dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:hover:bg-darkhmc-900',
     plain: 'bg-gray-100  text-gray-700 dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:hover:bg-darkhmc-900',
     lightblue: 'bg-lightblue-50 text-lightblue-700',
-    success: 'bg-success-50 text-success-700',
+    success: 'bg-green-100 text-green-800',
     error: 'bg-error-50 text-error-700',
+    danger:'bg-red-50 text-red-700',
+    noIssue : 'bg-green-50 text-green-700',
     warning:'bg-warning-50 text-warning-700'
   };
 

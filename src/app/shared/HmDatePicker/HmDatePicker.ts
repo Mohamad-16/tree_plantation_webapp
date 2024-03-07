@@ -1,6 +1,6 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, forwardRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 import dayjs from "dayjs";
 import locale from "dayjs/locale/en";
 import weekdayPlugin from "dayjs/plugin/weekday";
@@ -16,12 +16,20 @@ import { HmLabel } from '../HmLabel/HmLabel';
   templateUrl: './HmDatePicker.html',
   styleUrls: ['./HmDatePicker.css'],
   standalone: true,
-  imports: [CommonModule, FormsModule, HmIcon,HmLabel]
+  imports: [CommonModule, FormsModule, HmIcon,HmLabel],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => HmDatePicker),
+      multi: true
+    }
+  ]
 })
 
 
 
 export class HmDatePicker implements OnInit {
+
   constructor() {
 
     dayjs.extend(weekdayPlugin);
@@ -51,6 +59,25 @@ export class HmDatePicker implements OnInit {
     ...locale,
   });
 
+  onChange: any = () => {};
+  onTouched: any = () => {};
+
+  writeValue(value: any): void {
+    this.customDate = value;
+  }
+
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState?(isDisabled: boolean): void {
+    this.disable = isDisabled;
+  }
+
   ngOnInit(): void { 
         if (this.customDate != '') {
       this.currentMonth = dayjs(this.customDate);
@@ -60,6 +87,7 @@ export class HmDatePicker implements OnInit {
     this.customDateInput();
 
   }
+
 
   showDatePicker() {
     this.isShow = !this.isShow;
@@ -76,10 +104,13 @@ export class HmDatePicker implements OnInit {
 
   customDateInput() {
 
-    if (this.customDate.length == 10) {   
+    if (this.customDate && this.customDate.length == 10) {   
             this.currentMonth = dayjs(this.customDate);
       // console.clear();
+<<<<<<< HEAD
       // console.log(this.currentMonth)
+=======
+>>>>>>> working
       if (this.placeHolder.toLowerCase() == 'yyyy-mm-dd') {
         let arr1 = this.customDate.split('-');
         this.custObj = {
@@ -146,7 +177,8 @@ export class HmDatePicker implements OnInit {
 
     let currentDate = this.currentMonth.startOf("month").weekday(0);
     const nextMonth = this.currentMonth.add(1, "month").month();
-    this.onSelectedDay.emit(this.currentMonth.$d);
+    // this.onSelectedDay.emit(this.currentMonth.$d);
+    this.onSelectedDay.emit(this.customDate)
 
     let allDates = [];
     let weekDates = [];
@@ -257,6 +289,9 @@ export class HmDatePicker implements OnInit {
       data.push(d)
       let generate = data.join('-');   
       this.customDate = generate;
+      console.log("datepicker",this.customDate,generate);
+      this.onChange(this.customDate);
+      
     }
     this.customDateInput();
   }

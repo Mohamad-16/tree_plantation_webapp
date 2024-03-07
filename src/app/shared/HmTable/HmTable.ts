@@ -34,6 +34,8 @@ import { HmMoreMenu } from "../HmMoreMenu/HmMoreMenu";
   ]
 })
 export class HmTable implements OnInit, OnChanges {
+data: any;
+
 
   iconActionEvent(obj: any, currentObj: any, rowIndex: any) {
     const response = {
@@ -66,10 +68,12 @@ export class HmTable implements OnInit, OnChanges {
   @Input() footList: any = [];
   @Input() tooltipKey: any = "tooltip";
   @Input() idColumnName :string ='';
+  @Input() border_radius : string = '0px';
   dataListArr: any; // datalist array
   columnListArr: any; //column lists array
 
-
+  @Input() maxHeight: string = '400px';  
+  @Input() minHeight: string = '300px';  
   /**
    * Btn text of hm table
    */
@@ -97,7 +101,7 @@ export class HmTable implements OnInit, OnChanges {
   searchArrayIndex: Array<string> = [];
 
   //for checkbox select functionalities
-  selectedRowIds: any[] = [];
+ @Input() selectedRowIds: any[] = [];
   isHeaderChecked: boolean = false;
 
 
@@ -127,12 +131,15 @@ export class HmTable implements OnInit, OnChanges {
     this.dataTableConstantData = this.dataTableList;
     this.columnListArr = this.columnList;
     // this.displayedItems = this.dataListArr.slice(0, this.pageSize);
+<<<<<<< HEAD
     // console.log(this.columnList);
     // console.log(this.badgeData);
     // console.log(this.initialTemplate);
     // console.log(this.dataTableList, 'dataTableList')
 
 
+=======
+>>>>>>> working
     this.columnListArr.forEach((element: any, index: any) => {
       if (
         element.type == 'phone' ||
@@ -170,12 +177,15 @@ export class HmTable implements OnInit, OnChanges {
     this.dataTableList = this.dataListArr;
     this.dataTableConstantData = this.dataTableList;
     this.columnListArr = this.columnList;
+<<<<<<< HEAD
     // this.displayedItems = this.dataListArr.slice(0, this.pageSize);
     // console.log(this.columnList);
     // console.log(this.badgeData);
     // console.log(this.initialTemplate);
 
 
+=======
+>>>>>>> working
     this.columnListArr.forEach((element: any, index: any) => {
       if (
         element.type == 'phone' ||
@@ -219,6 +229,14 @@ export class HmTable implements OnInit, OnChanges {
       type: type,
     };
     this.iconMultiActionClick.emit(response);
+  }
+  cellEventAction(data: any, type: string, event: Event) {
+    event.stopPropagation();
+    const response = {
+      data: data,
+      type: type,
+    };
+    this.iconActionClick.emit(response);
   }
 
   onRowClick(row:any){
@@ -276,10 +294,11 @@ export class HmTable implements OnInit, OnChanges {
     // Check if all rows are selected
     return this.selectedRowIds.length === this.dataTableList.length;
   }
-  
-  emitCheckedIds(ids: any[], isChecked: boolean) {
+
     // Emit the event with the array of checked IDs and the checkbox state
-    this.onHeadOrRowCheckboxChange.emit({ data: ids, isChecked: isChecked });
+  emitCheckedIds(ids: any[], isChecked: boolean) {
+     const numericIds = ids.map(id => parseInt(id, 10));
+    this.onHeadOrRowCheckboxChange.emit({ data:numericIds , isChecked: isChecked });
   }
 
 
@@ -326,7 +345,10 @@ export class HmTable implements OnInit, OnChanges {
 
   onOptionClick(option: string) {
 
+<<<<<<< HEAD
     // console.log('Selected option:', option);
+=======
+>>>>>>> working
     this.selectedOption = option;
     this.isPopoverOpen = false;
   }
@@ -432,11 +454,17 @@ export class HmTable implements OnInit, OnChanges {
     this.onFilterEmit.emit(this.filterShow);
   }
   onClickExpand(event: any, data: any) {
+<<<<<<< HEAD
     // console.log(data);
     this.childEvent.emit(data);
   }
   clickFileAttachement(data: any) {
     // console.log(data);
+=======
+    this.childEvent.emit(data);
+  }
+  clickFileAttachement(data: any) {
+>>>>>>> working
     this.fileAttachmentEventEvent.emit(data)
   }
 

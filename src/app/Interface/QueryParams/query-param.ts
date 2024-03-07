@@ -1,0 +1,42 @@
+import { filter } from "./filter";
+
+export interface QueryParam {
+    index?: number;
+    limit?: number;
+    orderByTable?: string;
+    orderByField?: string;
+    sort?: 'asc' | 'desc' | 'DESC';
+
+    aggregator: 'and' | 'or';
+    filters: filter[];
+}
+
+export interface QueryParam1
+    {
+        emailId: string,
+        password: string
+    }
+
+
+    export interface multiApproval
+    {
+        saplingRequestIds: [];
+    }
+
+
+export interface multiReject{
+    saplingRequestIds: [];
+    rejectedResaon: string;
+}
+
+export interface QueryParam2 {
+    searchBy?:string;
+    index?: number;
+    limit?: number;
+    orderByTable?: string;
+    orderByField?: string;
+    sort?: 'asc' | 'desc' | 'DESC';
+
+    aggregator: 'and' | 'or';
+    filters: filter[];
+}

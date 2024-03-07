@@ -16,8 +16,9 @@ import {
   Input,
   OnChanges,
   SimpleChanges,
+  forwardRef,
 } from '@angular/core';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
 import { HmLabel } from '../HmLabel/HmLabel';
 import { HmIcon } from '../HmIcon/HmIcon';
 import { HmButton } from '../HmButton/HmButton';
@@ -33,6 +34,13 @@ import { HmInputBox } from '../HmInputBox/HmInputBox';
     HmIcon,
     HmButton,
     HmInputBox
+  ],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => HmAutocomplete),
+      multi: true
+    }
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   host: {
@@ -59,6 +67,8 @@ export class HmAutocomplete implements OnInit,OnChanges {
   @Input() isAddNewOption:boolean | undefined;
   @Input() addNewOptionText:string | undefined;
   @Input() disable:boolean = false;
+  @Input() value: any;
+
   isleft=false
   showItems: boolean = false; // Show | Hide Filtered Data
   filteredData: Array<any> = []; // Filtered Value
@@ -75,7 +85,7 @@ export class HmAutocomplete implements OnInit,OnChanges {
       dropdownRoot: 'bg-white ring-black dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:ring-white',
       dropdownValue: {
         default: 'text-gray-900 dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:hover:bg-darkhmc-300 dark:hover:text-darkhmc-800',
-        active: 'bg-gray-200 dark:bg-darkhmc-400 dark:text-darkhmc-100 dark:border dark:hover:border-darkhmc-800 dark:hover:text-darkhmc-900',
+        active: '  dark:bg-darkhmc-400 dark:text-darkhmc-100 dark:border dark:hover:border-darkhmc-800 dark:hover:text-darkhmc-900',
       },
       valueSelectIcon: {
         active: 'text-black dark:text-darkhmc-100',
@@ -84,38 +94,91 @@ export class HmAutocomplete implements OnInit,OnChanges {
     },
   };
 
-  ngOnChanges(changes: SimpleChanges): void {
+  // ngOnChanges(changes: SimpleChanges): void {
     
-    this.filteredData=[]
-    this.dataList.forEach((element: any) => {
-      if (!this.filteredData.includes(element)) {
-        this.filteredData.push(element);
-      }
-    });
+  //   this.filteredData=[]
+  //   this.dataList.forEach((element: any) => {
+  //     if (!this.filteredData.includes(element)) {
+  //       this.filteredData.push(element);
+  //     }
+  //   });
 
+  //   if (changes['selectedValue']) {
+  //     // if(this.selectedValue != ''){
+  //       this.selectedItem = this.selectedValue;
+  //     // }
+  //   }
+  // }
+  ngOnChanges(changes: SimpleChanges): void {
+    if (this.dataList) {
+      this.filteredData = [];
+      this.dataList.forEach((element: any) => {
+        if (!this.filteredData.includes(element)) {
+          this.filteredData.push(element);
+        }
+      });
+    }
+  
     if (changes['selectedValue']) {
+<<<<<<< HEAD
       // if(this.selectedValue != ''){
         this.selectedItem = this.selectedValue;
         // console.log("------selectedItem",this.selectedItem);
       // }
+=======
+      this.selectedItem = this.selectedValue;
+>>>>>>> working
     }
   }
+  
 
   /**
    * Init function used to assign Input data
    */
+
   ngOnInit(): void {
-    this.dataList.forEach((element: any) => {
-      if (!this.filteredData.includes(element)) {
-        this.filteredData.push(element);
-      }
-    });
-    if(this.selectedValue != ''){
+    if (this.dataList) {
+      this.filteredData = [];
+      this.dataList.forEach((element: any) => {
+        if (!this.filteredData.includes(element)) {
+          this.filteredData.push(element);
+        }
+      });
+    }
+    
+    if (this.selectedValue !== '') {
       this.selectedItem = this.selectedValue;
+<<<<<<< HEAD
       // console.log("------selectedItem",this.selectedItem);
+=======
+>>>>>>> working
     }
   }
+  
+  // ngOnInit(): void {
+  //   this.dataList.forEach((element: any) => {
+  //     if (!this.filteredData.includes(element)) {
+  //       this.filteredData.push(element);
+  //     }
+  //   });
+  //   if(this.selectedValue != ''){
+  //     this.selectedItem = this.selectedValue;
+  //   }
+  // }
+  onChange: (newValue: Object | string) => void = () => { };
+  onTouch: (newValue: Object | string) => void = () => { };
 
+  writeValue(value: any) {
+    this.value = value;
+  }
+
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouch = fn;
+  }
 
   /**
    * Backdrop click to close dropdown
@@ -142,7 +205,10 @@ export class HmAutocomplete implements OnInit,OnChanges {
   }
 
   eventData(event:any){
+<<<<<<< HEAD
     // console.log(1);
+=======
+>>>>>>> working
     this.filteredData=this.dataList
     this.onClearInput.emit(event);
   }
@@ -162,7 +228,10 @@ export class HmAutocomplete implements OnInit,OnChanges {
    * @param event Input Event
    */
   onInputChanges(event: any): void {
+<<<<<<< HEAD
     // console.log(11111);
+=======
+>>>>>>> working
     
     this.query = event.target.value;
     
@@ -181,7 +250,7 @@ export class HmAutocomplete implements OnInit,OnChanges {
   }
 
   /**
-   * This function is used to hide or show dropdown by clicking input field
+   * This function is used to hide or rm package-lock.jsonshow dropdown by clicking input field
    */
   assignSelectedItems(): void {
     this.showItems = !this.showItems;
@@ -201,7 +270,10 @@ export class HmAutocomplete implements OnInit,OnChanges {
   }
 
   onKeyupEvent(event:any){
+<<<<<<< HEAD
     // console.log(event);
+=======
+>>>>>>> working
     
     this.onKeyup.emit(event)
   }

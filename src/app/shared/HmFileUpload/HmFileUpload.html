@@ -1,73 +1,85 @@
-<ng-container *ngIf="isUpload">
-    <div (drop)="onDrop($event)"  (dragover)="onDragOver($event)"
-        class="relative rounded-lg bg-white px-4  sm:py-5 py-6 text-left sm:my-8 my-8 md:my-1 sm:w-full sm:p-6  border-2 border-dashed dark:bg-darkhmc-800 dark:text-darkhmc-300"
-        [ngClass]="errorMessage ? 'border-red-500' : 'border-gray-200'">
-        <div [ngClass]="disable ? 'opacity-50 pointer-events-none' : ''" class="mt-1 flex   justify-center rounded-md  px-6">
-            <div class="space-y-1 text-center">
-                <div class="flex justify-center">
-                    <div class="bg-gray-200 w-min rounded-full p-2">
-                        <span class="i-[hm--uploadcloud02] text-gray-900 h-6 w-6 block m-auto ">
-                        </span>
+<div class="auto-height">
+
+    <ng-container *ngIf="isUpload">
+        <div (drop)="onDrop($event)"  (dragover)="onDragOver($event)"
+            class="relative rounded-lg bg-white px-4  sm:py-5 py-6 text-left sm:my-8 my-8 md:my-1 sm:w-full sm:p-6  border-2 border-dashed dark:bg-darkhmc-800 dark:text-darkhmc-300"
+            [ngClass]="errorMessage ? 'border-red-500' : 'border-gray-200'">
+            <div [ngClass]="disable ? 'opacity-50 pointer-events-none' : ''"
+                class="mt-1 flex   justify-center rounded-md  px-6">
+                <div class="space-y-1 text-center">
+                    <div class="flex justify-center">
+                        <div class="bg-gray-200 w-min rounded-full p-2">
+                            <span class="i-[hm--uploadcloud02] text-gray-900 h-6 w-6 block m-auto ">
+                            </span>
+                        </div>
                     </div>
-                </div>
-                <div class="flex text-sm text-gray-600 justify-center">
-                    <HmLabel [ngClass]="[
-                      transformTypes[transform],
-                      fontSizes[fontSize],
-                      fontWeights[fontWeight],
-                      color ? color : '']"
-                        class="relative cursor-pointer rounded-md bg-white font-medium  focus-within:outline-none focus-within:ring-2 focus-within:ring-indigo-500 focus-within:ring-offset-2 hover:text-hmc-500 dark:focus-within:ring-0 dark:focus-within:ring-gray-800 dark:focus-within:ring-offset-0 dark:hover:text-darkhmc-500 dark:bg-darkhmc-800 dark:text-darkhmc-300">
-                    </HmLabel>
-                    <span (click)="uploadById()"
-                        class="text-orbis-900 cursor-pointer font-semibold text-md">Browse</span>
-                    <input onclick="this.value = null" [id]="fileUploadUniqueName" [name]="fileUploadUniqueName"
-                        type="file" (change)="uploadFileByClick($event)" [multiple]="isMultiple" [accept]="accept"
-                        class="sr-only" />
-                    <p class="pl-1 text-gray-600 font-normal dark:bg-darkhmc-800 dark:text-darkhmc-300">or drag and drop
+                    <div class="flex text-sm text-gray-600 justify-center">
+                        <HmLabel [ngClass]="[
+                          transformTypes[transform],
+                          fontSizes[fontSize],
+                          fontWeights[fontWeight],
+                          color ? color : '']"
+                            class="relative cursor-pointer rounded-md bg-white font-medium  focus-within:outline-none focus-within:ring-2 focus-within:ring-indigo-500 focus-within:ring-offset-2 hover:text-hmc-500 dark:focus-within:ring-0 dark:focus-within:ring-gray-800 dark:focus-within:ring-offset-0 dark:hover:text-darkhmc-500 dark:bg-darkhmc-800 dark:text-darkhmc-300">
+                        </HmLabel>
+                        <span (click)="uploadById()" class="text-orbis-900 cursor-pointer font-semibold text-md">Browse</span>
+     
+                            <input [id]="fileUploadUniqueName" [name]="fileUploadUniqueName" type="file" 
+                            (change)="uploadFileByClick($event)"
+                            [multiple]="isMultiple" [accept]="accept" 
+                            class="sr-only" />
+                     
+                      
+                        <p class="pl-1 text-gray-600 font-normal dark:bg-darkhmc-800 dark:text-darkhmc-300">or drag and drop
+                        </p>
+                    </div>
+                    <p class="text-xs text-gray-600 font-normal dark:bg-darkhmc-800 dark:text-darkhmc-300">
+                        Allowed file types: {{fileType}} | Maximum file size: {{ maxSize }} MB
                     </p>
+                    <p *ngIf="errorMessage !== ''" class="text-xs text-red-600 font-normal">{{ errorMessage }}</p>
                 </div>
-                <p class="text-xs text-gray-600 font-normal dark:bg-darkhmc-800 dark:text-darkhmc-300">{{fileType}}</p>
-                <p *ngIf="errorMessage !== ''" class="text-xs text-red-600 font-normal">{{ errorMessage }}</p>
-            </div>
-        </div>
-    </div>
-</ng-container>
-
-<ng-container *ngIf="fileData.length != 0">
-    <ng-container *ngFor="let item of fileData">
-        <div class="relative bg-white p-2 mt-6 w-full border border-gray-200 dark:bg-darkhmc-800 dark:text-darkhmc-300">
-            <div class="flex gap-x-2 items-center w-full">
-                <!-- <img src="/assets/images/icons8-attach-48.png" class="block h-6 w-auto self-start pt-1" alt="" /> -->
-                <div class="rounded-full p-2 bg-gray-200 self-center">
-                    <span class="i-[hm--attachment02] block h-6 w-6 items-center self-start pt-1 "></span>
-                </div>
-                <div class="w-full self-center">
-                    <div class="text-xs font-normal text-gray-900 leading-4 dark:bg-darkhmc-800 dark:text-darkhmc-300">
-                        {{ item.fileName }}
-                    </div>
-                    <div
-                        class="text-xs uppercase font-light text-gray-600 sm:flex sm:items-center dark:bg-darkhmc-800 dark:text-darkhmc-300">
-                        {{ item.fileSize }}
-                    </div>
-                    <HmProgressBar [size]="'md'" class="w-full" [indicator]="'inline'" [percentage]="'100%'"
-                        [barColor]="'bg-amber-600'">
-                    </HmProgressBar>
-                </div>
-                <ng-container *ngIf="isUpload">
-                    <small (click)="removeFile(item)"
-                        class="absolute top-1.5 right-1.5 rounded-full bg-white md:p-1 sm:p-0 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 pointer-events-auto cursor-pointer dark:bg-darkhmc-800 dark:text-darkhmc-300">
-                        <span class="i-[hm--trash01] w-5 h-5 text-error-700"></span>
-                    </small>
-                </ng-container>
-                <ng-container *ngIf="!isUpload">
-                    <!-- <HmMoreMenu (onSelect)="moreMenuClickEvent($event)" [list]="linksData" [menuPosition]="menuPosition"
-                        type="icon" menuPosition="bottomLeft" menuVariants="primary" menucontainerWidthData="md"
-                        [menuSizes]="menuSizes" [menuIconSizes]="menuIconSizes"
-                        [menucontainerWidthData]="menucontainerWidthData" [menuVariants]="menuVariants"
-                        [menuIconColor]="menuIconColor"></HmMoreMenu> -->
-                </ng-container>
-
             </div>
         </div>
     </ng-container>
-</ng-container>
+    
+    <ng-container *ngIf="showUploadFile && fileData.length != 0" class="auto-height">
+        <ng-container *ngFor="let item of fileData">
+            <div class="relative bg-white p-2 mt-6 w-full border border-gray-200 dark:bg-darkhmc-800 dark:text-darkhmc-300">
+                <div class="flex gap-x-2 items-center w-full">
+                   
+                    <div class="rounded-full p-2 bg-gray-200 self-center">
+                        <span class="i-[hm--attachment02] block h-6 w-6 items-center self-start pt-1 "></span>
+                    </div>
+                    <div class="w-full self-center">
+                        <div class="text-xs font-normal text-gray-900 leading-4 dark:bg-darkhmc-800 dark:text-darkhmc-300">
+                            {{ trimPrefix(item.fileName) }}
+                        </div>
+                        <!-- <div
+                            class="text-xs uppercase font-light text-gray-600 sm:flex sm:items-center dark:bg-darkhmc-800 dark:text-darkhmc-300">
+                            {{ item.fileSize }}
+                        </div> -->
+                        <HmProgressBar [size]="'sm'" class="w-full" [indicator]="'inline'" [percentage]="'100%'"
+                            [barColor]="'bg-amber-600'">
+                        </HmProgressBar>
+                    </div>
+                    <ng-container *ngIf="isUpload">
+                        <small (click)="removeFile(item)"
+                            class="absolute top-1.5 right-1.5 rounded-full bg-white md:p-1 sm:p-0 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 pointer-events-auto cursor-pointer dark:bg-darkhmc-800 dark:text-darkhmc-300">
+                            <span class="i-[hm--trash01] w-5 h-5 text-error-700"></span>
+                        </small>
+                    </ng-container>
+                    <ng-container *ngIf="!isUpload">
+                        <!-- <HmMoreMenu (onSelect)="moreMenuClickEvent($event)" [list]="linksData" [menuPosition]="menuPosition"
+                            type="icon" menuPosition="bottomLeft" menuVariants="primary" menucontainerWidthData="md"
+                            [menuSizes]="menuSizes" [menuIconSizes]="menuIconSizes"
+                            [menucontainerWidthData]="menucontainerWidthData" [menuVariants]="menuVariants"
+                            [menuIconColor]="menuIconColor"></HmMoreMenu> -->
+                    </ng-container>
+    
+                </div>
+            </div>
+        </ng-container>
+    </ng-container>
+    
+    
+    
+</div>

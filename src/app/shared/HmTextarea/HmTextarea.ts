@@ -5,8 +5,8 @@
  * @author COE
  */
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, forwardRef } from '@angular/core';
+import { ControlValueAccessor, FormControl, FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
 import { HmLabel } from '../HmLabel/HmLabel';
 
 @Component({
@@ -14,10 +14,22 @@ import { HmLabel } from '../HmLabel/HmLabel';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, FormsModule, HmLabel],
   templateUrl: './HmTextarea.html',
-  styleUrls: ['./HmTextarea.css']
+  styleUrls: ['./HmTextarea.css'],
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => HmTextarea),
+      multi: true
+    }
+  ]
+
 })
-export class HmTextarea implements OnInit {
-  @Input() value: any; // input value for textarea
+export class HmTextarea implements OnInit,ControlValueAccessor  {
+  
+  @Input() isRequired : boolean = false
+  @Input() requiredMsg : any = ''
+  @Input() disable: boolean = true;
+  @Input() value: any =''; // input value for textarea
   @Input() rows: string = '3'; // number of rows for text-area
   @Input() column: string = ''; // number of columns for text-area
   @Input() label: string = ''; // label for text-area
@@ -29,16 +41,69 @@ export class HmTextarea implements OnInit {
   @Output() onBlur: EventEmitter<any> = new EventEmitter();
   @Output() onFocus: EventEmitter<any> = new EventEmitter();
   @Output() onKeyup = new EventEmitter();
+  @Input() textareaHeight: number=100;
+  @Input() isDisabled: boolean = false; 
+  onTouched: any = () => { };
+
+  constructor(private cdr: ChangeDetectorRef) { }
   /**
    * Determines whether value change on
    * @param [newValue] 
    */
+  writeValue(obj: any): void {
+    if (obj !== undefined && obj !== null) {
+      this.value = obj;
+    } else {
+      this.value = '';  
+    }
+  }
+  
+  
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.isDisabled = isDisabled;
+    if (this.control) {
+      if (isDisabled) {
+        this.control.disable();
+      } else {
+        this.control.enable();
+      }
+    }
+    
+    this.cdr.detectChanges(); // Trigger change detection
+  }
 
   ngOnInit(): void {
     this.onEmittedFormControl.emit(this.control);
+<<<<<<< HEAD
     // console.log();
+=======
+>>>>>>> working
 
+    
   }
+
+  
+  onValueChange(newValue: any) {
+    if (newValue !== undefined && newValue !== null) {
+      if (this.value === undefined || this.value === null) {
+        this.value = newValue;
+      } else if (newValue.length <= 6) {
+        this.value = newValue;
+      }
+      this.onChange(this.value);
+
+      this.onTextChange.emit(newValue);
+    }
+  }
+  
 
   onKeyupChange(events: any) {
     this.onKeyup.emit(events);

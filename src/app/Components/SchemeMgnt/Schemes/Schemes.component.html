@@ -1,0 +1,503 @@
+<div class="shrink-0 justify-start items-start w-[100%] relative min-h-[800px]" >
+
+  <div
+    class="gap-[32px] flex flex-col w-full min-h-[747px] lt-sm:h-fit shrink-0 justify-start items-center pl-[24px] pr-[24px] pt-[32px] pb-[32px] bg-gray-25 bg-[#fcfdfdff]">
+
+    <div
+      class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch">
+      <HmInputBox placeHolder="Search for Scheme Name, Owner" leadingIcon="i-[hm--searchlg]"
+        class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="tableOnSearch($event)"></HmInputBox>
+      <div class="gap-[12px] flex flex-row min-w-[154px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center">
+        <HmButton class="flex-row shrink-0 justify-center items-center text-white" text="Add Schemes" size="sm"
+          variant="success" iconLeading="i-[hm--plus]" (onClick)="addOnClick($event)"></HmButton>
+      </div>
+    </div>
+
+    <!-- schemes data table -->
+    <div
+      class="flex flex-col w-[100%] min-h-[auto] lt-sm:h-fit shrink-0 justify-start items-start  rounded-[12px]  bg-base-white bg-[#ffffffff] border-gray-200 border-[1px]  ">
+      <div
+        class="gap-[20px] flex flex-col w-[100%] min-h-[63px] lt-sm:h-fit rounded-tl-[12px] rounded-tr-[12px] shrink-0 justify-start items-start self-stretch bg-base-white bg-[#ffffffff]">
+        <div
+          class="gap-[16px] flex flex-row w-[100%] min-h-[42px] lt-sm:h-fit  shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[20px]">
+          <div class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0">
+            <span
+              class="w-[100%] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-lg text-left font-semibold font-'Inter' text-[18px] leading-[21.784090042114258px]">
+              All Schemes
+            </span>
+          </div>
+        </div>
+        <div class="w-[100%] h-[1px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"></div>
+      </div>
+
+      <HmTable (onActionRowClick)="openDetailedView($event) " (iconMultiActionClick)="multiIconClick($event)"
+        [columnList]="columnList" [dataList]="dataList" idColumnName="scheme_id" minHeight="400px"
+        (onHeadOrRowCheckboxChange)="handleRowCheckboxChange($event.data,$event.isChecked)"
+        class="flex-row shrink-0 justify-start items-start self-stretch"></HmTable>
+      <HmPagination [total]="total" [pageList]="pageList"
+        class="flex-row shrink-0 justify-between items-center self-stretch" leftText="Previous" rightText="Next"
+        paginationVariant="primary" variant="secondary" (onPageEvent)="pageOnChange($event)" (onPageChange)="onPerpagechange($event)"></HmPagination>
+    </div>
+
+    <!-- For multi select  -->
+    <div *ngIf="isSelected">
+      <!-- <div
+        class="gap-[20px] flex flex-row w-[100%] min-h-[80px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] shadow-[0px_4px_8px_-2px_#10182819]">
+        <div id="name"
+          class="gap-[6px] flex flex-col min-w-[100px] min-h-[40px] lt-sm:h-fit shrink-0 justify-center items-start">
+          <span
+            class="min-w-[100px] min-h-[15px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-xs text-right font-normal font-'Inter' text-[12px] leading-[14.522727012634277px]">
+            Custom Selection
+          </span>
+          <span
+            class="min-w-[44px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-md text-right font-bold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+            {{this.selectedRowIds.length}}/{{this.dataList.length}}
+          </span>
+        </div>
+        <div id="button"
+          class="gap-[24px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-end items-start grow basis-0">
+          <HmButton text="Delete" size="md" variant="transparent"
+            class="flex-row shrink-0 justify-center items-center float-right" iconLeading="i-[hm--trash01]"
+            (onClick)="deleteButtonClick($event)"></HmButton>
+
+
+        </div>
+      </div> -->
+
+      <div class="flex justify-between items-center p-4 bg-white shadow-md">
+        <div id="name" class="flex items-center">
+          <span class="text-gray-900 text-xs font-normal">Custom Selection</span>
+          <span class="text-gray-900 text-md font-bold ml-2">{{ this.selectedRowIds.length }}/{{ this.dataList.length
+            }}</span>
+        </div>
+        <div id="button" class="flex items-center">
+          <HmButton text="Delete" size="md" variant="transparent" class="delete-button" iconLeading="i-[hm--trash01]"
+            (onClick)="deleteButtonClick($event)"></HmButton>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Add/edit page -->
+  <HmSlideOver *ngIf="isSlideOverVisible">
+
+    <div
+      class="flex flex-col w-[auto] min-w-[566px] min-h-[1550px] lt-sm:h-fit shrink-0 rounded-[8px] justify-start items-start bg-base-white bg-[#ffffffff] border-gray-300 border-[1px]">
+      <!-- header -->
+      <div
+        class="gap-[8px] flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25  bg-[#e2fbed]">
+        <span
+          class="flex w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-base-black text-xl text-left font-semibold font-'Inter' text-[20px] leading-[24.204544067382812px]">
+          {{ !isEditScenario ? "Add Schemes" : "Edit Schemes" }}
+        </span>
+        <HmButton (click)="closeSlideover($event); $event.preventDefault()" variant="transparent" class="w-20% flex"
+          [isRoundButton]="false" size="xs" iconTrailing="i-[hm--xclose]">
+        </HmButton>
+
+      </div>
+
+
+      <form action="" [formGroup]="schemesForm" class="w-[100%]  h-auto">
+
+        <div
+          class="gap-[40px] flex flex-col w-[100%] min-h-[1478px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[34px] pr-[34px] pt-[34px] pb-[34px]">
+          <div
+            class="gap-[24px] flex flex-col w-[100%] min-h-[438px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+
+            <!-- Schemes header -->
+            <div
+              class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+              <span
+                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+                Scheme Details
+              </span>
+            </div>
+
+            <div
+              class="gap-[24px] flex flex-col w-[100%] min-h-[395px] lt-sm:h-fit shrink-0 justify-start items-end self-stretch">
+              <!-- Add window => upload -->
+              <div *ngIf="!isImageUpload"
+                class="gap-[24px] flex flex-row w-[100%] min-h-[120px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+
+                <div
+                  class="gap-[16px] flex flex-col w-[100%] min-h-[120px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                
+
+                    <HmFileUpload [transform]="'normal'" [fontSize]="'sm'" [fontWeight]="'400'"  (onImageUpload)="uploadImage($event)"
+                    [color]="'text-text-red-600'"   [isMultiple]="false"  
+                    [accept]="'image/*'"  [maxSize]="5"
+                    [fileUploadUniqueName]="'file-upload1'" [disableFile]="false" [disable]="false"
+                    [showUploadFile]="false" [allowedTypes]="allowedTypesImage" fileType='jpeg/jpg/png'
+                    class="flex-grow-1 self-stretch">
+                  </HmFileUpload>
+
+                </div>
+
+              </div>
+
+              <!-- Edit window=> image -->
+              <div *ngIf="isImageUpload"
+                class="gap-[24px] flex flex-row w-[100%] min-h-[120px] lt-sm:h-fit shrink-0 justify-start items-start relative">
+                <form action="" [formGroup]="imageForm">
+                  <div
+                    class="gap-[16px] flex flex-col w-[100%] min-h-[120px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                    <HmImage   radius="none" objectFit="cover" height="120px" width="1000px"  [showClearIcon]="true" (onClearClick)="clearIconClick($event)"
+                      formControlName="image"></HmImage>
+                 
+                  </div>
+                </form>
+
+              </div>
+
+              <!-- Scheme name input -->
+              <div
+                class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+
+                <HmInputBox label="Scheme Name" placeHolder="The Agri Horticultural Society Gardens"
+                  [requiredMsg]="getErrorMessageForControl('schemeName')" [isRequired]="controlHasErrors('schemeName')"
+                  formControlName="schemeName" [isRequired]="controlHasErrors('schemeName')"
+                  class="flex-col shrink-0  justify-start items-start w-full"  >
+                </HmInputBox>
+
+              </div>
+              <!-- gap-[24px] flex flex-row w-[100%] min-h-[68px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch -->
+              <!-- attachment and description -->
+              <div
+                class="gap-[24px] flex flex-row w-[100%] min-h-[165px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
+
+                <div
+                  class="gap-[6px] flex flex-col w-[50%] min-w-[294px] min-h-[152px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+
+                  <span
+                    class="min-w-[66px] min-h-[15px] lt-sm:h-fit shrink-0 justify-start items-start text-sm text-left font-normal font-'Inter' text-[12px] leading-[14.522727012634277px]">
+                    Attachment
+                  </span>
+
+                  <div
+                    class="gap-[6px] flex flex-col w-full  lt-sm:h-fit shrink-0 justify-start items-start self-stretch grow basis-0">
+                    <!-- <HmFileUpload [isMultiple]="true" [isUpload]="true" [fileData]="fileData" [accept]="'image/*'"
+                      [maxSize]="5" (fileSelected)="uploadFile($event)" class="flex-grow-1 w-full"></HmFileUpload> -->
+
+
+
+                    <HmFileUpload [transform]="'normal'" [fontSize]="'sm'" [fontWeight]="'400'"  (onImageUpload)="uploadFile($event)"
+                      [color]="'text-text-red-600'"   [isMultiple]="true" formControlName ="attachment"
+                      [accept]="'image/* | application/pdf'" [maxFileCount]="5" [maxSize]="5"
+                      [fileUploadUniqueName]="'file-upload'" [disableFile]="false" [disable]="false"
+                      [showUploadFile]="true" [allowedTypes]="allowedTypes" fileType='image/pdf'
+                      class="flex-grow-1 w-full h-auto justify-start items-start">
+                    </HmFileUpload>
+
+
+
+
+
+
+
+
+                  </div>
+
+                </div>
+
+                <div
+                  class="gap-[6px] flex flex-col w-[50%] min-w-[294px] min-h-[165px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+
+
+                  <HmTextarea label="Description" placeHolder="Enter your Description" [textareaHeight]="140"
+                    class="flex-grow-1 w-full h-32  justify-start items-start" formControlName="description"
+                   ></HmTextarea>
+                </div>
+
+
+              </div>
+
+              <!-- date input -->
+              <div
+                class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 content-center flex-wrap justify-start items-start self-stretch">
+
+
+                <div
+                  class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                  <HmDatePickerN label="Start Date" formControlName="schemeStartDate" format="datePicker"
+                    type="datePicker" [requiredMsg]="getErrorMessageForControl('schemeStartDate')"
+                    [isRequired]="controlHasErrors('schemeStartDate')"
+                    class="flex-col strink-0 justify-start items-start flex-grow-1 w-full"
+                     >
+                  </HmDatePickerN>
+
+
+                </div>
+                <div
+                  class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                  <HmDatePickerN label="End Date" formControlName="schemeEndDate" format="datePicker" type="datePicker"
+                    [requiredMsg]="getErrorMessageForControl('schemeEndDate')"
+                    [isRequired]="controlHasErrors('schemeEndDate')"
+                    class="flex-col strink-0 justify-start items-start flex-grow-1 w-full"
+                    >
+                  </HmDatePickerN>
+
+
+                </div>
+
+
+
+              </div>
+              <!-- time input -->
+              <div
+                class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 content-center flex-wrap  justify-start items-start self-stretch">
+
+                <div
+                  class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                  <HmDatePickerN label="Start Time" formControlName="schemeStartTime" format="timePicker"
+                    type="timePicker" [requiredMsg]="getErrorMessageForControl('schemeStartTime')"
+                    [isRequired]="controlHasErrors('schemeStartTime')"
+                    class="flex-col strink-0 justify-start items-start flex-grow-1 w-full"
+                    >
+                  </HmDatePickerN>
+
+
+                </div>
+                <div
+                  class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                  <HmDatePickerN label="End Time" formControlName="schemeEndTime" format="timePicker" type="timePicker"
+                    [requiredMsg]="getErrorMessageForControl('schemeEndTime')"
+                    [isRequired]="controlHasErrors('schemeEndTime')"
+                    class="flex-col strink-0 justify-start items-start flex-grow-1 w-full"
+                     >
+                  </HmDatePickerN>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- sapling details entry -->
+          <div
+            class="gap-[24px] flex flex-col w-[100%] min-h-auto lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch">
+              <span
+                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+                Saplings
+              </span>
+            </div>
+
+
+
+            <div
+              class="gap-[24px] flex flex-col w-[100%] min-h-auto lt-sm:h-fit shrink-0 rounded-[4px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff]">
+
+              <div
+                class="flex flex-row w-[100%] gap-[20px] min-h-[61px] lt-sm:h-fit shrink-0 content-center flex-wrap  justify-start items-end self-stretch">
+
+                <div
+                  class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                  <HmAutocomplete [dataList]="this.saplingDataList" [variant]="'primary'" [label]="'Select Sapling'"
+                    [displayKeyName]="'saplingName'" [placeHolder]="'Type to search...'" class="flex-grow-1 w-full"
+                    [selectedValue]="this.selectedSapling ? this.selectedSapling.saplingName : ''"
+                    (onSelectedItem)="saplingNameChange($event)" [disable]="false">
+                  </HmAutocomplete>
+
+
+                </div>
+                <div
+                  class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                  <HmInputBox label="Quantity" placeHolder="Enter the quantity" inputType="number" [value]="quantity"
+                    class="flex-col shrink-0 flex-grow-1 w-full justify-end items-start"
+                    (onInputvalueChange)="quantityChange($event)">
+                  </HmInputBox>
+                </div>
+
+
+
+
+                <HmButton text="Add" size="md" variant="success" textSize="md"
+                  class="flex-row shrink-0 justify-center items-end" iconLeading="i-[hm--plus]"
+                  (onClick)="addSapling($event)" [disable]="!isValid() || isExisting()"></HmButton>
+
+              </div>
+
+              <ng-template [ngIf]="schemesSaplingDataList && schemesSaplingDataList.length==0">
+                <p class="text-sm p-2 text-red-500 w-full">{{ 'Minimun you need to add one sapling to scheme' }}</p>
+              </ng-template>
+
+              <HmTable [columnList]="columnList2" [dataList]="schemesSaplingDataList" idColumnName="" minHeight="100px"
+                (iconMultiActionClick)="deleteButtonClick($event)"
+                class="flex-row flex-wrap shrink-0 justify-start items-start h-400 self-stretch"></HmTable>
+
+
+            </div>
+
+
+          </div>
+
+
+          <!-- Organizer details div -->
+          <div
+            class="gap-[24px] flex flex-col w-[100%] min-h-[99px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+            <!-- organizer details -->
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch">
+              <span
+                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+                Organizer Details
+              </span>
+            </div>
+            <!-- name and contact number input -->
+            <div
+              class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 content-center flex-wrap justify-start items-start self-stretch">
+
+              <div
+                class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                <HmInputBox label="Name" placeHolder="Santhosh Kumar" formControlName="organizerName"
+                  [requiredMsg]="getErrorMessageForControl('organizerName')"
+                  [isRequired]="controlHasErrors('organizerName')"
+                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
+                   >
+                </HmInputBox>
+
+
+              </div>
+              <div
+                class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                <HmInputBox label="Contact Number" placeHolder="+91 - 98765 43210" inputType="number"
+                  formControlName="organizerMobileNumber"
+                  [requiredMsg]="getErrorMessageForControl('organizerMobileNumber')"
+                  [isRequired]="controlHasErrors('organizerMobileNumber')"
+                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
+                   >
+                </HmInputBox>
+
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Location details div -->
+          <div
+            class="gap-[24px] flex flex-col w-[100%] min-h-[229px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+            <!-- location div -->
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch">
+              <span
+                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+                Location
+              </span>
+            </div>
+
+
+            <div
+              class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 content-center flex-wrap justify-start items-start self-stretch">
+
+
+              <div
+                class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+
+                <HmInputBox label="Venue" placeHolder="Adyar, Chennai" formControlName="venue"
+                  [requiredMsg]="getErrorMessageForControl('venue')" [isRequired]="controlHasErrors('venue')"
+                  [isRequired]="controlHasErrors('venue')"
+                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
+                  >
+                </HmInputBox>
+
+              </div>
+              <div
+                class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                 
+                <HmDropdown placeHolder="Select Circle" label="Circle" [dataList]="districtList"
+                [requiredMsg]="getErrorMessageForControl('circle')" [isRequired]="controlHasErrors('circle')"
+                [listDisplayKey]="'value'" [listValueKey]="'key'" [value]="''" formControlName="circle"
+                class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start self-stretch"
+              ></HmDropdown>
+
+                
+
+              </div>
+
+              <div
+                class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+
+                <HmDropdown placeHolder="Select Division" label="Division" [dataList]="districtList"
+                  [requiredMsg]="getErrorMessageForControl('district')" [isRequired]="controlHasErrors('district')"
+                  [listDisplayKey]="'value'" [listValueKey]="'key'" [value]="''" formControlName="district"
+                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start self-stretch"
+                ></HmDropdown>
+
+              </div>
+              <div
+                class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+
+
+
+
+
+                <HmDropdown placeHolder="Select Range" label="Range" [dataList]="areaList" [listDisplayKey]="'value'"
+                  [requiredMsg]="getErrorMessageForControl('area')" [isRequired]="controlHasErrors('area')"
+                  [listValueKey]="'key'" [value]="''" formControlName="area"
+                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start self-stretch"
+                   ></HmDropdown>
+
+
+
+              </div>
+
+ 
+
+            </div>
+             
+
+            <div
+              class="gap-[24px] flex flex-row w-[100%] min-h-[135px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+
+              <HmTextarea label="Address" placeHolder="35/1, 3/1, Padmanabha Nagar, Adyar, Chennai, Tamil Nadu 600020"
+                class="flex-col shrink-0 justify-start w-[100%] items-start self-stretch" formControlName="addressLine1"
+                >
+              </HmTextarea>
+
+            </div>
+          </div>
+
+
+          <!-- Status Details -->
+          <div *ngIf="isEditScenario"
+            class="gap-[24px] flex flex-col w-[100%] min-h-[75px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+            <!-- Status Label-->
+            <div
+              class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+              <span
+                class="w-[707px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+                Status
+              </span>
+            </div>
+            <!-- Status toggle -->
+            <div
+              class="gap-[24px] flex flex-row w-[100%] min-h-[32px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+
+              <HmToggle [isChecked]="true" variant="secondary" [isChecked]="schemesForm.get('isActive')?.value"
+                formControlName="isActive"  ></HmToggle>
+            </div>
+
+
+
+          </div>
+
+        </div>
+      </form>
+
+      <div
+        class="gap-[639px] flex flex-row w-[100%] min-h-[73px] lt-sm:h-fit shrink-0 justify-end items-center self-stretch pl-[32px] pr-[32px] pt-[20px] pb-[20px] bg-base-white bg-[#ffffffff] border-gray-300 border-t-[1px]">
+        <div
+          class="gap-[40px] flex flex-row w-[100%] min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center grow basis-0">
+          <HmButton text="Cancel" size="sm" variant="link_lightgray" textSize="sm"
+            class="flex-row shrink-0 justify-center items-center" (onClick)="cancelOnClick($event)"></HmButton>
+          <HmButton text="{{ isEditScenario ? 'Update' : 'Add' }}" size="xl" variant="success" textSize="sm"
+            class="flex-row shrink-0 justify-center items-center" (onClick)="addSchemesOnClick(schemesForm)"></HmButton>
+        </div>
+      </div>
+    </div>
+  </HmSlideOver>
+</div>
+
+
+<HmLoader [isLoading]="loading"></HmLoader>

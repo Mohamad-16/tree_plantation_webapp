@@ -5,15 +5,25 @@
  * @author COE
  */
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, forwardRef } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { HmIcon } from '../HmIcon/HmIcon';
 
 @Component({
   selector: 'HmImage',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule,HmIcon],
   templateUrl: './HmImage.html',
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => HmImage),
+      multi: true
+    }
+  ]
 })
-export class HmImage implements OnInit {
+export class HmImage implements ControlValueAccessor, OnInit {
+
   @Input() src: string = ''; // Image Source
   @Input() radius: string = ''; // Border Radius for Image => none | md | lg | full
   @Input() objectFit: string = ''; // Object Fit type => contain | cover | fill |  none | scaleDown
@@ -21,8 +31,39 @@ export class HmImage implements OnInit {
   @Input() roundingSide: string = ''; // Border Radius side => top | right | bottom | left | full
   @Input() width: string = ''; // Width of the Image
   @Input() height: string = ''; // Height of the Image
+  @Input() showClearIcon:boolean = false
   @Output() onClick: EventEmitter<any> = new EventEmitter();
+  @Output() onClearClick: EventEmitter<any> = new EventEmitter();
+  @Input()  mxauto = "mx-auto"
+  onChange: any = () => {};
+  onTouched: any = () => {};
 
+  writeValue(src: string): void {
+    this.src = src;
+  }
+
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+  }
+
+
+
+
+  clearIconClick(event: any) {
+     this.onClearClick.emit(event)
+    }
+
+
+
+
+  
   /**
    * Radius sizes
    */

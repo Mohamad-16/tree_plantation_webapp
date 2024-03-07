@@ -9,7 +9,7 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './HmTimePicker.html',
   styleUrls: ['./HmTimePicker.css'],
   standalone:true,
-  imports:[OwlDateTimeModule, OwlNativeDateTimeModule,HmLabel,CommonModule,FormsModule]
+  // imports:[OwlDateTimeModule, OwlNativeDateTimeModule,HmLabel,CommonModule,FormsModule]
 })
 export class HmTimePicker implements OnInit {
 
@@ -18,7 +18,7 @@ export class HmTimePicker implements OnInit {
 
   @Input() placeHolder: string= '';
   @Input() value: any;
-  @Input() pickerType: 'timer'= 'timer';
+  @Input() pickerType: 'timer' | 'both'= 'timer';
   @Input() pickerMode	: 'popup' | 'dialog'='popup';
 
   @Input() startView: 'month' | 'year' | 'multi-years'= 'month';

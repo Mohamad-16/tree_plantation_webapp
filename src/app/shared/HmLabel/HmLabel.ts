@@ -4,16 +4,26 @@
  *
  * @author COE
  */
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, forwardRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 @Component({
   selector: 'HmLabel',
   standalone: true,
   imports: [CommonModule],
   templateUrl: './HmLabel.html',
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => HmLabel),
+      multi: true
+    }
+  ]
 })
-export class HmLabel {
+
+
+export class HmLabel implements ControlValueAccessor, OnInit {
   @Input() text: string = ''; // Label text
   @Input() transform: string = 'normal'; // Textstyle of Label => capitalize | uppercase | lowercase | normal
   @Input() fontSize: string = 'sm'; // Fontsize of the Lable => xs | sm | base | lg | xl | xxl | xxxl | xxxxl | xxxxxl | xxxxxxl | xxxxxxxl | xxxxxxxxl | xxxxxxxxxl
@@ -22,6 +32,34 @@ export class HmLabel {
   @Input() fontWeight: string = '500'; // 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900
   @Output() onClick: EventEmitter<any> = new EventEmitter();
 
+
+  constructor() {
+
+
+  }
+
+  writeValue(value: any): void {
+    this.text = value;
+  }
+
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    // Implement if needed
+  }
+  
+  onChange: any = () => { };
+  onTouched: any = () => { };
+
+  ngOnInit(): void {
+
+  }
   /**
    * Transform types of hm label
    */
@@ -95,7 +133,7 @@ interface fontSizes {
 
 interface fontWeights {
   [key: string]: string;
-  100: string;  
+  100: string;
   200: string;
   300: string;
   400: string;

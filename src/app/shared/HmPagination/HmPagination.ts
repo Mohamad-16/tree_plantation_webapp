@@ -38,6 +38,7 @@ export class HmPagination implements OnInit,OnChanges {
   @Input() leftText: string = 'Previous';
   @Input() rightText: string = 'Next';
   @Input() pageSize!: number; //page size declaration
+  @Input() pad_bottom : string = "10px";
   // @Input() pageNumber!: number; //page number declaration
   @Output() onPageEvent: EventEmitter<any> = new EventEmitter(); //emits nav link events
   totalPages!: number;
@@ -67,7 +68,10 @@ export class HmPagination implements OnInit,OnChanges {
       if (changes['total']) {
         const pages=(Math.ceil(this.total / this.activePerPage) * this.activePerPage)/this.activePerPage
         this.pages=[]
+<<<<<<< HEAD
         // console.log(pages);
+=======
+>>>>>>> working
         for (let index = 1; index <= pages; index++) {
          this.pages.push(index)
           
@@ -96,7 +100,10 @@ export class HmPagination implements OnInit,OnChanges {
    * method to get the page number
    */
   changePage(pageNumber: number, event: any) {
+<<<<<<< HEAD
     // console.log(pageNumber);
+=======
+>>>>>>> working
     this.pageNumber=pageNumber
     const response = {
       "listPerPage": this.activePerPage,
@@ -104,7 +111,10 @@ export class HmPagination implements OnInit,OnChanges {
       "activePage":this.pageNumber
     }
     
+<<<<<<< HEAD
     // console.log(response);
+=======
+>>>>>>> working
     this.onPageEvent.emit(response);
   }
 
@@ -139,13 +149,19 @@ export class HmPagination implements OnInit,OnChanges {
   }
 
   perPageClick(page:any){
+<<<<<<< HEAD
     // console.log(page);
+=======
+>>>>>>> working
     this.showPageList=false
     this.activePerPage=page
     this.pages=[]
     const pages=(Math.ceil(this.total / this.activePerPage) * this.activePerPage)/this.activePerPage
         
+<<<<<<< HEAD
     // console.log(pages);
+=======
+>>>>>>> working
     for (let index = 1; index <= pages; index++) {
      this.pages.push(index)
       
@@ -156,8 +172,12 @@ export class HmPagination implements OnInit,OnChanges {
       "listPerPage": this.activePerPage,
       
     }
+<<<<<<< HEAD
     // console.log(response);
     this.onPageEvent.emit(response);
+=======
+    this.onPageChange.emit(response);
+>>>>>>> working
   }
 
   counter(i: number) {

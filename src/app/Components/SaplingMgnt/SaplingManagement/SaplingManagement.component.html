@@ -1,0 +1,150 @@
+<div class="shrink-0 justify-start items-start w-[100%] relative min-h-[800px]">
+  <div class="flex flex-col w-full h-auto lt-sm:h-fit shrink-0 justify-start items-start bg-white bg-[#ffffffff]">
+    <div
+      class="gap-[32px] flex flex-col w-[100%] lt-sm:h-fit shrink-0 justify-center items-start self-stretch pl-[24px] pr-[24px] pt-[32px] pb-[90px] bg-gray-25 bg-[#fcfdfdff]">
+      <div
+        class="gap-[24px] flex flex-col w-[100%] min-h-[34px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+        <HmTab [tabList]="tabList" tabVariant="Underline"
+          class="flex-col shrink-0 justify-start items-start self-stretch" varient="normal"
+          (onSelectTabs)="tabChange($event)"></HmTab>
+      </div>
+      <div class="gap-[25px] flex flex-col w-[100%] lt-sm:h-fit shrink-0 justify-center items-start self-stretch">
+        <div
+          class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch"
+        >
+          <HmInputBox
+            placeHolder="Search by EventName"
+            class="flex-col shrink-0 w-96 justify-start items-start"
+            leadingIcon="i-[hm--searchlg]"
+            (onKeyup)="tableOnSearch($event)"
+          ></HmInputBox>
+          <div
+            class="gap-[12px] flex flex-row min-w-[146px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center">
+          </div>
+        </div>
+        <div
+          class="flex flex-col w-[100%] shrink-0 rounded-[12px] justify-start items-start self-stretch basis-0 bg-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]">
+          <div
+            class="gap-[20px] flex flex-col w-[100%] min-h-[63px] rounded-[12px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch bg-white bg-[#ffffffff]">
+            <div
+              class="gap-[16px] flex flex-row w-[100%] min-h-[42px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[20px]">
+              <div
+                class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0">
+                <span
+                  class="w-[100%] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-lg text-left font-semibold font-'Inter' text-[18px] leading-[21.784090042114258px]">
+                  All Saplings Request
+                </span>
+              </div>
+
+            </div>
+            <div class="w-[100%] h-[1px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"></div>
+          </div>
+          <HmTable [columnList]="columnlist" [dataList]="dataList"  [selectedRowIds]="selectedRowIds"
+            class="flex-row shrink-0 justify-start items-start self-stretch"
+            (onActionRowClick)="openDetailedView($event) " (iconMultiActionClick)="iconClickView($event)"
+            idColumnName="saplingRequestId"
+            (onHeadOrRowCheckboxChange)="handleRowCheckboxChange($event.data,$event.isChecked)"></HmTable>
+            <HmLoader *ngIf="loading" [isLoading]="loading"></HmLoader>
+          <HmPagination [total]="total" [pageList]="pageList"
+            class="flex-row shrink-0 justify-between items-center self-stretch" leftText="Previous" rightText="Next"
+            paginationVariant="primary" variant="secondary" (onPageEvent)="pageOnChange($event)"></HmPagination>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="this.selectedRowIds.length!=0"
+      class="gap-[20px] flex flex-row w-[100%] min-h-[80px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] shadow-[0px_4px_8px_-2px_#10182819]">
+      <div class="gap-[6px] flex flex-col min-w-[100px] min-h-[40px] lt-sm:h-fit shrink-0 justify-center items-start">
+        <span
+          class="min-w-[100px] min-h-[15px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-xs text-right font-normal font-'Inter' text-[12px] leading-[14.522727012634277px]">
+          Custom Selection
+        </span>
+        <span
+          class="min-w-[44px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-md text-right font-bold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+          {{this.selectedRowIds.length}}/{{this.dataList.length}}
+        </span>
+      </div>
+      <div
+        class="gap-[24px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-end items-start grow basis-0">
+        <HmButton text="Cancel" size="md" variant="transparent"
+          class="flex-row shrink-0 justify-center items-center  " (onClick)="cancelOnClick($event)">
+        </HmButton>
+      
+          <CustomPop
+          [text]="'Rejected'"
+          [variant]="'error'"
+          [transform]="'normal'"
+          [Size]="'lg'"
+          [icon]="'i-[hm--check]'"
+
+          title="Reject"
+          subText="Are you sure you want to Reject this items ?"
+          [required]="true"
+
+          remarkPlaceHolder="Reason for approve (Optional)"
+
+          [butonText]="'Reject'"
+          [buttonSize]="'xxxl'"
+          [buttonVariant]="'success'"
+
+          [isRound]="true"
+          [popoverWidthClass]="'w-[693px]'"
+          [height]="'300px'"
+          (onPopConfirm)="rejectOnClick($event)"
+
+          class="flex-row shrink-0 justify-center items-center"
+        >
+          
+        </CustomPop>
+
+        <CustomPop
+        [text]="'Tranfer_To_RO'"
+        [variant]="'transfertoro'"
+        [transform]="'normal'"
+        [Size]="'lg'"
+        [icon]="'i-[hm--check]'"
+
+        title="Tranfer to RO"
+        subText="Are you sure you want to transfer this items to RO ?"
+
+        remarkPlaceHolder="Reason for approve (Optional)"
+
+        [butonText]="'Tranfer'"
+        [buttonSize]="'xxxl'"
+        [buttonVariant]="'success'"
+
+        [isRound]="true"
+        [popoverWidthClass]="'w-[693px]'"
+        [height]="'300px'"
+        (onPopConfirm)="tranferToROClick($event)"
+        class="flex-row shrink-0 justify-center items-center"
+      >
+        
+      </CustomPop>
+
+            <CustomPop
+              [text]="'Approved'"
+              [variant]="'success'"
+              [transform]="'normal'"
+              [Size]="'lg'"
+              [icon]="'i-[hm--check]'"
+
+              title="Approve"
+              subText="Are you sure you want to approve this items ?"
+
+              remarkPlaceHolder="Reason for approve (Optional)"
+
+              [butonText]="'Approved'"
+              [buttonSize]="'xxxl'"
+              [buttonVariant]="'success'"
+
+              [isRound]="true"
+              [popoverWidthClass]="'w-[693px]'"
+              [height]="'300px'"
+              (onPopConfirm)="approveOnClick($event)"
+              class="flex-row shrink-0 justify-center items-center"
+            >
+              
+            </CustomPop>
+      
+    </div>
+  </div>

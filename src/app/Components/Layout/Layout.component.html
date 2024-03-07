@@ -1,0 +1,104 @@
+<div
+  class="flex flex-col w-[100%]  lt-sm:h-fit shrink-0 justify-start items-start bg-white relative"
+  >
+  <div class="flex w-[100%] ">
+    <div
+    class="flex flex-col min-w-[134px] min-h-[55px] lt-sm:h-fit shrink-0 justify-start items-center pl-[8px] pr-[8px] pt-[7px] pb-[7px] bg-[#00333C]">
+    <img src="../../assets/logo/logo.svg" alt="logo" class="w-[85%] flex justify-center align-center pl-2 pr-3 pt-3" width="100%" height="auto">
+    <HmNavMenuLeft1 class="flex-row shrink-0 justify-start items-start" (onClick)="menuOnclick($event)"
+    navVariant="sidebar" [menuList]="navList" variant="primary"></HmNavMenuLeft1>
+  </div>  
+  <div class="w-[100%] overflow-x-hidden overflow-y-auto">
+    <div
+    class="sticky top-0 z-10 gap-[16px] flex flex-row w-[100%] min-h-[79px] lt-sm:h-fit shrink-0 justify-end items-center self-stretch pl-[24px] pr-[24px] pt-[12px] pb-[12px] bg-white bg-[#ffffffff] border-green-200 border-b-[1px]">
+    <div class="flex flex-row w-[100%] shrink-0 justify-start items-center self-stretch grow basis-0">
+      <!-- <div class="i-[hm--alignleft]">
+        <div class="shrink-0 justify-start items-start border-black border-[2p  x]"></div>
+      </div> -->
+        <!-- <span
+          class="w-[100%] min-h-[29px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-green-500 text-2xl text-left font-bold font-'Inter' text-[24px] leading-[29.045454025268555px]">
+          TBGPCCR
+        </span>
+        <span
+          class="w-[100%] min-h-[12px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-base-black text-2xs text-center font-normal font-'Inter' text-[10px] leading-[12.102272033691406px]">
+          Forest Department
+        </span> -->
+      <div class="flex flex-col text-green-900 font-normal text-2xl relative left-[1rem]">
+        {{currentTitle}}
+      </div>
+    </div>
+      <div
+        class="gap-[8px] flex flex-row min-w-[40px] min-h-[40px] lt-sm:h-fit shrink-0 rounded-[6px] justify-start items-start pl-[10px] pr-[23px] pt-[10px] pb-[10px] bg-white bg-[#ffffffff]">
+        <div>
+          <!-- <HmBadge variant="danger" size="xs" [text]="notifications.length"></HmBadge> -->
+          <HmIcon (onClick)="iconEvent(notifications.length)" icon="i-[hm--bell01]" color="text-gray-500" size="xl"></HmIcon>
+          
+          <span
+            class="absolute top-4 right-[10%] bg-red-50 text-red-700 rounded-full w-5 h-5 text-xs flex items-center justify-center">
+  
+            {{ notifications.length}}
+          </span>  
+        </div>
+        <ng-container *ngIf="ispopoveropen" #popoverContainer class="popover-container">
+          <div class="absolute z-50">
+            <div class="fixed z-10 top-14 right-0 flex  min-w-16 min-h-64 max-h-96  px-4 ">
+              <div
+                class="w-screen max-w-sm flex-auto flex-row rounded-3xl bg-white overflow-y-auto hide-scrollbar text-sm leading-6 shadow-lg ring-1 ring-gray-900/5 dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:border dark:border-darkhmc-600">
+                <div class="flex flex-row w-[100%] border-b-2 p-4 sticky top-0 bg-white z-50">
+                  <div class="flex flex-col w-[50%]">
+                    <h3 class="font-semibold text-lg">Notification</h3>
+                  </div>
+                  <div class="flex flex-col w-[50%]">
+                    <a
+                      class="flex-row flex justify-end shrink-0 items-center cursor-pointer hover:text-[#22c55e]"
+                      (click)="markAsread(notifications)"
+                    ><span class="border-b-2 border-black hover:border-[#22c55e]">Mark all as read</span></a>
+                  </div>
+                </div>
+                <div *ngFor="let notification of notifications" class="w-[100%] flex flex-row pt-4 pb-2 px-4 border-b-2 hover:bg-[#f1f1f1]" (click)="notificationRow(notification)">
+                  <div class="flex flex-col w-[84%]">
+                    <div class="text-gray-600 font-normal text-md">{{ notification.name }}</div>
+                    <div class="text-gray-400 font-normal text-sm">{{ notification.description }}</div>
+                  </div>
+                  <div class="flex flex-col w-[16%] justify-end">
+                    <span class="flex flex-row w-[100%] text-[75px] text-[#22c55e] justify-end pb-[20px]">.</span>
+                    <span class="text-gray-500">{{ notification.date }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+        <style>
+          .hide-scrollbar::-webkit-scrollbar {
+            width: 0.5em;
+          }
+  
+          .hide-scrollbar::-webkit-scrollbar-thumb {
+            background-color: transparent;
+          }
+        </style>
+      </div>
+      <HmAvatar [sourceImage]="profileImage" avatarVariant="circle" avatarSize="lg"
+        class="flex-col shrink-0 justify-center items-center" (onClick)="profileIconClick($event)"></HmAvatar>
+      <div class="flex-col w-4 mr-8 ">
+  
+        <HmMoreMenu type="icon" icon="i-[hm--chevrondown]" (onSelect)="getMenuData($event)" [list]="dropdownData">
+  
+        </HmMoreMenu>
+  
+      </div>
+    </div>
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+ </div>
+
+ <HmAlertbar
+  [type]="messageType" 
+  [message]="message"
+  [timeoutDuration]="alertTimeout"
+  [position]="position" 
+  (onClick)="handleAlertClick($event)"
+  [showAlert]="showAlert"
+></HmAlertbar>

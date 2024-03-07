@@ -38,14 +38,14 @@
               class="h-4 w-4 rounded border-gray-800 text-primary-600 focus:ring-primary-600"
             />
           </div>
-          <div class="ml-3 text-sm">
+          <div class="ml-3 text-xs">
             <HmLabel
               *ngIf="item.title"
               [transform]="label.transform"
               [fontSize]="label.fontSize"
               [fontWeight]="label.fontWeight"
               [text]="item.title"
-              class="font-medium text-gray-700 dark:text-darkhmc-300"
+              class="font-light text-white-400 dark:text-white-300"
             ></HmLabel>
             <ng-template
               [ngIf]="item.description"
@@ -68,7 +68,7 @@
         <div class="h-6">
           <input
             name="{{ label }}"
-            (ngModelChange)="checkBoXEvnt($event)"
+            (click)="checkBoXEvnt($event)"
             [(ngModel)]="value"
             type="checkbox"
             [ngClass]="[varients[variant]]"
