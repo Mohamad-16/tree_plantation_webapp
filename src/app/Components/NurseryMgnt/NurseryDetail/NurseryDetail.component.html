@@ -1,22 +1,13 @@
 <div
-  class="gap-[15px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start    pt-[16px]  bg-gray-50 bg-[#f9fafcff] w-[100%] relative min-h-[713px] min-w-[2000px]">
+  class="gap-[15px] flex flex-col  lt-sm:h-fit  justify-start items-start    pt-[16px]  bg-gray-50 bg-[#f9fafcff] w-[100%]   min-h-[713px] ">
   <div
-    class="gap-[8px] flex flex-row w-[100%] pl-[17px] min-h-[32px] lt-sm:h-fit shrink-0 justify-between items-center self-stretch ">
+    class="gap-[8px] flex flex-row w-[100%] pl-[17px] min-h-[32px] lt-sm:h-fit  justify-between items-center self-stretch ">
 
 
     <HmBreadCrumb [breadCrumbList]="breadCrumbList" [isIcon]="true" size="sm" breadType="primary" icon="default"
       variant="primary" breadCrumbIcon="default" (onSelect)="breadCrumbData($event)"
-      class="flex-row shrink-0 justify-start items-center"></HmBreadCrumb>
-    <!-- Edit menu -->
-
-    <!-- <div class="flex flex-row min-w-[112px] min-h-[37px] lt-sm:h-fit shrink-0 justify-start items-start">
-    <div *ngIf="!isEditSenario"
-      class="gap-[8px] flex flex-row min-w-[59px] min-h-[37px] lt-sm:h-fit shrink-0 justify-center items-center pl-[16px] pr-[16px] pt-[10px] pb-[10px]   ">
-      <HmButton text="Edit" size="sm" variant="green" textSize="sm" iconLeading="i-[hm--edit05]" (onClick)="editOnClick($event)"
-        class="min-w-[27px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-700 text-sm text-left font-semibold font-'Inter' text-[14px] leading-[16.94318199157715px]">
-      </HmButton>
-    </div>
-  </div> -->
+      class="flex-row  justify-start items-center"></HmBreadCrumb>
+ 
 
   </div>
 
@@ -24,25 +15,25 @@
 <form action="" [formGroup]="nurseryDetailForm">
 
   <div
-  class="gap-[20px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start ml-[24px] mr-[24px]  pl-[32px] pr-[32px] pt-[32px] pb-[32px] bg-white border border-gray-350 rounded-2xl w-[100%] min-w-[1130px] max-w-[1183px] relative min-h-[713px]">
+  class="gap-[20px] flex flex-col  lt-sm:h-fit  justify-start items-start ml-[24px] mr-[24px]  pl-[32px] pr-[32px] pt-[32px] pb-[32px] bg-white border border-gray-350 rounded-2xl    min-h-[713px]">
 
-  <div class="gap-[8px] flex flex-row w-[100%]   min-h-[37px] lt-sm:h-fit shrink-0   items-center self-stretch ">
+  <div class="gap-[8px] flex flex-row w-[100%]   min-h-[37px] lt-sm:h-fit    items-center self-stretch ">
     <HmLabel  textColor="text-green-900" fontSize="xxl" formControlName="nurseryName"></HmLabel>
     <HmBadge  [variant]="badgeVarient" size="sm" [text]="bageValue"></HmBadge>
 
 
   </div>
   <div
-    class="gap-[24px] flex flex-row  lt-sm:h-fit shrink-0 items-start   bg-white justify-start self-stretch   w-[100%] min-w-[616px] max-w-[1115px]   min-h-[713px]">
+    class="gap-[24px] flex flex-row  lt-sm:h-fit  items-start   content-center flex-wrap   justify-start self-stretch w-[100%] min-w-[354px]   min-h-[713px]" >
 
   <!-- left division -->
     <div 
-    class="gap-[40px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start self-stretch   bg-white min-w-[616px] max-w-[698px]">
+    class="gap-[40px] flex flex-col  lt-sm:h-fit  justify-start items-start self-stretch    w-3/4 min-w-[354px] " dynamicMaxWidth>
     
-    <div class="gap-[20px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start self-stretch  w-[100%]   ">
+    <div class="gap-[20px] flex flex-col  lt-sm:h-fit  justify-start items-start self-stretch  w-[100%]   ">
 
             <div
-            class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
+            class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
             <HmLabel text="NURSERY DETAILS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
               [textColor]="headerTextColor"></HmLabel>
           </div>
@@ -50,7 +41,7 @@
  
 
           <div
-          class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
+          class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap  justify-start items-start self-stretch">
           
           
           
@@ -60,15 +51,15 @@
       
     </div>
 
-    <div class="gap-[20px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start self-stretch  w-[100%]   ">
+    <div class="gap-[20px] flex flex-col  lt-sm:h-fit  justify-start items-start self-stretch  w-[100%]   ">
 
           <div
-          class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
+          class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
           <HmLabel text="OWNER DETAILS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
             [textColor]="headerTextColor"></HmLabel>
         </div>
         <div
-          class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
+          class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap  justify-start items-start self-stretch">
           <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Owner Name'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="owner" ></LabelText>
           <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Mobile Number'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="mobileNumber" ></LabelText>
           <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Email Id'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="emailId" ></LabelText>
@@ -76,15 +67,15 @@
 
     </div>
 
-    <div class="gap-[20px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start self-stretch  w-[100%]   ">
+    <div class="gap-[20px] flex flex-col  lt-sm:h-fit  justify-start items-start self-stretch  w-[100%]   ">
 
             <div
-            class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
+            class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
             <HmLabel text="LOCATION DETAILS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
               [textColor]="headerTextColor"></HmLabel>
           </div>
           <div
-            class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
+            class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap  justify-start items-start self-stretch">
             <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'Pincode'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="workLocationPincode" ></LabelText>
             <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Area'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="area" ></LabelText>
             <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'District'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="district" ></LabelText>
@@ -95,15 +86,15 @@
 
     </div>
 
-    <div class="gap-[20px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start self-stretch  w-[100%]   ">
+    <div class="gap-[20px] flex flex-col  lt-sm:h-fit  justify-start items-start self-stretch  w-[100%]   ">
 
               <div
-            class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
+            class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit  justify-start items-center self-stretch">
             <HmLabel text="RANGER OFFICER DETAILS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
               [textColor]="headerTextColor"></HmLabel>
           </div>
           <div
-            class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
+            class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap  justify-start items-start self-stretch">
             <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Ranger Officer Name'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="rangeOfficerName" ></LabelText>
           </div>
 
@@ -126,9 +117,9 @@
 
  
     <div
-      class="gap-[20px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start   bg-white   relative min-w-[354px]  max-with-[400px] min-h-[752px]">
+      class="gap-[20px] flex flex-col  lt-sm:h-fit  justify-start items-start     w-1/4 min-w-[354px]  max-w-[400px] min-h-[752px]  ">
       <div
-      class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
+      class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
       <HmLabel text="SAPLING DETAILS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
         [textColor]="headerTextColor"></HmLabel>
 
@@ -165,12 +156,12 @@
 
  
       <div
-        class="gap-[20px] flex flex-row w-[100%] max-w-[1206px] min-h-[80px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] shadow-[0px_4px_8px_-2px_#10182819]">
+        class="gap-[20px] flex flex-row w-[100%] max-w-[1206px] min-h-[80px] lt-sm:h-fit  justify-center items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] shadow-[0px_4px_8px_-2px_#10182819]">
      
         <div id="button"
-          class="gap-[24px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-end items-start grow basis-0">
+          class="gap-[24px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit  justify-end items-start grow basis-0">
           <HmButton text="Cancel" size="md" variant="secondary1"
-            class="flex-row shrink-0 justify-center items-center float-right"  (onClick)="cancelOnClick($event)"
+            class="flex-row  justify-center items-center float-right"  (onClick)="cancelOnClick($event)"
              ></HmButton>
 
 

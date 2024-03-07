@@ -36,7 +36,7 @@ export class HmButton implements OnInit {
   @Output() onClick: EventEmitter<any> = new EventEmitter(); // for emit the output event
 
 
-  @Input() gap: string = '[20px]'
+  @Input() gap: string = '[8px]'
   @Input() customWidth: string = ''
   @Input() justifyContent: string = 'justify-center';
   @Input() fileData: fileUploadDownload[] = [];
