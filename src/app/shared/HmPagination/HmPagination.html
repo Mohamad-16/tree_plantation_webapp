@@ -1,11 +1,7 @@
 
 
 <ng-container *ngIf="paginationVariant == 'primary'">
-<<<<<<< HEAD
-  <nav class="flex items-center justify-between px-4 py-1 md:px-4 sm:px-0 dark:bg-darkhmc-800 dark:text-darkhmc-300">
-=======
   <nav class="flex items-center justify-between px-4 py-1 md:px-4 sm:px-0 dark:bg-darkhmc-800 dark:text-darkhmc-300" [ngStyle]="{'padding-bottom': pad_bottom }">
->>>>>>> working
     <div class="-mt-px flex w-0 space-x-2 flex-1">
         <HmButton routerLink="/" [variant]="variant" [ngClass]="(pageNumber == 1) ? 'opacity-50 pointer-events-none' : ''" size="xs" iconLeading="i-[hm--arrowleft]" text="{{ leftText }}" (click)="changePage(pageNumber - 1,'prev')"
         [isFullWidth]="false"></HmButton>
@@ -32,10 +28,6 @@
         </ng-container>
     </div>
     <div class="-mt-px flex w-0 pt-1 flex-1 justify-end">
-<<<<<<< HEAD
-          <HmButton routerLink="/" [variant]="variant" [ngClass]="(pageNumber == pages.length) ? 'opacity-50 pointer-events-none' : ''" size="xs" iconTrailing="i-[hm--arrowright]" text="{{ rightText }}" (click)="changePage(pageNumber + 1,'next')"
-          [isFullWidth]="false"></HmButton>
-=======
       <div class="flex items-center space-x-2 mr-2">
         <div class="relative    text-left">
           <div>
@@ -66,7 +58,6 @@
       </div>
       <HmButton routerLink="/" [variant]="variant" [ngClass]="(pageNumber == pages.length) ? 'opacity-50 pointer-events-none' : ''" size="xs" iconTrailing="i-[hm--arrowright]" text="{{ rightText }}" (click)="changePage(pageNumber + 1,'next')"
       [isFullWidth]="false"></HmButton>
->>>>>>> working
     </div>
   </nav>
 </ng-container>

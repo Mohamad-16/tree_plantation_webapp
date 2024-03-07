@@ -131,15 +131,6 @@ data: any;
     this.dataTableConstantData = this.dataTableList;
     this.columnListArr = this.columnList;
     // this.displayedItems = this.dataListArr.slice(0, this.pageSize);
-<<<<<<< HEAD
-    // console.log(this.columnList);
-    // console.log(this.badgeData);
-    // console.log(this.initialTemplate);
-    // console.log(this.dataTableList, 'dataTableList')
-
-
-=======
->>>>>>> working
     this.columnListArr.forEach((element: any, index: any) => {
       if (
         element.type == 'phone' ||
@@ -177,15 +168,6 @@ data: any;
     this.dataTableList = this.dataListArr;
     this.dataTableConstantData = this.dataTableList;
     this.columnListArr = this.columnList;
-<<<<<<< HEAD
-    // this.displayedItems = this.dataListArr.slice(0, this.pageSize);
-    // console.log(this.columnList);
-    // console.log(this.badgeData);
-    // console.log(this.initialTemplate);
-
-
-=======
->>>>>>> working
     this.columnListArr.forEach((element: any, index: any) => {
       if (
         element.type == 'phone' ||
@@ -345,10 +327,6 @@ data: any;
 
   onOptionClick(option: string) {
 
-<<<<<<< HEAD
-    // console.log('Selected option:', option);
-=======
->>>>>>> working
     this.selectedOption = option;
     this.isPopoverOpen = false;
   }
@@ -454,17 +432,9 @@ data: any;
     this.onFilterEmit.emit(this.filterShow);
   }
   onClickExpand(event: any, data: any) {
-<<<<<<< HEAD
-    // console.log(data);
     this.childEvent.emit(data);
   }
   clickFileAttachement(data: any) {
-    // console.log(data);
-=======
-    this.childEvent.emit(data);
-  }
-  clickFileAttachement(data: any) {
->>>>>>> working
     this.fileAttachmentEventEvent.emit(data)
   }
 

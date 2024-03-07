@@ -96,10 +96,6 @@ export class HmMoreMenu implements OnInit {
 
   constructor(private elementRef: ElementRef) { }
   ngOnInit(): void {
-<<<<<<< HEAD
-    // console.log(this.iconTrailing);
-=======
->>>>>>> working
 
   }
   /**

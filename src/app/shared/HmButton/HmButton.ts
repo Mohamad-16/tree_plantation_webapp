@@ -47,13 +47,6 @@ export class HmButton implements OnInit {
 
 
   ngOnInit() {
-<<<<<<< HEAD
-    // console.log(this.iconTrailing);
-    // console.log(this.iconLeading);
-    // console.log("----disable",this.disable)
-=======
-
->>>>>>> working
   }
 
   onChange: any = () => {};

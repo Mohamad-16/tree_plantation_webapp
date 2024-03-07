@@ -23,10 +23,6 @@ export class HmUnorderlist implements OnInit {
   
     ngOnInit(): void {
       this.showListData=this.listData
-<<<<<<< HEAD
-      // console.log(this.showListData);
-=======
->>>>>>> working
       
     }
     

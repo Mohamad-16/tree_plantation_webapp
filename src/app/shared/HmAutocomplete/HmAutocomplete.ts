@@ -120,14 +120,7 @@ export class HmAutocomplete implements OnInit,OnChanges {
     }
   
     if (changes['selectedValue']) {
-<<<<<<< HEAD
-      // if(this.selectedValue != ''){
-        this.selectedItem = this.selectedValue;
-        // console.log("------selectedItem",this.selectedItem);
-      // }
-=======
       this.selectedItem = this.selectedValue;
->>>>>>> working
     }
   }
   
@@ -148,10 +141,6 @@ export class HmAutocomplete implements OnInit,OnChanges {
     
     if (this.selectedValue !== '') {
       this.selectedItem = this.selectedValue;
-<<<<<<< HEAD
-      // console.log("------selectedItem",this.selectedItem);
-=======
->>>>>>> working
     }
   }
   
@@ -205,10 +194,6 @@ export class HmAutocomplete implements OnInit,OnChanges {
   }
 
   eventData(event:any){
-<<<<<<< HEAD
-    // console.log(1);
-=======
->>>>>>> working
     this.filteredData=this.dataList
     this.onClearInput.emit(event);
   }
@@ -228,10 +213,6 @@ export class HmAutocomplete implements OnInit,OnChanges {
    * @param event Input Event
    */
   onInputChanges(event: any): void {
-<<<<<<< HEAD
-    // console.log(11111);
-=======
->>>>>>> working
     
     this.query = event.target.value;
     
@@ -270,10 +251,6 @@ export class HmAutocomplete implements OnInit,OnChanges {
   }
 
   onKeyupEvent(event:any){
-<<<<<<< HEAD
-    // console.log(event);
-=======
->>>>>>> working
     
     this.onKeyup.emit(event)
   }

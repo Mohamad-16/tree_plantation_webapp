@@ -89,10 +89,6 @@ export class HmCheckbox implements OnInit {
     if (this.inputList) {
       this.inputData = this.inputList;
     }
-<<<<<<< HEAD
-    // console.log(this.label);
-=======
->>>>>>> working
   }
 }
 interface Varient {

@@ -134,19 +134,9 @@ export class HmAvatar implements ControlValueAccessor {
     bottom: 'bottom-0',
   };
   ngOnInit(): void {
-<<<<<<< HEAD
-    // console.log(this.sourceImage);
-    // console.log('isSourceImage:', this.isSourceImage);
-    // console.log("hameed");
     
    }
    ngOnChanges(changes: SimpleChanges): void {
-    // console.log(this.sourceImage);
-=======
-    
-   }
-   ngOnChanges(changes: SimpleChanges): void {
->>>>>>> working
    }
    
   /**

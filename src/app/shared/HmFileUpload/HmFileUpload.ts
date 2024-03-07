@@ -74,11 +74,6 @@ export class HmFileUpload implements ControlValueAccessor, OnChanges {
   previewList: Array<any> = [];
   errorMessage: string = '';
 
-<<<<<<< HEAD
-  ngOnChanges(changes: SimpleChanges): void {
-    this.fileData = this.fileData
-    // console.log(this.fileData, "fileData")
-=======
 
 
 
@@ -93,7 +88,6 @@ export class HmFileUpload implements ControlValueAccessor, OnChanges {
     if (value !== undefined) {
       this.fileData = value;
     }
->>>>>>> working
   }
 
   registerOnChange(fn: any): void {
@@ -127,29 +121,6 @@ export class HmFileUpload implements ControlValueAccessor, OnChanges {
 
   uploadFileByClick(event: any) {
     let files = event.target.files;
-<<<<<<< HEAD
-    // console.log(files);
-    
-    let error=[]
-    files=Array.from(files).filter((element:any,index:any) => {
-      if (this.allowedTypes.includes(element.type)) {
-        return element
-      }
-      else{
-        error.push(index)
-      }
-      
-    });
-
-    if (error.length != 0) {
-      const error = this.allowedTypes.join(',')
-      let errorMessage = '"Please upload ' + error + ' format only'
-      this.errorEvent.emit(errorMessage)
-    }
-    
-    
-=======
->>>>>>> working
     if (files && files.length > 0) {
       // Check if the maximum file count has been reached
       if (this.isMultiple && this.fileData.length + files.length > this.maxFileCount) {
@@ -213,13 +184,8 @@ export class HmFileUpload implements ControlValueAccessor, OnChanges {
    * @param event 
    */
   removeFile(item: any) {
-<<<<<<< HEAD
-    // console.log(item)
-    this.fileList.splice(this.fileList.findIndex((element: any) => element.name === item.fileName), 1);
-=======
     console.log(item)
     this.fileList.splice(this.fileList.findIndex((element: any) => element.fileName === item.fileName), 1);
->>>>>>> working
     this.fileData.splice(this.fileData.findIndex((element: any) => element.fileName === item.fileName), 1);
     this.onUpload.emit(this.fileData);
   }

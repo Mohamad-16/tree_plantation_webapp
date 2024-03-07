@@ -28,11 +28,6 @@ export class HmTab implements OnInit {
    * parse the tabList data and store tabDataList
    */
   ngOnInit(): void {
-<<<<<<< HEAD
-    // console.log('tabVariant',this.tabVariant);
-    // console.log(this.tabList,'tabList')
-=======
->>>>>>> working
 
   }
   tabVariantData:any={
@@ -51,15 +46,8 @@ export class HmTab implements OnInit {
       let currentData = { ...data, "current": false }
       return currentData;
     })
-<<<<<<< HEAD
-    // console.log("Tab Change :", this.tabList);
     this.tabList[item].current = true;
     this.onSelectTabs.emit(event);
-    // console.log(this.tabList ,'this.tabList');
-=======
-    this.tabList[item].current = true;
-    this.onSelectTabs.emit(event);
->>>>>>> working
     
   }
 

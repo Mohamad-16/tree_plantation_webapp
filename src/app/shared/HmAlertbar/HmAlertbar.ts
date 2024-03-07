@@ -57,11 +57,6 @@ export class HmAlertbar implements OnInit, OnChanges {
 
 
   ngOnInit(): void {
-<<<<<<< HEAD
-    // console.log(this.message);
-=======
-
->>>>>>> working
   }
 
   ngOnChanges(changes: SimpleChanges): void {
