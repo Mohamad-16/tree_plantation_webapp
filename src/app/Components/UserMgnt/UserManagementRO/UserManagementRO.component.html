@@ -206,10 +206,10 @@
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                     <HmDropdown label="Division" [dataList]="divisionalList" placeHolder="Select the Division"
-                      [isRequired]="controlHasErrors('workLocationDivision' )"
-                      [requiredMsg]="getErrorMessageForControl('workLocationDivision')"
+                      [isRequired]="controlHasErrors('workLocationDistrict' )"
+                      [requiredMsg]="getErrorMessageForControl('workLocationDistrict')"
                       class="flex-col shrink-0 justify-start items-start flex-grow-1 w-full" listDisplayKey="value"
-                      listValueKey="key" formControlName="workLocationDivision">
+                      listValueKey="key" formControlName="workLocationDistrict">
                     </HmDropdown>
 
 
@@ -219,10 +219,10 @@
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start">
                     <HmDropdown label="Range" [dataList]="pageList" placeHolder="Select the Range"
-                      [isRequired]="controlHasErrors('workLocationRange' )"
-                      [requiredMsg]="getErrorMessageForControl('workLocationRange')"
-                      class="flex-col shrink-0 justify-start items-start w-full" listDisplayKey="value"
-                      listValueKey="key" formControlName="workLocationRange">
+                      [isRequired]="controlHasErrors('workLocationArea' )"
+                      [requiredMsg]="getErrorMessageForControl('workLocationArea')"
+                      class="flex-col shrink-0 justify-start items-start flex-grow-1 w-full" listDisplayKey="value"
+                      listValueKey="key" formControlName="workLocationArea">
                     </HmDropdown>
 
 
