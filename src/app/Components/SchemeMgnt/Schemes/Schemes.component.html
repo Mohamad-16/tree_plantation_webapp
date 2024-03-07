@@ -404,27 +404,21 @@
               </div>
               <div
                 class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
-                <HmInputBox label="Pincode" placeHolder="632312" formControlName="pincode" [maxLength]="6"
-                  [minlength]="6" [requiredMsg]="getErrorMessageForControl('pincode')"
-                  [isRequired]="controlHasErrors('venue')" [isRequired]="controlHasErrors('pincode')"
-                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
-                  (onInputvalueChange)="pincodeChange($event)">
-                </HmInputBox>
+                 
+                <HmDropdown placeHolder="Select Circle" label="Circle" [dataList]="districtList"
+                [requiredMsg]="getErrorMessageForControl('circle')" [isRequired]="controlHasErrors('circle')"
+                [listDisplayKey]="'value'" [listValueKey]="'key'" [value]="''" formControlName="circle"
+                class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start self-stretch"
+              ></HmDropdown>
 
-
-                <!-- <HmInputBox label="Pincode" placeHolder="632312" formControlName="pincode" inputType="string"
-                  [maxLength]="6" [minlength]="6" [requiredMsg]="getErrorMessageForControl('pincode')"
-                  [isRequired]="controlHasErrors('pincode')"
-                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
-                  (onInputvalueChange)="pincodeChange($event)">
-                </HmInputBox> -->
+                
 
               </div>
 
               <div
                 class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
-                <HmDropdown placeHolder="Select District" label="District" [dataList]="districtList"
+                <HmDropdown placeHolder="Select Division" label="Division" [dataList]="districtList"
                   [requiredMsg]="getErrorMessageForControl('district')" [isRequired]="controlHasErrors('district')"
                   [listDisplayKey]="'value'" [listValueKey]="'key'" [value]="''" formControlName="district"
                   class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start self-stretch"
@@ -438,7 +432,7 @@
 
 
 
-                <HmDropdown placeHolder="Select Area" label="Area" [dataList]="areaList" [listDisplayKey]="'value'"
+                <HmDropdown placeHolder="Select Range" label="Range" [dataList]="areaList" [listDisplayKey]="'value'"
                   [requiredMsg]="getErrorMessageForControl('area')" [isRequired]="controlHasErrors('area')"
                   [listValueKey]="'key'" [value]="''" formControlName="area"
                   class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start self-stretch"
