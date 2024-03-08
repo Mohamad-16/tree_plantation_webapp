@@ -291,41 +291,7 @@ export class ApiService {
     }
   }
 
-  async addDFO(payload: addDFO): Promise<any> {
-    const headers = new HttpHeaders({
-      'content-type': 'application/json',
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http.post<any>(this.apiUrl + `webAdmin/addDFO`, payload, {
-        headers: headers,
-      }).toPromise();
-      return response;
-    } catch (error) {
-      throw error;
-    }
-  }
-
-  // async getGetDetails()
-  async getDFODetails(id: number): Promise<any> {
-    const headers = new HttpHeaders({
-      'content-type': 'application/json',
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http.get<any>(this.apiUrl + `admins/${id}`, {
-        headers: headers,
-        
-      }).toPromise();
-      // console.log("DFO response",response);
-      
-      return response;
-    } catch (error) {
-      throw error;
-    }
-  }
+ 
   async getRODetails(id: number): Promise<any> {
     const headers = new HttpHeaders({
       'content-type': 'application/json',
