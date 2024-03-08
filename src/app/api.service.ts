@@ -436,26 +436,6 @@ export class ApiService {
     }
   }
 
-  // nursery management api
-
-  async getNurseryList(body: any): Promise<any> {
-    const headers = new HttpHeaders({
-      'content-type': 'application/json',
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http.post<any>(this.apiUrl + 'nurseries/list', body, {
-        headers: headers,
-      }).toPromise();
-
-      // You can modify the response here if needed
-      return response;
-    } catch (error) {
-      throw error; // Rethrow the error to be handled by the calling code
-    }
-  }
-
   async getPincodes(pincode: string): Promise<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
@@ -490,41 +470,6 @@ export class ApiService {
       return response;
     } catch (error) {
       throw error; // Rethrow the error to be handled by the calling code
-    }
-  }
-
-  async addNursery(body: any): Promise<any> {
-    const headers = new HttpHeaders({
-      'content-type': 'application/json',
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http.post<any>(this.apiUrl + 'webAdmin/nurseryAdd', body, {
-        headers: headers,
-      }).toPromise();
-
-      // You can modify the response here if needed
-      return response;
-    } catch (error) {
-      throw error; // Rethrow the error to be handled by the calling code
-    }
-  }
-
-  async nurseryUpdate(id: any, body: any): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http.put<any>(this.apiUrl + `nurseries/${id}`, body, {
-        headers: headers,
-      }).toPromise();
-
-      return response;
-    } catch (error) {
-      throw error;
     }
   }
 
@@ -579,24 +524,6 @@ export class ApiService {
       throw error;
     }
   }
-
-  async nurseryDelete(id: number): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http.delete<any>(this.apiUrl + 'webAdmin/deleteNursery/' + id, {
-        headers: headers,
-      }).toPromise();
-
-      return response;
-    } catch (error) {
-      throw error;
-    }
-  }
-
 
 
   getDistricts(): Observable<any> {
