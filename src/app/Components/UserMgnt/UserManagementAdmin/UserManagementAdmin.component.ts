@@ -10,6 +10,7 @@ import { ApiService } from "@app/api.service";
 import { Subscription } from "rxjs";
 import { ValidateService } from "@app/Services/Common/validate.service";
 import {
+  EmailValidator,
   FormBuilder,
   FormGroup,
   ValidationErrors,
@@ -174,16 +175,15 @@ export class UserManagementAdminComponent {
 
   constructor(
     private router: Router,
-    private http: HttpClient,
     private dfoService: DfoService,
     private alertService: AlertService,
     public apiService: ApiService,
     private cdr: ChangeDetectorRef,
     private commonService: CommonService,
-    private validService: ValidateService,
+    private validatorService: ValidateService,
     private authservice: AuthService,
     private detailService: DetailService,
-    private masterDataService: MasterDataApiService
+    private masterDataService: MasterDataApiService,
   ) {}
 
   ngOnInit(): void {
@@ -351,12 +351,16 @@ export class UserManagementAdminComponent {
 
     this.dfoService.getDFODetails(id).subscribe(
       (response: any) => {
-        if (response && response["error"] == false) {
+        if (response) {
           this.loading = false;
           const dfoDetail = response.adminsDetail;
           this.assignValuesToDfoForm(dfoDetail);
+
+          this.isSlideOverVisible = true;
+          this.isEditScenario = true;
+
         } else {
-          console.error("Invalid response format");
+          console.error("Invalid response format", response);
         }
       },
       (error: any) => {
@@ -420,14 +424,14 @@ export class UserManagementAdminComponent {
 
     this.dfoForm = this.fb.group({
       roleId: [1, Validators.required],
-      adminId: [],
+      adminId: [0],
       firstName: ["", Validators.required],
       lastName: [""],
       mobileNumber: [
         "",
-        [Validators.required, this.validService.indianMobileValidator()],
+        [Validators.required, this.validatorService.indianMobileValidator()],
       ],
-      emailId: ["", [Validators.email, Validators.required]],
+      emailId: ["",Validators.required ],
       department: ["Tamil Nadu Forest Department"],
       workLocationCircle: ["", Validators.required],
       workLocationDistrict: ["", [Validators.required]],
@@ -437,11 +441,23 @@ export class UserManagementAdminComponent {
       isActive: [false],
       updated_by: [adminId],
     });
+    this.setupValidators();  
 
     this.dfoForm.markAsPristine();
     this.dfoForm.markAsUntouched();
 
     this.cdr.detectChanges();
+  }
+
+  setupValidators() {
+    // Get a reference to the email control
+    const emailControl = this.dfoForm.get('emailId');
+  
+    // Set up dynamic validators based on the form value
+    emailControl?.setValidators([
+      Validators.email,
+      this.validatorService.emailExistValidator(this.dfoService, this.dfoForm.value.adminId)
+    ]);
   }
 
   // Function to assign values to the dfoForm FormGroup
@@ -452,7 +468,7 @@ export class UserManagementAdminComponent {
 
     this.dfoForm.setValue({
       roleId: 1,
-      adminId: obj.adminId,
+      adminId: obj.adminId || 0,
       firstName: obj.firstName || "",
       lastName: obj.lastName || "",
       mobileNumber: obj.mobileNumber || null,
@@ -466,7 +482,7 @@ export class UserManagementAdminComponent {
       updated_on: currentDate,
       updated_by: adminId,
     });
-
+    this.setupValidators() 
     this.cdr.detectChanges();
   }
 
@@ -491,40 +507,9 @@ export class UserManagementAdminComponent {
     return !!control && control.invalid && (control.touched || control.dirty);
   }
 
-  // Function to get error message for a specific control
-  getErrorMessageForControl(controlName: string): string {
-    const control = this.dfoForm.get(controlName);
-    if (!control || !control.errors) {
-      return "";
-    }
-
-    const errors: ValidationErrors = control.errors;
-
-    if (errors["required"]) {
-      return "This field is required.";
-    }
-
-    if (errors["email"]) {
-      return "Invalid email format.";
-    }
-
-    if (errors["minlength"]) {
-      return `Value must be at least ${errors["minlength"].requiredLength} characters long.`;
-    }
-
-    if (errors["maxlength"]) {
-      return `Value cannot exceed ${errors["maxlength"].requiredLength} characters.`;
-    }
-
-    if (errors["pattern"]) {
-      return "Invalid format.";
-    }
-
-    if (errors["indianMobile"]) {
-      return "Invalid mobile number or Enter 10 digit.";
-    }
-
-    return "";
+  getErrorMessage(controlName: string) : string {
+   return this.validatorService.getErrorMessageForControl(controlName, this.dfoForm)
+     
   }
 
   tabChange(event: any) {
@@ -557,32 +542,55 @@ export class UserManagementAdminComponent {
       console.log("circlelist", this.circleList);
     });
   }
-
+ 
   onCircleChange(event: any) {
     const circle = this.dfoForm.value.workLocationCircle;
 
+    this.getdivisionList(circle);
+  }
+
+  getdivisionList(circle: string) {
     this.dfoService
       .getDFOList(null, null, null, circle, null)
       .subscribe((dataList: any) => {
+        // Filter active admins from dataList.adminsList
+        const activeAdmins = dataList.adminsList.filter(
+          (admin: any) => admin.isActive
+        );
+
         this.masterDataService
           .getDivisionListByCircle(circle)
           .subscribe((data: any) => {
-            const dataList = data.divisionList.map((item: any) => ({
+            const dataListDivision = data.divisionList.map((item: any) => ({
               key: item.division,
               value: item.division,
             }));
             this.cdr.detectChanges();
-            console.log("DivisionList", dataList);
-            const filteredDivisions = dataList.filter((district: any) => {
-              return dataList.adminsList.some(
-                (admin: any) =>
-                  admin.workLocationDistrict === district.value &&
-                  admin.isActive
-              );
-            });
-            console.log("Filtered dicision", filteredDivisions);
-          });
+            // Pass activeAdmins to filterDivisionList
+            this.filterDivisionList(activeAdmins, dataListDivision);          });
       });
+  }
+
+  filterDivisionList(activeAdmins: any[], dataListDivision: any[]) {
+    // Check if the active admin list is empty
+    if (activeAdmins.length === 0) {
+      this.divisionalList = dataListDivision;
+      return; // Return full division list
+    }
+    const adminId = this.dfoForm.value.adminId;
+    this.divisionalList = dataListDivision.filter((district: any) => {
+      // Use the some() method to check if any active admin matches the condition
+      return activeAdmins.some((admin: any) => {
+        // Return true if workLocationDistrict matches the district value
+       
+        return (
+          admin.workLocationDistrict != district.value &&
+          admin.admin_id != adminId
+        );
+      });
+    });
+
+    console.log("Filtered division", this.divisionalList);
   }
 
   PasswordIconClick(event: any) {
@@ -635,8 +643,9 @@ export class UserManagementAdminComponent {
 
   onMultiIconClink(event: any) {
     this.initDFOFrom();
+
     const dfoId = event.data.admin_id;
-    const workLocationDivision = event.data.workLocationDistrict;
+    const circle = event.data.workLocationCircle;
 
     this.masterDataService.getCircleList().subscribe((data: any) => {
       this.circleList = data.circleList.map((item: any) => ({
@@ -648,16 +657,12 @@ export class UserManagementAdminComponent {
     });
 
     if (event.type == "edit") {
-      this.masterDataService
-        .getDivisionListByCircle(workLocationDivision)
-        .subscribe((data: any) => {
-          this.isSlideOverVisible = true;
-          this.isEditScenario = true;
+      
+      this.getdivisionList(circle);
+     
+      this.getDFODetails(dfoId);
 
-          this.districtList = data.divisionList;
-          this.cdr.detectChanges();
-          this.getDFODetails(dfoId);
-        });
+
     } else if (event.type == "delete") {
       this.onDeleteDFO(dfoId);
       this.isSlideOverVisible = false;
