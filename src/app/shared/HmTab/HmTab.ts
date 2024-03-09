@@ -33,7 +33,7 @@ export class HmTab implements OnInit {
   tabVariantData:any={
     ButtonPrimary:"text-hmc-600 !bg-hmc-100 dark:!bg-slate-950 dark:!text-white",
     ButtonGray:"bg-gray-100 border border-slate-200  text-gray-900 dark:!bg-slate-950 dark:!text-white",
-    Underline:"!border-orbis-900 text-green-500 bg-transparent dark:!border-slate-500 dark:!bg-slate-950 dark:!text-white",
+    Underline:"!border-orbis-900 text-[#29BC72] bg-transparent border-b-2 border-[#29BC72] dark:!border-slate-500 dark:!bg-slate-950 dark:!text-white",
     UnderlineFilled:"!border-hmc-500!text-hmc-600!bg-hmc-100 dark:!border-slate-500 dark:!bg-slate-950 dark:!text-white",
     ButtonWhiteBorder:"bg-white shadow-md rounded  text-gray-900 dark:!bg-slate-950 dark:!text-white"
   }
