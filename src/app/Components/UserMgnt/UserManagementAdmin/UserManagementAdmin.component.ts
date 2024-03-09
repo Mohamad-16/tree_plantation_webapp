@@ -630,15 +630,16 @@ export class UserManagementAdminComponent {
   }
 
   onPageChange(event: any) {
-    this.index = (event.activePage - 1) * 10;
+    
+    this.index = (event.activePage - 1) * event.listPerPage;;
     this.limit = event.listPerPage;
     this.getDFOTableData(this.limit, this.index, this.search_by, null, null);
   }
 
   onPerpagechange(event: any) {
-    const index = 0;
+    this.index = 0;
     this.limit = event.listPerPage;
-    this.getDFOTableData(this.limit, index, this.search_by, null, null);
+    this.getDFOTableData(this.limit, this.index, this.search_by, null, null);
   }
 
   onMultiIconClink(event: any) {
