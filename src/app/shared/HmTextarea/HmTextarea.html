@@ -17,7 +17,8 @@
  <div>
   <HmLabel *ngIf="label" [text]="label"></HmLabel>
   <div class="mt-1">
-    <textarea name="" id="" [disabled]="isDisabled" (keyup)="onKeyupChange($event)" (blur)="onBlurChange($event)" [(ngModel)]="value" [style.height.px]="textareaHeight"
+    <textarea name="" id="" [style.height.px]="textareaHeight"
+      (keyup)="onKeyupChange($event)" (blur)="onBlurChange($event)" [value]="value"
       (ngModelChange)="onValueChange($event)" (focus)="onFocusChange($event)" [cols]="column"
       [ngClass]="{ 'border-1 border-red-500': isRequired, 'bg-gray-100': isDisabled }" [rows]="rows ? rows : '3'"
       [placeholder]="placeHolder ? placeHolder : ''" [formControl]="control"
@@ -27,3 +28,4 @@
     </ng-template>
   </div>
 </div>
+

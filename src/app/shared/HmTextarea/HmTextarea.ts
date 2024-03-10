@@ -52,9 +52,9 @@ export class HmTextarea implements OnInit,ControlValueAccessor  {
    */
   writeValue(obj: any): void {
     if (obj !== undefined && obj !== null) {
-      this.value = obj;
+      this.control.setValue(obj);
     } else {
-      this.value = '';  
+      this.control.setValue('');
     }
   }
   
@@ -81,9 +81,9 @@ export class HmTextarea implements OnInit,ControlValueAccessor  {
   }
 
   ngOnInit(): void {
+    this.control = new FormControl({ value: this.value, disabled: this.isDisabled });
+  
     this.onEmittedFormControl.emit(this.control);
-
-    
   }
 
   

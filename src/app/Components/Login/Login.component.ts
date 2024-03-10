@@ -112,6 +112,7 @@ export class LoginComponent {
         if (response) {
           this.authService.removeUserData();
           this.authService.storeUserData(response);
+          
           this.router.navigate(["/layout/dashboard"]); // Example navigation
 
           const messageType = "successNew"; // Example message type

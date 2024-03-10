@@ -15,11 +15,17 @@ export class ProfileService {
 
   private token: string = "";
 
-  constructor(private http: HttpClient, private authservice: AuthService) {}
 
-  ngOnInit(): void {
-    this.token = this.authservice.getUserData().token;
+  constructor(private http: HttpClient, private authservice: AuthService) {
+    this.initToken();
   }
+
+  initToken(): void {
+    this.token = this.authservice.getUserData().token;
+    
+  }
+
+  
 
   getDFODetails(id: number): Observable<any> {
     const headers = new HttpHeaders({
