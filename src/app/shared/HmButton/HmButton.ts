@@ -73,7 +73,7 @@ export class HmButton implements OnInit {
 
   /**
    * Handles click
-   * @param event 
+   * @param event
    */
   handleClick(event: any) {
     if (!this.disable)
@@ -81,7 +81,7 @@ export class HmButton implements OnInit {
   }
 
   handleFileClick(file: fileUploadDownload) {
-    
+
     if (!this.disable)
       this.filePathClicked.emit(file);
       this.onTouch();
@@ -122,8 +122,8 @@ export class HmButton implements OnInit {
     green: 'text-green-500 border border-green-500 dark:border-green-500 shadow-none hover:shadow hover:text-black',
     secondary1: ' text-black border border-gray-300 bg-white',
     secondary2: ' text-black border border-gray-300 bg-gray-300',
-    fileVariant: 'text-blue-500 bg-white underline border-transparent dark:border-transparent shadow-none'
-
+    fileVariant: 'text-blue-500 bg-white underline border-transparent dark:border-transparent shadow-none',
+    secondary3: ' text-gray-500 border border-gray-300 bg-white',
 
   };
   /**

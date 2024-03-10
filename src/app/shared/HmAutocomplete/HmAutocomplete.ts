@@ -209,6 +209,7 @@ export class HmAutocomplete implements OnInit,OnChanges , ControlValueAccessor  
   }
 
   eventData(event:any){
+    this.selectedItem = '';
     this.filteredData=this.dataList
     this.onClearInput.emit(event);
   }
