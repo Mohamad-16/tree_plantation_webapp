@@ -4,13 +4,35 @@ import { Router } from "@angular/router";
 import { SaplingServiceService } from "@app/Services/SaplingRequest/sapling-service.service";
 import { AuthService } from "@app/Services/Common/auth.service";
 import { QueryParam } from "@app/Interface/QueryParams/query-param";
+import { Column } from "@app/Interface/QueryParams/filter";
 
 @Component({
   selector: "sapling-management-component, SaplingManagementComponent",
   templateUrl: './SaplingManagement.component.html', styleUrls: ['./SaplingManagement.component.css']
 })
 export class SaplingManagementComponent implements OnInit {
+i: any;
+cancelOn($event: any) {
+throw new Error('Method not implemented.');
+}
+closeSlides() {
+  this.isSlideOverOpen = false; // Set the flag to close the slide-over component
+}
+
+onSubmit() {
+throw new Error('Method not implemented.');
+}
+  FilterIcon(event: any) {
+    if (!this.isSlideOverOpen) {
+      this.isSlideOverOpen = true;
+      // Your existing code to open the slide-over goes here
+    }
+  }
+
+  isSlideOverOpen: boolean= false;
+
   total: number = 0;
+  currentTabIndex: number = 0;
   limit: number = 10;
   index: number = 0;
   searchValue = "";
@@ -24,6 +46,7 @@ export class SaplingManagementComponent implements OnInit {
   dataList: any[] = [];
   autoApproved: boolean | undefined;
   loading: boolean = false;
+
 
 
   constructor(public apiService: ApiService, private saplingService: SaplingServiceService, private authService: AuthService, private router: Router) {
@@ -74,7 +97,7 @@ export class SaplingManagementComponent implements OnInit {
               "tableName": "saplingRequests",
               "fieldName": "autoApproved",
               "operator": "=",
-              "fieldValue": false       // auto - > true /  false 
+              "fieldValue": false       // auto - > true /  false
             },
 
 
@@ -132,7 +155,7 @@ export class SaplingManagementComponent implements OnInit {
               "tableName": "saplingRequests",
               "fieldName": "autoApproved",
               "operator": "=",
-              "fieldValue": false       // auto - > true /  false 
+              "fieldValue": false       // auto - > true /  false
             },
           ]
         };
@@ -146,12 +169,14 @@ export class SaplingManagementComponent implements OnInit {
 
   queryOptions!: QueryParam
 
-
+  columnlist: Column[] = [];
   executedStatus: string = 'Pending'
   searchBy: string = ''
+
   ngOnInit(): void {
     const userDetail = this.authService.getUserData().adminsDetail;
 
+  // <- Call to loadTableData
     // Assign query parameters based on user role
     this.assignQueryParam(userDetail.roleId);
 
@@ -162,12 +187,14 @@ export class SaplingManagementComponent implements OnInit {
     }
 
     this.executedStatus = 'Pending';
-    this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
+    this.columnlist = this.getDefaultColumnList(); // <- Should be called after assigning executedStatus
+    this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy); 
   }
 
+
   async loadTableData(limit: number, index: number, executedStatus: string, searchBy: string) {
-    this.queryOptions.limit = limit;
-    this.queryOptions.index = index;
+    this.queryOptions.limit = this.limit;
+    this.queryOptions.index = this.index;
     this.queryOptions.filters[0].fieldValue = executedStatus;
     this.queryOptions.filters[1].fieldValue = searchBy;
     console.log("limitt", limit);
@@ -251,6 +278,10 @@ export class SaplingManagementComponent implements OnInit {
       // console.log('event delete',event);
     }
   }
+  closeSlide(event: any) {
+    // Reset the flag once the slide-over is closed
+    this.isSlideOverOpen = false;
+  }
 
   cancelButtonClick($event: any) {
     this.isModalVisible = false;
@@ -283,9 +314,14 @@ export class SaplingManagementComponent implements OnInit {
 
   tabList = [
     {
-      name: "Request",
+      name: "RO Request",
       routerLink: "",
       current: true,
+    },
+    {
+      name: "DFO Request",
+      routerLink: "",
+      current: false,
     },
     {
       name: "Transfer to Ro",
@@ -307,14 +343,265 @@ export class SaplingManagementComponent implements OnInit {
       routerLink: "",
       current: false,
     },
+
   ];
-  columnlist = [
-    {
-      type: "checkbox",
-      columnName: "Checkbox",
-      dataField: "checkbox",
-      isSorting: true,
-    },
+//  columnlist = [
+//     {
+//       type: "checkbox",
+//       columnName: "Checkbox",
+//       dataField: "checkbox",
+//       isSorting: true,
+//     },
+//     {
+//       columnName: "Event Name",
+//       dataField: "eventName",
+//       type: "text",
+//       isSorting: false,
+//       subText: {
+//         type: "subText",
+//         subDataField: "district",
+//         rowCellClass: "text-gray-400 text-xs",
+//       },
+//     },
+//     {
+//       columnName: "Event Date",
+//       dataField: "eventStartDate",
+//       type: "date",
+//       isSorting: false,
+//     },
+//     {
+//       columnName: "Requester Name",
+//       dataField: "fullName",
+//       type: "text",
+//       isSorting: false,
+//     },
+//     {
+//       columnName: "Nursery Name",
+//       dataField: "nurseryName",
+//       type: "text",
+//       isSorting: false,
+//     },
+//     {
+//       columnName: "Approval Status",
+//       dataField: "executedStatus",
+//       columnIcon: "",
+//       isAction: true,
+//       type: "select",
+//       isSorting: false,
+//     },
+
+//   ];
+
+  pageList = [10, 25, 50, 75, 100];
+
+  excutedName = ''
+  // tabChange(event: any) {
+  //   // console.log(event ,'event tabbb');
+  //   switch (event.name) {
+  //     case "Request":
+  //       this.queryOptions.filters[0].fieldValue = "Pending";
+  //       this.getTableData(this.queryOptions);
+  //       break;
+  //     case "Transfer to Ro":
+  //       this.queryOptions.filters[0].fieldValue = "Transferred to RO";
+  //       this.getTableData(this.queryOptions);
+  //       break;
+  //     case "Approved":
+  //       this.queryOptions.filters[0].fieldValue = "Approved";
+  //       this.getTableData(this.queryOptions);
+  //       break;
+  //     case "Rejected":
+  //       this.queryOptions.filters[0].fieldValue = "Rejected";
+  //       this.getTableData(this.queryOptions);
+  //       break;
+  //     case "Auto Approved":
+  //       this.queryOptions.filters[2].fieldValue = "true";
+  //       this.getTableData(this.queryOptions);
+  //       break;
+  //       case "Transfer to Ro":
+  //         this.queryOptions.filters[0].fieldValue = "Transferred to RO";
+  //         this.getTableData(this.queryOptions);
+  //         break;
+  //         case "Approved":
+  //           this.queryOptions.filters[0].fieldValue = "Approved";
+  //           this.getTableData(this.queryOptions);
+  //           break;
+  //       case "Rejected":
+  //         this.queryOptions.filters[0].fieldValue = "Rejected";
+  //         this.getTableData(this.queryOptions);
+  //         break;
+  //         case "Auto Approved":
+  //           this.queryOptions.filters[0].fieldValue = "Approved";
+  //           this.queryOptions.filters[2].fieldValue = "true";
+  //         this.getTableData(this.queryOptions);
+  //         break;
+  //     default:
+  //       break;
+  //   }
+
+
+  // }
+
+  tabChange(event: any) {
+    switch (event.name) {
+        case "RO Request":
+            this.executedStatus = 'Pending';
+            this.index = 0;
+            this.queryOptions.filters[5].fieldValue = false;
+            this.columnlist = this.getDefaultColumnList(); // Update column list for 'Request' tab
+            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
+            this.isSlideOverOpen=false;
+            console.log("roreq");
+
+            break;
+            case "DFO Request":
+            this.executedStatus = 'Pending';
+            this.index = 0;
+            this.queryOptions.filters[5].fieldValue = false;
+            this.columnlist = this.getDefaultColumnList(); // Update column list for 'Request' tab
+            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
+            this.isSlideOverOpen=false;
+            break;
+        case "Transfer to Ro":
+            this.executedStatus = 'Transferred to RO';
+            this.index = 0;
+            this.queryOptions.filters[5].fieldValue = false;
+            this.columnlist = this.getDefaultColumn(); // Update column list for 'Transfer to Ro' tab
+            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
+            this.isSlideOverOpen=false;
+            console.log("datass", this.executedStatus);
+            break;
+        case "Approved":
+            this.executedStatus = 'Approved';
+            this.index = 0;
+            this.queryOptions.filters[5].fieldValue = false;
+            this.columnlist = this.getApprovedColumnList(); // Update column list for 'Approved' tab
+            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
+            this.isSlideOverOpen=false;
+            break;
+        case "Rejected":
+            this.executedStatus = 'Rejected';
+            this.index = 0;
+            this.queryOptions.filters[5].fieldValue = false;
+            this.columnlist = this.getRejectedColumnList(); // Update column list for 'Rejected' tab
+            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
+            this.isSlideOverOpen = false;
+            break;
+        case "Auto Approved":
+            this.executedStatus = 'Approved';
+            this.index = 0;
+            this.queryOptions.filters[5].fieldValue = true;
+            this.columnlist = this.getDefaultColumn(); // Update column list for 'Auto Approved' tab
+            this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
+            this.isSlideOverOpen=false;
+            break;
+        default:
+            break;
+    }
+}
+
+// Function to get default column list
+getDefaultColumnList():Column[]  {
+    return [
+        {
+          type: "checkbox",
+          columnName: "Checkbox",
+          dataField: "checkbox",
+          isSorting: true,
+        },
+        {
+          columnName: "Event Name",
+          dataField: "eventName",
+          type: "text",
+          isSorting: false,
+          subText: {
+            type: "subText",
+            subDataField: "district",
+            rowCellClass: "text-gray-400 text-xs",
+          },
+        },
+        {
+          columnName: "Event Date",
+          dataField: "eventStartDate",
+          type: "date",
+          isSorting: false,
+        },
+        {
+          columnName: "Requester Name",
+          dataField: "fullName",
+          type: "text",
+          isSorting: false,
+        },
+        {
+          columnName: "Nursery Name",
+          dataField: "nurseryName",
+          type: "text",
+          isSorting: false,
+        },
+        {
+          columnName: "Approval Status",
+          dataField: "executedStatus",
+          columnIcon: "",
+          isAction: true,
+          type: "select",
+          isSorting: false,
+        },
+
+      ];
+
+
+}
+
+getDefaultColumn():Column[]  {
+  return [
+
+      {
+        columnName: "Event Name",
+        dataField: "eventName",
+        type: "text",
+        isSorting: false,
+        subText: {
+          type: "subText",
+          subDataField: "district",
+          rowCellClass: "text-gray-400 text-xs",
+        },
+      },
+      {
+        columnName: "Event Date",
+        dataField: "eventStartDate",
+        type: "date",
+        isSorting: false,
+      },
+      {
+        columnName: "Requester Name",
+        dataField: "fullName",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Nursery Name",
+        dataField: "nurseryName",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Approval Status",
+        dataField: "executedStatus",
+        columnIcon: "",
+        isAction: true,
+        type: "select",
+        isSorting: false,
+      },
+
+    ];
+
+
+}
+
+// Function to get column list for 'Approved' tab
+getApprovedColumnList():Column[] {
+  return [
+
     {
       columnName: "Event Name",
       dataField: "eventName",
@@ -352,96 +639,66 @@ export class SaplingManagementComponent implements OnInit {
       type: "select",
       isSorting: false,
     },
+    {
+      columnName: "Approved by",
+      dataField: "approved by",
+      type: "text",
+      isSorting: false,
+    },
 
   ];
+}
 
-  pageList = [10, 25, 50, 75, 100];
+// Function to get column list for 'Rejected' tab
+getRejectedColumnList() {
+  return [
+    {
+      columnName: "Event Name",
+      dataField: "eventName",
+      type: "text",
+      isSorting: false,
+      subText: {
+        type: "subText",
+        subDataField: "district",
+        rowCellClass: "text-gray-400 text-xs",
+      },
+    },
+    {
+      columnName: "Event Date",
+      dataField: "eventStartDate",
+      type: "date",
+      isSorting: false,
+    },
+    {
+      columnName: "Requester Name",
+      dataField: "fullName",
+      type: "text",
+      isSorting: false,
+    },
+    {
+      columnName: "Nursery Name",
+      dataField: "nurseryName",
+      type: "text",
+      isSorting: false,
+    },
+    {
+      columnName: "Approval Status",
+      dataField: "executedStatus",
+      columnIcon: "",
+      isAction: true,
+      type: "select",
+      isSorting: false,
+    },
+    {
+      columnName: "Rejected by",
+      dataField: "approved by",
+      type: "text",
+      isSorting: false,
+    },
 
-  excutedName = ''
-  // tabChange(event: any) {
-  //   // console.log(event ,'event tabbb');
-  //   switch (event.name) {
-  //     case "Request":
-  //       this.queryOptions.filters[0].fieldValue = "Pending";
-  //       this.getTableData(this.queryOptions);
-  //       break;
-  //     case "Transfer to Ro":
-  //       this.queryOptions.filters[0].fieldValue = "Transferred to RO";
-  //       this.getTableData(this.queryOptions);
-  //       break;
-  //     case "Approved":
-  //       this.queryOptions.filters[0].fieldValue = "Approved";
-  //       this.getTableData(this.queryOptions);
-  //       break;
-  //     case "Rejected":
-  //       this.queryOptions.filters[0].fieldValue = "Rejected";
-  //       this.getTableData(this.queryOptions);
-  //       break;
-  //     case "Auto Approved":
-  //       this.queryOptions.filters[2].fieldValue = "true";
-  //       this.getTableData(this.queryOptions);
-  //       break;
-  //       case "Transfer to Ro":
-  //         this.queryOptions.filters[0].fieldValue = "Transferred to RO";
-  //         this.getTableData(this.queryOptions); 
-  //         break;
-  //         case "Approved":
-  //           this.queryOptions.filters[0].fieldValue = "Approved";
-  //           this.getTableData(this.queryOptions); 
-  //           break;
-  //       case "Rejected":
-  //         this.queryOptions.filters[0].fieldValue = "Rejected";
-  //         this.getTableData(this.queryOptions); 
-  //         break;
-  //         case "Auto Approved":
-  //           this.queryOptions.filters[0].fieldValue = "Approved";
-  //           this.queryOptions.filters[2].fieldValue = "true";
-  //         this.getTableData(this.queryOptions); 
-  //         break;
-  //     default:
-  //       break;
-  //   }
+  ];
+}
 
-
-  // }
-  tabChange(event: any) {
-    switch (event.name) {
-      case "Request":
-        this.executedStatus = 'Pending';
-        this.index = 0;
-        this.queryOptions.filters[5].fieldValue = false;
-        this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
-        break;
-      case "Transfer to Ro":
-        this.executedStatus = 'Transferred to RO';
-        this.queryOptions.filters[5].fieldValue = false;
-        this.index = 0;
-        this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
-        console.log("datass", this.executedStatus);
-
-        break;
-      case "Approved":
-        this.executedStatus = 'Approved';
-        this.index = 0;
-        this.queryOptions.filters[5].fieldValue = false;
-        this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
-        break;
-      case "Rejected":
-        this.executedStatus = 'Rejected';
-        this.index = 0;
-        this.queryOptions.filters[5].fieldValue = false;
-        this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
-        break;
-      case "Auto Approved":
-        this.executedStatus = 'Approved';
-        this.index = 0;
-        this.queryOptions.filters[5].fieldValue = true;
-        this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
-        break;
-      default:
-        break;
-    }
-  }
 
   showDetailView(item: any) {
     this.selectedItem = item;

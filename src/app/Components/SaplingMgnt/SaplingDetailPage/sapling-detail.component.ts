@@ -3,13 +3,14 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { QueryParam } from '@app/Interface/QueryParams/query-param';
 import { saplingList } from '@app/Interface/SaplingRequest/saplingList';
- 
+
 import { AuthService } from '@app/Services/Common/auth.service';
 import { CommonService } from '@app/Services/Common/common.service';
 import { SaplingServiceService } from '@app/Services/SaplingRequest/sapling-service.service';
 import { ValidateService } from '@app/Services/Common/validate.service';
 import { ApiService } from '@app/api.service';
 import { TimeFormatService } from '@app/Services/Common/time-formate.service';
+import { environment } from 'environments/environment';
 
 @Component({
   selector: 'app-sapling-detail',
@@ -230,7 +231,7 @@ export class SaplingDetailComponent {
     const eventEndTimeValue = saplingData.eventEndTime ? this.timeFormat.formatTime(saplingData.eventEndTime) : '';
 
     const collecteddate = saplingData.collectedDate?this.timeFormat.formatDate(saplingData.collectedDate):'';
-    const baseUrl = this.apiService.getApiUrl()
+    const baseUrl = environment.imageApiUrl;
 
 
     const profileImageUrl = saplingData.photo ? baseUrl + saplingData.photo : 'assets/forest1.png'; // Concatenate with baseUrl if necessary
