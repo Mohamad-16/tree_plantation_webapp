@@ -16,9 +16,11 @@ export class DfoService {
 
   private token: string = "";
 
-  constructor(private http: HttpClient, private authservice: AuthService) {}
+  constructor(private http: HttpClient, private authservice: AuthService) {
+    this.initToken();
+  }
 
-  ngOnInit(): void {
+  initToken(): void {
     this.token = this.authservice.getUserData().token;
   }
 
@@ -100,7 +102,7 @@ export class DfoService {
     });
   }
 
-  isEmailExist(payload: QueryParam): Observable<any> {
+  isEmailExist(payload: any) : Observable<any>  {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
@@ -110,4 +112,22 @@ export class DfoService {
       headers: headers,
     });
   }
+
+  // async isEmailExist(payload: any) : Promise<number> {
+  //   const headers = new HttpHeaders({
+  //     "content-type": "application/json",
+  //     Authorization: `Bearer ${this.token}`,
+  //   });
+
+  //   try {
+  //     const response = await this.http.post<any>(this.apiUrl + `admins/list`, payload, {
+  //       headers: headers,
+  //     }).toPromise();
+
+  //     return response.total
+  //   } catch (error) {
+  //     console.error('Error occurred:', error);
+  //     throw error;  
+  //   }
+  // }
 }

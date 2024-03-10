@@ -14,12 +14,14 @@ export class MasterDataApiService {
 
   private token: string = "";
 
-  constructor(private http: HttpClient, private authservice: AuthService) {}
-
-  ngOnInit(): void {
-    this.token = this.authservice.getUserData().token;
+  constructor(private http: HttpClient, private authservice: AuthService) {
+    this.initToken();
   }
 
+  initToken(): void {
+    this.token = this.authservice.getUserData().token;
+  }
+  
   getCircleList(): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",

@@ -329,8 +329,8 @@ export class SchemesComponent implements OnInit {
     this.schemesService.getSablingsList(payload).subscribe(
       (response) => {
         if (response) {
-          console.log("sapling list",response);
-          
+          console.log("sapling list", response);
+
           this.saplingDataList = [];
           this.saplingDataList = response.saplingsList;
 
@@ -541,7 +541,7 @@ export class SchemesComponent implements OnInit {
         "" || null,
         [Validators.required, this.validService.pincodeValidator()],
       ],
-      circle:['',Validators.required],
+      circle: ["", Validators.required],
       area: ["", Validators.required],
       district: ["", Validators.required],
       schemeStartDate: ["", Validators.required],
@@ -716,6 +716,7 @@ export class SchemesComponent implements OnInit {
   }
 
   addOnClick(event: any) {
+    this.initSaplingListForm();
     this.isSlideOverVisible = !this.isSlideOverVisible;
     this.initSchmesForm();
     this.initImageForm();
@@ -760,9 +761,79 @@ export class SchemesComponent implements OnInit {
     this.getSchemeTableData(this.limit, this.index, this.searchBy);
   }
 
+  saplingListForm!: FormGroup;
+
+  initSaplingListForm() {
+    this.saplingListForm = this.fb.group({
+      schemeSaplingId: [0],
+      saplingId: [0],
+      saplingName: ["", Validators.required],
+      quantity: [
+        ,
+        [Validators.required, this.validateQuantityGreaterThanZero.bind(this)],
+      ],
+    });
+  }
+
+  // Function to check if a control has errors
+  saplingControlHasErrors(controlName: string): boolean {
+    const control = this.saplingListForm.get(controlName);
+    console.log("form", this.saplingListForm);
+
+    console.log(
+      "corntrol errpr",
+      !!control && control.invalid && (control.touched || control.dirty)
+    );
+
+    return (
+      !!control &&
+      control.invalid &&
+      (control.touched || control.dirty) &&
+      this.schemesSaplingDataList.length == 0
+    );
+  }
+
+  isValid(): boolean {
+    // return  ()
+    return this.saplingListForm.valid
+    
+  }
+
+  validateQuantityGreaterThanZero(
+    control: AbstractControl
+  ): ValidationErrors | null {
+    const quantity = control.value;
+    if (quantity <= 0) {
+      return { invalidQuantity: true };
+    }
+    return null;
+  }
+
+  getErrorMessageForsaplingControl(controlName: string): string {
+    const control = this.saplingListForm.get(controlName);
+    if (!control || !control.errors) {
+      return "";
+    }
+
+    const errors: ValidationErrors = control.errors;
+
+    if (errors["required"]) {
+      return "This field is required.";
+    }
+
+    if (errors["invalidQuantity"]) {
+      return "Quantity must be greater than 0.";
+    }
+
+    return "";
+  }
+
   // For scheme sapling list
   saplingNameChange(event: any) {
     if (event && event.saplingName != null) {
+      this.saplingListForm.get("saplingId")?.setValue(event.saplingId);
+      this.saplingListForm.get("saplingName")?.setValue(event.saplingName);
+
       this.selectedSapling = {
         saplingId: event.saplingId,
         saplingName: event.saplingName,
@@ -772,11 +843,19 @@ export class SchemesComponent implements OnInit {
   }
 
   quantityChange(event: any) {
+    // this.saplingListForm.get("quantity")?.setValue(parseInt(event, 10));
+
     this.quantity = parseInt(event, 10);
     this.updateAddButtonState();
   }
 
   addSapling($event: any) {
+    if (this.saplingListForm.valid) {
+      this.schemesSaplingDataList.push(this.saplingListForm.value);
+      this.initSaplingListForm();
+
+      this.updateAddButtonState();
+    }
     if (this.selectedSapling && this.quantity !== null && this.quantity > 0) {
       // Add your logic to add the sapling and quantity to the list
       const newSapling = {
@@ -787,10 +866,6 @@ export class SchemesComponent implements OnInit {
       };
 
       this.schemesSaplingDataList.push(newSapling);
-
-      // Clear inputs after adding
-      this.selectedSapling = null;
-      this.quantity = null;
 
       this.updateAddButtonState();
     }
@@ -804,12 +879,6 @@ export class SchemesComponent implements OnInit {
     if (addButton) {
       addButton.disabled = !this.isValid();
     }
-  }
-
-  isValid(): boolean {
-    return (
-      !!this.selectedSapling && this.quantity !== null && this.quantity > 0
-    );
   }
 
   isExisting(): boolean {
@@ -894,6 +963,7 @@ export class SchemesComponent implements OnInit {
 
   addSchemesOnClick(data: any) {
     this.schemesForm.markAllAsTouched();
+    this.saplingListForm.markAllAsTouched();
 
     if (this.schemesForm.valid && this.schemesSaplingDataList.length >= 1) {
       const getEndTime = this.schemesForm.value["schemeEndTime"];
@@ -941,22 +1011,21 @@ export class SchemesComponent implements OnInit {
     this.getSchemeTableData(this.limit, this.index, this.searchBy);
   }
 
-  onPerpagechange(event:any){
+  onPerpagechange(event: any) {
     this.index = 0;
     this.limit = event.listPerPage;
     this.getSchemeTableData(this.limit, this.index, this.searchBy);
   }
 
   multiIconClick(event: any) {
-    this.initSchmesForm();
-
-    this.initImageForm();
     const schemeId = event.data.schemeId;
     const pincode = event.data.pincode;
     if (event.type == "edit") {
+      this.initSchmesForm();
+      this.initImageForm();
       this.isSlideOverVisible = true;
       this.isEditScenario = true;
-
+      this.initSaplingListForm();
       // load the district area & scheme detail for that id
       this.getDistrictArea(pincode);
       this.getSchemeById(schemeId);

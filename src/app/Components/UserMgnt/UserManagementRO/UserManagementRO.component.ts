@@ -100,7 +100,7 @@ export class UserManagementROComponent {
     is_active: true,
     workLocationAddress: "",
   };
-divisionalList: any[]=[];
+  divisionalList: any[] = [];
   constructor(
     private router: Router,
     private apiService: ApiService,
@@ -298,8 +298,8 @@ divisionalList: any[]=[];
       ],
       emailId: ["", [Validators.required, Validators.email]],
       department: ["Tamil Nadu Forest Department"],
-      workLocationDistrict: ["",Validators.required],
-      workLocationCircle:['',Validators.required],
+      workLocationDistrict: ["", Validators.required],
+      workLocationCircle: ["", Validators.required],
       departmentId: [null],
       workLocationArea: [""],
       workLocationAddress: [""],
@@ -650,15 +650,15 @@ divisionalList: any[]=[];
   }
 
   onPageChange(event: any) {
-    const index = (event.activePage - 1) * 10;
+    this.index = (event.activePage - 1) * event.listPerPage;
     this.limit = event.listPerPage;
-    this.getROList(this.limit, index, null,"","");
+    this.getROList(this.limit, this.index, null,"","");
   }
 
-  onPerpagechange(event:any){
-    const index = 0;
+  onPerpagechange(event: any) {
+    this.index = 0;
     this.limit = event.listPerPage;
-    this.getROList(this.limit, index, null,"","");
+    this.getROList(this.limit, this.index, null,"","");
   }
 
   // delete function

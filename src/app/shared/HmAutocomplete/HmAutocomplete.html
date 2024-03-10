@@ -1,24 +1,21 @@
 <div>
   <ng-container *ngIf="label">
-    <HmLabel class="block text-sm font-medium" transform="capitalize" 
-      [textColor]="variantData[variant]['label']" 
+    <HmLabel class="block text-sm font-medium" transform="capitalize" [textColor]="variantData[variant]['label']"
       [text]="label">
     </HmLabel>
   </ng-container>
   <div class="relative mt-1 min-w-[160px]" #dropdown>
     <span #inputSearch (click)="assignSelectedItems()">
-      <HmInputBox #inputBox (input)="onInputChanges($event);$event.stopPropagation()" 
-      [(ngModel)]="value"
-      (ngModelChange)="onInputChanges($event)"
-        (onFocus)="onClickEvent($event)" 
-        (onKeyup)="onKeyupEvent($event);"
-        [placeHolder]="placeHolder" 
-         [value]="selectedItem" [disable]="disable"></HmInputBox>
+      <HmInputBox #inputBox (input)="onInputChanges($event)" [(ngModel)]="value"
+        (ngModelChange)="onInputChanges($event)" (onFocus)="onClickEvent($event)" (onKeyup)="onKeyupEvent($event);"
+        [placeHolder]="placeHolder" [value]="selectedItem" [disable]="disable"></HmInputBox>
     </span>
-    
-    <HmIcon *ngIf="selectedItem && !disable" (click)="eventData(selectedItem); $event.stopPropagation();"
+
+    <HmIcon *ngIf="selectedItem && !disable" (click)="clearSelectedItem(); $event.stopPropagation();"
       class="absolute inset-y-0 cursor-pointer right-5 rtl:right-[inherit] rtl:left-5 flex items-center rounded-r-md px-2 focus:outline-none rtl:left-5"
-      [color]="variantData[variant]['dropdownIcon']" icon="heroicons:x-mark"></HmIcon>
+      [color]="variantData[variant]['dropdownIcon']" icon="heroicons:x-mark">
+    </HmIcon>
+
     <HmIcon *ngIf="!disable" (click)="assignSelectedItems()"
       class="absolute inset-y-0 cursor-pointer right-0 rtl:right-[inherit] rtl:left-0 flex items-center rounded-r-md px-2 focus:outline-none "
       icon="i-[hm--chevrondown]" [color]="variantData[variant]['dropdownIcon']"></HmIcon>
@@ -29,25 +26,25 @@
         <ng-container>
           <ng-container *ngFor="let item of filteredData">
             <li (click)="setSelectedItem(item)"
-              class="relative cursor-default select-none py-2 hover:bg-gray-200 pl-3 pr-3" 
-              [ngClass]="[selectedItem == item.name
+              class="relative cursor-default select-none py-2 hover:bg-gray-200 pl-3 pr-3" [ngClass]="[selectedItem == item.name
                   ? variantData[variant]['dropdownValue']['default']
-                  : variantData[variant]['dropdownValue']['default']]"
-                  id="option-0" role="option" tabindex="-1">
-              <span class="block truncate" [ngClass]="item.name === selectedItem ? 'font-bold' : ''">{{ item?.[displayKeyName]}}</span>
+                  : variantData[variant]['dropdownValue']['default']]" id="option-0" role="option" tabindex="-1">
+              <span class="block truncate" [ngClass]="item.name === selectedItem ? 'font-bold' : ''">{{
+                item?.[displayKeyName]}}</span>
             </li>
-           
+
 
           </ng-container>
           <!-- <HmButton text={{actionText}} *ngIf="isCreated" (onClickEmit)="buttonEvent($event)">                
           </HmButton> -->
           <button *ngIf="isAddNewOption" (click)="createNewOption($event)"
-          class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md py-1 text-base shadow-lg ring-1 ring-opacity-5 focus:outline-none sm:text-sm"
-          >
+            class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md py-1 text-base shadow-lg ring-1 ring-opacity-5 focus:outline-none sm:text-sm">
             {{addNewOptionText}}
           </button>
         </ng-container>
       </ul>
     </ng-container>
   </div>
-</div>
+</div> <ng-template [ngIf]="isRequired && requiredMsg">
+  <p class="text-sm p-2 text-red-500 w-full">{{ requiredMsg }}</p>
+</ng-template>
