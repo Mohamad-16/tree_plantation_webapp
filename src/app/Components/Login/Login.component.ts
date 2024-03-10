@@ -58,7 +58,6 @@ export class LoginComponent {
         [
           Validators.required,
           Validators.minLength(6),
-          Validators.maxLength(11),
         ],
       ],
     });
@@ -69,7 +68,7 @@ export class LoginComponent {
           [
             Validators.required,
             Validators.minLength(6) as any,
-            Validators.maxLength(11) as any,
+            Validators.pattern(/^(?=.*[A-Z])(?=.*[!@#$%^&*])(?=.*[0-9]).{6,}$/),
           ],
         ],
         confirmPassword: ["", [Validators.required]],
@@ -116,7 +115,7 @@ export class LoginComponent {
 
           const messageType = "successNew"; // Example message type
           const position = "topCenter"; // Example position
-          const message = "Login successful 🎉"; // Dynamic message
+          const message = "Login successful"; // Dynamic message
           this.alertService.show(messageType, position, message, 5000);
         } else {
           this.errorMessageLogin =
@@ -186,6 +185,7 @@ export class LoginComponent {
     const enteredEmail = data.value.username;
     try {
       this.payloads.filters[0].fieldValue = enteredEmail;
+      this.form1.reset();
       const response = await this.apiService.emailcheck(this.payloads);
       if (response && response.adminsList.length > 0) {
         this.toggleForgotPasswordMode();
@@ -209,9 +209,10 @@ export class LoginComponent {
       this.passwordErrorForget = "Password is required";
     } else if (newPasswordControl?.hasError("minlength")) {
       this.passwordErrorForget = "Password must be at least 6 characters";
-    } else if (newPasswordControl?.hasError("maxlength")) {
-      this.passwordErrorForget = "Password must not exceed 11 characters";
-    } else {
+    } else if(newPasswordControl?.hasError("pattern")){
+      this.passwordErrorForget = "Password must contain at least one uppercase letter, one special character, and one number";
+    }
+    else {
       this.passwordErrorForget = "";
     }
   }

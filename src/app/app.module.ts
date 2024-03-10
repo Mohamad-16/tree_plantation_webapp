@@ -25,6 +25,7 @@ import { UserManagementROComponent } from './Components/UserMgnt/UserManagementR
 import { UserManagementUserComponent } from './Components/UserMgnt/UserManagementUser/UserManagementUser.component';
 import { UserdetailsComponent } from './Components/UserMgnt/common/userdetails/userdetails.component';
 import { HmLoader } from './shared/HmLoader/HmLoader';
+import { DynamicMaxWidthDirective } from './Directives/dynamic-max-width.directive';
 
 
 
@@ -51,6 +52,7 @@ import { HmLoader } from './shared/HmLoader/HmLoader';
         HmLoader,
         SaplingDetailComponent,
         AdvanceSaplingDetailComponent,
+        DynamicMaxWidthDirective,
     ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
     bootstrap: [AppComponent],

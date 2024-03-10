@@ -135,70 +135,85 @@ handleAlertClick($event: any) {
     {
       name: 'Blog',
       description: 'Learn about tips, product updates and company culture',
-      href: '#',
+      date: 'Today',
     },
     {
       name: 'Help center',
       description:
         'Get all of your questions answered in our forums of contact support',
-      href: '#',
+      date: 'Jan 21',
     },
     {
       name: 'Guides',
       description:
         'Learn how to maximize our platform to get the most out of it',
-      href: '#',
+      date: 'Feb 3',
     },
     {
       name: 'Events',
       description:
         'Check out webinars with experts and learn about our annual conference',
-      href: '#',
+      date: 'Mar 4',
     },
     {
       name: 'Security',
       description: 'Understand how we take your privacy seriously',
-      href: '#',
+      date: 'April 24',
     },
     {
       name: 'Blog',
       description: 'Learn about tips, product updates and company culture',
-      href: '#',
+      date: 'May 22',
     },
     {
       name: 'Help center',
       description:
         'Get all of your questions answered in our forums of contact support',
-      href: '#',
+      date: 'June 31',
     },
     {
       name: 'Guides',
       description:
         'Learn how to maximize our platform to get the most out of it',
-      href: '#',
+      date: 'July 02',
     },
     {
       name: 'Events',
       description:
         'Check out webinars with experts and learn about our annual conference',
-      href: '#',
+      date: 'Aug 23',
     },
     {
       name: 'Security',
       description: 'Understand how we take your privacy seriously',
-      href: '#',
+      date: 'Sep 25',
+    },
+    {
+      name: 'Events',
+      description: 'Understand how we take your privacy seriously',
+      date: 'Oct 25',
+    },
+    {
+      name: 'Guides',
+      description: 'Understand how we take your privacy seriously',
+      date: 'Nov 25',
+    },
+    {
+      name: 'Help center',
+      description: 'Understand how we take your privacy seriously',
+      date: 'Dec 25',
     },
   ];
 
   dropdownData2 = ([
     {
-      href: "layout/profile",
+      date: "layout/profile",
       label: "View Profile",
       icon: "i-[hm--user01]",
 
     },
     {
-      href: "/login",
+      date: "/login",
       label: "Logout",
       icon: "i-[hm--logout01]",
     }
@@ -206,7 +221,7 @@ handleAlertClick($event: any) {
 
   dropdownData1 = ([
     {
-      href: "/login",
+      date: "/login",
       label: "Logout",
       icon: "i-[hm--logout01]",
     }
@@ -222,12 +237,12 @@ handleAlertClick($event: any) {
     console.log(event, "editttttt");
     if (event.label === "View Profile") {
       
-      this.router.navigate([event.href]);
+      this.router.navigate([event.date]);
     }
     if (event.label === "Logout") {
       sessionStorage.removeItem('activeMenu');
       this.authService.removeUserData();
-      this.router.navigate([event.href]);
+      this.router.navigate([event.date]);
     }
   }
 
@@ -245,10 +260,19 @@ handleAlertClick($event: any) {
   closePopover() {
     this.ispopoveropen = false
   }
-  iconEvent($event: Event) {
+  iconEvent(event: any) {
     this.ispopoveropen = !this.ispopoveropen;
   }
   showOptions(ev: any) {
     console.log(ev);
+  }
+
+  markAsread(event:any){
+    // console.log(event,'notification');
+    this.ispopoveropen = !this.ispopoveropen;
+  }
+  notificationRow(event:any){
+    // console.log(event,'readdd');
+    
   }
 }

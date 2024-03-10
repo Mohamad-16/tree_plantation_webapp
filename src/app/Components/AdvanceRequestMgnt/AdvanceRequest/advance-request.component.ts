@@ -14,8 +14,8 @@ import { QueryParam } from '@app/Interface/QueryParams/query-param';
 export class AdvanceRequestComponent implements OnInit{
  
   openDetailedView(event: any) {
-    console.log("Event:", event);
-    console.log("Router:", this.router);
+    // console.log("Event:", event);
+    // console.log("Router:", this.router);
   
     const saplingId = event?.
     saplingRequestId; // Using optional chaining in case event is undefined
@@ -23,8 +23,8 @@ export class AdvanceRequestComponent implements OnInit{
       this.loading = true;
       this.saplingService.setSaplingId(saplingId);
       this.loading=false;
-      console.log("Navigating to saplingdetails");
-      console.log("saplingId",saplingId);
+      // console.log("Navigating to saplingdetails");
+      // console.log("saplingId",saplingId);
       
       this.router.navigate(["/layout/advancesaplingDetail"]);
     } else {
@@ -125,7 +125,7 @@ loading:boolean=false;
 
   }
   ngOnInit(): void {
-this.pageOnChange(event);
+// this.pageOnChange(event);
     const userDetail = this.authService.getUserData().adminsDetail
 
     this.assignQueryParam(userDetail.roleId)
@@ -152,7 +152,7 @@ this.loading=true;
       this.dataList = response.saplingRequestsList
       this.total = response.total
       this.cdr.detectChanges()
-      console.log("dsgh",this.dataList);
+      // console.log("dsgh",this.dataList);
       
     }
   }
@@ -341,9 +341,9 @@ this.loading=true;
 
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
   }
-  deleteIconClick(event: any) { }
+
   pageOnChange(event: any) {
-console.log("eventt",event);
+    // console.log("eventt",event);
 
     this.limit = event.listPerPage;
     this.index = (event.activePage - 1) * 10;
@@ -351,9 +351,13 @@ console.log("eventt",event);
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
 
   }
-  deleteButtonClick(event: any) { }
-  rejectOnClick(event: any) { }
-  approveOnClick(event: any) { }
+
+  onPerpagechange(event:any){
+    this.index = 0;
+    this.limit = event.listPerPage;
+    this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
+  }
+
 }
 
 

@@ -1,206 +1,390 @@
 <div class="shrink-0 justify-start items-start w-[100%] relative min-h-[750px]">
   <div
-    class="gap-[32px] flex flex-col w-full min-h-[747px] lt-sm:h-fit shrink-0 justify-start items-center pl-[24px] pr-[24px] pt-[32px] pb-[32px] bg-gray-25 bg-[#fcfdfdff]">
+    class="gap-[32px] flex flex-col w-full min-h-[747px] lt-sm:h-fit shrink-0 justify-start items-center pl-[24px] pr-[24px] pt-[32px] pb-[32px] bg-gray-25 bg-[#fcfdfdff]"
+  >
     <div
-      class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch">
-      <HmInputBox placeHolder="Search for Name, Owner" class="flex-col shrink-0 w-96 justify-start items-start"
-        leadingIcon="i-[hm--searchlg]" (onKeyup)="tableOnSearch($event)"></HmInputBox>
-      <div class="gap-[12px] flex flex-row min-w-[146px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center">
-        <HmButton class="flex-row shrink-0 justify-center items-center text-white" text="Add Nursery" size="md"
-          variant="success" iconLeading="i-[hm--plus]" (onClick)="AddNurseryClick($event)"></HmButton>
+      class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch"
+    >
+      <!-- Search -->
+
+      <HmInputBox
+        placeHolder="Search for Name, Owner"
+        class="flex-col shrink-0 w-96 justify-start items-start"
+        leadingIcon="i-[hm--searchlg]"
+        (onKeyup)="tableOnSearch($event)"
+      ></HmInputBox>
+      <div
+        class="gap-[12px] flex flex-row min-w-[146px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center"
+      >
+        <!-- Add nursery button -->
+
+        <HmButton
+          class="flex-row shrink-0 justify-center items-center text-white"
+          text="Add Nursery"
+          size="md"
+          variant="success"
+          iconLeading="i-[hm--plus]"
+          (onClick)="AddNurseryClick($event)"
+        ></HmButton>
       </div>
     </div>
     <div
-      class="flex flex-col w-[100%] min-h-[530px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-start self-stretch bg-white bg-[#ffffffff] border-gray-200 border-[1px]">
+      class="flex flex-col w-[100%] min-h-[530px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-start self-stretch bg-white bg-[#ffffffff] border-gray-200 border-[1px]"
+    >
       <div
-        class="gap-[20px] flex flex-col w-[100%] min-h-[63px] lt-sm:h-fit rounded-tl-[12px] rounded-tr-[12px] shrink-0 justify-start items-start self-stretch bg-white bg-[#ffffffff]">
+        class="gap-[20px] flex flex-col w-[100%] min-h-[63px] lt-sm:h-fit rounded-tl-[12px] rounded-tr-[12px] shrink-0 justify-start items-start self-stretch bg-white bg-[#ffffffff]"
+      >
         <div
-          class="gap-[16px] flex flex-row w-[100%] min-h-[42px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[20px]">
-          <div class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0">
+          class="gap-[16px] flex flex-row w-[100%] min-h-[42px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[20px]"
+        >
+          <div
+            class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0"
+          >
             <span
-              class="w-[100%] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-lg text-left font-semibold font-'Inter' text-[18px] leading-[21.784090042114258px]">
+              class="w-[100%] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-lg text-left font-semibold font-'Inter' text-[18px] leading-[21.784090042114258px]"
+            >
               All Nursery
             </span>
           </div>
-
         </div>
-        <div class="w-[100%] h-[1px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"></div>
+        <div
+          class="w-[100%] h-[1px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+        ></div>
       </div>
-      <HmTable [columnList]="columnList" [dataList]="dataList" (onActionRowClick)="detailviewOnClick($event)"
-        (iconMultiActionClick)="buttonClick($event)" minHeight="400px"
-        class="flex-row shrink-0 justify-start items-start self-stretch"></HmTable>
-      <HmPagination [total]="total" [pageList]="pageList" pad_bottom="2px"
+
+      <!-- Nursery table -->
+
+      <HmTable
+        [columnList]="columnList"
+        [dataList]="dataList"
+        (onActionRowClick)="detailviewOnClick($event)"
+        (iconMultiActionClick)="buttonClick($event)"
+        minHeight="400px"
+        class="flex-row shrink-0 justify-start items-start self-stretch"
+      ></HmTable>
+
+      <!-- Pagination -->
+
+      <HmPagination
+        [total]="total"
+        [pageList]="pageList"
+        pad_bottom="2px"
         class="flex-row shrink-0 justify-between items-center self-stretch"
-        leftSourceImage="../assets/images/arrow-left.svg" rightSourceImage="../assets/images/arrow-right.svg"
-        leftText="Previous" rightText="Next" paginationVariant="primary" (onPageEvent)="pageOnChange($event)"
-        variant="plain"></HmPagination>
+        leftSourceImage="../assets/images/arrow-left.svg"
+        rightSourceImage="../assets/images/arrow-right.svg"
+        leftText="Previous"
+        rightText="Next"
+        paginationVariant="primary"
+        (onPageEvent)="pageOnChange($event)"
+        (onPageChange)="onPerpagechange($event)"
+        variant="plain"
+      ></HmPagination>
     </div>
   </div>
   <HmSlideOver *ngIf="isSlideOverVisible">
     <div
-      class="flex flex-col w-[100%] min-h-[auto] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]">
-    
+      class="flex flex-col w-[100%] min-h-[auto] lt-sm:h-fit shrink-0 justify-start items-start bg-base-white bg-[#ffffffff]"
+    >
       <div
-        class="gap-[8px] flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#e2fbed]">
+        class="gap-[8px] flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#e2fbed]"
+      >
         <span
-          class="flex w-[80%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-base-black text-xl text-left font-semibold font-'Inter' text-[20px] leading-[24.204544067382812px]">
-          {{ editSenario ? 'Edit Nursery Details' : 'Add Nursery Details'}}
-          <!-- Nursery Details -->
+          class="flex w-[80%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-base-black text-xl text-left font-semibold font-'Inter' text-[20px] leading-[24.204544067382812px]"
+        >
+          {{ editSenario ? "Edit Nursery Details" : "Add Nursery Details" }}
         </span>
-        <HmButton (click)="cancelOnClick($event); $event.preventDefault()" variant="transparent" class="w-20% flex"
-          [isRoundButton]="false" size="xs" iconTrailing="i-[hm--xclose]">
+        <HmButton
+          (click)="cancelOnClick($event); $event.preventDefault()"
+          variant="transparent"
+          class="w-20% flex"
+          [isRoundButton]="false"
+          size="xs"
+          iconTrailing="i-[hm--xclose]"
+        >
         </HmButton>
       </div>
 
-      <form [formGroup]="myForm" class="w-[100%] h-auto">
+      <form [formGroup]="nurseryForm" class="w-[100%] h-auto">
         <div
-          class="gap-[40px] flex flex-col w-[100%] min-h-[859px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[32px] pb-[20px]">
+          class="gap-[40px] flex flex-col w-[100%] min-h-[859px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[32px] pb-[20px]"
+        >
           <div
-            class="gap-[24px] flex flex-col w-[100%] min-h-[100px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+            class="gap-[24px] flex flex-col w-[100%] min-h-[100px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+          >
             <div
-              class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+              class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+            >
               <span
-                class="w-[100%] h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+                class="w-[100%] h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+              >
                 Company Information
               </span>
             </div>
             <div
-              class="gap-[24px] flex flex-row w-[100%] min-h-[57px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-              <HmInputBox label="Nursery Name" placeHolder="Enter Nursery name" name="nurseryName"
-                formControlName="nurseryName" [isRequired]="isFormControlCheck('nurseryName', 'Nursery name')"
-                [requiredMsg]="requiredMsg" class="flex-col shrink-0 w-[50%] justify-start items-start"></HmInputBox>
-              <!-- <HmDropdown
-              label="Status"
-              placeHolder="Active"
-              class="flex-col shrink-0 w-80 justify-start items-start"
-              formControlName="status"
-              listValueKey="key"
-              listDisplayKey="value"
-              [dataList]="activeStatus"
-              (onSelect)="statusChange($event)"
-            ></HmDropdown> -->
+              class="gap-[24px] flex flex-row w-[100%] min-h-[57px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+            >
+              <!-- Nursery Name -->
+
+              <HmInputBox
+                label="Nursery Name"
+                placeHolder="Enter Nursery name"
+                name="nurseryName"
+                formControlName="nurseryName"
+                [requiredMsg]="getErrorMessageForControl('nurseryName')"
+                [isRequired]="controlHasErrors('nurseryName')"
+                class="flex-col shrink-0 md:w-[50%] w-full justify-start items-start"
+              ></HmInputBox>
             </div>
           </div>
           <div
-            class="gap-[24px] flex flex-col w-[100%] min-h-[179px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+            class="gap-[24px] flex flex-col w-[100%] min-h-[179px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+          >
             <div
-              class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+              class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+            >
               <span
-                class="w-[100%] h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+                class="w-[100%] h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+              >
                 Details
               </span>
             </div>
             <div
-              class="gap-[24px] flex flex-col w-[100%] min-h-[136px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+              class="gap-[24px] flex flex-col w-[100%] min-h-[136px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+            >
               <div
-                class="gap-[10px] flex flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-                <HmInputBox label="Owner Name" placeHolder="Enter Owner name" name="ownerName"
-                  formControlName="ownerName" class="flex-col shrink-0 justify-start w-[50%] items-start self-stretch">
+                class="gap-[10px] flex flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+              >
+                <!-- Owner name -->
+
+                <HmInputBox
+                  label="Owner Name"
+                  placeHolder="Enter Owner name"
+                  name="ownerName"
+                  formControlName="owner"
+                  [requiredMsg]="getErrorMessageForControl('owner')"
+                  [isRequired]="controlHasErrors('owner')"
+                  class="flex-col shrink-0 justify-start md:w-[50%] w-full items-start self-stretch"
+                >
                 </HmInputBox>
               </div>
               <div
-                class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-                <HmInputBox label=" Mobile Number" placeHolder="Enter Mobile number" name="mobileNumber"
-                  inputType="number" formControlName="mobileNumber" [maxLength]="mobileLength"
-                  [isRequired]="isFormControlCheck('mobileNumber', 'Mobile number')" [requiredMsg]="requiredMsg"
-                  class="flex-col shrink-0 w-80 justify-start items-start"></HmInputBox>
-                <HmInputBox label="Email ID" placeHolder="Enter E-mail ID" name="email" inputType="email"
-                  formControlName="email" [isRequired]="isFormControlCheck('email', 'Email')"
-                  [requiredMsg]="requiredMsg" class="flex-col shrink-0 w-80 justify-start items-start"></HmInputBox>
+                class="gap-[24px] flex md:flex-row flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+              >
+                <!-- Mobile number -->
+
+                <HmInputBox
+                  label=" Mobile Number"
+                  placeHolder="Enter Mobile number"
+                  name="mobileNumber"
+                  inputType="number"
+                  formControlName="mobileNumber"
+                  [maxLength]="10"
+                  [requiredMsg]="getErrorMessageForControl('mobileNumber')"
+                  [isRequired]="controlHasErrors('mobileNumber')"
+                  class="flex-col shrink-0 md:w-[50%] w-full justify-start items-start"
+                ></HmInputBox>
+
+                <!-- E-mail ID -->
+
+                <HmInputBox
+                  label="Email ID"
+                  placeHolder="Enter E-mail ID"
+                  name="email"
+                  inputType="email"
+                  formControlName="email"
+                  [requiredMsg]="getErrorMessageForControl('email')"
+                  [isRequired]="controlHasErrors('email')"
+                  class="flex-col shrink-0 md:w-[50%] w-full justify-start items-start"
+                ></HmInputBox>
               </div>
             </div>
           </div>
 
-          <div
-            class="gap-[24px] flex flex-col w-[100%] min-h-auto lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+          <!-- Sapling add item -->
 
+          <div
+            class="gap-[24px] flex flex-col w-[100%] min-h-auto lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+          >
             <div
-              class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+              class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+            >
               <span
-                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+              >
                 Sapling
               </span>
             </div>
             <div
-              class="gap-[24px] flex flex-col w-[100%] min-h-auto lt-sm:h-fit shrink-0 rounded-[4px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff]">
-
+              class="gap-[24px] flex flex-col w-[100%] min-h-auto lt-sm:h-fit shrink-0 rounded-[4px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff]"
+            >
               <div
-                class="flex flex-row w-[100%] gap-[20px] min-h-[61px] lt-sm:h-fit shrink-0 justify-start items-end self-stretch">
+                class="flex flex-row w-[100%] gap-[20px] min-h-[61px] lt-sm:h-fit shrink-0 justify-start items-end self-stretch"
+              >
+                <!-- sapling Name -->
 
-                <HmAutocomplete [dataList]="this.saplingDataList" [variant]="'primary'" [label]="'Select Sapling'"
-                  [displayKeyName]="'saplingName'" [placeHolder]="'Type to search...'" class="w-[19rem]"
-                  [selectedValue]="this.selectedSapling ? this.selectedSapling.saplingName : ''"
-                  (onSelectedItem)="saplingNameChange($event)" [disable]="false">
+                <HmAutocomplete
+                  [dataList]="this.saplingDataList"
+                  [variant]="'primary'"
+                  [label]="'Select Sapling'"
+                  [displayKeyName]="'saplingName'"
+                  [placeHolder]="'Type to search...'"
+                  class="lg:w-[40%] w-[30%]"
+                  [selectedValue]="
+                    this.selectedSapling ? this.selectedSapling.saplingName : ''
+                  "
+                  (onSelectedItem)="saplingNameChange($event)"
+                  [disable]="false"
+                >
                 </HmAutocomplete>
 
-                <HmInputBox label="Quantity" placeHolder="Enter the quantity" inputType="number" [value]="quantity"
-                  class="flex-col shrink-0 w-72 justify-end items-start" (onInputvalueChange)="quantityChange($event)">
+                <!-- Quantity of sapling -->
+
+                <HmInputBox
+                  label="Quantity"
+                  placeHolder="Enter the quantity"
+                  inputType="number"
+                  [value]="quantity"
+                  class="flex-col shrink-0 lg:w-[40%] w-[30%] justify-end items-start"
+                  (onInputvalueChange)="quantityChange($event)"
+                >
                 </HmInputBox>
 
-                <HmButton text="Add" size="md" variant="success" textSize="md"
-                  class="flex-row shrink-0 justify-center items-end" iconLeading="i-[hm--plus]"
-                  (onClick)="addSapling($event)" [disable]="!isValid() || isExisting()"></HmButton>
+                <!-- add -->
 
+                <HmButton
+                  text="Add"
+                  size="md"
+                  variant="success"
+                  textSize="md"
+                  class="flex-row shrink-0 justify-center items-end lg:w-[20%] w-[30%]"
+                  iconLeading="i-[hm--plus]"
+                  (onClick)="addSapling($event)"
+                  [disable]="!isValid() || isExisting()"
+                ></HmButton>
               </div>
 
-              <ng-template [ngIf]="nurserySaplingDataList && nurserySaplingDataList.length==0">
-                <p class="text-sm p-2 text-red-500 w-full">{{ 'Minimun you need to add one sapling to scheme' }}</p>
+              <ng-template
+                [ngIf]="
+                  nurserySaplingDataList && nurserySaplingDataList.length == 0
+                "
+              >
+                <p class="text-sm p-2 text-red-500 w-full">
+                  {{ "Minimun you need to add one sapling to scheme" }}
+                </p>
               </ng-template>
 
-              <HmTable [columnList]="columnList2" [dataList]="nurserySaplingDataList" idColumnName="" minHeight="100px"
+              <!-- sapling table -->
+
+              <HmTable
+                [columnList]="saplingList"
+                [dataList]="nurserySaplingDataList"
+                idColumnName=""
+                minHeight="100px"
                 (iconMultiActionClick)="deleteButtonClick($event)"
-                class="flex-row flex-wrap shrink-0 justify-start items-start h-400 self-stretch .table-1920 xl:w-[85%] lg:w-[100%]">
+                class="flex-row flex-wrap shrink-0 justify-start items-start h-400 self-stretch .table-1920 xl:w-[90%] lg:w-[95%]"
+              >
               </HmTable>
-
-
             </div>
-
-
           </div>
 
+          <!-- work location part -->
+
           <div
-            class="gap-[24px] flex flex-col w-[100%] min-h-[246px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+            class="gap-[24px] flex flex-col w-[100%] min-h-[246px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+          >
             <div
-              class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+              class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+            >
               <span
-                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+              >
                 Work Location
               </span>
             </div>
             <div
-              class="gap-[24px] flex flex-row w-[100%] min-h-[57px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-              <HmInputBox label=" Pin Code" placeHolder="Enter a pincode"
-                class="flex-col shrink-0 w-80 justify-start items-start" name="pinCode" formControlName="pinCode"
-                [maxLength]="pincodeVal" [minlength]="pincodeVal"
-                [isRequired]="isFormControlCheck('pinCode', 'Pincode')" [requiredMsg]="requiredMsgPincode"
-                (onInputvalueChange)="pincode($event)"></HmInputBox>
-              <HmDropdown label="District" placeHolder="Select the District"
-                class="flex-col shrink-0 justify-start items-start" formControlName="district" name="district"
-                (ngModelChange)="districtChange($event)" [isRequired]="isFormControlCheck('district', 'District')"
-                [requiredMsg]="requiredMsgDistrict" listValueKey="key" listDisplayKey="value" [dataList]="districtList">
+              class="gap-[24px] flex md:flex-row flex-col w-[100%] min-h-[57px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+            >
+              <!-- circle -->
+
+              <HmDropdown
+                label="Circle"
+                placeHolder="Select the Circle"
+                class="flex-col shrink-0 justify-start items-start md:w-[50%] w-full"
+                formControlName="circle"
+                name="circle"
+                (ngModelChange)="circleChange($event)"
+                [requiredMsg]="getErrorMessageForControl('circle')"
+                [isRequired]="controlHasErrors('circle')"
+                listValueKey="key"
+                listDisplayKey="value"
+                [dataList]="circleList"
+              >
               </HmDropdown>
 
-            </div>
-            <div
-              class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-              <HmDropdown label="Area" placeHolder="Select the Area" class="flex-col shrink-0 justify-start items-start"
-                formControlName="area" name="area" (ngModelChange)="areaChange($event,'external')"
-                [isRequired]="isFormControlCheck('area', 'Area')" [requiredMsg]="requiredMsgArea" listValueKey="key"
-                listDisplayKey="value" [dataList]="areaList"></HmDropdown>
+              <!-- Division -->
 
-              <HmInputBox label="Lat Lng" placeHolder="Enter Lat & Lng"
-                class="flex-col shrink-0 w-80 justify-start items-start" name="latLng" formControlName="latLng"
-                [isRequired]="isFormControlCheck('latLng', 'Lat Lng')" [requiredMsg]="requiredlatlng"
-                (onInputvalueChange)="latlngCheck($event)"></HmInputBox>
+              <HmDropdown
+                label="Division"
+                placeHolder="Select the Division"
+                class="flex-col shrink-0 justify-start items-start md:w-[50%] w-full"
+                formControlName="division"
+                name="division"
+                [requiredMsg]="getErrorMessageForControl('division')"
+                [isRequired]="controlHasErrors('division')"
+                listValueKey="key"
+                listDisplayKey="value"
+                [dataList]="divisionList"
+                (ngModelChange)="divisionChange($event)"
+              >
+              </HmDropdown>
             </div>
             <div
-              class="gap-[10px] flex flex-col w-[100%] min-h-[55px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-              <HmInputBox label="Address" placeHolder="Enter address"
-                class="flex-col shrink-0 justify-start w-[50%] items-start self-stretch" name="address"
-                formControlName="address"></HmInputBox>
+              class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+            >
+              <!-- Range officer -->
+
+              <HmDropdown
+                label="Range"
+                placeHolder="Select the Range"
+                class="md:w-[50%] w-full flex-col shrink-0 justify-start items-start"
+                formControlName="range"
+                name="range"
+                [requiredMsg]="getErrorMessageForControl('range')"
+                [isRequired]="controlHasErrors('range')"
+                listValueKey="key"
+                listDisplayKey="value"
+                (ngModelChange)="rangeChange($event)"
+                [dataList]="rangeList"
+              ></HmDropdown>
+            </div>
+            <div
+              class="gap-[24px] flex md:flex-row flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+            >
+              <!-- Lat & lng -->
+
+              <HmInputBox
+                label="Lat Lng"
+                placeHolder="Enter Lat & Lng"
+                class="flex-col shrink-0 md:w-[50%] w-full justify-start items-start w[40%]"
+                name="latLng"
+                formControlName="latLng"
+                [requiredMsg]="getErrorMessageForControl('latLng')"
+                [isRequired]="controlHasErrors('latLng')"
+                (onInputvalueChange)="latlngCheck($event)"
+              ></HmInputBox>
+
+              <!-- Address -->
+
+              <HmInputBox
+                label="Address"
+                placeHolder="Enter address"
+                class="flex-col shrink-0 justify-start md:w-[50%] w-full items-start self-stretch"
+                name="addressLine1"
+                formControlName="addressLine1"
+              ></HmInputBox>
             </div>
           </div>
-          <div
+          <!-- <div
             class="gap-[12px] flex flex-col w-[100%] min-h-[92px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
             <div
               class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
@@ -217,54 +401,68 @@
                 [requiredMsg]="requiredMsgRangeOfficer" name="rangeOfficer" listValueKey="key" listDisplayKey="value"
                 [dataList]="rangeOfficerList"></HmDropdown>
             </div>
-          </div>
+          </div> -->
+
+          <!-- Status -->
 
           <div
-            class="gap-[12px] flex flex-col w-[100%] min-h-[92px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+            class="gap-[12px] flex flex-col w-[100%] min-h-[92px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+          >
             <div
-              class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+              class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+            >
               <span
-                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+              >
                 Status
               </span>
             </div>
             <div
-              class="gap-[24px] flex flex-row w-[100%] min-h-[61px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-              <HmToggle label="Status" [isChecked]="true" variant="secondary"
-                [isChecked]="myForm.get('is_active')?.value" formControlName="is_active">
+              class="gap-[24px] flex flex-row w-[100%] min-h-[61px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+            >
+              <HmToggle
+                label="Status"
+                [isChecked]="true"
+                variant="secondary"
+                [isChecked]="nurseryForm.get('isActive')?.value"
+                formControlName="isActive"
+              >
               </HmToggle>
             </div>
           </div>
         </div>
-  
-      <div
-        class="gap-[639px] flex flex-row w-[100%] min-h-[73px] lt-sm:h-fit shrink-0 justify-end items-center self-stretch pl-[32px] pr-[32px] pt-[20px] pb-[20px] bg-base-white bg-[#ffffffff] border-gray-300 border-t-[1px]"
-      >
-        <div
-          class="gap-[40px] flex flex-row w-[100%] min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center grow basis-0"
-        >
-          <HmButton
-          text="Cancel"
-          size="sm"
-          variant="link_lightgray"
-          textSize="sm"
-          class="flex-row shrink-0 justify-center items-center"
-            (onClick)="cancelOnClick($event)"
-          ></HmButton>
-          <HmButton
-            text="{{ editSenario ? 'Update' : 'Add' }}"
-            size="xl"
-            variant="success"
-            textSize="sm"
-            class="flex-row shrink-0 justify-center items-center text-white"
-            (click)="editSenario ? updateData() : onSubmit()"
-          ></HmButton>
-        </div>
-      </div>
-    </form>
-  </div>
-</HmSlideOver>
 
+        <div
+          class="gap-[639px] flex flex-row w-[100%] min-h-[73px] lt-sm:h-fit shrink-0 justify-end items-center self-stretch pl-[32px] pr-[32px] pt-[20px] pb-[20px] bg-base-white bg-[#ffffffff] border-gray-300 border-t-[1px]"
+        >
+          <div
+            class="gap-[40px] flex flex-row w-[100%] min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center grow basis-0"
+          >
+            <!-- add & cancel -->
+
+            <HmButton
+              text="Cancel"
+              size="sm"
+              variant="link_lightgray"
+              textSize="sm"
+              class="flex-row shrink-0 justify-center items-center"
+              (onClick)="cancelOnClick($event)"
+            ></HmButton>
+
+            <HmButton
+              text="{{ editSenario ? 'Update' : 'Add' }}"
+              size="xl"
+              variant="success"
+              textSize="sm"
+              class="flex-row shrink-0 justify-center items-center text-white"
+              (click)="editSenario ? updateData() : onSubmit()"
+            ></HmButton>
+          </div>
+        </div>
+      </form>
+    </div>
+  </HmSlideOver>
 </div>
+<!-- loader -->
 
 <HmLoader [isLoading]="loading"></HmLoader>

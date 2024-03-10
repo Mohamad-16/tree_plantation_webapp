@@ -60,8 +60,9 @@ export class HmIcon implements OnInit {
    */
   variants: variant = {
     primary: 'text-hmc-700 border-transparent',
-    secondary: 'text-gray-600 border-transparent',
+    secondary: 'text-[#98A2B3] border-transparent',
     plain: 'bg-transparent text-gray-400',
+    myColor: 'text-[#475467] border-transparent'
   };
 
   /**

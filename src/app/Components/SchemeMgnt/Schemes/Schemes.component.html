@@ -1,11 +1,11 @@
-<div class="shrink-0 justify-start items-start w-[100%] relative min-h-[800px]" >
+<div class="shrink-0 justify-start items-start w-[100%] relative min-h-[800px]">
 
   <div
     class="gap-[32px] flex flex-col w-full min-h-[747px] lt-sm:h-fit shrink-0 justify-start items-center pl-[24px] pr-[24px] pt-[32px] pb-[32px] bg-gray-25 bg-[#fcfdfdff]">
 
     <div
       class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch">
-      <HmInputBox placeHolder="Search for Scheme Name,Owner" leadingIcon="i-[hm--searchlg]"
+      <HmInputBox placeHolder="Search for Scheme Name, Owner" leadingIcon="i-[hm--searchlg]"
         class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="tableOnSearch($event)"></HmInputBox>
       <div class="gap-[12px] flex flex-row min-w-[154px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center">
         <HmButton class="flex-row shrink-0 justify-center items-center text-white" text="Add Schemes" size="sm"
@@ -36,7 +36,8 @@
         class="flex-row shrink-0 justify-start items-start self-stretch"></HmTable>
       <HmPagination [total]="total" [pageList]="pageList"
         class="flex-row shrink-0 justify-between items-center self-stretch" leftText="Previous" rightText="Next"
-        paginationVariant="primary" variant="secondary" (onPageEvent)="pageOnChange($event)"></HmPagination>
+        paginationVariant="primary" variant="secondary" (onPageEvent)="pageOnChange($event)"
+        (onPageChange)="onPerpagechange($event)"></HmPagination>
     </div>
 
     <!-- For multi select  -->
@@ -124,12 +125,11 @@
                   class="gap-[16px] flex flex-col w-[100%] min-h-[120px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
 
-                    <HmFileUpload [transform]="'normal'" [fontSize]="'sm'" [fontWeight]="'400'"  (onImageUpload)="uploadImage($event)"
-                    [color]="'text-text-red-600'"   [isMultiple]="false"
-                    [accept]="'image/*'"  [maxSize]="5"
-                    [fileUploadUniqueName]="'file-upload1'" [disableFile]="false" [disable]="false"
-                    [showUploadFile]="false" [allowedTypes]="allowedTypesImage" fileType='jpeg/jpg/png'
-                    class="flex-grow-1 self-stretch">
+                  <HmFileUpload [transform]="'normal'" [fontSize]="'sm'" [fontWeight]="'400'"
+                    (onImageUpload)="uploadImage($event)" [color]="'text-text-red-600'" [isMultiple]="false"
+                    [accept]="'image/*'" [maxSize]="5" [fileUploadUniqueName]="'file-upload1'" [disableFile]="false"
+                    [disable]="false" [showUploadFile]="false" [allowedTypes]="allowedTypesImage"
+                    fileType='jpeg/jpg/png' class="flex-grow-1 self-stretch">
                   </HmFileUpload>
 
                 </div>
@@ -142,8 +142,8 @@
                 <form action="" [formGroup]="imageForm">
                   <div
                     class="gap-[16px] flex flex-col w-[100%] min-h-[120px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
-                    <HmImage   radius="none" objectFit="cover" height="120px" width="1000px"  [showClearIcon]="true" (onClearClick)="clearIconClick($event)"
-                      formControlName="image"></HmImage>
+                    <HmImage radius="none" objectFit="cover" height="120px" width="1000px" [showClearIcon]="true"
+                      (onClearClick)="clearIconClick($event)" formControlName="image"></HmImage>
 
                   </div>
                 </form>
@@ -157,7 +157,7 @@
                 <HmInputBox label="Scheme Name" placeHolder="The Agri Horticultural Society Gardens"
                   [requiredMsg]="getErrorMessageForControl('schemeName')" [isRequired]="controlHasErrors('schemeName')"
                   formControlName="schemeName" [isRequired]="controlHasErrors('schemeName')"
-                  class="flex-col shrink-0  justify-start items-start w-full" (onInputChange)="schemeChange($event)">
+                  class="flex-col shrink-0  justify-start items-start w-full">
                 </HmInputBox>
 
               </div>
@@ -181,10 +181,10 @@
 
 
 
-                    <HmFileUpload [transform]="'normal'" [fontSize]="'sm'" [fontWeight]="'400'"  (onImageUpload)="uploadFile($event)"
-                      [color]="'text-text-red-600'"   [isMultiple]="true" formControlName ="attachment"
-                      [accept]="'image/* | application/pdf'" [maxFileCount]="5" [maxSize]="5"
-                      [fileUploadUniqueName]="'file-upload'" [disableFile]="false" [disable]="false"
+                    <HmFileUpload [transform]="'normal'" [fontSize]="'sm'" [fontWeight]="'400'"
+                      (onImageUpload)="uploadFile($event)" [color]="'text-text-red-600'" [isMultiple]="true"
+                      formControlName="attachment" [accept]="'image/* | application/pdf'" [maxFileCount]="5"
+                      [maxSize]="5" [fileUploadUniqueName]="'file-upload'" [disableFile]="false" [disable]="false"
                       [showUploadFile]="true" [allowedTypes]="allowedTypes" fileType='image/pdf'
                       class="flex-grow-1 w-full h-auto justify-start items-start">
                     </HmFileUpload>
@@ -205,8 +205,8 @@
 
 
                   <HmTextarea label="Description" placeHolder="Enter your Description" [textareaHeight]="140"
-                    class="flex-grow-1 w-full h-32  justify-start items-start" formControlName="description"
-                    (onTextChange)="descriptionChange($event)"></HmTextarea>
+                    class="flex-grow-1 w-full h-32  justify-start items-start" formControlName="description">
+                  </HmTextarea>
                 </div>
 
 
@@ -222,8 +222,7 @@
                   <HmDatePickerN label="Start Date" formControlName="schemeStartDate" format="datePicker"
                     type="datePicker" [requiredMsg]="getErrorMessageForControl('schemeStartDate')"
                     [isRequired]="controlHasErrors('schemeStartDate')"
-                    class="flex-col strink-0 justify-start items-start flex-grow-1 w-full"
-                    (onSelectedDay)="eventStartDay($event)">
+                    class="flex-col strink-0 justify-start items-start flex-grow-1 w-full">
                   </HmDatePickerN>
 
 
@@ -233,8 +232,7 @@
                   <HmDatePickerN label="End Date" formControlName="schemeEndDate" format="datePicker" type="datePicker"
                     [requiredMsg]="getErrorMessageForControl('schemeEndDate')"
                     [isRequired]="controlHasErrors('schemeEndDate')"
-                    class="flex-col strink-0 justify-start items-start flex-grow-1 w-full"
-                    (onSelectedDay)="eventEndDay($event)">
+                    class="flex-col strink-0 justify-start items-start flex-grow-1 w-full">
                   </HmDatePickerN>
 
 
@@ -252,8 +250,7 @@
                   <HmDatePickerN label="Start Time" formControlName="schemeStartTime" format="timePicker"
                     type="timePicker" [requiredMsg]="getErrorMessageForControl('schemeStartTime')"
                     [isRequired]="controlHasErrors('schemeStartTime')"
-                    class="flex-col strink-0 justify-start items-start flex-grow-1 w-full"
-                    >
+                    class="flex-col strink-0 justify-start items-start flex-grow-1 w-full">
                   </HmDatePickerN>
 
 
@@ -263,8 +260,7 @@
                   <HmDatePickerN label="End Time" formControlName="schemeEndTime" format="timePicker" type="timePicker"
                     [requiredMsg]="getErrorMessageForControl('schemeEndTime')"
                     [isRequired]="controlHasErrors('schemeEndTime')"
-                    class="flex-col strink-0 justify-start items-start flex-grow-1 w-full"
-                     >
+                    class="flex-col strink-0 justify-start items-start flex-grow-1 w-full">
                   </HmDatePickerN>
                 </div>
               </div>
@@ -288,39 +284,46 @@
             <div
               class="gap-[24px] flex flex-col w-[100%] min-h-auto lt-sm:h-fit shrink-0 rounded-[4px] justify-start items-start self-stretch bg-base-white bg-[#ffffffff]">
 
-              <div
-                class="flex flex-row w-[100%] gap-[20px] min-h-[61px] lt-sm:h-fit shrink-0 content-center flex-wrap  justify-start items-end self-stretch">
-
+              <form [formGroup]="saplingListForm">
                 <div
-                  class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
-                  <HmAutocomplete [dataList]="this.saplingDataList" [variant]="'primary'" [label]="'Select Sapling'"
-                    [displayKeyName]="'saplingName'" [placeHolder]="'Type to search...'" class="flex-grow-1 w-full"
-                    [selectedValue]="this.selectedSapling ? this.selectedSapling.saplingName : ''"
-                    (onSelectedItem)="saplingNameChange($event)" [disable]="false">
-                  </HmAutocomplete>
+                  class="flex flex-row w-[100%] gap-[20px] min-h-[61px] lt-sm:h-fit shrink-0   flex-wrap  justify-start items-star self-stretch">
+
+                  <div
+                    class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                    <HmAutocomplete [dataList]="this.saplingDataList" [variant]="'primary'" [label]="'Select Sapling'"
+                      formControlName="saplingName" [displayKeyName]="'saplingName'" [placeHolder]="'Type to search...'"
+                      class="flex-grow-1 w-full" [isRequired]="saplingControlHasErrors('saplingName')"
+                      [requiredMsg]="getErrorMessageForsaplingControl('saplingName')"
+
+                      (onSelectedItem)="saplingNameChange($event)" [disable]="false">
+                    </HmAutocomplete>
+
+
+                  </div>
+                  <div
+                    class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                    <HmInputBox label="Quantity" placeHolder="Enter the quantity" inputType="number"
+                      inputType="number" [isRequired]="saplingControlHasErrors('quantity')" formControlName="quantity"
+                      [requiredMsg]="getErrorMessageForsaplingControl('quantity')"
+                      class="flex-col shrink-0 flex-grow-1 w-full   items-start"
+                      (onInputvalueChange)="quantityChange($event)">
+                    </HmInputBox>
+                  </div>
+
+                  <div
+                    class="gap-[6px] flex flex-col min-h-[62px] lt-sm:h-fit shrink-0 justify-start mt-[24px] items-start grow basis-0">
+                    <HmButton text="Add" size="md" variant="success" textSize="md"
+                      class="flex-row shrink-0 justify-center items-center " iconLeading="i-[hm--plus]"
+                      (onClick)="addSapling($event)" [disable]="!isValid() || isExisting()"></HmButton>
+                  </div>
+
+
 
 
                 </div>
-                <div
-                  class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
-                  <HmInputBox label="Quantity" placeHolder="Enter the quantity" inputType="number" [value]="quantity"
-                    class="flex-col shrink-0 flex-grow-1 w-full justify-end items-start"
-                    (onInputvalueChange)="quantityChange($event)">
-                  </HmInputBox>
-                </div>
+              </form>
 
 
-
-
-                <HmButton text="Add" size="md" variant="success" textSize="md"
-                  class="flex-row shrink-0 justify-center items-end" iconLeading="i-[hm--plus]"
-                  (onClick)="addSapling($event)" [disable]="!isValid() || isExisting()"></HmButton>
-
-              </div>
-
-              <ng-template [ngIf]="schemesSaplingDataList && schemesSaplingDataList.length==0">
-                <p class="text-sm p-2 text-red-500 w-full">{{ 'Minimun you need to add one sapling to scheme' }}</p>
-              </ng-template>
 
               <HmTable [columnList]="columnList2" [dataList]="schemesSaplingDataList" idColumnName="" minHeight="100px"
                 (iconMultiActionClick)="deleteButtonClick($event)"
@@ -353,8 +356,7 @@
                 <HmInputBox label="Name" placeHolder="Santhosh Kumar" formControlName="organizerName"
                   [requiredMsg]="getErrorMessageForControl('organizerName')"
                   [isRequired]="controlHasErrors('organizerName')"
-                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
-                  (onInputChange)="nameChange($event)">
+                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
                 </HmInputBox>
 
 
@@ -365,8 +367,7 @@
                   formControlName="organizerMobileNumber"
                   [requiredMsg]="getErrorMessageForControl('organizerMobileNumber')"
                   [isRequired]="controlHasErrors('organizerMobileNumber')"
-                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
-                  (onInputChange)="contactChange($event)">
+                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
                 </HmInputBox>
 
               </div>
@@ -397,38 +398,29 @@
                 <HmInputBox label="Venue" placeHolder="Adyar, Chennai" formControlName="venue"
                   [requiredMsg]="getErrorMessageForControl('venue')" [isRequired]="controlHasErrors('venue')"
                   [isRequired]="controlHasErrors('venue')"
-                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
-                  (onInputChange)="venuChange($event)">
+                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
                 </HmInputBox>
 
               </div>
               <div
                 class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
-                <HmInputBox label="Pincode" placeHolder="632312" formControlName="pincode" [maxLength]="6"
-                  [minlength]="6" [requiredMsg]="getErrorMessageForControl('pincode')"
-                  [isRequired]="controlHasErrors('venue')" [isRequired]="controlHasErrors('pincode')"
-                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
-                  (onInputvalueChange)="pincodeChange($event)">
-                </HmInputBox>
+
+                <HmDropdown placeHolder="Select Circle" label="Circle" [dataList]="districtList"
+                  [requiredMsg]="getErrorMessageForControl('circle')" [isRequired]="controlHasErrors('circle')"
+                  [listDisplayKey]="'value'" [listValueKey]="'key'" [value]="''" formControlName="circle"
+                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start self-stretch"></HmDropdown>
 
 
-                <!-- <HmInputBox label="Pincode" placeHolder="632312" formControlName="pincode" inputType="string"
-                  [maxLength]="6" [minlength]="6" [requiredMsg]="getErrorMessageForControl('pincode')"
-                  [isRequired]="controlHasErrors('pincode')"
-                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
-                  (onInputvalueChange)="pincodeChange($event)">
-                </HmInputBox> -->
 
               </div>
 
               <div
                 class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
-                <HmDropdown placeHolder="Select District" label="District" [dataList]="districtList"
+                <HmDropdown placeHolder="Select Division" label="Division" [dataList]="districtList"
                   [requiredMsg]="getErrorMessageForControl('district')" [isRequired]="controlHasErrors('district')"
                   [listDisplayKey]="'value'" [listValueKey]="'key'" [value]="''" formControlName="district"
-                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start self-stretch"
-                  (onChange)="districtChange($event)"></HmDropdown>
+                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start self-stretch"></HmDropdown>
 
               </div>
               <div
@@ -438,11 +430,10 @@
 
 
 
-                <HmDropdown placeHolder="Select Area" label="Area" [dataList]="areaList" [listDisplayKey]="'value'"
+                <HmDropdown placeHolder="Select Range" label="Range" [dataList]="areaList" [listDisplayKey]="'value'"
                   [requiredMsg]="getErrorMessageForControl('area')" [isRequired]="controlHasErrors('area')"
                   [listValueKey]="'key'" [value]="''" formControlName="area"
-                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start self-stretch"
-                  (onChange)="areaChange($event)"></HmDropdown>
+                  class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start self-stretch"></HmDropdown>
 
 
 
@@ -457,8 +448,8 @@
               class="gap-[24px] flex flex-row w-[100%] min-h-[135px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
               <HmTextarea label="Address" placeHolder="35/1, 3/1, Padmanabha Nagar, Adyar, Chennai, Tamil Nadu 600020"
-                class="flex-col shrink-0 justify-start w-[100%] items-start self-stretch" formControlName="addressLine1"
-                (onTextChange)="addressChange($event)">
+                class="flex-col shrink-0 justify-start w-[100%] items-start self-stretch"
+                formControlName="addressLine1">
               </HmTextarea>
 
             </div>
@@ -481,7 +472,7 @@
               class="gap-[24px] flex flex-row w-[100%] min-h-[32px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
 
               <HmToggle [isChecked]="true" variant="secondary" [isChecked]="schemesForm.get('isActive')?.value"
-                formControlName="isActive" (onClick)="onStatusToggleChange($event)"></HmToggle>
+                formControlName="isActive"></HmToggle>
             </div>
 
 

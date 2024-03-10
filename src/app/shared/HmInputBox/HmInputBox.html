@@ -16,6 +16,7 @@
       (ngModelChange)="onValueChange($event)"
       name="input"
       required="isRequired"
+      [autocomplete]="autoComplete"
       (keyup)="onKeyupChange($event)"
       (blur)="onBlurChange($event)"
       (focus)="onFocusChange($event)"
@@ -31,7 +32,6 @@
           'border-1 border-red-500':isRequired,
 
         }"
-      autocomplete="off"
       class="py-2 px-3 dark:bg-darkhmc-800 focus:border-orbis-100 focus:shadow-input   dark:border-darkhmc-600 dark:placeholder-gray-400 dark:text-darkhmc-300 dark:focus:border-slate-600 dark:ring-slate-600 block w-full focus:ring-0 rounded-md   sm:text-sm truncate py-1.5 px-1.5 disabled:opacity-75 disabled:bg-gray-100 disabled:text-gray-700 disabled:pointer-events-none shadowtest pt-3"
       [placeholder]="placeHolder? placeHolder:''"
       style="font-size: 14.5px;"
@@ -40,7 +40,7 @@
       <div 
         class="cursor-pointer absolute inset-y-0 right-0 flex items-center pr-3"
       >
-      <HmIcon (onClick)="iconClick($event)"  [icon]='trailingIcon' size="lg"></HmIcon>
+      <HmIcon (onClick)="iconClick($event)"  [icon]='trailingIcon' size="lg" color="secondary"></HmIcon>
       </div>
     </ng-template>
   </div>

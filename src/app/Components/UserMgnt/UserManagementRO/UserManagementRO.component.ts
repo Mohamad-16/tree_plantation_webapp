@@ -64,7 +64,7 @@ export class UserManagementROComponent {
   fb: FormBuilder = new FormBuilder();
   isChangepwdNotClick: boolean = false;
   tabVariant = "";
-  pageList = [5, 10, 25, 50, 75, 100];
+  pageList = [10, 25, 50, 75, 100];
   total = 10;
   userManagementRoDetails: any;
   districtList: any;
@@ -99,6 +99,7 @@ export class UserManagementROComponent {
     is_active: true,
     workLocationAddress: "",
   };
+  divisionalList: any[] = [];
   constructor(
     private router: Router,
     private apiService: ApiService,
@@ -108,7 +109,7 @@ export class UserManagementROComponent {
     private authservice: AuthService,
     private detailService: DetailService,
     private alertService: AlertService
-  ) { }
+  ) {}
 
   //tablist active
 
@@ -295,7 +296,8 @@ export class UserManagementROComponent {
       ],
       emailId: ["", [Validators.required, Validators.email]],
       department: ["Tamil Nadu Forest Department"],
-      workLocationDistrict: [""],
+      workLocationDistrict: ["", Validators.required],
+      workLocationCircle: ["", Validators.required],
       departmentId: [null],
       workLocationArea: [""],
       workLocationAddress: [""],
@@ -644,9 +646,15 @@ export class UserManagementROComponent {
   }
 
   onPageChange(event: any) {
-    const index = (event.activePage - 1) * 10;
-    const limit = event.listPerPage;
-    this.getROList(limit, index, null);
+    this.index = (event.activePage - 1) * event.listPerPage;
+    this.limit = event.listPerPage;
+    this.getROList(this.limit, this.index, null);
+  }
+
+  onPerpagechange(event: any) {
+    this.index = 0;
+    this.limit = event.listPerPage;
+    this.getROList(this.limit, this.index, null);
   }
 
   // delete function
