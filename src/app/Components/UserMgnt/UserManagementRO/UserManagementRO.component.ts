@@ -19,6 +19,7 @@ import { DetailService } from "@app/Services/UsersMgnt/Common/detail.service";
 import { AlertService } from "@app/Services/Common/alert.service";
 import { area } from "@app/Interface/Ro/area";
 import { addRO } from "@app/Interface/Ro/addRo";
+import { RoService } from "@app/Services/UsersMgnt/RangeOfficer/ro.service";
 
 interface NewOrExistData {
   roleId: number;
@@ -108,7 +109,8 @@ divisionalList: any[]=[];
     private validService: ValidateService,
     private authservice: AuthService,
     private detailService: DetailService,
-    private alertService: AlertService
+    private alertService: AlertService,
+    private roService: RoService
   ) { }
 
   //tablist active
@@ -216,7 +218,7 @@ divisionalList: any[]=[];
   // ngOnInit
 
   ngOnInit() {
-    this.getROList(10, 0, null);
+    this.getROList(10, 0, null,'','');
     this.initROFrom();
   }
 
@@ -418,7 +420,7 @@ divisionalList: any[]=[];
     try {
       const response = await this.apiService.deleteRO(payload, id);
       this.isSlideOverVisible = false;
-      this.getROList(10, 0, null);
+      this.getROList(10, 0, null,'','');
     } catch (error) {
       console.error("Error deleting DFO", error);
     }
@@ -443,13 +445,15 @@ divisionalList: any[]=[];
 
   // user mgnt RO Table view
 
-  async getROList(limit: number, index: number, search_by: string | null) {
+  async getROList(limit: number, index: number, search_by: string | null, circle:string, division:string) {
     try {
       this.loading = true;
-      const res = await this.apiService.getUserManagementRO(
+      const res = await this.roService.getUserManagementRO(
         limit,
         index,
-        search_by
+        search_by,
+        circle,
+        division
       );
       if (!res.error) {
         this.dataList = res.adminsList;
@@ -582,7 +586,7 @@ divisionalList: any[]=[];
   }
   tableOnSearch(event: any) {
     this.search_by = event.target.value;
-    this.getROList(this.limit, this.index, this.search_by);
+    this.getROList(this.limit, this.index, this.search_by,"","");
   }
 
   editIconClick(event: any) {
@@ -648,13 +652,13 @@ divisionalList: any[]=[];
   onPageChange(event: any) {
     const index = (event.activePage - 1) * 10;
     this.limit = event.listPerPage;
-    this.getROList(this.limit, index, null);
+    this.getROList(this.limit, index, null,"","");
   }
 
   onPerpagechange(event:any){
     const index = 0;
     this.limit = event.listPerPage;
-    this.getROList(this.limit, index, null);
+    this.getROList(this.limit, index, null,"","");
   }
 
   // delete function
@@ -782,7 +786,7 @@ divisionalList: any[]=[];
           const message = "New RO added successfully";
           this.alertService.show(messageType, position, message, 3000);
 
-          this.getROList(10, 0, null);
+          this.getROList(10, 0, null,"","");
         } else {
           // Add error message alert box
           const messageType = "dangerNew";
@@ -808,7 +812,7 @@ divisionalList: any[]=[];
         const message = "Update RO details successfully";
         this.alertService.show(messageType, position, message, 3000);
 
-        this.getROList(10, 0, null);
+        this.getROList(10, 0, null,"","");
       } else {
         // Update error alert box
         const messageType = "dangerNew";
@@ -828,7 +832,7 @@ divisionalList: any[]=[];
       if (!response.error) {
         this.isSlideOverVisible = false;
         this.ListOfArea = [];
-        this.getROList(10, 0, null);
+        this.getROList(10, 0, null,"","");
       }
       this.loading = false;
       return response;

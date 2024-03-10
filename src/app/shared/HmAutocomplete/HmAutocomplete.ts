@@ -194,6 +194,7 @@ export class HmAutocomplete implements OnInit,OnChanges {
   }
 
   eventData(event:any){
+    this.selectedItem = '';
     this.filteredData=this.dataList
     this.onClearInput.emit(event);
   }

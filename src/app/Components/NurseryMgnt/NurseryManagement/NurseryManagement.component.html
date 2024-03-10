@@ -152,7 +152,7 @@
               class="gap-[24px] flex flex-col w-[100%] min-h-[136px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
               <div
-                class="gap-[10px] flex flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+                class="gap-[10px] flex md:flex-row flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
               >
                 <!-- Owner name -->
 
@@ -166,23 +166,25 @@
                   class="flex-col shrink-0 justify-start md:w-[50%] w-full items-start self-stretch"
                 >
                 </HmInputBox>
+
+                   <!-- Mobile number -->
+
+                   <HmInputBox
+                   label=" Mobile Number"
+                   placeHolder="Enter Mobile number"
+                   name="mobileNumber"
+                   inputType="number"
+                   formControlName="mobileNumber"
+                   [maxLength]="10"
+                   [requiredMsg]="getErrorMessageForControl('mobileNumber')"
+                   [isRequired]="controlHasErrors('mobileNumber')"
+                   class="flex-col shrink-0 md:w-[50%] w-full justify-start items-start"
+                 ></HmInputBox>
+
               </div>
               <div
                 class="gap-[24px] flex md:flex-row flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
               >
-                <!-- Mobile number -->
-
-                <HmInputBox
-                  label=" Mobile Number"
-                  placeHolder="Enter Mobile number"
-                  name="mobileNumber"
-                  inputType="number"
-                  formControlName="mobileNumber"
-                  [maxLength]="10"
-                  [requiredMsg]="getErrorMessageForControl('mobileNumber')"
-                  [isRequired]="controlHasErrors('mobileNumber')"
-                  class="flex-col shrink-0 md:w-[50%] w-full justify-start items-start"
-                ></HmInputBox>
 
                 <!-- E-mail ID -->
 
@@ -233,6 +235,7 @@
                     this.selectedSapling ? this.selectedSapling.saplingName : ''
                   "
                   (onSelectedItem)="saplingNameChange($event)"
+                  (onClearInput)="clearSapling($event)"
                   [disable]="false"
                 >
                 </HmAutocomplete>
@@ -281,7 +284,7 @@
                 idColumnName=""
                 minHeight="100px"
                 (iconMultiActionClick)="deleteButtonClick($event)"
-                class="flex-row flex-wrap shrink-0 justify-start items-start h-400 self-stretch .table-1920 xl:w-[90%] lg:w-[95%]"
+                class="flex-row flex-wrap shrink-0 justify-start items-start h-400 self-stretch .table-1920 w-[100%]"
               >
               </HmTable>
             </div>
@@ -339,7 +342,7 @@
               </HmDropdown>
             </div>
             <div
-              class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+              class="gap-[24px] flex md:flex-row flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
               <!-- Range officer -->
 
@@ -356,13 +359,10 @@
                 (ngModelChange)="rangeChange($event)"
                 [dataList]="rangeList"
               ></HmDropdown>
-            </div>
-            <div
-              class="gap-[24px] flex md:flex-row flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
-            >
-              <!-- Lat & lng -->
 
-              <HmInputBox
+                <!-- Lat & lng -->
+
+                <HmInputBox
                 label="Lat Lng"
                 placeHolder="Enter Lat & Lng"
                 class="flex-col shrink-0 md:w-[50%] w-full justify-start items-start w[40%]"
@@ -373,15 +373,21 @@
                 (onInputvalueChange)="latlngCheck($event)"
               ></HmInputBox>
 
+            </div>
+            <div
+              class="gap-[24px] flex md:flex-row flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+            >
+
               <!-- Address -->
 
-              <HmInputBox
+              <HmTextarea
                 label="Address"
                 placeHolder="Enter address"
-                class="flex-col shrink-0 justify-start md:w-[50%] w-full items-start self-stretch"
+                class="flex-col shrink-0 justify-start w-[100%] items-start self-stretch"
                 name="addressLine1"
                 formControlName="addressLine1"
-              ></HmInputBox>
+              ></HmTextarea>
+
             </div>
           </div>
           <!-- <div
