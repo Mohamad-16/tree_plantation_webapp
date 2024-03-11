@@ -12,26 +12,10 @@ import { QueryParam } from '@app/Interface/QueryParams/query-param';
 })
 
 export class AdvanceRequestComponent implements OnInit{
- 
-  openDetailedView(event: any) {
-    // console.log("Event:", event);
-    // console.log("Router:", this.router);
-  
-    const saplingId = event?.
-    saplingRequestId; // Using optional chaining in case event is undefined
-    if (saplingId) {
-      this.loading = true;
-      this.saplingService.setSaplingId(saplingId);
-      this.loading=false;
-      // console.log("Navigating to saplingdetails");
-      // console.log("saplingId",saplingId);
-      
-      this.router.navigate(["/layout/advancesaplingDetail"]);
-    } else {
-      console.error("saplingId not found in event:", event);
-    }
-  }
-loading:boolean=false;
+  loading:boolean=false;
+
+
+
   // tab list
   tabList = [
     {
@@ -52,7 +36,7 @@ loading:boolean=false;
     },
   ];
 
-  // table 
+  // table
   columnlist = [
     // {
     //   type: "checkbox",
@@ -105,58 +89,8 @@ loading:boolean=false;
   index: number = 0;
   executedStatus: string = 'Pending'
   searchBy: string = ''
-
-
-
-
-
-
-
-
-
   queryOptions!: QueryParam
-
-  // detail view
   selectedItem: any;
-
-
-
-  constructor(public apiService: ApiService, private authService: AuthService, private route: ActivatedRoute, private router: Router, private cdr: ChangeDetectorRef, private saplingService: SaplingServiceService) {
-
-  }
-  ngOnInit(): void {
-// this.pageOnChange(event);
-    const userDetail = this.authService.getUserData().adminsDetail
-
-    this.assignQueryParam(userDetail.roleId)
-    const districtFilter = this.queryOptions.filters.find(filter => filter.fieldName === "district");
-
-    if (districtFilter) {
-      districtFilter.fieldValue = userDetail.workLocationDistrict
-    }
-    
-    this.executedStatus = 'Pending'
-    this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
-  }
-
-
-  async loadTableData(limit: number, index: number, executedStatus: string, searchBy: string) {
-    this.queryOptions.limit = limit
-    this.queryOptions.index = index
-    this.queryOptions.filters[0].fieldValue = executedStatus
-    this.queryOptions.filters[1].fieldValue = searchBy
-this.loading=true;
-    const response = await this.apiService.getadvanceRequest(this.queryOptions)
-    if (response) {
-      this.loading = false;
-      this.dataList = response.saplingRequestsList
-      this.total = response.total
-      this.cdr.detectChanges()
-      // console.log("dsgh",this.dataList);
-      
-    }
-  }
-
 
   assignQueryParam(roleId: number) {
     switch (roleId) {
@@ -199,7 +133,7 @@ this.loading=true;
               "operator": "=",
               "fieldValue": false
             },
-           
+
 
           ]
         };
@@ -262,6 +196,37 @@ this.loading=true;
   }
 
 
+  constructor(public apiService: ApiService, private authService: AuthService, private route: ActivatedRoute, private router: Router, private cdr: ChangeDetectorRef, private saplingService: SaplingServiceService) {
+
+  }
+  ngOnInit(): void {
+    const userDetail = this.authService.getUserData().adminsDetail
+    this.assignQueryParam(userDetail.roleId)
+    const districtFilter = this.queryOptions.filters.find(filter => filter.fieldName === "district");
+    if (districtFilter) {
+      districtFilter.fieldValue = userDetail.workLocationDistrict
+    }
+    this.executedStatus = 'Pending'
+    this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
+  }
+
+
+
+  async loadTableData(limit: number, index: number, executedStatus: string, searchBy: string) {
+    this.queryOptions.limit = limit
+    this.queryOptions.index = index
+    this.queryOptions.filters[0].fieldValue = executedStatus
+    this.queryOptions.filters[1].fieldValue = searchBy
+     this.loading=true;
+    const response = await this.apiService.getadvanceRequest(this.queryOptions)
+    if (response) {
+      this.loading = false;
+      this.dataList = response.saplingRequestsList
+      this.total = response.total
+      this.cdr.detectChanges()
+    }
+  }
+
 
   iconClickView(event: any) {
     if (event.type === 'edit') {
@@ -273,13 +238,23 @@ this.loading=true;
   }
 
 
-
+  openDetailedView(event: any) {
+    const saplingId = event?.
+    saplingRequestId; // Using optional chaining in case event is undefined
+    if (saplingId) {
+      this.loading = true;
+      this.saplingService.setSaplingId(saplingId);
+      this.loading=false;
+      this.router.navigate(["/layout/advancesaplingDetail"]);
+    } else {
+      console.error("saplingId not found in event:", event);
+    }
+  }
 
 
   tabChange(event: any) {
     switch (event.name) {
       case "Request":
-     
         this.executedStatus = 'Pending'
         this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
         break;
@@ -300,33 +275,14 @@ this.loading=true;
       default:
         break;
     }
-
-
   }
-  // async getList(payload1: QueryParam) {
-  //   try {
-  //     this.loading = true;
-  //     const response = await this.apiService.getadvanceRequest(payload1);
-  //     if (response && response.saplingRequestsList) {
-  //       this.loading = false;
-  //       this.dataList = response.saplingRequestsList;
-  //       this.cdr.detectChanges();
-  //       console.log("payloaddd", payload1);
-  //       console.log("dataList", this.dataList);
-  //     } else {
-  //       console.error('Error: Sapling requests list not found in API response');
-  //     }
-  //   } catch (error) {
-  //     console.error('Error fetching dashboard data:', error);
-  //     // Handle error if needed
-  //   }
-  // }
-
 
 
   showDetailView(item: any) {
     this.selectedItem = item;
   }
+
+
   handleRowCheckboxChange(selectedRowIds: any[], checked: boolean) {
     // console.log("Selected Row IDs:", selectedRowIds);
     // this.isSelected = true;
@@ -335,22 +291,17 @@ this.loading=true;
 
 
   tableOnSearch(event: any) {
-
     this.searchBy = event.target.value
-
-
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
   }
+
 
   pageOnChange(event: any) {
-    // console.log("eventt",event);
-
     this.limit = event.listPerPage;
     this.index = (event.activePage - 1) * 10;
-
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
-
   }
+
 
   onPerpagechange(event:any){
     this.index = 0;
