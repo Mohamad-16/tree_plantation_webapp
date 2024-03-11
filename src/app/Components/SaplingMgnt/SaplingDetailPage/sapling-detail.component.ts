@@ -18,8 +18,7 @@ import { environment } from 'environments/environment';
   styleUrls: ['./sapling-detail.component.css']
 })
 export class SaplingDetailComponent {
-  executedStatus: string = '';// Define saplingData property here
-
+  executedStatus: string = 'Pending';
 
   headerFontSize: string = 'sm'
   headerFontWeight: string = '600'
@@ -33,7 +32,7 @@ export class SaplingDetailComponent {
   labelTextColor: string = ''
   labelTextFontSize: string = 'sm'
   labelTextFontWeight: string = '600'
-  labeGap: string = 'gap-[5px]'
+  labeGap: string = 'gap-[2px]'
 
   // header text
   headerText: string = 'Nuresery'
@@ -52,6 +51,7 @@ export class SaplingDetailComponent {
     this.initSaplingForm()
     this.getSaplingsDetailById()
     this.getSablingsListDetail()
+
 
   }
   initSaplingForm() {
@@ -162,10 +162,6 @@ export class SaplingDetailComponent {
     console.log("Res", response);
 
     this.assignValuesToSaplingDetails(response.saplingRequestsDetail)
-
-
-
-
   }
 
   async getSablingsListDetail() {

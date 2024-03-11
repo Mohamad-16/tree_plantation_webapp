@@ -4,15 +4,16 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class SaplingServiceService {
-  private saplingId: any;
+  private readonly saplingIdKey = 'saplingId'; // Define a key for storing saplingId in localStorage
 
   constructor() { }
 
   setSaplingId(saplingId: any): void {
-    this.saplingId = saplingId;
+    localStorage.setItem(this.saplingIdKey, JSON.stringify(saplingId)); // Store saplingId in localStorage
   }
 
   getSaplingId(): any {
-    return this.saplingId;
+    const saplingId = localStorage.getItem(this.saplingIdKey); // Retrieve saplingId from localStorage
+    return saplingId ? JSON.parse(saplingId) : null; // Parse and return saplingId if it exists, otherwise return null
   }
 }

@@ -81,7 +81,7 @@ import { HmIcon } from '../HmIcon/HmIcon';
 })
 export class HmSlideOver implements OnInit {
   customClass!: boolean;
-  @Input() slideOverWidth: string = '30%';
+  @Input() slideOverWidth: string = '';
   @Input() slideOvertitle!: string; // slideover header title
   @Output() closeSlide: EventEmitter<any> = new EventEmitter();
   constructor() { }
