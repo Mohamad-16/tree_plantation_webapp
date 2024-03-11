@@ -1,7 +1,7 @@
 <!-- user page details page -->
 <ng-container *ngIf="userDetails && userDetails.length > 0 && userDetails[0].type === 'User page Details'">
     <div class="flex flex-row">
-        <div class="gap-[32px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start pl-[32px] pr-[32px] pt-[16px] pb-[16px] bg-[#f9fafcff] w-[100%] relative h-[800px]">
+        <div class="gap-[32px] flex flex-col lt-sm:h-fit shrink-0 justify-start items-start pl-[32px] pr-[32px] pt-[16px] pb-[16px] bg-[#f9fafcff] w-[100%] relative h-[800px]">
     
             <div
                 class="gap-[8px] flex flex-row w-[100%] min-h-[37px] lt-sm:h-fit shrink-0 justify-between items-center self-stretch">
@@ -12,13 +12,13 @@
             <div class="flex flex-row w-[100%]">
                 <div class="flex flex-col min-w-[100%] h-[auto] lt-sm:h-fit shrink-0 justify-start items-start border-2 bg-white border-gray-350 rounded-3xl p-10"
                     >
-                <div class="flex flex-row text-2xl text-green-900 w-[100%]">
-                    {{userDetailsData.name}}
-                        
-                        <span class="relative bottom-2 left-3">
-                            <HmBadge text="{{userDetails?.is_active}}" size="sm" icon="false" variant="success"
-                                class="flex-row shrink-0 justify-center items-center"></HmBadge>
-                        </span>
+                    <div class="flex flex-row text-2xl text-green-900 w-[100%]">
+                        {{userDetailsData.name}}
+                            
+                            <span class="relative bottom-2 left-3">
+                                <HmBadge text="{{userDetails?.is_active}}" size="sm" icon="false" variant="success"
+                                    class="flex-row shrink-0 justify-center items-center"></HmBadge>
+                            </span>
     
                     </div>
     
@@ -106,11 +106,12 @@
     
                 </div>
             </div>
+            
         </div>
     </div>
-    <div class="flex flex-row">
+    <div class="flex flex-col">
         <div
-        class="gap-[32px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start pl-[32px] pr-[32px] pt-[16px] pb-[16px] border-2 bg-white border-gray-350 rounded-2xl p-10 w-[96%] mx-auto">
+        class="gap-[32px] flex flex-col lt-sm:h-fit shrink-0 justify-start items-start pl-[32px] pr-[32px] pt-[16px] pb-[16px] bg-white  p-10 w-[96%] mx-auto">
         <div id="button"
           class="gap-[24px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit justify-end items-start grow basis-0">
           <HmButton text="Cancel" size="md" variant="secondary1" class="flex-row justify-center items-center float-right"
@@ -226,7 +227,7 @@
     </div>
     <div class="flex flex-row">
         <div
-        class="gap-[32px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start pl-[32px] pr-[32px] pt-[16px] pb-[16px] border-2 bg-white border-gray-350 rounded-2xl p-10 w-[96%] mx-auto">
+        class="gap-[32px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start pl-[32px] pr-[32px] pt-[16px] pb-[16px] bg-white p-10 w-[96%] mx-auto">
         <div id="button"
           class="gap-[24px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit justify-end items-start grow basis-0">
           <HmButton text="Cancel" size="md" variant="secondary1" class="flex-row justify-center items-center float-right"
@@ -335,7 +336,7 @@
     </div>
     <div class="flex flex-row">
         <div
-        class="gap-[32px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start pl-[32px] pr-[32px] pt-[16px] pb-[16px] border-2 bg-white border-gray-350 rounded-2xl p-10 w-[96%] mx-auto">
+        class="gap-[32px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start pl-[32px] pr-[32px] pt-[16px] pb-[16px] bg-white p-10 w-[96%] mx-auto">
         <div id="button"
           class="gap-[24px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit justify-end items-start grow basis-0">
           <HmButton text="Cancel" size="md" variant="secondary1" class="flex-row justify-center items-center float-right"
