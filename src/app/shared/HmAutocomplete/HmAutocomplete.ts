@@ -230,19 +230,21 @@ export class HmAutocomplete implements OnInit,OnChanges , ControlValueAccessor  
    */
   onInputChanges(event: any): void {
     
-    this.query = event.target.value;
+    if (event && event.target && event.target.value !== undefined) {
+      this.query = event.target.value;
     
-    this.filteredData =
-      this.query === ''
-        ? this.dataList
-        : this.dataList.filter((element: any) =>
-          element?.[this.displayKeyName]
-            .toLowerCase()
-            .replace(/\s+/g, '')
-            .includes(this.query.toLowerCase().replace(/\s+/g, ''))
-        );
-    if(this.filteredData.length == 0){
-      this.noDataFound.emit(event.target.value)
+      this.filteredData =
+        this.query === ''
+          ? this.dataList
+          : this.dataList.filter((element: any) =>
+            element?.[this.displayKeyName]
+              .toLowerCase()
+              .replace(/\s+/g, '')
+              .includes(this.query.toLowerCase().replace(/\s+/g, ''))
+          );
+      if(this.filteredData.length == 0){
+        this.noDataFound.emit(event.target.value)
+      }
     }
   }
 

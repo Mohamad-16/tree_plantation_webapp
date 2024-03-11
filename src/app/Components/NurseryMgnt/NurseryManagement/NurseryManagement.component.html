@@ -235,6 +235,7 @@
                     this.selectedSapling ? this.selectedSapling.saplingName : ''
                   "
                   (onSelectedItem)="saplingNameChange($event)"
+                  (onClearInput)="clearSapling($event)"
                   [disable]="false"
                 >
                 </HmAutocomplete>
