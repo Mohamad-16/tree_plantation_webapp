@@ -19,7 +19,7 @@ import { DfoService } from "../UsersMgnt/DFO/dfo.service";
 export class ValidateService {
   private emailerror: { [key: string]: any } | null = null;
   private token: string = "";
-  private totalAdmins: number = 0;
+  
 
   private res: { [key: string]: any } | null = null;
 
@@ -69,15 +69,7 @@ export class ValidateService {
       dfoService.isEmailExist(payload).subscribe((data) => {
         const totalAdmins = data.total;
         const adminDetail = data.adminsList;
-        console.log(
-          "adminId", adminDetail[0].adminId ,"id",adminId,"Admindetail",
-          adminDetail,
-          data,
-          totalAdmins > 0 && adminDetail.adminId != adminId
-            ? { emailExists: true }
-            : null
-        );
-
+          
         control.setErrors(
           totalAdmins > 0 && adminDetail[0].adminId != adminId
             ? { emailExists: true }

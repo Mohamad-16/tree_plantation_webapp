@@ -21,7 +21,8 @@ export class DfoService {
   }
 
   initToken(): void {
-    this.token = this.authservice.getUserData().token;
+    this.token = this.authservice.getUserData()?.token;
+
   }
 
   getDFOList(

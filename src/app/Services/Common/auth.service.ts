@@ -59,6 +59,8 @@ export class AuthService {
     if (encryptedResponse) {
       const bytes = CryptoJS.AES.decrypt(encryptedResponse, this.encryptionKey);
       const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
+      console.log(decryptedData,"data");
+      
       return decryptedData;
     }
     return null;

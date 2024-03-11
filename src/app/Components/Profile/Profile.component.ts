@@ -60,6 +60,7 @@ export class ProfileComponent implements OnInit {
     },
   ];
   loading: boolean = false;
+  httpClient: any;
 
   constructor(
     private apiService: ProfileService,
@@ -114,7 +115,7 @@ export class ProfileComponent implements OnInit {
       emailId: ["", [Validators.email, Validators.required]],
       department: ["Tamil Nadu Forest Department"],
       workLocationDistrict: [""],
-      workLocationPincode: [""],
+      workLocationCircle: [""],
       workLocationAddress: [{ value: "", disabled: true }, Validators.required],
       departmentId: [""],
       updated_on: [currentDate],
@@ -129,48 +130,48 @@ export class ProfileComponent implements OnInit {
     });
   }
 
-  assignValuesToProfileForm(profileData: any) {
-    if (!profileData) {
-      console.error("Error: profileData is undefined.");
-      return;
-    }
-
-    const imageUrl = environment.imageApiUrl;
-    const currentDate = this.commonService.getCurrentDateTime(1);
-
-    const dateOfBirth = profileData.dateOfBirth
-      ? this.timeFormat.formatDate(profileData.dateOfBirth)
-      : "";
-    const profileImageUrl = profileData.photo
-      ? imageUrl + profileData.photo
-      : "";
-
-    // const id = 2
-
-    // Assign values to form controls
-    this.profileForm.setValue({
-      adminId: profileData.adminId,
-      roleId: this.roleId,
-      role: profileData.roleId == 2 ? "DFO" : "Super Admin",
-      firstName: profileData.firstName,
-      lastName: profileData.lastName || "",
-      mobileNumber: profileData.mobileNumber,
-      emailId: profileData.emailId,
-      department: profileData.department || "Tamil Nadu Forest Department",
-      departmentId: profileData.departmentId || "",
-
-      workLocationDistrict: profileData.workLocationDistrict,
-      workLocationAddress: profileData.workLocationAddress || "",
-      workLocationPincode: profileData.workLocationPincode,
-
-      isActive: profileData.isActive,
-      photo: profileImageUrl,
-      updated_on: currentDate,
-      updated_by: this.adminId,
-    });
-
-    this.cdr.detectChanges();
+ 
+assignValuesToProfileForm(profileData: any) {
+  if (!profileData) {
+    console.error("Error: profileData is undefined.");
+    return;
   }
+
+  const imageUrl = environment.imageApiUrl;
+  const currentDate = this.commonService.getCurrentDateTime(1);
+
+  const photoUrl = profileData && profileData.photo ? imageUrl + profileData.photo : "assets/ProfileImage.jpg";
+
+  const img = new Image();
+  img.onload = () => this.handleImage(photoUrl, profileData, currentDate);
+  img.onerror = () => this.handleImage("assets/ProfileImage.jpg", profileData, currentDate);
+  img.src = photoUrl;
+}
+
+private handleImage(photoUrl: string, profileData: any, currentDate: string) {
+  this.profileForm.setValue({
+    adminId: profileData.adminId,
+    roleId: this.roleId,
+    role: profileData.roleId == 2 ? "DFO" : "Super Admin",
+    firstName: profileData.firstName,
+    lastName: profileData.lastName || "",
+    mobileNumber: profileData.mobileNumber,
+    emailId: profileData.emailId,
+    department: profileData.department || "Tamil Nadu Forest Department",
+    departmentId: profileData.departmentId || "",
+    workLocationDistrict: profileData.workLocationDistrict,
+    workLocationAddress: profileData.workLocationAddress || "",
+    workLocationCircle: profileData.workLocationCircle,
+    isActive: profileData.isActive,
+    photo: photoUrl,
+    updated_on: currentDate,
+    updated_by: this.adminId,
+  });
+
+  console.log(photoUrl);
+  this.cdr.detectChanges();
+}
+
 
   initPasswordForm() {
     this.passwordForm = this.fb.group({
@@ -280,20 +281,7 @@ export class ProfileComponent implements OnInit {
   async editOnClick(event: any) {
     this.isEditSenario = true;
   }
-  ViewDetailsClick(event: any) {}
-  settingsClick(event: any) {}
-  profileImageClick(event: any) {}
-
-  firstNameChange(event: any) {}
-  lastNameChange(event: any) {}
-  dobChange(event: any) {}
-  mobileChange(event: any) {}
-  emailChange(event: any) {}
-  passwordChange(event: any) {}
-  changePasswordClick(event: any) {}
-  organisationChange(event: any) {}
-  userIdChange(event: any) {}
-  roleChange(event: any) {}
+ 
 
   cancelOnClick(event: any) {
     // this.router.navigate(['/dashboard']);
@@ -303,41 +291,6 @@ export class ProfileComponent implements OnInit {
     this.setPassword();
   }
 
-  // async updateOnClick(event: any) {
-  //   try {
-  //     this.profileForm.markAllAsTouched();
-
-  //     if (this.profileForm.valid) {
-  //       const image = this.profileForm.value.photo
-  //       const baseUrl = this.apiService.getApiUrl()
-
-  //       const imageConverted = this.commonService.removePrefix(image, baseUrl)
-
-  //       this.profileForm.get('photo')?.setValue(imageConverted)
-  //       const editPayload = this.profileForm.value
-  //       delete editPayload.role
-
-  //       let response;
-
-  //       if (this.roleId == 3) {
-  //         response = await this.apiService.updateSuperAdmin(editPayload, this.adminId);
-  //       } else {
-  //         response = await this.apiService.editDFO(this.profileForm.value, this.adminId);
-  //       }
-
-  //       if (response && response['error'] === false) {
-  //         this.isEditSenario = false;
-  //         this.fillProfileForm()
-  //         this.isChangepwdClick = false
-  //         this.setPassword()
-
-  //       }
-  //     }
-  //   } catch (error) {
-  //     // Handle errors here
-  //     console.error("An error occurred:", error);
-  //   }
-  // }
 
   editDFO(payload: addDFO, id: number) {
     this.loading = true;
@@ -423,6 +376,7 @@ export class ProfileComponent implements OnInit {
     );
   }
 
+
   async updateOnClick(event: any) {
     this.profileForm.markAllAsTouched();
 
@@ -454,28 +408,43 @@ export class ProfileComponent implements OnInit {
     }
   }
 
-  savePswdOnClick(event: any) {
+   savePswdOnClick(event: any) {
     try {
       this.passwordForm.get("password")?.markAsTouched();
 
       if (this.passwordForm.valid) {
-       
-        this.apiService.changePassword(this.passwordForm.value, this.adminId).subscribe(
-          (response: any) => {
-            this.loading = false;
-    
-            if (response && response["error"] === false) {
-              this.alertService.show(
-                "successNew",
-                "topCenter",
-                "Password updated successfully",
-                3000
-              );
-              this.isEditSenario = false;
-              this.fillProfileForm();
-              this.isChangepwdClick = false;
-              this.setPassword();
-            } else if (response && response["error"] === true) {
+        this.apiService
+          .changePassword(this.passwordForm.value, this.adminId)
+          .subscribe(
+            (response: any) => {
+              this.loading = false;
+
+              if (response && response["error"] === false) {
+                this.alertService.show(
+                  "successNew",
+                  "topCenter",
+                  "Password updated successfully",
+                  3000
+                );
+                this.isEditSenario = false;
+                this.fillProfileForm();
+                this.isChangepwdClick = false;
+                this.setPassword();
+              } else if (response && response["error"] === true) {
+                this.alertService.show(
+                  "dangerNew",
+                  "topCenter",
+                  "Failed to updated Password. Try again.",
+                  3000
+                );
+              }
+
+              console.log("Password updated successfully:", response);
+            },
+            (error: any) => {
+              this.loading = false;
+              console.error("Error updated DFO:", error);
+
               this.alertService.show(
                 "dangerNew",
                 "topCenter",
@@ -483,21 +452,7 @@ export class ProfileComponent implements OnInit {
                 3000
               );
             }
-    
-            console.log("Password updated successfully:", response);
-          },
-          (error: any) => {
-            this.loading = false;
-            console.error("Error updated DFO:", error);
-    
-            this.alertService.show(
-              "dangerNew",
-              "topCenter",
-              "Failed to updated Password. Try again.",
-              3000
-            );
-          }
-        );
+          );
       }
     } catch (error) {
       // Handle errors here

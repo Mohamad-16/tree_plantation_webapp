@@ -1,27 +1,49 @@
-import { Directive, ElementRef, HostListener, Renderer2 } from '@angular/core';
+ 
+import {
+  Directive,
+  ElementRef,
+  HostListener,
+  Renderer2,
+  OnInit,
+} from "@angular/core";
 
 @Directive({
-  selector: '[dynamicMaxWidth]'
+  selector: "[dynamicMaxWidth]",
 })
-export class DynamicMaxWidthDirective {
+export class DynamicMaxWidthDirective implements OnInit {
+  constructor(private elementRef: ElementRef, private renderer: Renderer2) {}
 
-  constructor(private elementRef: ElementRef, private renderer: Renderer2) { }
+  ngOnInit() {
+    this.setDynamicMaxWidth();
+  }
 
-  @HostListener('window:resize', ['$event'])
+  @HostListener("window:resize", ["$event"])
   onResize(event: Event) {
+    this.setDynamicMaxWidth();
+  }
+
+  private setDynamicMaxWidth() {
     const screenWidth = window.innerWidth;
     let maxWidth: number;
 
-    if (screenWidth >= 1980) {
-      maxWidth = 1147;
+    if (screenWidth >= 2196) {
+      maxWidth = 1402;
+    } else if (screenWidth >= 1980) {
+      maxWidth = 1190 + ((screenWidth - 1980) * (1402 - 1190)) / (2196 - 1980);
+    } else if (screenWidth >= 1650) {
+      maxWidth = 860 + ((screenWidth - 1650) * (1190 - 860)) / (1980 - 1650);
     } else if (screenWidth >= 1440) {
-      maxWidth = 644 + (screenWidth - 1440) * ((1147 - 644) / (1980 - 1440));
-    } else if (screenWidth >= 1280) {
-      maxWidth = 484 + (screenWidth - 1280) * ((644 - 484) / (1440 - 1280));
+      maxWidth = 644 + ((screenWidth - 1440) * (860 - 644)) / (1650 - 1440);
+    } else if (screenWidth >= 1140) {
+      maxWidth = 484 + 6 + (screenWidth - 1280) * ((644 - 484) / (1440 - 1280));
     } else {
       maxWidth = 404 + (screenWidth - 1200) * ((484 - 404) / (1280 - 1200));
     }
 
-    this.renderer.setStyle(this.elementRef.nativeElement, 'max-width', `${maxWidth}px`);
+    this.renderer.setStyle(
+      this.elementRef.nativeElement,
+      "max-width",
+      `${maxWidth}px`
+    );
   }
 }

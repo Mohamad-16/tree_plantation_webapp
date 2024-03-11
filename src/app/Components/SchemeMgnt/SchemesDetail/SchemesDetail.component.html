@@ -11,11 +11,12 @@
   </div>
 
 
-  <form action="" [formGroup]="schemesDetailForm"  >
+
 
     <div
-      class="gap-[20px] flex flex-col  lt-sm:h-fit justify-start items-start ml-[24px] mr-[24px]   pl-[32px] pr-[32px] pt-[32px] pb-[32px] bg-white border border-gray-350 rounded-2xl    min-h-[713px]">
+      class="gap-[20px] flex flex-col w-[100%] lt-sm:h-fit justify-start items-start ml-[3px] mr-[24px]   pl-[32px] pr-[32px] pt-[32px] pb-[32px] bg-white border border-gray-350 rounded-2xl    min-h-[713px]">
 
+      <form action="" [formGroup]="schemesDetailForm"  >
       <div class="gap-[8px] flex flex-row w-[100%]   min-h-[37px] lt-sm:h-fit   items-center self-stretch ">
         <HmLabel textColor="text-green-900" fontSize="xxl" formControlName="schemeName"></HmLabel>
         <HmBadge [variant]="badgeVarient" size="sm" [text]="bageValue"></HmBadge>
@@ -25,11 +26,11 @@
 
 
       <div id="row"
-        class="gap-[24px] flex flex-row  lt-sm:h-fit items-start  content-center flex-wrap shrink-0 justify-start self-stretch  w-[100%] min-w-[354px]  min-h-[713px]">
+        class="gap-[24px] flex flex-row  lt-sm:h-fit items-start  content-center flex-wrap shrink-0 justify-between self-stretch  w-[100%] min-w-[354px]  min-h-[713px]">
 
         <!-- left division -->
         <div
-          class="gap-[40px] flex flex-col  lt-sm:h-fit justify-start items-start self-stretch  shrink-0   w-3/4 min-w-[354px]"dynamicMaxWidth>
+          class="gap-[40px] flex flex-col  lt-sm:h-fit justify-start items-start self-stretch  shrink-0    min-w-[354px]"dynamicMaxWidth>
           
 
             <div class="gap-[20px] flex flex-col  lt-sm:h-fit justify-start items-start self-stretch  w-[100%]   ">
@@ -177,7 +178,7 @@
 
 
         <div
-          class="gap-[20px] flex flex-col  lt-sm:h-fit justify-start items-start shrink-0       w-1/4 min-w-[354px]  max-w-[400px] min-h-[752px]">
+          class="gap-[20px] flex flex-col  lt-sm:h-fit justify-start items-start shrink-0    min-w-[354px]  max-w-[400px] min-h-[752px]">
          
 
             <div
@@ -217,22 +218,23 @@
       </div>
 
 
+    </form>
 
 
     </div>
 
-  </form>
 
 
-  <div
+  
+</div>
+<div
     class="gap-[20px] flex flex-row w-[100%] min-h-[80px] lt-sm:h-fit  justify-center items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] shadow-[0px_4px_8px_-2px_#10182819]">
 
     <div id="button"
       class="gap-[24px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit justify-end items-start grow basis-0">
-      <HmButton text="Cancel" size="md" variant="secondary1" class="flex-row justify-center items-center float-right"
+      <HmButton text="Back" size="md" variant="secondary1" class="flex-row justify-center items-center float-right"
         (onClick)="cancelOnClick($event)"></HmButton>
 
 
     </div>
   </div>
-</div>
