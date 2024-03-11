@@ -11,7 +11,7 @@
         [placeHolder]="placeHolder" [value]="selectedItem" [disable]="disable"></HmInputBox>
     </span>
 
-    <HmIcon *ngIf="selectedItem && !disable" (click)="clearSelectedItem(); $event.stopPropagation();"
+    <HmIcon *ngIf="selectedItem && !disable" (click)="eventData(selectedItem); $event.stopPropagation();"
       class="absolute inset-y-0 cursor-pointer right-5 rtl:right-[inherit] rtl:left-5 flex items-center rounded-r-md px-2 focus:outline-none rtl:left-5"
       [color]="variantData[variant]['dropdownIcon']" icon="heroicons:x-mark">
     </HmIcon>

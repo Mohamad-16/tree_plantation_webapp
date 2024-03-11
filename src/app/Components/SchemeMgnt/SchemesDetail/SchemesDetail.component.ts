@@ -19,12 +19,7 @@ import { catchError, throwError } from "rxjs";
   templateUrl: "./SchemesDetail.component.html",
   styleUrls: ["./SchemesDetail.component.css"],
 })
-
-
 export class SchemesDetailComponent implements OnInit {
-
-
-  
   iconEvent(event: Event) {}
 
   // title style
@@ -102,16 +97,6 @@ export class SchemesDetailComponent implements OnInit {
     this.getSchemeSablingList();
   }
 
-  // async getSchemesDetailById() {
-  //   const schemeId = await this.schemesService.getSchemeId();
-  //   if (schemeId !== null) {
-  //     const response = await this.schemesService.getSchemeById(schemeId);
-  //     this.assignValuesToSchemeDetails(response.schemesDetail);
-  //   } else {
-  //     console.log("Scheme ID is null");
-  //   }
-  // }
-
   getSchemesDetailById() {
     const schemeId = this.schemesService.getSchemeId();
     if (schemeId !== null) {
@@ -134,32 +119,11 @@ export class SchemesDetailComponent implements OnInit {
     }
   }
 
-  // async getSchemeSablingList() {
-  //   try {
-  //     const schemeId = await this.schemesService.getSchemeId();
-
-  //     if (schemeId !== null) {
-  //       this.querySchemeSaplingList.filters[0].fieldValue = schemeId;
-  //       const response = await this.schemesService.getSchemesSablingList(
-  //         this.querySchemeSaplingList
-  //       );
-  //       this.saplingDataList = [];
-  //       this.assignSchemesSaplingDataList(
-  //         this.mapToSchemesSaplingsTableList(response.schemeSaplingsList)
-  //       );
-  //     } else {
-  //       console.log("Scheme ID is null");
-  //     }
-  //   } catch (error) {
-  //     console.error("Error fetching schemesSAPLING table list:", error);
-  //   }
-  // }
-
   getSchemeSablingList() {
     const schemeId = this.schemesService.getSchemeId();
     if (schemeId !== null) {
       this.querySchemeSaplingList.filters[0].fieldValue = schemeId;
-            
+
       this.schemesService
         .getSchemesSablingList(this.querySchemeSaplingList)
         .pipe(
@@ -223,7 +187,7 @@ export class SchemesDetailComponent implements OnInit {
       profileImage: [""],
     });
   }
-  assignValuesToSchemeDetails(schemeData: any) {
+ async assignValuesToSchemeDetails(schemeData: any) {
     if (!schemeData) {
       console.error("Error: schemeData is undefined.");
       return;
@@ -241,11 +205,13 @@ export class SchemesDetailComponent implements OnInit {
       ? this.timeFormat.formatTime(schemeData.schemeEndTime)
       : "";
     const baseUrl = environment.imageApiUrl;
-    // const profileImageUrl = schemeData.profileImage
-    //   ? baseUrl + schemeData.profileImage
-    //   : "assets/forest1.png";
 
-    const profileImageUrl =  "assets/forest1.png"
+    const defaultProfileImageUrl = "assets/NoImage.jpg";
+    const profileImageUrl = await this.getProfileImageUrl(
+      schemeData.profileImage,
+      baseUrl,
+      defaultProfileImageUrl
+    );
 
     // const fileList = schemeData.attachment.map((file: FileDown, index: number) => {
     //   return {
@@ -253,14 +219,6 @@ export class SchemesDetailComponent implements OnInit {
     //     filePath: file.filePath
     //   };
     // });
-
-    console.log(
-      "file",
-      schemeData.attachment,
-      schemeData.attachment[0],
-      schemeData.attachment[1],
-      schemeData
-    );
 
     const file = [
       { filePath: "/path/to/file1" },
@@ -298,6 +256,29 @@ export class SchemesDetailComponent implements OnInit {
     this.cdr.detectChanges();
   }
 
+ 
+
+  private async imageExists(url: string): Promise<boolean> {
+    return new Promise<boolean>((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(true);
+      img.onerror = () => resolve(false);
+      img.src = url;
+    });
+  }
+  
+  private async getProfileImageUrl(imageName: string, baseUrl: string, defaultImageUrl: string): Promise<string> {
+    if (!imageName) {
+      return defaultImageUrl;
+    }
+  
+    const imageUrl = baseUrl + imageName;
+  
+    const imageExists = await this.imageExists(imageUrl);
+  
+    return imageExists ? imageUrl : defaultImageUrl;
+  }
+  
   setBadgeValue(value: boolean) {
     if (value) {
       this.badgeVarient = "noIssue";
@@ -334,7 +315,4 @@ export class SchemesDetailComponent implements OnInit {
   private getFilenameFromUrl(url: string): string {
     return url.substring(url.lastIndexOf("/") + 1);
   }
-  
-
-  
 }

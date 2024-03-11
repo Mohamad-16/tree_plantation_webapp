@@ -17,12 +17,12 @@ import { Component, Input, OnInit } from '@angular/core';
 		<svg version="1.1" viewBox="0 0 64 64" width="1em" xmlns="http://www.w3.org/2000/svg" id="spinner" width="15%">
 
 	<circle class="path-gradient" cx="32" cy="32" r="28" fill="#ffffff" stroke="url(#sGD)" stroke-width="8" />
-	<path class="path-solid" d="M 32,4 A 28 28,0,0,0,32,60" fill="#ffffff" stroke="#52be4f" stroke-width="8" stroke-linecap="round"/>
+	<path class="path-solid" d="M 32,4 A 28 28,0,0,0,32,60" fill="#ffffff" stroke="#29BC72" stroke-width="8" stroke-linecap="round"/>
 	
 	<defs>
 		<linearGradient id="sGD" gradientUnits="userSpaceOnUse" x1="32" y1="0" x2="32" y2="64">
-			<stop stop-color="#52be4f" offset="0.1" stop-opacity="0" class="stop1"></stop>
-			<stop stop-color="#52be4f" offset=".9" stop-opacity="1" class="stop2"></stop>
+			<stop stop-color="#29BC72" offset="0.1" stop-opacity="0" class="stop1"></stop>
+			<stop stop-color="#29BC72" offset=".9" stop-opacity="1" class="stop2"></stop>
 		</linearGradient>
 	</defs>
 	
@@ -34,7 +34,7 @@ import { Component, Input, OnInit } from '@angular/core';
 		dur="750ms">
 	</animateTransform>
 </svg>
-		<div class="message" style="color: #00333C;">Please wait</div>
+		<div class="message" style="color: #29BC72;">Please wait</div>
 	</div>
 </div>
 

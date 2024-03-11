@@ -787,4 +787,9 @@ export class NurseryManagementComponent implements OnInit {
       this.quantity = totalQuantity;
     }
   }
+  clearSapling(event:any){
+    if(event){
+      this.selectedSapling = null;
+    }
+  }
 }
