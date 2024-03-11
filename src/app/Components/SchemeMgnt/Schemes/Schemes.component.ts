@@ -856,19 +856,7 @@ export class SchemesComponent implements OnInit {
 
       this.updateAddButtonState();
     }
-    if (this.selectedSapling && this.quantity !== null && this.quantity > 0) {
-      // Add your logic to add the sapling and quantity to the list
-      const newSapling = {
-        saplingId: this.selectedSapling.saplingId,
-        saplingName: this.selectedSapling.saplingName,
-        quantity: this.quantity,
-        schemeSaplingId: 0,
-      };
-
-      this.schemesSaplingDataList.push(newSapling);
-
-      this.updateAddButtonState();
-    }
+ 
   }
 
   private updateAddButtonState(): void {
@@ -946,6 +934,8 @@ export class SchemesComponent implements OnInit {
       };
       this.quantity = quantity;
     }
+  this.saplingListForm.markAllAsTouched();
+
   }
 
   pincodeChange(event: any) {
