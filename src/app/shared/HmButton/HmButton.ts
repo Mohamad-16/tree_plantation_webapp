@@ -29,7 +29,7 @@ export class HmButton implements OnInit {
   @Input() iconTrailing: string = ''; // icon after text
   @Input() fontWeight: string = '';
   @Input() textSize: string = '';
-
+  @Input() padding_right: string = '';
   @Input() disable: boolean = false;
   @Input() isRoundButton: Boolean = false;// it's for button shape rounded {ex. true | false}
   @Input() isFullWidth: Boolean = true;// it's for full width button {ex. true | false}
@@ -72,7 +72,7 @@ export class HmButton implements OnInit {
 
   /**
    * Handles click
-   * @param event 
+   * @param event
    */
   handleClick(event: any) {
     if (!this.disable)
@@ -80,7 +80,7 @@ export class HmButton implements OnInit {
   }
 
   handleFileClick(file: fileUploadDownload) {
-    
+
     if (!this.disable)
       this.filePathClicked.emit(file);
       this.onTouch();
@@ -89,6 +89,7 @@ export class HmButton implements OnInit {
    * Sizes  of hm button component
    */
   sizes: Sizes = {
+    emty:'px-0 py-0',
     xs: 'px-3 py-1.5  text-xs',
     sm: 'px-3.5 py-2  text-sm',
     md: 'px-4 py-2  text-sm',
@@ -107,20 +108,21 @@ export class HmButton implements OnInit {
     plain: 'bg-white border-orbis-900 border text-orbis-900',
     secondary_color: 'bg-hmc-100 text-hmc-700 border-transparent',
     link_color: 'text-green-500 border-transparent dark:border-transparent shadow-none',
+    new_green:'text-[#29BC72]',
     link_gray: 'text-blue-700',
     link_lightgray: 'text-gray-500',
     danger: 'text-red-700',
     transparent: 'text-gray-900 border-transparent dark:border-transparent shadow-none',
     error: "text-red-700 bg-error-300 border border-red-800",
-    success: "text-grey-900 bg-green-500",
+    success: "text-grey-900 bg-[#29BC72]",
     transfertoro: "text-blue-600 bg-error-300 border border-blue-700",
 
 
     green: 'text-green-500 border border-green-500 dark:border-green-500 shadow-none hover:shadow hover:text-black',
     secondary1: ' text-black border border-gray-300 bg-white',
     secondary2: ' text-black border border-gray-300 bg-gray-300',
-    fileVariant: 'text-blue-500 bg-white underline border-transparent dark:border-transparent shadow-none'
-
+    fileVariant: 'text-blue-500 bg-white underline border-transparent dark:border-transparent shadow-none',
+    secondary3: ' text-gray-500 border border-gray-300 bg-white',
 
   };
   /**

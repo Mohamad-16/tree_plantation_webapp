@@ -1,31 +1,42 @@
-import { ChangeDetectorRef, Component, EventEmitter, Output } from "@angular/core";
+import {
+  ChangeDetectorRef,
+  Component,
+  EventEmitter,
+  Output,
+} from "@angular/core";
 import { Router } from "@angular/router";
-import { HttpClient } from '@angular/common/http';
+import { HttpClient } from "@angular/common/http";
 import { ApiService } from "@app/api.service";
 import { Subscription } from "rxjs";
 import { ValidateService } from "@app/Services/Common/validate.service";
-import { FormBuilder, FormGroup, ValidationErrors,  Validators } from "@angular/forms";
+import {
+  EmailValidator,
+  FormBuilder,
+  FormGroup,
+  ValidationErrors,
+  Validators,
+} from "@angular/forms";
 import { AuthService } from "@app/Services/Common/auth.service";
 import { CommonService } from "@app/Services/Common/common.service";
 import { DetailService } from "@app/Services/UsersMgnt/Common/detail.service";
 import { QueryParam } from "@app/Interface/QueryParams/query-param";
 import { addDFO } from "@app/Interface/Dfo/addDFO";
-
+import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
+import { AlertService } from "@app/Services/Common/alert.service";
+import { MasterDataApiService } from "@app/Services/Common/MasterDataApi/master-data-api.service";
 
 @Component({
   selector: "user-management-admin-component, UserManagementAdminComponent",
-  templateUrl: './UserManagementAdmin.component.html',
-  styleUrls: ['./UserManagementAdmin.component.css']
+  templateUrl: "./UserManagementAdmin.component.html",
+  styleUrls: ["./UserManagementAdmin.component.css"],
 })
 export class UserManagementAdminComponent {
-
-
   @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
 
   // table list
 
-  dataList: any
-  total: any
+  dataList: any;
+  total: any;
 
   tabList = [
     {
@@ -102,106 +113,117 @@ export class UserManagementAdminComponent {
 
   pageList = [10, 25, 50, 75, 100];
 
-
   // role drop down
-  roleList: any = [{
-    roleId: 1,
-    roleName: "Admin ( DFO )"
-  }]
+  roleList: any = [
+    {
+      roleId: 1,
+      roleName: "Admin ( DFO )",
+    },
+  ];
   // district drop down
-  districtList: any
-  loading:boolean = false;
+  districtList: any;
+  loading: boolean = false;
   queryParamExistMailId: QueryParam = {
-    "aggregator": "and",
-    "filters": [
+    aggregator: "and",
+    filters: [
       {
-        "tableName": "admins",
-        "fieldName": "emailId",
-        "operator": "=",
-        "fieldValue": ""
+        tableName: "admins",
+        fieldName: "emailId",
+        operator: "=",
+        fieldValue: "",
       },
       {
-        "tableName": "admins",
-        "fieldName": "isDeleted",
-        "operator": "=",
-        "fieldValue": false
-      }
-    ]
-  }
-
+        tableName: "admins",
+        fieldName: "isDeleted",
+        operator: "=",
+        fieldValue: false,
+      },
+    ],
+  };
 
   isSlideOverVisible = false;
   isEditScenario = false;
 
+  // add/edit form
 
-  // add/edit form 
-
-  dfoForm!: FormGroup
-  dfoPassword!: FormGroup;
+  dfoForm!: FormGroup;
 
   fb: FormBuilder = new FormBuilder();
 
-
   public userManagementAdminDetails: any;
-  private subscription: Subscription = new Subscription;
-
+  private subscription: Subscription = new Subscription();
 
   // fliter variables
   limit: number = 10;
   index: number = 0;
-  search_by: string | null = '';
+  search_by: string | null = "";
+  circle: string | null = "";
+  division: string | null = "";
 
   //  password change
-  isIconOpen: boolean = false
-  icon: string = 'i-[hm--eyeoff]'
-  isChangepwdNotClick: boolean = false
-
+  isIconOpen: boolean = false;
+  icon: string = "i-[hm--eyeoff]";
+  isChangepwdNotClick: boolean = false;
 
   submitted: boolean = false;
-  changePasswordBtn: string = 'Change Password';
-  inputtype: string = 'password';
+  changePasswordBtn: string = "Change Password";
+  inputtype: string = "password";
 
+  circleList: any[] = [];
+  divisionalList: any[] = [];
+  dfoTableListSubscription: Subscription | undefined;
 
-circleList: any[] = [];
-divisionalList: any[] =[];
-
-
-
-
-  constructor(private router: Router, private http: HttpClient, public apiService: ApiService, private cdr: ChangeDetectorRef, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService,private detailService:DetailService ) {
-
-
-
-  }
-
-
+  constructor(
+    private router: Router,
+    private dfoService: DfoService,
+    private alertService: AlertService,
+    public apiService: ApiService,
+    private cdr: ChangeDetectorRef,
+    private commonService: CommonService,
+    private validatorService: ValidateService,
+    private authservice: AuthService,
+    private detailService: DetailService,
+    private masterDataService: MasterDataApiService
+  ) {}
 
   ngOnInit(): void {
-    this.getDFOTableData(10, 0, null);
-    this.initDFOFrom()
+    
+    this.authservice.getUserData().adminsDetail.workLocationDistrict || "";
 
+    this.getDFOTableData(10, 0, null, null, null);
+
+    this.initDFOFrom();
   }
 
-  // loat the table data for schemes
-  async getDFOTableData(limit: number, index: number, search_by: any | null | undefined) {
-    try {
-      this.loading = true;
-      const response = await this.apiService.getDFOList(limit, index, search_by);
-      if (response) {
-        this.dataList = []
-        this.dataList = response.adminsList;
-        this.total = response.total;
-        this.loading = false;
-        this.cdr.detectChanges()
-      } else {
-        console.error('Invalid response format');
-      }
-    } catch (error) {
-      console.error('Error fetching schemes table list:', error);
-    }
+  getDFOTableData(
+    limit: number,
+    index: number,
+    search_by: string | null,
+    circle: string | null,
+    division: string | null
+  ) {
+    this.loading = true;
+
+    this.dfoTableListSubscription = this.dfoService
+      .getDFOList(limit, index, search_by, circle, division)
+      .subscribe(
+        (response: any) => {
+          if (response && response["error"] == false) {
+            this.loading = false;
+
+            this.dataList = response.adminsList;
+            this.total = response.total;
+            this.cdr.detectChanges();
+          } else {
+            console.error("Invalid response format");
+          }
+        },
+        (error: any) => {
+          console.error("Error fetching DFO table list:", error);
+        }
+      );
   }
 
-  // exist mail id or not
   async mailIdExist(value: string): Promise<boolean> {
     try {
       this.queryParamExistMailId.filters[0].fieldValue = value;
@@ -211,164 +233,302 @@ divisionalList: any[] =[];
 
       return response && response.total > 0;
     } catch (error) {
-      console.error('Error checking if email exists:', error);
+      console.error("Error checking if email exists:", error);
       return false;
     }
   }
 
-  // create dfo
-  async createDFO(payload: addDFO): Promise<boolean> {
-    try {
-      const response = await this.apiService.addDFO(payload);
+  addDFO(payload: addDFO) {
+    this.loading = true;
+    this.dfoService.createDFO(payload).subscribe(
+      (response: any) => {
+        this.loading = false;
 
-      return response && response.error === false;
-    } catch (error) {
-      console.error('Error creating DFO:', error);
-      return false;
-    }
-  }
-  // edit dfo
-  async editDFO(payload: addDFO, id: number): Promise<boolean> {
-    try {
-      const response = await this.apiService.editDFO(payload, id);
+        if (response && response["error"] === false) {
+          this.isSlideOverVisible = false;
+          // this.getDFOTableData(10, 0, null, this.circle, null);
 
-      return response && response.error === false;
-    } catch (error) {
-      console.error('Error creating DFO:', error);
-      return false;
-    }
-  }
+          this.alertService.show(
+            "successNew",
+            "topCenter",
+            "New DFO added successfully",
+            3000
+          );
 
+          this.limit = 10;
+          this.index = 0;
+          this.search_by = "";
 
-  // change password
-  async changePassword(payload: any, id: number): Promise<boolean> {
-    try {
-      const response = await this.apiService.changePassword(payload, id);
+          this.getDFOTableData(
+            this.limit,
+            this.index,
+            this.search_by,
+            this.circle,
+            this.division
+          );
+          this.initDFOFrom();
+        } else if (response && response["error"] === true) {
+          this.alertService.show(
+            "dangerNew",
+            "topCenter",
+            "Failed to add new DFO. Try again.",
+            3000
+          );
+        }
 
-      return response && response.error === false;
-    } catch (error) {
-      console.error('Error creating DFO:', error);
-      return false;
-    }
-  }
+        console.log("DFO added successfully:", response);
+      },
+      (error: any) => {
+        this.loading = false;
+        console.error("Error adding DFO:", error);
 
-  // load the district list
-  async getDistricts(pincode: number) {
-    try {
-      const response = await this.apiService.getPincodeDistrictAreaList(pincode);
-      // Check if response is defined and contains district list
-      if (response && response.pincodesDetail) {
-        this.districtList = []
-        this.districtList = response.pincodesDetail.districtList.map((district: any) => ({ key: district, value: district }));
-
-        this.cdr.detectChanges()
-      } else {
-        console.error('Invalid or missing pincodesDetail property in API response');
+        this.alertService.show(
+          "dangerNew",
+          "topCenter",
+          "Failed to add new DFO. Try again.",
+          3000
+        );
       }
-
-    } catch (error) {
-      // Handle error here
-      console.error('Error fetching sapling table list:', error);
-    }
+    );
   }
 
-  // get particular dfo data
-  async getDFODetails(id: number) {
-    try {
-      const response = await this.apiService.getDFODetails(id);
+  editDFO(payload: addDFO, id: number) {
+    this.loading = true;
+    this.dfoService.updateDFO(payload, id).subscribe(
+      (response: any) => {
+        this.loading = false;
 
-      const dfoDetail = response.adminsDetail
+        if (response && response["error"] === false) {
+          this.isSlideOverVisible = false;
+          // this.getDFOTableData(10, 0, null, this.circle, null);
+          this.initDFOFrom();
 
+          this.alertService.show(
+            "successNew",
+            "topCenter",
+            "DFO updated successfully",
+            3000
+          );
 
-      this.assignValuesToDfoForm(dfoDetail)
-      this.cdr.detectChanges()
+          this.limit = 10;
+          this.index = 0;
+          this.search_by = "";
 
+          this.getDFOTableData(
+            this.limit,
+            this.index,
+            this.search_by,
+            this.circle,
+            this.division
+          );
+        } else if (response && response["error"] === true) {
+          this.alertService.show(
+            "dangerNew",
+            "topCenter",
+            "Failed to updated DFO. Try again.",
+            3000
+          );
+        }
 
-    } catch (error) {
-      console.error('Error deleting DFO', error);
-    }
+        console.log("DFO updated successfully:", response);
+      },
+      (error: any) => {
+        this.loading = false;
+        console.error("Error updated DFO:", error);
+
+        this.alertService.show(
+          "dangerNew",
+          "topCenter",
+          "Failed to updated DFO. Try again.",
+          3000
+        );
+      }
+    );
   }
 
-  // delete DFO
-  async onDeleteDFO(id: number) {
-    try {
-      const response = await this.apiService.deleteDFO(id);
-      this.getDFOTableData(this.limit, 0, null)
-    } catch (error) {
-      console.error('Error deleting DFO', error);
-    }
+  getDFODetails(id: number) {
+    this.loading = true;
+
+    this.dfoService.getDFODetails(id).subscribe(
+      (response: any) => {
+        if (response) {
+          this.loading = false;
+          const dfoDetail = response.adminsDetail;
+          this.assignValuesToDfoForm(dfoDetail);
+
+          this.masterDataService.getCircleList().subscribe((data: any) => {
+            this.circleList = data.circleList.map((item: any) => ({
+              key: item.circle,
+              value: item.circle,
+            }));
+            this.cdr.detectChanges();
+
+            const circle = dfoDetail.workLocationCircle;
+            const dfoId = dfoDetail.adminId;
+
+            this.dfoService
+              .getDFOList(null, null, null, circle, null)
+              .subscribe((dataList: any) => {
+                // Filter active admins from dataList.adminsList
+                const activeAdmins = dataList.adminsList.filter(
+                  (admin: any) => admin.isActive
+                );
+
+                this.masterDataService
+                  .getDivisionListByCircle(circle)
+                  .subscribe((data: any) => {
+                    const dataListDivision = data.divisionList.map(
+                      (item: any) => ({
+                        key: item.division,
+                        value: item.division,
+                      })
+                    );
+
+                    // Pass activeAdmins to filterDivisionList
+                    this.filterDivisionList(
+                      activeAdmins,
+                      dataListDivision,
+                      dfoId
+                    );
+
+                    this.isSlideOverVisible = true;
+                    this.isEditScenario = true;
+                  });
+              });
+          });
+        } else {
+          console.error("Invalid response format", response);
+        }
+      },
+      (error: any) => {
+        console.error("Error fetching DFO table list:", error);
+      }
+    );
   }
 
+  onDeleteDFO(id: number) {
+    this.loading = true;
+    this.dfoService.deleteDFO(id).subscribe(
+      (response: any) => {
+        if (response && response["error"] == false) {
+          this.loading = false;
 
+          this.limit = 10;
+          this.index = 0;
+          this.search_by = "";
 
+          this.getDFOTableData(
+            this.limit,
+            this.index,
+            this.search_by,
+            this.circle,
+            this.division
+          );
 
+          this.alertService.show(
+            "successNew",
+            "topCenter",
+            "DFO removed successfully",
+            3000
+          );
+        } else {
+          console.error("Invalid response format");
+          this.alertService.show(
+            "dangerNew",
+            "topCenter",
+            "Failed to remove DFO. Try again.",
+            3000
+          );
+        }
+      },
+      (error: any) => {
+        console.error("Error removing DFO :", error);
+        this.alertService.show(
+          "dangerNew",
+          "topCenter",
+          "Failed to remove DFO. Try again.",
+          3000
+        );
+      }
+    );
+  }
 
   // Forms
   initDFOFrom() {
-    const adminId = this.authservice.getUserData().adminsDetail.adminId
-    // date with time : 2024-02-20 17:37:40  
-    const currentDate = this.commonService.getCurrentDateTime(1)
-
-
+    const adminId = this.authservice.getUserData().adminsDetail.adminId;
+    // date with time : 2024-02-20 17:37:40
+    const currentDate = this.commonService.getCurrentDateTime(1);
 
     this.dfoForm = this.fb.group({
       roleId: [1, Validators.required],
-      adminId: [],
-      firstName: ['', Validators.required],
-      lastName: [''],
-      mobileNumber: ['', [Validators.required, this.validService.indianMobileValidator()]],
-      emailId: ['', [Validators.email, Validators.required]],
-      department: ['Tamil Nadu Forest Department'],
-      workLocationCircle: ['', Validators.required],
-      workLocationDistrict: ['', [Validators.required ]],
-      workLocationAddress: [''],
-      departmentId: [''],
+      adminId: [0],
+      firstName: ["", Validators.required],
+      lastName: [""],
+      mobileNumber: [
+        "",
+        [Validators.required, this.validatorService.indianMobileValidator()],
+      ],
+      emailId: ["", Validators.required],
+      department: ["Tamil Nadu Forest Department"],
+      workLocationCircle: ["", Validators.required],
+      workLocationDistrict: ["", [Validators.required]],
+      workLocationAddress: [""],
+      departmentId: [""],
       updated_on: [currentDate],
       isActive: [false],
-      updated_by: [adminId]
+      updated_by: [adminId],
     });
+    this.setupValidators();
 
     this.dfoForm.markAsPristine();
     this.dfoForm.markAsUntouched();
 
-
-    this.cdr.detectChanges()
+    this.cdr.detectChanges();
   }
 
-  initDFOPasswordForm() {
-    this.dfoPassword = this.fb.group({
-      password: ['ooo', [Validators.required, this.validService.passwordValidator()]],
-    });
-  }
+  setupValidators() {
+    // Get a reference to the email control
+    const emailControl = this.dfoForm.get("emailId");
 
+    // Set up dynamic validators based on the form value
+    emailControl?.setValidators([
+      Validators.email,
+      this.validatorService.emailExistValidator(
+        this.dfoService,
+        this.dfoForm.value.adminId
+      ),
+    ]);
+  }
 
   // Function to assign values to the dfoForm FormGroup
   assignValuesToDfoForm(obj: any) {
-    const adminId = this.authservice.getUserData().adminsDetail.adminId
-    // date with time : 2024-02-20 17:37:40  
-    const currentDate = this.commonService.getCurrentDateTime(1)
+    const adminId = this.authservice.getUserData().adminsDetail.adminId;
+    // date with time : 2024-02-20 17:37:40
+    const currentDate = this.commonService.getCurrentDateTime(1);
 
+    const circle = obj.workLocationCircle;
+    const dfoId = obj.adminId;
 
     this.dfoForm.setValue({
       roleId: 1,
-      adminId: obj.adminId,
-      firstName: obj.firstName || '',
-      lastName: obj.lastName || '',
+      adminId: obj.adminId || 0,
+      firstName: obj.firstName || "",
+      lastName: obj.lastName || "",
       mobileNumber: obj.mobileNumber || null,
-      emailId: obj.emailId || '',
-      department: obj.department || 'Tamil Nadu Forest Department',
-      workLocationCircle: obj.workLocationCircle || '',
-      workLocationDistrict: obj.workLocationDistrict || '',
-      workLocationAddress: obj.workLocationAddress || '',
-    
-      departmentId: obj.departmentId || '',
+      emailId: obj.emailId || "",
+      department: obj.department || "Tamil Nadu Forest Department",
+      workLocationCircle: obj.workLocationCircle || "",
+      workLocationDistrict: obj.workLocationDistrict || "",
+      workLocationAddress: obj.workLocationAddress || "",
+      departmentId: obj.departmentId || "",
       isActive: obj.isActive || false,
       updated_on: currentDate,
-      updated_by: adminId
+      updated_by: adminId,
     });
-
+    this.setupValidators();
     this.cdr.detectChanges();
 
+    console.log("assigned valuew", this.dfoForm.value, this.dfoForm);
   }
 
   // Function to map input data to the post method
@@ -376,19 +536,15 @@ divisionalList: any[] =[];
     return {
       roleId: inputData.roleId,
       firstName: inputData.firstName,
-      lastName: inputData.lastName || '',
+      lastName: inputData.lastName || "",
       mobileNumber: inputData.mobileNumber,
       emailId: inputData.emailId,
-      department: inputData.department || '',
+      department: inputData.department || "",
       workLocationCircle: inputData.workLocationCircle,
-      workLocationAddress: inputData.workLocationAddress || '',
-      workLocationDivision: inputData.workLocationDivision,
-      workLocationRange: inputData.workLocationRange
-
+      workLocationAddress: inputData.workLocationAddress || "",
+      workLocationDistrict: inputData.workLocationDistrict,
     };
   }
-
-
 
   // Function to check if a control has errors
   controlHasErrors(controlName: string): boolean {
@@ -396,241 +552,177 @@ divisionalList: any[] =[];
     return !!control && control.invalid && (control.touched || control.dirty);
   }
 
-  // Function to get error message for a specific control
-  getErrorMessageForControl(controlName: string): string {
-    const control = this.dfoForm.get(controlName);
-    if (!control || !control.errors) {
-      return '';
-    }
-
-    const errors: ValidationErrors = control.errors;
-
-    if (errors["required"]) {
-      return 'This field is required.';
-    }
-
-    if (errors["email"]) {
-      return 'Invalid email format.';
-    }
-
-    if (errors["minlength"]) {
-      return `Value must be at least ${errors["minlength"].requiredLength} characters long.`;
-    }
-
-    if (errors["maxlength"]) {
-      return `Value cannot exceed ${errors["maxlength"].requiredLength} characters.`;
-    }
-
-    if (errors["pattern"]) {
-      return 'Invalid format.';
-    }
-
-    if (errors["indianMobile"]) {
-      return 'Invalid mobile number or Enter 10 digit.';
-    }
-    if (errors['pincodeInvalid']) {
-      return 'Invalid pincode'
-    }
-    if (errors["invalidPassword"]) {
-      return 'Password must be at least 8 characters long, contain at least one uppercase letter and one digit, and should not contain "s".';
-    }
-    return '';
+  getErrorMessage(controlName: string): string {
+    return this.validatorService.getErrorMessageForControl(
+      controlName,
+      this.dfoForm
+    );
   }
-
 
   tabChange(event: any) {
     this.onSelectTabs.emit(event);
-    this.router.navigate([event.routerLink])
+    this.router.navigate([event.routerLink]);
   }
+
   tableOnSearch(event: any) {
-    this.search_by = event.target.value
-    this.getDFOTableData(this.limit, this.index, this.search_by)
+    this.search_by = event.target.value;
+    this.getDFOTableData(
+      this.limit,
+      this.index,
+      this.search_by,
+      this.circle,
+      this.division
+    );
   }
 
   addOnClick(event: any) {
-    this.initDFOFrom()
+    this.initDFOFrom();
     this.isEditScenario = false;
-    this.isSlideOverVisible = true
+    this.isSlideOverVisible = true;
+    this.divisionalList = [];
+    this.masterDataService.getCircleList().subscribe((data: any) => {
+      this.circleList = data.circleList.map((item: any) => ({
+        key: item.circle,
+        value: item.circle,
+      }));
+      this.cdr.detectChanges();
+      console.log("circlelist", this.circleList);
+    });
   }
 
+  onCircleChange(event: any) {
+    const circle = this.dfoForm.value.workLocationCircle;
 
+    const adminId = this.dfoForm.value.adminId;
 
-  pincodeChange(event: any) {
+    this.dfoService
+      .getDFOList(null, null, null, circle, null)
+      .subscribe((dataList: any) => {
+        // Filter active admins from dataList.adminsList
+        const activeAdmins = dataList.adminsList.filter(
+          (admin: any) => admin.isActive
+        );
 
+        this.masterDataService
+          .getDivisionListByCircle(circle)
+          .subscribe((data: any) => {
+            const dataListDivision = data.divisionList.map((item: any) => ({
+              key: item.division,
+              value: item.division,
+            }));
+            // Pass activeAdmins to filterDivisionList
+            this.filterDivisionList(activeAdmins, dataListDivision, adminId);
+          });
+      });
+  }
 
-    if (event.toString().length == 6) {
+  filterDivisionList(
+    activeAdmins: any[],
+    division_list: any[],
+    id: number | null
+  ) {
+    // Check if the active admin list is empty
 
-      this.dfoForm.controls['workLocationPincode'].setValue(parseInt(event));
+    if (activeAdmins.length === 0) {
+      console.log(activeAdmins, "list");
 
-      this.getDistricts(event)
-
+      this.divisionalList = division_list;
+      return; // Return full division list
     }
+
+    const adminWorkLocations = activeAdmins
+      .filter((admin) => admin.admin_id != id)
+      .map((admin) => admin.workLocationDistrict);
+
+    this.divisionalList = division_list.filter((division) => {
+      return !adminWorkLocations.includes(division.key);
+    });
+
+    this.cdr.detectChanges();
   }
+
   PasswordIconClick(event: any) {
-    
-    this.isIconOpen = !this.isIconOpen
+    this.isIconOpen = !this.isIconOpen;
 
     if (this.isIconOpen) {
-      this.icon = 'i-[hm--eyeoff]'
-      this.inputtype = 'password'
-      return
+      this.icon = "i-[hm--eyeoff]";
+      this.inputtype = "password";
+      return;
     }
-    this.icon = "i-[hm--eye]"
-    this.inputtype = 'text'
-
+    this.icon = "i-[hm--eye]";
+    this.inputtype = "text";
   }
 
-  changePswdOnClick($event: any) {
-    this.isChangepwdNotClick = !this.isChangepwdNotClick;
-    if (!this.isChangepwdNotClick) {
-      this.dfoPassword.get('password')?.setValue('')
-    }
-
-  }
-
-  async savePswdOnClick($event: any) {
-    const id = this.dfoForm.value.adminId;
-
-    try {
-      const success = await this.changePassword(this.dfoPassword, id);
-
-      if (success) {
-        this.dfoForm.reset();
-        this.isChangepwdNotClick = !this.isChangepwdNotClick;
-        this.cdr.detectChanges()
-      } else {
-        console.error('Password change operation failed.');
-      }
-    } catch (error) {
-      console.error('Error changing password:', error);
-    }
-  }
-
-
-
-
-
-  async updateOnClick($event: any) {
+  updateOnClick($event: any) {
     this.dfoForm.markAllAsTouched();
 
     if (!this.isEditScenario) {
-      
       if (this.dfoForm.valid) {
         const payload = this.mapDataToPostFormat(this.dfoForm.value);
-        const isSuccess = await this.createDFO(payload);
-
-        if (isSuccess) {
-          this.isSlideOverVisible = false;
-          this.dfoForm.reset();
-          this.getDFOTableData(10, 0, null)
-        }
+        this.addDFO(payload);
       }
     }
     if (this.dfoForm.valid) {
-      const id = this.dfoForm.value.adminId
-      const isSuccess = await this.editDFO(this.dfoForm.value, id)
-      if (isSuccess) {
-        this.isSlideOverVisible = false;
-        this.dfoForm.reset();
-        this.getDFOTableData(10, 0, null)
-      }
+      const id = this.dfoForm.value.adminId;
+
+      const areas = {
+        areas: [
+          {
+            circle: this.dfoForm.value.workLocationCircle,
+            division: this.dfoForm.value.workLocationDistrict,
+          },
+        ],
+      };
+
+      const resultJson = { ...this.dfoForm.value, ...areas };
+      console.log("edit", this.dfoForm.value, resultJson);
+
+      this.editDFO(resultJson, id);
     }
   }
 
   cancelOnClick($event: any) {
-    this.dfoForm.reset()
+    this.dfoForm.reset();
     this.isSlideOverVisible = false;
   }
 
   closeSlideover(event: any) {
     this.isSlideOverVisible = false;
   }
+
   onPageChange(event: any) {
-    this.index = (event.activePage - 1) * 10;
-    this.limit = event.listPerPage
-    this.getDFOTableData(this.limit, this.index, null)
+    this.index = (event.activePage - 1) * event.listPerPage;
+    this.limit = event.listPerPage;
+    this.getDFOTableData(this.limit, this.index, this.search_by, null, null);
   }
 
-  onPerpagechange(event:any){
-    const index = 0;
+  onPerpagechange(event: any) {
+    this.index = 0;
     this.limit = event.listPerPage;
-    this.getDFOTableData(this.limit, index, null);
+    this.getDFOTableData(this.limit, this.index, this.search_by, null, null);
   }
 
   onMultiIconClink(event: any) {
-    this.initDFOFrom()
-    this.initDFOPasswordForm()
-    const dfoId = event.data.admin_id
-    const workLocationPincode = event.data.workLocationPincode
+    this.initDFOFrom();
+    this.divisionalList = [];
 
-    if (event.type == 'edit') {
+    const dfoId = event.data.admin_id;
+    const circle = event.data.workLocationCircle;
 
-      this.isSlideOverVisible = true;
-      this.isEditScenario = true
-      this.getDistricts(workLocationPincode)
-      this.getDFODetails(dfoId)
-
-    }
-    else if (event.type == 'delete') {
-
-      this.onDeleteDFO(dfoId)
-      this.isSlideOverVisible = false
-      this.getDFOTableData(10, 0, null)
+    if (event.type == "edit") {
+      this.getDFODetails(dfoId);
+    } else if (event.type == "delete") {
+      this.onDeleteDFO(dfoId);
+      this.isSlideOverVisible = false;
     }
   }
 
-
-  editButtonClick($event: any) { }
-
-  deleteOnClick($event: any) { }
-
-  addressChange(event: any) {
-  }
-
-  districtChange(event: any) {
-  }
   openDetailedView(event: any) {
     const type = "User Admin Details page";
     this.detailService.UserDetails(event, type, null);
     this.router.navigate(["/layout/userdetails"]);
   }
-  areaChange($event: any) { }
-
-  onChange() {
-
+  onStatusToggleChange(event: Event) {
+    console.log(event, "toggle");
   }
-
-
-  passwordChange(event: any) {
-  }
-  emailChange(event: any) {
-  }
-
-  mobileChange(event: any) {
-  }
-  lastNameChange(event: any) {
-  }
-  firstNameChange(event: any) {
-  }
-  onStatusToggleChange(event: any) {
-  }
-
-  roleChange(event: any) {
-  }
-
-
-  editIconClick(event: any) {
-  }
-
-  deleteIconClick(event: any) { }
-
-
-
-  userIdChange(event: any) {
-  }
-
-  orgChange(event: any) {
-  }
-
 }
-

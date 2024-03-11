@@ -100,4 +100,7 @@ export class UserdetailsComponent implements OnInit{
     this.router.navigate([event.href]);
 
   }
+  cancelDetails(event:any){    
+    this.router.navigate(["layout/usermanagementuser"]);
+  }
 }

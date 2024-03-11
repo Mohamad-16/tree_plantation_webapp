@@ -84,10 +84,10 @@
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
                     <HmInputBox label="First Name" inputType="text" placeHolder="Enter First Name"
-                      [requiredMsg]="getErrorMessageForControl('firstName')"
+                      [requiredMsg]="getErrorMessage('firstName')"
                       [isRequired]="controlHasErrors('firstName')" formControlName="firstName"
                       class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
-                      (onKeyup)="firstNameChange($event)">
+                      >
                     </HmInputBox>
 
 
@@ -97,7 +97,7 @@
 
                     <HmInputBox label="Last Name" inputType="text" placeHolder=" Enter Last Name"
                       formControlName="lastName" class="flex-col shrink-0  flex-grow-1 w-full justify-start items-start"
-                      (onKeyup)="lastNameChange($event)">
+                  >
                     </HmInputBox>
 
 
@@ -106,11 +106,11 @@
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
                     <HmInputBox label=" Mobile Number" inputType="number" inputType="number" maxLength="10"
-                      minLength="10" [requiredMsg]="getErrorMessageForControl('mobileNumber')"
+                      minLength="10" [requiredMsg]="getErrorMessage('mobileNumber')"
                       [isRequired]="controlHasErrors('mobileNumber')" [maxLength]="10" placeHolder="+91 - 98765 43210"
                       formControlName="mobileNumber"
                       class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
-                      (onKeyup)="mobileChange($event)">
+                      >
                     </HmInputBox>
 
                   </div>
@@ -118,9 +118,9 @@
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
                     <HmInputBox label="Email ID" inputType="text" [isRequired]="controlHasErrors('emailId')"
-                      [requiredMsg]="getErrorMessageForControl('emailId')" placeHolder="Enter Users Email Id"
+                      [requiredMsg]="getErrorMessage('emailId')" placeHolder="Enter Users Email Id"
                       formControlName="emailId" class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
-                      (onKeyup)="emailChange($event)">
+                      >
                     </HmInputBox>
 
                   </div>
@@ -150,7 +150,7 @@
                     <HmInputBox label="Organization" [disable]="true" inputType="text"
                       placeHolder="Tamil Nadu Forest Department" formControlName="department"
                       class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
-                      (onKeyup)="orgChange($event)">
+                       >
                     </HmInputBox>
 
 
@@ -161,7 +161,7 @@
                     <HmInputBox label="User ID" *ngIf="isEditScenario" [disable]="true" placeHolder="DFO-00001"
                       formControlName="departmentId"
                       class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
-                      (onKeyup)="userIdChange($event)">
+                      >
                     </HmInputBox>
 
                   </div>
@@ -199,9 +199,9 @@
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                     <HmDropdown label="Circle" [dataList]="circleList" placeHolder="Select the Circle"
                       [isRequired]="controlHasErrors('workLocationCircle' )"
-                      [requiredMsg]="getErrorMessageForControl('workLocationCircle')"
+                      [requiredMsg]="getErrorMessage('workLocationCircle')"
                       class="flex-col shrink-0 justify-start items-start flex-grow-1 w-full" listDisplayKey="value"
-                      listValueKey="key" formControlName="workLocationCircle">
+                      listValueKey="key" formControlName="workLocationCircle" (onSelect)="onCircleChange($event)">
                     </HmDropdown>
 
 
@@ -210,7 +210,7 @@
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                     <HmDropdown label="Division" [dataList]="divisionalList" placeHolder="Select the Division"
                       [isRequired]="controlHasErrors('workLocationDistrict' )"
-                      [requiredMsg]="getErrorMessageForControl('workLocationDistrict')"
+                      [requiredMsg]="getErrorMessage('workLocationDistrict')"
                       class="flex-col shrink-0 justify-start items-start flex-grow-1 w-full" listDisplayKey="value"
                       listValueKey="key" formControlName="workLocationDistrict">
                     </HmDropdown>
@@ -241,8 +241,7 @@
                 <HmTextarea label="Address" placeHolder="Enter the work Location Address"
                   formControlName="workLocationAddress"
                   class="flex-col shrink-0 justify-start items-start self-stretch w-full"
-                  (onKeyup)="addressChange($event)">
-                </HmTextarea>
+                  ></HmTextarea>
 
               </div>
 

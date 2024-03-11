@@ -148,16 +148,16 @@
               placeHolder="Change Password" formControlName="password" [trailingIcon]="icon"
               (onIconClicked)="PasswordIconClick($event)" [isRequired]="controlHasErrors('password')"
               [requiredMsg]="getErrorMessageForControl('password')" class="flex-col shrink-0  justify-start items-start"
-              (onInputvalueChange)="passwordChange($event)">
+               >
             </HmInputBox>
           </form>
 
           <div class="float-right  mt-[33px] w-96 justify-start items-start self-stretch">
 
-            <HmButton *ngIf="!isChangepwdClick" [text]="'Change Password'" size="file" variant="link_gray" textSize="sm"
-              class="  " justifyContent="" (onClick)="changePswdOnClick($event)"></HmButton>
-            <HmButton *ngIf="isChangepwdClick" [text]="'Save'" size="file" variant="link_gray" textSize="sm" class="  "
-              justifyContent="" (onClick)="savePswdOnClick($event)"></HmButton>
+            <HmButton *ngIf="!isChangepwdClick" [text]="'Change Password'" size="emty" variant="link_gray" textSize="sm"
+              class="  " justifyContent=" " (onClick)="changePswdOnClick($event)"></HmButton>
+            <HmButton *ngIf="isChangepwdClick" [text]="'Save'" size="emty" variant="link_gray" textSize="sm" class="  "
+              justifyContent=" " (onClick)="savePswdOnClick($event)"></HmButton>
 
           </div>
 
@@ -235,8 +235,8 @@
         <div *ngIf="!isEditSenario"
           class="gap-[24px] flex flex-row w-[100%] min-h-[68px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
 
-          <LabelText [gap]="'gap-[5px]'" class="w-96" [labelHeaderText]="'Pincode'" textHeaderColor="text-gray-700"
-            headerFontWeight="" formControlName="workLocationPincode" textColor="" fontWeight=""></LabelText>
+          <LabelText [gap]="'gap-[5px]'" class="w-96" [labelHeaderText]="'Circle'" textHeaderColor="text-gray-700"
+            headerFontWeight="" formControlName="workLocationCircle" textColor="" fontWeight=""></LabelText>
           <LabelText [gap]="'gap-[5px]'" class="w-96" [labelHeaderText]="'District'" textHeaderColor="text-gray-700"
             headerFontWeight="" formControlName="workLocationDistrict" textColor="" fontWeight=""></LabelText>
           <LabelText [gap]="'gap-[5px]'" class="w-96" [labelHeaderText]="'Address'" textHeaderColor="text-gray-700"
@@ -248,11 +248,11 @@
 
         <div *ngIf="isEditSenario"
           class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
-          <HmInputBox label="Pincode" [disable]="true" placeHolder="work Location Pincode"
-            formControlName="workLocationPincode" [isRequired]="profileControlHasErrors('workLocationPincode')"
-            [requiredMsg]="getErrorMessageForProfileControl('workLocationPincode')"
+          <HmInputBox label="Circle" [disable]="true" placeHolder="work Location Circle"
+            formControlName="workLocationCircle" [isRequired]="profileControlHasErrors('workLocationCircle')"
+            [requiredMsg]="getErrorMessageForProfileControl('workLocationCircle')"
             class="flex-col shrink-0 w-96 justify-start items-start"></HmInputBox>
-          <HmInputBox label="District" [disable]="true" placeHolder="Work Location District"
+          <HmInputBox label="Division" [disable]="true" placeHolder="Work Location Division"
             formControlName="workLocationDistrict" [isRequired]="profileControlHasErrors('workLocationDistrict')"
             [requiredMsg]="getErrorMessageForProfileControl('workLocationDistrict')"
             class="flex-col shrink-0 w-96 justify-start items-start">
@@ -260,8 +260,8 @@
  
           <HmTextarea label="Address" placeHolder="Enter your Work Location Address"
           [isDisabled]="true"
-            [isRequired]="profileControlHasErrors('workLocationDistrict')"
-            [requiredMsg]="getErrorMessageForProfileControl('workLocationDistrict')"
+            [isRequired]="profileControlHasErrors('workLocationAddress')"
+            [requiredMsg]="getErrorMessageForProfileControl('workLocationAddress')"
             class="flex-col shrink-0 w-96 justify-start items-start" formControlName="workLocationAddress">
 
             ></HmTextarea>
@@ -295,3 +295,7 @@
 
 
 </div>
+
+
+
+<HmLoader [isLoading]="loading"></HmLoader>

@@ -18,7 +18,7 @@ import {
   SimpleChanges,
   forwardRef,
 } from '@angular/core';
-import { FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
+import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
 import { HmLabel } from '../HmLabel/HmLabel';
 import { HmIcon } from '../HmIcon/HmIcon';
 import { HmButton } from '../HmButton/HmButton';
@@ -48,7 +48,13 @@ import { HmInputBox } from '../HmInputBox/HmInputBox';
   },
   templateUrl: './HmAutocomplete.html',
 })
-export class HmAutocomplete implements OnInit,OnChanges {
+
+
+
+export class HmAutocomplete implements OnInit,OnChanges , ControlValueAccessor  {
+
+
+
   @Input() dataList: Array<any> = []; // dataList
   @Input() variant: string = 'primary'; // styling variation
   @Input() label: any; // input data
@@ -68,6 +74,11 @@ export class HmAutocomplete implements OnInit,OnChanges {
   @Input() addNewOptionText:string | undefined;
   @Input() disable:boolean = false;
   @Input() value: any;
+  @Input() isRequired: boolean = false;
+  @Input() requiredMsg: any = ''
+  onChange: (newValue: Object | string) => void = () => { };
+  onTouch: (newValue: Object | string) => void = () => { };
+ 
 
   isleft=false
   showItems: boolean = false; // Show | Hide Filtered Data
@@ -109,6 +120,24 @@ export class HmAutocomplete implements OnInit,OnChanges {
   //     // }
   //   }
   // }
+
+
+  writeValue(value: any) {
+    this.selectedValue = value;
+    this.selectedItem = value;
+  }
+
+  registerOnChange(fn: any) {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any) {
+    this.onTouch = fn;
+  }
+
+  setDisabledState(isDisabled: boolean) {
+    this.disable = isDisabled;
+  } 
   ngOnChanges(changes: SimpleChanges): void {
     if (this.dataList) {
       this.filteredData = [];
@@ -154,20 +183,6 @@ export class HmAutocomplete implements OnInit,OnChanges {
   //     this.selectedItem = this.selectedValue;
   //   }
   // }
-  onChange: (newValue: Object | string) => void = () => { };
-  onTouch: (newValue: Object | string) => void = () => { };
-
-  writeValue(value: any) {
-    this.value = value;
-  }
-
-  registerOnChange(fn: any): void {
-    this.onChange = fn;
-  }
-
-  registerOnTouched(fn: any): void {
-    this.onTouch = fn;
-  }
 
   /**
    * Backdrop click to close dropdown
@@ -194,6 +209,7 @@ export class HmAutocomplete implements OnInit,OnChanges {
   }
 
   eventData(event:any){
+    this.selectedItem = '';
     this.filteredData=this.dataList
     this.onClearInput.emit(event);
   }
@@ -214,20 +230,29 @@ export class HmAutocomplete implements OnInit,OnChanges {
    */
   onInputChanges(event: any): void {
     
-    this.query = event.target.value;
+    if (event && event.target && event.target.value !== undefined) {
+      this.query = event.target.value;
     
-    this.filteredData =
-      this.query === ''
-        ? this.dataList
-        : this.dataList.filter((element: any) =>
-          element?.[this.displayKeyName]
-            .toLowerCase()
-            .replace(/\s+/g, '')
-            .includes(this.query.toLowerCase().replace(/\s+/g, ''))
-        );
-    if(this.filteredData.length == 0){
-      this.noDataFound.emit(event.target.value)
+      this.filteredData =
+        this.query === ''
+          ? this.dataList
+          : this.dataList.filter((element: any) =>
+            element?.[this.displayKeyName]
+              .toLowerCase()
+              .replace(/\s+/g, '')
+              .includes(this.query.toLowerCase().replace(/\s+/g, ''))
+          );
+      if(this.filteredData.length == 0){
+        this.noDataFound.emit(event.target.value)
+      }
     }
+  }
+
+  clearSelectedItem() {
+    this.selectedItem = '';
+    this.selectedValue = '';
+    this.onChange('');  
+    this.onTouch(''); 
   }
 
   /**

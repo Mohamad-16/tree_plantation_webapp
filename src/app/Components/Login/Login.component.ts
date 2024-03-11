@@ -1,12 +1,11 @@
 import { Component, EventEmitter, Output } from "@angular/core";
 import { FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
 import { Router } from "@angular/router";
-import { QueryParam } from "@app/Interface/QueryParams/query-param";
 import { AlertService } from "@app/Services/Common/alert.service";
 import { AuthService } from "@app/Services/Common/auth.service";
 import { ApiService } from "@app/api.service";
 
- 
+
 
 @Component({
   selector: "app-Login",
@@ -14,7 +13,7 @@ import { ApiService } from "@app/api.service";
   styleUrls: ["./Login.component.css"],
 })
 export class LoginComponent {
- 
+
   @Output() dashBoard = new EventEmitter<boolean>();
 
   emailaddress: string = "";
@@ -112,6 +111,7 @@ export class LoginComponent {
         if (response) {
           this.authService.removeUserData();
           this.authService.storeUserData(response);
+          
           this.router.navigate(["/layout/dashboard"]); // Example navigation
 
           const messageType = "successNew"; // Example message type

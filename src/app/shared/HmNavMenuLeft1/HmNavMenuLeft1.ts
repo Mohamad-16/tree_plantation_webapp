@@ -62,7 +62,7 @@ export class HmNavMenuLeft1 implements OnInit {
         default:
           "text-gray-600 hover:bg-hmc-300 hover:bg-opacity-75 dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:hover:bg-darkhmc-800",
         current:
-          "bg-green-500 text-grey-900 dark:bg-darkhmc-900 dark:text-darkhmc-300",
+          "bg-[#29BC72] text-grey-900 dark:bg-darkhmc-900 dark:text-darkhmc-300",
       },
       icon: {
         default:
