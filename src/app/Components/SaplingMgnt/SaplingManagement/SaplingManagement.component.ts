@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { ChangeDetectorRef, Component, OnInit } from "@angular/core";
 import { ApiService } from "@app/api.service";
 import { Router } from "@angular/router";
 import { SaplingServiceService } from "@app/Services/SaplingRequest/sapling-service.service";
@@ -22,12 +22,7 @@ closeSlides() {
 onSubmit() {
 throw new Error('Method not implemented.');
 }
-  FilterIcon(event: any) {
-    if (!this.isSlideOverOpen) {
-      this.isSlideOverOpen = true;
-      // Your existing code to open the slide-over goes here
-    }
-  }
+ 
 
   isSlideOverOpen: boolean= false;
 
@@ -49,7 +44,7 @@ throw new Error('Method not implemented.');
 
 
 
-  constructor(public apiService: ApiService, private saplingService: SaplingServiceService, private authService: AuthService, private router: Router) {
+  constructor(public apiService: ApiService, private saplingService: SaplingServiceService, private authService: AuthService, private router: Router, private cdr: ChangeDetectorRef) {
 
   }
   assignQueryParam(roleId: number) {
@@ -191,6 +186,12 @@ throw new Error('Method not implemented.');
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy); 
   }
 
+  FilterIcon(event: any) {
+    if (!this.isSlideOverOpen) {
+      this.cdr.detectChanges();
+      this.isSlideOverOpen = true;
+    }
+  }
 
   async loadTableData(limit: number, index: number, executedStatus: string, searchBy: string) {
     this.queryOptions.limit = this.limit;
