@@ -35,7 +35,7 @@ export class DynamicMaxWidthDirective implements OnInit {
     } else if (screenWidth >= 1440) {
       maxWidth = 644 + ((screenWidth - 1440) * (860 - 644)) / (1650 - 1440);
     } else if (screenWidth >= 1140) {
-      maxWidth = 484 + 6 + (screenWidth - 1280) * ((644 - 484) / (1440 - 1280));
+      maxWidth = 484  + (screenWidth - 1280) * ((644 - 484) / (1440 - 1280));
     } else {
       maxWidth = 404 + (screenWidth - 1200) * ((484 - 404) / (1280 - 1200));
     }
