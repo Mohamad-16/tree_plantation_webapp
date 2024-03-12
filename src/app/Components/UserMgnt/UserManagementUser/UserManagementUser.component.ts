@@ -9,15 +9,12 @@ import { AuthService } from "@app/Services/Common/auth.service";
 interface User {
   id: any;
   name: any;
-  address: any;
   mobileNo: any;
   email: any;
   type: any;
-  dob: any;
   pincode: any;
   area: any;
   district: any;
-  gender: any;
   is_active: any;
   state: any;
 }
@@ -120,12 +117,9 @@ export class UserManagementUserComponent implements OnInit {
           email: data.emailId,
           type: data.userType,
           is_active: data.isActive,
-          address: data.addressLine1,
-          dob: new Date(data.dateOfBirth).toLocaleDateString('en-GB').split('/').join('-'),
           district: data.district,
           pincode: data.pincode,
           state: data.state ? data.state : "Tamil Nadu",
-          gender: Number(data.gender) === 0 ? "Male" : "Female"
         }
         this.getUsers.push(newObj);
       })
@@ -156,8 +150,9 @@ export class UserManagementUserComponent implements OnInit {
   }
 
   detailsPageLoad(event: any) {
+    const data = event.id;
     const type = "User page Details";
-    this.detailService.UserDetails(event, type, null);
+    this.detailService.UserDetails(data, type, null);
     this.router.navigate(["/layout/userdetails"]);
   }
 
@@ -251,7 +246,6 @@ export class UserManagementUserComponent implements OnInit {
   total = 10;
 
   tabChange(event: any) {
-    // console.log("event", event);
     this.onSelectTabs.emit(event);
     this.router.navigate([event.routerLink])
   }

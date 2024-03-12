@@ -307,9 +307,9 @@ export class UserManagementROComponent {
 
   async detailsPageLoad(event: any) {
     const type = "User RO page Details";
-    const roId = event.admin_id;
-    // await this.areaListPayload(roId);   // details page pending
-    this.detailService.UserDetails(event, type, this.ListOfArea);
+    const data = Number(event.admin_id);
+    // await this.areaListPayload(data);   // details page pending
+    this.detailService.UserDetails(data, type, this.ListOfArea);
     this.router.navigate(["/layout/userdetails"]);
   }
 
@@ -662,10 +662,6 @@ export class UserManagementROComponent {
     }
     this.icon = "i-[hm--eye]";
     this.inputtype = "text";
-  }
-
-  openDetailedView(event: any) {
-    // console.log("Detail_view", event)
   }
 
   multiIconClick(event: any) {
