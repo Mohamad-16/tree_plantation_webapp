@@ -1,7 +1,13 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+<<<<<<< HEAD
 import { AuthService } from '@app/Services/Common/auth.service';
+=======
+import { addRO } from '@app/Interface/Ro/addRo';
+>>>>>>> f2e02952b0035d535efeaf67549414aed0420353
 import { environment } from 'environments/environment';
+import { catchError, throwError } from 'rxjs';
+import { Observable } from 'rxjs/internal/Observable';
 
 @Injectable({
   providedIn: 'root'
@@ -20,21 +26,39 @@ export class RoService {
   }
 
   // Usermanagement ro module
-  async getUserManagementRO(limit: number,index:number,searchBy: string|null|undefined, circle:string, division:string):  Promise<any> {                  
+  getUserManagementRO(limit: number, index: number, searchBy: string|null|undefined, circle: string, division: string): Observable<any> {                  
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
       
-    try {
-      const response = await this.http.get<any>(this.apiUrl + `webAdmin/listAdmin?roleTypeId=2&index=${index}&limit=${limit}&searchBy=${searchBy?searchBy:''}&circle=${circle}&division=${division}` , {
-        headers: headers,                                        
-      }).toPromise();
-      return response;
-    } catch (error) {
-      // Handle error here if needed
-      console.error('Error adding nursery:', error);
-      throw error; // Rethrow the error to be handled by the caller
-    }
+    return this.http.get<any>(this.apiUrl + `webAdmin/listAdmin?roleTypeId=2&index=${index}&limit=${limit}&searchBy=${searchBy?searchBy:''}&circle=${circle}&division=${division}`, {
+      headers: headers,                                        
+    });
   }
+
+  addRO(payload: any): Observable<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    return this.http.post<any>(this.apiUrl + `webAdmin/addRO`, payload, {
+      headers: headers,
+    });
+  }
+
+  editRO(payload: any, id: number): Observable<any> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    return this.http.put<any>(`${this.apiUrl}webAdmin/editRO/${id}`, payload, { headers }).pipe(
+      catchError((error) => {
+        return throwError(error);
+      })
+    );
+  }
+  
 }

@@ -57,7 +57,7 @@ export class LoginComponent {
         "",
         [
           Validators.required,
-          Validators.minLength(6),
+          Validators.minLength(8),
         ],
       ],
     });
@@ -67,8 +67,8 @@ export class LoginComponent {
           "",
           [
             Validators.required,
-            Validators.minLength(6) as any,
-            Validators.pattern(/^(?=.*[A-Z])(?=.*[!@#$%^&*])(?=.*[0-9]).{6,}$/),
+            Validators.minLength(8) as any,
+            Validators.pattern(/^(?=.*[A-Z])(?=.*[!@#$%^&*])(?=.*[0-9]).{8,}$/),
           ],
         ],
         confirmPassword: ["", [Validators.required]],
@@ -111,7 +111,7 @@ export class LoginComponent {
         if (response) {
           this.authService.removeUserData();
           this.authService.storeUserData(response);
-          
+
           this.router.navigate(["/layout/dashboard"]); // Example navigation
 
           const messageType = "successNew"; // Example message type
@@ -131,7 +131,7 @@ export class LoginComponent {
             "Invalid email or password. Please try again.";
         } else {
           // Other server errors
-          this.emailErrorLogin = "please enter the valid email or password";
+          this.passwordErrorLogin = "please enter the valid email or password";
         }
       }
     } else {
@@ -171,7 +171,7 @@ export class LoginComponent {
             "Invalid email or password. Please try again.";
         } else {
           // Other server errors
-          this.errorMessageForget = "Please enter a valid email or password";
+          this.passwordErrorLogin = "Please enter a valid email or password";
         }
       }
     } else {
@@ -193,7 +193,7 @@ export class LoginComponent {
 
         this.emailaddress = enteredEmail;
       } else {
-        this.emailErrorLogin = "enter the emailId. Please try again.";
+        this.emailErrorLogin = "Enter the EmailId. Please try again.";
       }
     } catch (error: any) {
       console.error("An error occurred while checking email validity:", error);
@@ -209,7 +209,7 @@ export class LoginComponent {
     if (newPasswordControl?.hasError("required")) {
       this.passwordErrorForget = "Password is required";
     } else if (newPasswordControl?.hasError("minlength")) {
-      this.passwordErrorForget = "Password must be at least 6 characters";
+      this.passwordErrorForget = "Password must be at least 8 characters";
     } else if(newPasswordControl?.hasError("pattern")){
       this.passwordErrorForget = "Password must contain at least one uppercase letter, one special character, and one number";
     }
@@ -281,9 +281,9 @@ export class LoginComponent {
       // Otherwise, check for form validation errors
       const emailControl = this.form.get("username");
       if (emailControl?.hasError("required")) {
-        this.emailErrorLogin = "email is required";
+        this.emailErrorLogin = "Email is required";
       } else if (emailControl?.hasError("email")) {
-        this.emailErrorLogin = "Invalid email format";
+        this.emailErrorLogin = "Invalid Email format";
       } else {
         this.emailErrorLogin = "";
       }
@@ -296,7 +296,7 @@ export class LoginComponent {
     if (passwordControl?.hasError("required")) {
       this.passwordErrorLogin = "Password is required";
     } else if (passwordControl?.hasError("minlength")) {
-      this.passwordErrorLogin = "Password must be at least 6 characters";
+      this.passwordErrorLogin = "Password must be at least 8 characters";
     } else if (passwordControl?.hasError("maxlength")) {
       this.passwordErrorLogin = "Password must not exceed 10 characters";
     } else {

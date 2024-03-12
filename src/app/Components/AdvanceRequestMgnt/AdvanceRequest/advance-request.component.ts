@@ -1,15 +1,24 @@
 import { ChangeDetectorRef, Component, OnInit } from "@angular/core";
 import { ApiService } from "@app/api.service";
+<<<<<<< HEAD
 import { ActivatedRoute, Router } from "@angular/router";
 import { SaplingServiceService } from "@app/Services/SaplingRequest/sapling-service.service";
 import { AuthService } from "@app/Services/Common/auth.service";
 import { QueryParam } from "@app/Interface/QueryParams/query-param";
+=======
+import { ActivatedRoute,  Router } from "@angular/router";
+import { SaplingServiceService } from '@app/Services/SaplingRequest/sapling-service.service';
+import { AuthService } from '@app/Services/Common/auth.service';
+import { QueryParam } from '@app/Interface/QueryParams/query-param';
+import { Column } from '@app/Interface/QueryParams/filter';
+>>>>>>> f2e02952b0035d535efeaf67549414aed0420353
 
 @Component({
   selector: "app-advance-request",
   templateUrl: "./advance-request.component.html",
   styleUrls: ["./advance-request.component.css"],
 })
+<<<<<<< HEAD
 export class AdvanceRequestComponent implements OnInit {
   openDetailedView(event: any) {
     // console.log("Event:", event);
@@ -93,11 +102,18 @@ export class AdvanceRequestComponent implements OnInit {
 
   dataList: any;
 
+=======
+
+export class AdvanceRequestComponent implements OnInit{
+  loading:boolean=false;
+  columnlist: Column[] = [];
+  dataList: any;
+>>>>>>> f2e02952b0035d535efeaf67549414aed0420353
   pageList = [10, 25, 50, 75, 100];
   total: number = 20;
-
   limit: number = 10;
   index: number = 0;
+<<<<<<< HEAD
   executedStatus: string = "Pending";
   searchBy: string = "";
 
@@ -157,6 +173,13 @@ export class AdvanceRequestComponent implements OnInit {
       // console.log("dsgh",this.dataList);
     }
   }
+=======
+  executedStatus: string = 'Pending'
+  searchBy: string = ''
+  queryOptions!: QueryParam
+  selectedItem: any;
+
+>>>>>>> f2e02952b0035d535efeaf67549414aed0420353
 
   assignQueryParam(roleId: number) {
     switch (roleId) {
@@ -199,7 +222,13 @@ export class AdvanceRequestComponent implements OnInit {
               operator: "=",
               fieldValue: false,
             },
+<<<<<<< HEAD
           ],
+=======
+
+
+          ]
+>>>>>>> f2e02952b0035d535efeaf67549414aed0420353
         };
         break;
 
@@ -257,6 +286,64 @@ export class AdvanceRequestComponent implements OnInit {
     }
   }
 
+<<<<<<< HEAD
+=======
+
+  // tab list
+  tabList = [
+    {
+      name: "Request",
+      routerLink: "",
+      current: true,
+    },
+
+    {
+      name: "Approved",
+      routerLink: "",
+      current: false,
+    },
+    {
+      name: "Rejected",
+      routerLink: "",
+      current: false,
+    },
+  ];
+
+
+
+  constructor(public apiService: ApiService, private authService: AuthService, private route: ActivatedRoute, private router: Router, private cdr: ChangeDetectorRef, private saplingService: SaplingServiceService) {
+
+  }
+  ngOnInit(): void {
+    const userDetail = this.authService.getUserData().adminsDetail
+    this.assignQueryParam(userDetail.roleId)
+    const districtFilter = this.queryOptions.filters.find(filter => filter.fieldName === "district");
+    if (districtFilter) {
+      districtFilter.fieldValue = userDetail.workLocationDistrict
+    }
+    this.executedStatus = 'Pending'
+    this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
+  }
+
+
+
+  async loadTableData(limit: number, index: number, executedStatus: string, searchBy: string) {
+    this.queryOptions.limit = limit
+    this.queryOptions.index = index
+    this.queryOptions.filters[0].fieldValue = executedStatus
+    this.queryOptions.filters[1].fieldValue = searchBy
+     this.loading=true;
+    const response = await this.apiService.getadvanceRequest(this.queryOptions)
+    if (response) {
+      this.loading = false;
+      this.dataList = response.saplingRequestsList
+      this.total = response.total
+      this.cdr.detectChanges()
+    }
+  }
+
+
+>>>>>>> f2e02952b0035d535efeaf67549414aed0420353
   iconClickView(event: any) {
     if (event.type === "edit") {
       // console.log('event edit',event);
@@ -265,6 +352,7 @@ export class AdvanceRequestComponent implements OnInit {
     }
   }
 
+<<<<<<< HEAD
   tabChange(event: any) {
     switch (event.name) {
       case "Request":
@@ -303,34 +391,162 @@ export class AdvanceRequestComponent implements OnInit {
           this.executedStatus,
           this.searchBy
         );
+=======
+
+  openDetailedView(event: any) {
+    const saplingId = event?.
+    saplingRequestId; // Using optional chaining in case event is undefined
+    if (saplingId) {
+      this.loading = true;
+      this.saplingService.setSaplingId(saplingId);
+      this.loading=false;
+      this.router.navigate(["/layout/advancesaplingDetail"]);
+    } else {
+      console.error("saplingId not found in event:", event);
+    }
+  }
+
+
+  tabChange(event: any) {
+    switch (event.name) {
+      case "Request":
+        this.executedStatus = 'Pending'
+        this.columnlist = this.getDefaultColumnList();
+        this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
+        break;
+      case "Approved":
+        this.executedStatus = 'Approved'
+        this.columnlist = this.getApprovedColumnList(); //column list for 'Approved' tab
+        this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
+
+        break;
+      case "Rejected":
+        this.executedStatus = 'Rejected'
+        this.columnlist = this.getRejectedColumnList(); //column list for 'Rejected' tab
+        this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
+>>>>>>> f2e02952b0035d535efeaf67549414aed0420353
         break;
 
       default:
         break;
     }
   }
-  // async getList(payload1: QueryParam) {
-  //   try {
-  //     this.loading = true;
-  //     const response = await this.apiService.getadvanceRequest(payload1);
-  //     if (response && response.saplingRequestsList) {
-  //       this.loading = false;
-  //       this.dataList = response.saplingRequestsList;
-  //       this.cdr.detectChanges();
-  //       console.log("payloaddd", payload1);
-  //       console.log("dataList", this.dataList);
-  //     } else {
-  //       console.error('Error: Sapling requests list not found in API response');
-  //     }
-  //   } catch (error) {
-  //     console.error('Error fetching dashboard data:', error);
-  //     // Handle error if needed
-  //   }
-  // }
 
+  getDefaultColumnList():Column[]  {
+    return [
+      {
+        columnName: "Requester Name",
+        dataField: "fullName",
+        type: "text",
+        isSorting: false,
+        subText: {
+          type: "subText",
+          subDataField: "district",
+          rowCellClass: "text-gray-400 text-xs",
+        },
+      },
+      {
+        columnName: "Request Date",
+        dataField: "requestedOn",
+        type: "date",
+        isSorting: false,
+      },
+      {
+        type: "select",
+        columnName: "RO Approval Status",
+        dataField: "executedStatus",
+
+        isSorting: false,
+
+      },
+
+      ];
+
+<<<<<<< HEAD
+=======
+
+}
+
+
+getApprovedColumnList():Column[] {
+  return [
+    {
+      columnName: "Requester Name",
+      dataField: "fullName",
+      type: "text",
+      isSorting: false,
+      subText: {
+        type: "subText",
+        subDataField: "district",
+        rowCellClass: "text-gray-400 text-xs",
+      },
+    },
+    {
+      columnName: "Request Date",
+      dataField: "requestedOn",
+      type: "date",
+      isSorting: false,
+    },
+    {
+      type: "select",
+      columnName: "RO Approval Status",
+      dataField: "executedStatus",
+
+      isSorting: false,
+
+    },
+    {
+      columnName: "Approved by",
+      dataField: "approved by",
+      type: "text",
+      isSorting: false,
+    },
+
+  ];
+}
+
+getRejectedColumnList() {
+  return [
+    {
+      columnName: "Requester Name",
+      dataField: "fullName",
+      type: "text",
+      isSorting: false,
+      subText: {
+        type: "subText",
+        subDataField: "district",
+        rowCellClass: "text-gray-400 text-xs",
+      },
+    },
+    {
+      columnName: "Request Date",
+      dataField: "requestedOn",
+      type: "date",
+      isSorting: false,
+    },
+    {
+      type: "select",
+      columnName: "RO Approval Status",
+      dataField: "executedStatus",
+
+      isSorting: false,
+
+    },
+    {
+      columnName: "Rejected by",
+      dataField: "approved by",
+      type: "text",
+      isSorting: false,
+    },
+
+  ];
+}
+>>>>>>> f2e02952b0035d535efeaf67549414aed0420353
   showDetailView(item: any) {
     this.selectedItem = item;
   }
+
+
   handleRowCheckboxChange(selectedRowIds: any[], checked: boolean) {
     // console.log("Selected Row IDs:", selectedRowIds);
     // this.isSelected = true;
@@ -338,6 +554,7 @@ export class AdvanceRequestComponent implements OnInit {
   }
 
   tableOnSearch(event: any) {
+<<<<<<< HEAD
     this.searchBy = event.target.value;
 
     this.loadTableData(
@@ -346,13 +563,17 @@ export class AdvanceRequestComponent implements OnInit {
       this.executedStatus,
       this.searchBy
     );
+=======
+    this.searchBy = event.target.value
+    this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
+>>>>>>> f2e02952b0035d535efeaf67549414aed0420353
   }
 
-  pageOnChange(event: any) {
-    // console.log("eventt",event);
 
+  pageOnChange(event: any) {
     this.limit = event.listPerPage;
     this.index = (event.activePage - 1) * 10;
+<<<<<<< HEAD
 
     this.loadTableData(
       this.limit,
@@ -363,6 +584,13 @@ export class AdvanceRequestComponent implements OnInit {
   }
 
   onPerpagechange(event: any) {
+=======
+    this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
+  }
+
+
+  onPerpagechange(event:any){
+>>>>>>> f2e02952b0035d535efeaf67549414aed0420353
     this.index = 0;
     this.limit = event.listPerPage;
     this.loadTableData(

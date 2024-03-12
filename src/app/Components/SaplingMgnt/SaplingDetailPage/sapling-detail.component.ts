@@ -19,13 +19,10 @@ import { environment } from 'environments/environment';
 })
 export class SaplingDetailComponent {
   executedStatus: string = 'Pending';
-
   headerFontSize: string = 'sm'
   headerFontWeight: string = '600'
   headerTextColor: string = 'text-gray-500'
-
   // field style
-
   labelHeaderColor: string = 'text-gray-500'
   labelHeaderFontSize: string = 'sm'
   labelHeaderFontWeight: string = '600'
@@ -33,16 +30,30 @@ export class SaplingDetailComponent {
   labelTextFontSize: string = 'sm'
   labelTextFontWeight: string = '600'
   labeGap: string = 'gap-[2px]'
-
   // header text
   headerText: string = 'Nuresery'
   badgeVarient: string = 'noIssue'
   bageValue: string = 'text'
-
-
   saplingDataList: saplingList[] = []
-
   saplingDetailForm!: FormGroup;
+
+  querySaplingList: QueryParam = {
+    "index": 0,
+    "limit": 30,
+    "orderByTable": "saplingRequestDetails",
+    "orderByField": "saplingRequestDetailId",
+    "sort": "asc",
+    "aggregator": "and",
+    "filters": [
+      {
+        "tableName": "saplingRequestDetails",
+        "fieldName": "saplingRequestId",
+        "operator": "=",
+        "fieldValue": 0
+      }
+    ]
+  }
+
 
   constructor(private apiService: ApiService, private saplingService: SaplingServiceService, private router: Router, private fb: FormBuilder, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private timeFormat: TimeFormatService, private cdr: ChangeDetectorRef) { }
 
@@ -51,9 +62,9 @@ export class SaplingDetailComponent {
     this.initSaplingForm()
     this.getSaplingsDetailById()
     this.getSablingsListDetail()
-
-
   }
+
+
   initSaplingForm() {
     this.saplingDetailForm = this.fb.group({
       saplingRequestId: [],
@@ -120,6 +131,7 @@ export class SaplingDetailComponent {
     });
   }
 
+
   breadCrumbList = [
     {
       name: "All Saplings",
@@ -135,66 +147,33 @@ export class SaplingDetailComponent {
   ];
 
 
-  querySaplingList: QueryParam = {
-    "index": 0,
-    "limit": 30,
-    "orderByTable": "saplingRequestDetails",
-    "orderByField": "saplingRequestDetailId",
-    "sort": "asc",
-    "aggregator": "and",
-    "filters": [
-      {
-        "tableName": "saplingRequestDetails",
-        "fieldName": "saplingRequestId",
-        "operator": "=",
-        "fieldValue": 0
-      }
-    ]
-  }
-
   async getSaplingsDetailById() {
     const saplingId = await this.saplingService.getSaplingId()
-    console.log("Scheme", saplingId);
-
-
     const response = await this.apiService.getSaplingById(saplingId)
-
-    console.log("Res", response);
-
     this.assignValuesToSaplingDetails(response.saplingRequestsDetail)
   }
 
-  async getSablingsListDetail() {
-    console.log("getsaplinglistdetails");
 
+  async getSablingsListDetail() {
     try {
       const saplingId = await this.saplingService.getSaplingId()
-      console.log("saplinggg", saplingId);
-
-
       this.querySaplingList.filters[0].fieldValue = parseInt(saplingId);
-
       const response = await this.apiService.getSablingListDetail(this.querySaplingList);
-      console.log("Responses", response);
       this.saplingDataList = [];
-
       this.assignSaplingDataList(this.mapToSaplingsTableList(response.saplingRequestDetailsList))
-
-      console.log("sss", (response.saplingRequestDetailsList));
-
-
     } catch (error) {
       // Handle error here
       console.error('Error fetching sAPLING table list:', error);
     }
   }
+
+
   mapToSaplingsTableList(data: any[]): saplingList[] {
     if (!Array.isArray(data)) {
       // If data is not an array, return an empty array or handle the error accordingly
       console.error('Data is not an array:', data);
       return [];
     }
-
     // Now you can safely call map on data
     return data.map(item => ({
       saplingId: parseInt(item.saplingId),
@@ -204,32 +183,24 @@ export class SaplingDetailComponent {
     }));
   }
 
+
   assignSaplingDataList(value: saplingList[]): void {
     this.saplingDataList = value;
-    console.log("sapling data list", this.saplingDataList);
-
     this.cdr.detectChanges()
   }
+
 
   assignValuesToSaplingDetails(saplingData: any) {
     if (!saplingData) {
       console.error('Error: saplingData is undefined.');
       return;
     }
-    console.log("scheme Data", saplingData);
-
-
-
     const eventStartDate = saplingData.eventStartDate ? this.timeFormat.formatDate(saplingData.eventStartDate) : ''
     const eventEndDate = saplingData.eventEndDate ? this.timeFormat.formatDate(saplingData.eventEndDate) : ''
-
     const eventStartTimeValue = saplingData.eventStartTime ? this.timeFormat.formatTime(saplingData.eventStartTime) : '';
     const eventEndTimeValue = saplingData.eventEndTime ? this.timeFormat.formatTime(saplingData.eventEndTime) : '';
-
     const collecteddate = saplingData.collectedDate?this.timeFormat.formatDate(saplingData.collectedDate):'';
     const baseUrl = environment.imageApiUrl;
-
-
     const profileImageUrl = saplingData.photo ? baseUrl + saplingData.photo : 'assets/forest1.png'; // Concatenate with baseUrl if necessary
 
 
@@ -298,12 +269,11 @@ export class SaplingDetailComponent {
       userType: saplingData.userType || ''
     });
 
-    console.log("Assigned value to scheme details", this.saplingDetailForm.value);
-
     this.setBadgeValue(saplingData.executedStatus)
-
     this.cdr.detectChanges();
   }
+
+
   setBadgeValue(executedStatus: string) {
     switch (executedStatus) {
         case 'Approved':
@@ -323,8 +293,8 @@ export class SaplingDetailComponent {
             this.bageValue = 'Pending';
             break;
         default:
-            this.badgeVarient = 'default'; // Set default variant if needed
-            this.bageValue = 'Transfered to RO'; // Set default value if needed
+            this.badgeVarient = 'default'; // default variant if needed
+            this.bageValue = 'Transfered to RO'; // default value if needed
             break;
     }
 }
@@ -335,11 +305,8 @@ export class SaplingDetailComponent {
   }
 
 
-
   breadCrumbData(event: any) {
-
     this.router.navigate([event.href]);
-
   }
 
 

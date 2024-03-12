@@ -20,6 +20,8 @@ import { AlertService } from "@app/Services/Common/alert.service";
 import { area } from "@app/Interface/Ro/area";
 import { addRO } from "@app/Interface/Ro/addRo";
 import { RoService } from "@app/Services/UsersMgnt/RangeOfficer/ro.service";
+import { Observable } from "rxjs/internal/Observable";
+import { MasterDataApiService } from "@app/Services/Common/MasterDataApi/master-data-api.service";
 
 interface NewOrExistData {
   roleId: number;
@@ -55,7 +57,6 @@ export class UserManagementROComponent {
   search_by: string | null = "";
   pincode!: number;
   areas: area | null = null;
-  getUserManagementRO: any;
   dataList: any;
   ListOfArea: area[] = [];
   isSlideOverVisible = false;
@@ -68,13 +69,15 @@ export class UserManagementROComponent {
   pageList = [10, 25, 50, 75, 100];
   total = 10;
   userManagementRoDetails: any;
-  districtList: any;
+  divisionList: any;
   totalCount: number = 1;
   search_user_type_id: number | undefined;
   loading: boolean = false;
   pageNo: number = 0;
   pageSize: number = 10;
   areaList: any[] = [];
+  circleList: any[] = [];
+  rangeList: any[] = [];
   roleList: any = [
     {
       roleId: 2,
@@ -100,7 +103,6 @@ export class UserManagementROComponent {
     is_active: true,
     workLocationAddress: "",
   };
-  divisionalList: any[] = [];
   constructor(
     private router: Router,
     private apiService: ApiService,
@@ -110,7 +112,8 @@ export class UserManagementROComponent {
     private authservice: AuthService,
     private detailService: DetailService,
     private alertService: AlertService,
-    private roService: RoService
+    private roService: RoService,
+    private masterDataService: MasterDataApiService
   ) { }
 
   //tablist active
@@ -219,6 +222,7 @@ export class UserManagementROComponent {
 
   ngOnInit() {
     this.getROList(10, 0, null,'','');
+    this.InicialsetValue();
     this.initROFrom();
   }
 
@@ -250,6 +254,28 @@ export class UserManagementROComponent {
     }
   }
 
+  //set values in the circle & division
+  InicialsetValue(){
+    this.circleList = [];
+    this.divisionList = [];
+    this.rangeList = [];
+    let loginData = this.authservice.getUserData();
+    this.circleList = [{
+      key:loginData.adminsDetail.workLocationAddress,
+      value: loginData.adminsDetail.workLocationAddress
+    }];
+    
+    this.divisionList = [{
+      key: loginData.adminsDetail.workLocationDistrict,
+      value: loginData.adminsDetail.workLocationDistrict
+    }];
+
+    this.rangeList =[{
+      key: loginData.adminsDetail.workLocationDistrict,
+      value: loginData.adminsDetail.workLocationDistrict
+    }]
+  }
+
   // close slide over function
 
   closeSlideover(event: any) {
@@ -257,25 +283,32 @@ export class UserManagementROComponent {
   }
 
   //create RO function
-
-  async createRO(payload: addRO): Promise<boolean> {
-    try {
+  
+  createRO(payload: addRO): Observable<boolean> {
+    return new Observable<boolean>((observer) => {
       this.loading = true;
-      const response = await this.apiService.addRO(payload);
-      this.loading = false;
-      return response;
-    } catch (error) {
-      console.error("Error checking if email exists:", error);
-      return false;
-    }
+      this.roService.addRO(payload).subscribe(
+        (response) => {
+          this.loading = false;
+          observer.next(true); // Emit true to indicate success
+          observer.complete(); // Complete the observable
+        },
+        (error) => {
+          console.error(error); // Handle error
+          observer.next(false); // Emit false to indicate failure
+          observer.complete(); // Complete the observable
+        }
+      );
+    });
   }
+  
 
   //details page function
 
   async detailsPageLoad(event: any) {
     const type = "User RO page Details";
     const roId = event.admin_id;
-    await this.areaListPayload(roId);
+    // await this.areaListPayload(roId);   // details page pending
     this.detailService.UserDetails(event, type, this.ListOfArea);
     this.router.navigate(["/layout/userdetails"]);
   }
@@ -291,17 +324,16 @@ export class UserManagementROComponent {
       roleId: [2, Validators.required],
       firstName: ["", Validators.required],
       lastName: [""],
-      workLocationPincode: [""],
       mobileNumber: [
         "",
         [Validators.required, this.validService.indianMobileValidator()],
       ],
       emailId: ["", [Validators.required, Validators.email]],
       department: ["Tamil Nadu Forest Department"],
-      workLocationDistrict: ["", Validators.required],
-      workLocationCircle: ["", Validators.required],
+      workLocationDistrict: ["", Validators.required],  //this.divisionList[0].key
+      workLocationCircle: ["", Validators.required],  //this.circleList[0].key
       departmentId: [null],
-      workLocationArea: [""],
+      workLocationArea: ["", Validators.required],
       workLocationAddress: [""],
       updated_on: [currentDate],
       isActive: [true],
@@ -311,7 +343,6 @@ export class UserManagementROComponent {
     this.roForm.markAsPristine();
     this.roForm.markAsUntouched();
     this.cdr.detectChanges();
-    // console.log("formdata", this.roForm, formattedDate1, currentDate1, formattedDate)
   }
 
   // RO form assign value
@@ -319,8 +350,8 @@ export class UserManagementROComponent {
   assignValuesToRoForm(obj: any) {
     const adminId1 = this.authservice.getAdminId()
     const currentDate = this.commonService.getCurrentDateTime(1);
-    const district = obj.workLocationDistrict;
-    const area = obj.workLocationArea;
+    // const district = obj.workLocationDistrict;
+    // const area = obj.workLocationArea;
 
     this.roForm.setValue({
       roleId: 2,
@@ -330,9 +361,9 @@ export class UserManagementROComponent {
       mobileNumber: obj.mobileNumber || null,
       emailId: obj.emailId || "",
       department: obj.department || "Tamil Nadu Forest Department",
-      workLocationDistrict: district || "",
-      workLocationArea: area || "",
-      workLocationPincode: null,
+      // workLocationDistrict: district || "",
+      // workLocationArea: area || "",
+      // workLocationCircle: obj.workLocationCircle,
       workLocationAddress: obj.workLocationAddress || "",
       isActive: obj.isActive || false,
       departmentId: obj.departmentId,
@@ -363,13 +394,12 @@ export class UserManagementROComponent {
   onMultiIconClink(event: any) {
     this.initROFrom();
     const roId = event.data.admin_id;
-    const workLocationPincode = event.data.workLocationPincode;
 
     if (event.type == "edit") {
       this.isSlideOverVisible = true;
       this.isEditScenario = true;
 
-      this.areaListPayload(roId);
+      this.divisionListSet();
       this.assignValuesToRoForm(event.data);
 
       // this.getRODetails(payload)
@@ -378,24 +408,27 @@ export class UserManagementROComponent {
     }
   }
 
-  async areaListPayload(data: any) {
-    const payload = {
-      index: 0,
-      limit: 10,
-      orderByTable: "officerAreas",
-      orderByField: "officerAreaId",
-      sort: "asc",
-      aggregator: "and",
-      filters: [
-        {
-          tableName: "officerAreas",
-          fieldName: "adminId",
-          operator: "=",
-          fieldValue: Number(data),
-        },
-      ],
-    };
-    await this.getDistrictArea(payload);
+  divisionListSet() {
+    let divisionKey = this.divisionList[0].key;
+    let rangeKey = this.rangeList[0].key;
+    this.loading = true;
+    this.masterDataService.getDivisionList().subscribe(
+      (response) => {
+        this.loading = false;
+        let division = response.divisionList;
+          this.divisionList = [];
+          division.forEach((data:any)=>{
+            this.divisionList.push({ "key": data.division, "value": data.division })
+          });
+        this.roForm.get('workLocationDistrict')?.setValue(divisionKey)
+      },
+      (error) => {
+        console.error(error); // Handle error
+      }
+    );
+      /// range api waiting for the assign and set the dropdown
+
+    // this.getDistrictArea(payload);
   }
 
   // delete RO function
@@ -439,27 +472,28 @@ export class UserManagementROComponent {
     try {
       let deleteData = await this.apiService.updateUser(id, dltData);
     } catch (error) {
-      // console.log(error,'error');
+      // console.error(error,'error');
     }
   }
 
   // user mgnt RO Table view
 
-  async getROList(limit: number, index: number, search_by: string | null, circle:string, division:string) {
+  async getROList(limit: number, index: number, search_by: string | null, circle: string, division: string) {
+    this.dataList = [];
     try {
       this.loading = true;
-      const res = await this.roService.getUserManagementRO(
-        limit,
-        index,
-        search_by,
-        circle,
-        division
-      );
-      if (!res.error) {
-        this.dataList = res.adminsList;
-        this.loading = false;
-      }
-      this.cdr.detectChanges();
+      this.roService.getUserManagementRO(limit, index, search_by, circle, division)
+        .subscribe(
+          (res: any) => {
+            if (!res.error) {
+              this.dataList = res.adminsList;
+              this.loading = false;
+            }
+          },
+          (error) => {
+            console.error("Error fetching dashboard data:", error);
+          }
+        );
     } catch (error) {
       console.error("Error fetching dashboard data:", error);
     }
@@ -471,10 +505,10 @@ export class UserManagementROComponent {
         pincode
       );
       // Check if response is defined and contains saplinglist
-      this.districtList = [];
+      this.divisionList = [];
       this.areaList = [];
       if (response && response.pincodesDetail) {
-        this.districtList = response.pincodesDetail.districtList.map(
+        this.divisionList = response.pincodesDetail.divisionList.map(
           (district: any) => ({ key: district, value: district })
         );
         this.areaList = response.pincodesDetail.areaList.map((area: any) => ({
@@ -745,6 +779,7 @@ export class UserManagementROComponent {
       department: inputData.department || "",
       workLocationDistrict: inputData.workLocationDistrict,
       workLocationArea: inputData.workLocationArea,
+      workLocationCircle: inputData.workLocationCircle,
       workLocationAddress: inputData.workLocationAddress || "",
       areas: this.ListOfArea || [],
       isActive: inputData.isActive,
@@ -774,71 +809,64 @@ export class UserManagementROComponent {
       if (this.roForm.valid) {
         const payload = this.mapDataToPostFormat(this.roForm.value);
 
-        const isSuccess = await this.createRO(payload);
-
-        if (isSuccess) {
-          this.isSlideOverVisible = false;
-          this.roForm.reset();
-
-          // Create Successfully alert box
-          const messageType = "successNew";
-          const position = "topCenter";
-          const message = "New RO added successfully";
-          this.alertService.show(messageType, position, message, 3000);
-
-          this.getROList(10, 0, null,"","");
-        } else {
-          // Add error message alert box
-          const messageType = "dangerNew";
-          const position = "topCenter";
-          const message = "Failed to add RO details. Please try again later.";
-          this.alertService.show(messageType, position, message, 3000);
-        }
+        this.createRO(payload).subscribe((isSuccess) => {
+          if (isSuccess) {
+            this.isSlideOverVisible = false;
+            this.roForm.reset();
+  
+            // Create Successfully alert box
+            const messageType = "successNew";
+            const position = "topCenter";
+            const message = "New RO added successfully";
+            this.alertService.show(messageType, position, message, 3000);
+  
+            this.getROList(10, 0, null, "", "");
+          } else {
+            // Add error message alert box
+            const messageType = "dangerNew";
+            const position = "topCenter";
+            const message = "Failed to add RO details. Please try again later.";
+            this.alertService.show(messageType, position, message, 3000);
+          }
+        });
       }
     }
     if (this.roForm.valid && this.isEditScenario) {
       const id = this.roForm.value.adminId;
       const payload = this.mapupdateFormat(this.roForm.value);
-
-      const isSuccess = await this.editRO(payload, id);
-      if (isSuccess) {
-        this.isSlideOverVisible = false;
-        this.roForm.reset();
-        this.ListOfArea = [];
-
-        // Update Successfully alert box
-        const messageType = "successNew";
-        const position = "topCenter";
-        const message = "Update RO details successfully";
-        this.alertService.show(messageType, position, message, 3000);
-
-        this.getROList(10, 0, null,"","");
-      } else {
-        // Update error alert box
-        const messageType = "dangerNew";
-        const position = "topCenter";
-        const message = "Failed to update RO details.";
-        this.alertService.show(messageType, position, message, 3000);
-      }
+      this.editRO(payload, id);
     }
   }
 
   // edit api function call
 
-  async editRO(payload: addRO, id: number): Promise<boolean> {
-    try {
-      this.loading = true;
-      const response = await this.apiService.editRO(payload, id);
-      if (!response.error) {
-        this.isSlideOverVisible = false;
-        this.ListOfArea = [];
-        this.getROList(10, 0, null,"","");
+  editRO(payload: addRO, id: number): void {
+    this.loading = true;
+    this.roService.editRO(payload, id).subscribe(
+      (response) => {
+        if (!response.error) {
+          this.isSlideOverVisible = false;
+          this.roForm.reset();
+          this.ListOfArea = [];
+          const messageType = "successNew";
+          const position = "topCenter";
+          const message = "Update RO details successfully";
+          this.alertService.show(messageType, position, message, 3000);
+          this.getROList(10, 0, null,"","");
+        }else {
+          // Update error alert box
+          const messageType = "dangerNew";
+          const position = "topCenter";
+          const message = "Failed to update RO details.";
+          this.alertService.show(messageType, position, message, 3000);
+        }
+        this.loading = false;
+        return response.error;
+      },
+      (error) => {
+        console.error("Error editing RO:", error);
+        this.loading = false;
       }
-      this.loading = false;
-      return response;
-    } catch (error) {
-      console.error("Error creating DFO:", error);
-      return false;
-    }
+    );
   }
 }
