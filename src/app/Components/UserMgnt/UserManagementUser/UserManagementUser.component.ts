@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from "@angular/core";
+import { Component, EventEmitter, OnDestroy, OnInit, Output } from "@angular/core";
 import { Router } from '@angular/router';
 import { HttpClient } from "@angular/common/http";
 import { ApiService } from "@app/api.service";
@@ -24,7 +24,7 @@ interface User {
   templateUrl: './UserManagementUser.component.html',
   styleUrls: ['./UserManagementUser.component.css']
 })
-export class UserManagementUserComponent implements OnInit {
+export class UserManagementUserComponent implements OnInit, OnDestroy {
   activeFarmerCount: Number = 0;
   activeVolunteerCount: Number = 0;
   activeIndividualsCount: Number = 0;
@@ -33,6 +33,7 @@ export class UserManagementUserComponent implements OnInit {
   @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
   public userManagementUserDetails: any;
   dataList: any;
+  roleHide:boolean = false;
   totalCount: number = 0;
   search_user_type_id: number | undefined
   search_by: any
@@ -47,6 +48,7 @@ export class UserManagementUserComponent implements OnInit {
 
   ngOnInit(): void {
     this.getData();
+    this.checkRole();
   }
 
   async getData() {
@@ -149,6 +151,30 @@ export class UserManagementUserComponent implements OnInit {
 
   }
 
+    // check & change role by ID
+
+    checkRole(){
+      let roleID = this.authservice.getAdminRoleID();      
+      if(roleID === 3){
+        this.roleHide = true;
+        this.tablist.push({
+          name: "DFO",
+          routerLink: "layout/usermanagementadmin",
+          current: false,
+        }as any);
+        this.columnList = this.columnList.filter(column => column.type !== "Action");
+      }else{
+        this.columnList.push({
+          type: "Action",
+          columnName: "Action",
+          dataField: "multiIcon",
+          columnIcon: "",
+          isSorting: true,
+        } as any);
+        this.tablist = this.tablist.filter(tab => tab.name !== "DFO");
+      }    
+    }
+
   detailsPageLoad(event: any) {
     const data = event.id;
     const type = "User page Details";
@@ -183,12 +209,7 @@ export class UserManagementUserComponent implements OnInit {
       name: "Range Officer",
       routerLink: "layout/usermanagementro",
       current: false,
-    },
-    {
-      name: "DFO",
-      routerLink: "layout/usermanagementadmin",
-      current: false,
-    },
+    }
   ];
 
   columnList = [
@@ -231,13 +252,7 @@ export class UserManagementUserComponent implements OnInit {
       isSorting: true,
       isAction: true,
     },
-    {
-      type: "Action",
-      columnName: "Action",
-      dataField: "multiIcon",
-      columnIcon: "",
-      isSorting: true,
-    },
+    
   ];
 
   isSelectOrMultiSelect: boolean = false
@@ -256,6 +271,7 @@ export class UserManagementUserComponent implements OnInit {
 
   ngOnDestroy(): void {
     this.subscription.unsubscribe();
+    this.roleHide = false;
   }
 
 }
