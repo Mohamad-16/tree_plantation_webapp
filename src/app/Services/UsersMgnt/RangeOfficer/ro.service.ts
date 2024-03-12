@@ -1,10 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-<<<<<<< HEAD
 import { AuthService } from '@app/Services/Common/auth.service';
-=======
-import { addRO } from '@app/Interface/Ro/addRo';
->>>>>>> f2e02952b0035d535efeaf67549414aed0420353
 import { environment } from 'environments/environment';
 import { catchError, throwError } from 'rxjs';
 import { Observable } from 'rxjs/internal/Observable';

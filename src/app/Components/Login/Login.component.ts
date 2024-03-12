@@ -109,8 +109,11 @@ export class LoginComponent {
       try {
         const response = await this.apiService.getlogin(payload1).toPromise();
         if (response) {
+          this.authService.removeToken();
           this.authService.removeUserData();
-          this.authService.storeUserData(response);
+          this.authService.storeUserData(response.adminsDetail)
+          this.authService.storeToken(response.token)
+
 
           this.router.navigate(["/layout/dashboard"]); // Example navigation
 

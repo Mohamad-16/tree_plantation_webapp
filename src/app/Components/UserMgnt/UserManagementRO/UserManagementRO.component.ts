@@ -259,21 +259,21 @@ export class UserManagementROComponent {
     this.circleList = [];
     this.divisionList = [];
     this.rangeList = [];
-    let loginData = this.authservice.getUserData();
-    this.circleList = [{
-      key:loginData.adminsDetail.workLocationAddress,
-      value: loginData.adminsDetail.workLocationAddress
-    }];
+    // let loginData = this.authservice.getUserData();
+    // this.circleList = [{
+    //   key:loginData.adminsDetail.workLocationAddress,
+    //   value: loginData.adminsDetail.workLocationAddress
+    // }];
     
-    this.divisionList = [{
-      key: loginData.adminsDetail.workLocationDistrict,
-      value: loginData.adminsDetail.workLocationDistrict
-    }];
+    // this.divisionList = [{
+    //   key: loginData.adminsDetail.workLocationDistrict,
+    //   value: loginData.adminsDetail.workLocationDistrict
+    // }];
 
-    this.rangeList =[{
-      key: loginData.adminsDetail.workLocationDistrict,
-      value: loginData.adminsDetail.workLocationDistrict
-    }]
+    // this.rangeList =[{
+    //   key: loginData.adminsDetail.workLocationDistrict,
+    //   value: loginData.adminsDetail.workLocationDistrict
+    // }]
   }
 
   // close slide over function

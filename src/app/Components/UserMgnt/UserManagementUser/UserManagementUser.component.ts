@@ -137,7 +137,7 @@ export class UserManagementUserComponent implements OnInit {
   async actionDelete(event: any) {
     let date = new Date();
     let formattedDate = date.toISOString().slice(0, 19).replace('T', ' ');
-    let admin_Id = this.authservice.getUserData().adminsDetail.adminId;
+    let admin_Id = this.authservice.getAdminId()
     let dltData = {
       "is_deleted": true, //true
       "updated_by": admin_Id, // admin id
