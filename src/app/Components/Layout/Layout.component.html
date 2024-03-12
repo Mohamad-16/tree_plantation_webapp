@@ -79,11 +79,11 @@
           }
         </style>
       </div>
-      <HmAvatar [sourceImage]="profileImage" avatarVariant="circle" avatarSize="lg"
-        class="flex-col shrink-0 justify-center items-center" (onClick)="profileIconClick($event)"></HmAvatar>
-      <div class="flex-col w-4 mr-8 ">
+       
+
+      <div class="flex-col  ">
   
-        <HmMoreMenu type="icon" icon="i-[hm--chevrondown]" (onSelect)="getMenuData($event)" [list]="dropdownData">
+        <HmMoreMenu type="avatar" [sourceImageAvatar]="profileImage"   (onSelect)="getMenuData($event)" [list]="dropdownData">
   
         </HmMoreMenu>
   

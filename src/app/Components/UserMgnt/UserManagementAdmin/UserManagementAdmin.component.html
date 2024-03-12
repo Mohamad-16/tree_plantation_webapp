@@ -84,10 +84,9 @@
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
                     <HmInputBox label="First Name" inputType="text" placeHolder="Enter First Name"
-                      [requiredMsg]="getErrorMessage('firstName')"
-                      [isRequired]="controlHasErrors('firstName')" formControlName="firstName"
-                      class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
-                      >
+                      [requiredMsg]="getErrorMessage('firstName')" [isRequired]="controlHasErrors('firstName')"
+                      formControlName="firstName" [restrictNumberInput]="true"
+                      class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
                     </HmInputBox>
 
 
@@ -96,8 +95,8 @@
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
                     <HmInputBox label="Last Name" inputType="text" placeHolder=" Enter Last Name"
-                      formControlName="lastName" class="flex-col shrink-0  flex-grow-1 w-full justify-start items-start"
-                  >
+                      [restrictNumberInput]="true" formControlName="lastName"
+                      class="flex-col shrink-0  flex-grow-1 w-full justify-start items-start">
                     </HmInputBox>
 
 
@@ -109,8 +108,7 @@
                       minLength="10" [requiredMsg]="getErrorMessage('mobileNumber')"
                       [isRequired]="controlHasErrors('mobileNumber')" [maxLength]="10" placeHolder="+91 - 98765 43210"
                       formControlName="mobileNumber"
-                      class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
-                      >
+                      class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
                     </HmInputBox>
 
                   </div>
@@ -119,8 +117,7 @@
 
                     <HmInputBox label="Email ID" inputType="text" [isRequired]="controlHasErrors('emailId')"
                       [requiredMsg]="getErrorMessage('emailId')" placeHolder="Enter Users Email Id"
-                      formControlName="emailId" class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
-                      >
+                      formControlName="emailId" class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
                     </HmInputBox>
 
                   </div>
@@ -149,8 +146,7 @@
 
                     <HmInputBox label="Organization" [disable]="true" inputType="text"
                       placeHolder="Tamil Nadu Forest Department" formControlName="department"
-                      class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
-                       >
+                      class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
                     </HmInputBox>
 
 
@@ -160,8 +156,7 @@
 
                     <HmInputBox label="User ID" *ngIf="isEditScenario" [disable]="true" placeHolder="DFO-00001"
                       formControlName="departmentId"
-                      class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
-                      >
+                      class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
                     </HmInputBox>
 
                   </div>
@@ -240,8 +235,7 @@
                 <!-- Input for Work location address -->
                 <HmTextarea label="Address" placeHolder="Enter the work Location Address"
                   formControlName="workLocationAddress"
-                  class="flex-col shrink-0 justify-start items-start self-stretch w-full"
-                  ></HmTextarea>
+                  class="flex-col shrink-0 justify-start items-start self-stretch w-full"></HmTextarea>
 
               </div>
 

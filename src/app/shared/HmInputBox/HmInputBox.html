@@ -17,6 +17,7 @@
       name="input"
       required="isRequired"
       [autocomplete]="autoComplete"
+      (keydown)="onKeyDown($event)"
       (keyup)="onKeyupChange($event)"
       (blur)="onBlurChange($event)"
       (focus)="onFocusChange($event)"

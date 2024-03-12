@@ -55,7 +55,6 @@ export class AuthService {
         this.encryptionKey
       );
       const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
-      console.log(decryptedData.adminID, "decryptedData.adminID");
 
       return decryptedData.adminID;
     }
@@ -73,7 +72,6 @@ export class AuthService {
         this.encryptionKey
       );
       const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
-      console.log(decryptedData.adminID, "decryptedData.workLocationDistrict");
 
       return decryptedData.workLocationDistrict;
     }
@@ -89,7 +87,6 @@ export class AuthService {
         this.encryptionKey
       );
       const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
-      console.log(decryptedData.roleId, "decryptedData.roleId");
 
       return decryptedData.roleId;
     }
@@ -102,7 +99,6 @@ export class AuthService {
     if (encryptedToken) {
       const bytes = CryptoJS.AES.decrypt(encryptedToken, this.encryptionKey);
       const decryptedToken = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
-      console.log(decryptedToken, "encryptedToken");
 
       return decryptedToken;
     }

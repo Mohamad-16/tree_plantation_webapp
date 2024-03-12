@@ -272,7 +272,6 @@ export class UserManagementAdminComponent {
           );
         }
 
-        console.log("DFO added successfully:", response);
       },
       (error: any) => {
         this.loading = false;
@@ -326,7 +325,6 @@ export class UserManagementAdminComponent {
           );
         }
 
-        console.log("DFO updated successfully:", response);
       },
       (error: any) => {
         this.loading = false;
@@ -524,7 +522,6 @@ export class UserManagementAdminComponent {
     this.setupValidators();
     this.cdr.detectChanges();
 
-    console.log("assigned valuew", this.dfoForm.value, this.dfoForm);
   }
 
   // Function to map input data to the post method
@@ -582,7 +579,6 @@ export class UserManagementAdminComponent {
         value: item.circle,
       }));
       this.cdr.detectChanges();
-      console.log("circlelist", this.circleList);
     });
   }
 
@@ -620,7 +616,6 @@ export class UserManagementAdminComponent {
     // Check if the active admin list is empty
 
     if (activeAdmins.length === 0) {
-      console.log(activeAdmins, "list");
 
       this.divisionalList = division_list;
       return; // Return full division list
@@ -656,22 +651,15 @@ export class UserManagementAdminComponent {
       if (this.dfoForm.valid) {
         const payload = this.mapDataToPostFormat(this.dfoForm.value);
         this.addDFO(payload);
+        return
       }
     }
     if (this.dfoForm.valid) {
       const id = this.dfoForm.value.adminId;
 
-      const areas = {
-        areas: [
-          {
-            circle: this.dfoForm.value.workLocationCircle,
-            division: this.dfoForm.value.workLocationDistrict,
-          },
-        ],
-      };
+      
 
-      const resultJson = { ...this.dfoForm.value, ...areas };
-      console.log("edit", this.dfoForm.value, resultJson);
+      const resultJson = { ...this.dfoForm.value};
 
       this.editDFO(resultJson, id);
     }
@@ -719,6 +707,5 @@ export class UserManagementAdminComponent {
     this.router.navigate(["/layout/userdetails"]);
   }
   onStatusToggleChange(event: Event) {
-    console.log(event, "toggle");
   }
 }
