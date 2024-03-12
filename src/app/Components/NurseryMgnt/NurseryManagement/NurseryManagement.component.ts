@@ -207,7 +207,7 @@ export class NurseryManagementComponent implements OnInit {
     this.divisionList.push(...division);
     this.rangeList.push(...range);
 
-    this.adminID = this.authservice.getUserData().adminsDetail.adminId;
+    this.adminID = this.authservice.getAdminId()
     this.InicialForm();
     this.getNurseryList();
   }
@@ -758,7 +758,7 @@ export class NurseryManagementComponent implements OnInit {
     );
 
     if (event.type === "delete") {
-      const adminID = this.authservice.getUserData().adminId;
+      const adminID = this.authservice.getAdminId()
       const currentDate = this.commonService.getCurrentDateTime(1);
 
       const deletePayload = {

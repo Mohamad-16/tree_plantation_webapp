@@ -1,5 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { AuthService } from '@app/Services/Common/auth.service';
 import { environment } from 'environments/environment';
 
 @Injectable({
@@ -9,9 +10,13 @@ export class RoService {
   private readonly encryptionKey = environment.securityKey;
   apiUrl = environment.baseApiUrl;
   private token: string = "";
-  constructor(private http: HttpClient) { 
-    this.token =
-      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbklkIjoiNjciLCJpYXQiOjE3MTAwNTQzOTB9.1vIIgKoQnyXV69Ss_Fcb8OJgHhWwC_ezxRmc05akcdI";
+  
+  constructor(private http: HttpClient, private authservice: AuthService) {
+    this.initToken();
+  }
+
+  initToken(): void {
+    this.token = this.authservice.getAdminToken()
   }
 
   // Usermanagement ro module

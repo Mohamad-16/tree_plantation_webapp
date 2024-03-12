@@ -187,11 +187,7 @@ export class UserManagementAdminComponent {
   ) {}
 
   ngOnInit(): void {
-    
-    this.authservice.getUserData().adminsDetail.workLocationDistrict || "";
-
     this.getDFOTableData(10, 0, null, null, null);
-
     this.initDFOFrom();
   }
 
@@ -455,7 +451,7 @@ export class UserManagementAdminComponent {
 
   // Forms
   initDFOFrom() {
-    const adminId = this.authservice.getUserData().adminsDetail.adminId;
+    const adminId = this.authservice.getAdminId()
     // date with time : 2024-02-20 17:37:40
     const currentDate = this.commonService.getCurrentDateTime(1);
 
@@ -502,7 +498,7 @@ export class UserManagementAdminComponent {
 
   // Function to assign values to the dfoForm FormGroup
   assignValuesToDfoForm(obj: any) {
-    const adminId = this.authservice.getUserData().adminsDetail.adminId;
+    const adminId = this.authservice.getAdminId()
     // date with time : 2024-02-20 17:37:40
     const currentDate = this.commonService.getCurrentDateTime(1);
 

@@ -283,7 +283,7 @@ export class UserManagementROComponent {
   // Forms
 
   initROFrom() {
-    const adminId = this.authservice.getUserData()?.adminsDetail?.adminId;
+    const adminId = this.authservice.getAdminId()
     // date with time : 2024-02-20 17:37:40
     const currentDate = this.commonService.getCurrentDateTime(1);
 
@@ -317,7 +317,7 @@ export class UserManagementROComponent {
   // RO form assign value
 
   assignValuesToRoForm(obj: any) {
-    const adminId1 = this.authservice.getUserData().adminsDetail.adminId;
+    const adminId1 = this.authservice.getAdminId()
     const currentDate = this.commonService.getCurrentDateTime(1);
     const district = obj.workLocationDistrict;
     const area = obj.workLocationArea;
@@ -675,7 +675,7 @@ export class UserManagementROComponent {
     );
 
     if (event.type === "delete") {
-      const adminID = this.authservice.getUserData().adminId;
+      const adminID = this.authservice.getAdminId()
       const currentDate = this.commonService.getCurrentDateTime(1);
 
       const payload = {

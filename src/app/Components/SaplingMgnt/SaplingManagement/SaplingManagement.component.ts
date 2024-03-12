@@ -169,16 +169,14 @@ throw new Error('Method not implemented.');
   searchBy: string = ''
 
   ngOnInit(): void {
-    const userDetail = this.authService.getUserData().adminsDetail;
-
-  // <- Call to loadTableData
+    const roleId = this.authService.getAdminRoleID()
     // Assign query parameters based on user role
-    this.assignQueryParam(userDetail.roleId);
+    this.assignQueryParam(roleId);
 
     // Modify district filter if exists
     const districtFilter = this.queryOptions.filters.find(filter => filter.fieldName === "district");
     if (districtFilter) {
-      districtFilter.fieldValue = userDetail.workLocationDistrict;
+      districtFilter.fieldValue =this.authService.getWorkLocationDistrict()
     }
 
     this.executedStatus = 'Pending';

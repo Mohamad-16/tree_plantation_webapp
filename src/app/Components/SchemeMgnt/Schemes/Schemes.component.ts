@@ -132,6 +132,10 @@ export class SchemesComponent implements OnInit {
 
   saplingDataList: any;
 
+  adminId : number = 0
+  roleId : number = 0
+  workLocationDistrict : string = ''
+
   private schemeTableListSubscription: Subscription | undefined;
 
   columnList2 = [
@@ -199,6 +203,54 @@ export class SchemesComponent implements OnInit {
       },
     ],
   };
+
+  saplingEdit: boolean = false;
+  saplingEditList : any = []
+  noSaplingForm!: FormGroup;
+
+  initNosaplingform() {
+    // Initialize noSaplingForm with proper validation
+    this.noSaplingForm = this.fb.group({
+      error: this.fb.group({
+        isedit: [false], // Initial value for isedit
+        schemesaplingList: [[]],
+        
+      // Initial value for schemesaplingList
+      }),
+    });
+
+    // Apply validator to the error control
+    this.noSaplingForm
+      .get("error")
+      ?.setValidators(
+        this.validatorService.nosaplingvalidator(this.saplingListForm)
+      );
+
+    // Trigger revalidation by updating the form value
+    this.noSaplingForm.get("error")?.updateValueAndValidity();
+  }
+
+  setValuesToNoSaplingform() {
+    this.noSaplingForm
+      .get("error")
+      ?.get("isedit")
+      ?.setValue(this.saplingEdit);
+    this.noSaplingForm
+      .get("error")
+      ?.get("schemesaplingList")
+      ?.setValue(this.schemesSaplingDataList);
+
+    console.log(
+      this.noSaplingForm
+        .get("error")
+        ?.get("schemesaplingList")
+        ,
+      "nosapling control"
+    , this.noSaplingForm
+    .get("error")
+    ?.get("isedit")
+   )
+  }
 
   assignQueryParam(roleId: number) {
     switch (roleId) {
@@ -277,25 +329,34 @@ export class SchemesComponent implements OnInit {
     private commonService: CommonService,
     private validService: ValidateService,
     private authservice: AuthService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private validatorService: ValidateService
   ) {}
 
   ngOnInit(): void {
-    // this.isImageUpload = true
 
-    const userDetail = this.authService.getUserData().adminsDetail;
 
-    this.assignQueryParam(userDetail.roleId);
+     this.roleId = this.authService.getAdminRoleID()
+     this.adminId = this.authService.getAdminId()
+     this.workLocationDistrict = this.authService.getWorkLocationDistrict()
+
+    this.assignQueryParam(this.roleId);
     const districtFilter = this.queryOptionsSchemes.filters.find(
       (filter) => filter.fieldName === "district"
     );
 
     if (districtFilter) {
-      districtFilter.fieldValue = userDetail.workLocationDistrict;
+      districtFilter.fieldValue =  this.workLocationDistrict
     }
 
     this.getSchemeTableData(this.limit, this.index, this.searchBy);
     this.initSchmesForm();
+
+    this.getSaplingList(this.queryOptionsSaplings);
+    this.initSaplingListForm();
+
+    this.initNosaplingform();
+    this.setValuesToNoSaplingform();
   }
 
   getSchemeTableData(limit: number, index: number, searchBy: string) {
@@ -513,7 +574,7 @@ export class SchemesComponent implements OnInit {
   }
 
   initSchmesForm() {
-    const adminId = this.authservice.getUserData().adminsDetail.adminId;
+   
     const currentDate = this.commonService.getCurrentDateTime(1);
 
     this.schemesForm = this.fb.group({
@@ -555,9 +616,9 @@ export class SchemesComponent implements OnInit {
         [Validators.required, this.validService.indianMobileValidator()],
       ],
       isActive: [true],
-      createdBy: [adminId],
+      createdBy: [this.adminId],
       updated_on: [currentDate],
-      updated_by: [adminId],
+      updated_by: [this.adminId],
     });
     this.cdr.detectChanges();
   }
@@ -578,6 +639,13 @@ export class SchemesComponent implements OnInit {
     };
   }
 
+  checkNosaplingError() {
+    // Trigger revalidation by updating the form valuethis
+    this.noSaplingForm.markAllAsTouched();
+
+    this.noSaplingForm.controls["error"].updateValueAndValidity();
+  }
+
   // Function to check if a control has errors
   controlHasErrors(controlName: string): boolean {
     const control = this.schemesForm.get(controlName);
@@ -586,47 +654,17 @@ export class SchemesComponent implements OnInit {
 
   // Function to get error message for a specific control
   getErrorMessageForControl(controlName: string): string {
-    const control = this.schemesForm.get(controlName);
-    if (!control || !control.errors) {
-      return "";
-    }
-
-    const errors: ValidationErrors = control.errors;
-
-    if (errors["required"]) {
-      return "This field is required.";
-    }
-
-    if (errors["email"]) {
-      return "Invalid email format.";
-    }
-
-    if (errors["minlength"]) {
-      return `Value must be at least ${errors["minlength"].requiredLength} characters long.`;
-    }
-
-    if (errors["maxlength"]) {
-      return `Value cannot exceed ${errors["maxlength"].requiredLength} characters.`;
-    }
-
-    if (errors["pattern"]) {
-      return "Invalid format.";
-    }
-
-    if (errors["indianMobile"]) {
-      return "Invalid mobile number or Enter 10 digit.";
-    }
-    if (errors["pincodeInvalid"]) {
-      return "Invalid pincode";
-    }
-    if (errors["invalidPassword"]) {
-      return 'Password must be at least 8 characters long, contain at least one uppercase letter and one digit, and should not contain "s".';
-    }
-    if (errors["noSaplingDetails"])
-      return "At least one sapling detail is required.";
-    return "";
+    return this.validService.getErrorMessageForControl(
+      controlName,
+      this.schemesForm
+    );
   }
-
+  getErrorMessageForsaplingTableControl(controlName: string): string {
+    return this.validService.getErrorMessageForControl(
+      controlName,
+      this.noSaplingForm
+    );
+  }
   assignSchemesSaplingDataList(value: schemesSaplingsTableList[]): void {
     this.schemesSaplingDataList = value;
     this.cdr.detectChanges();
@@ -657,7 +695,7 @@ export class SchemesComponent implements OnInit {
       return; // Exit early if schemeData is undefined
     }
 
-    const adminId = this.authservice.getUserData().adminsDetail.adminId;
+   
     const currentDate = this.commonService.getCurrentDateTime(1);
 
     const schemeStartDate = schemeData.schemeStartDate
@@ -692,13 +730,16 @@ export class SchemesComponent implements OnInit {
     this.schemesForm.setValue({
       schemeId: schemeData.schemeId || null,
       schemeName: schemeData.schemeName || "",
-      attachment: schemeData.attachment || "",
-      profileImage: schemeData.profileImage || "",
+      attachment: "",
+      // attachment: schemeData.attachment || "",
+      // profileImage: schemeData.profileImage || "",
+      profileImage: "",
       description: schemeData.description || "",
       venue: schemeData.venue || "",
       addressLine1: schemeData.addressLine1 || "",
       pincode: schemeData.pincode || null,
       area: schemeData.area || "",
+      circle: schemeData.circle || "",
       district: schemeData.district || "",
       schemeStartDate: schemeStartDate,
       schemeEndDate: schemeEndDate,
@@ -708,7 +749,7 @@ export class SchemesComponent implements OnInit {
       organizerMobileNumber: schemeData.organizerMobileNumber || null,
       isActive: schemeData.isActive || false,
       updated_on: currentDate,
-      updated_by: adminId,
+      updated_by: this.adminId,
       createdBy: schemeData.createdBy || "",
     });
 
@@ -720,9 +761,13 @@ export class SchemesComponent implements OnInit {
     this.isSlideOverVisible = !this.isSlideOverVisible;
     this.initSchmesForm();
     this.initImageForm();
+    this.initSaplingListForm();
     this.getSaplingList(this.queryOptionsSaplings);
     this.schemesSaplingDataList = [];
+    this.cdr.detectChanges();
     this.isEditScenario = false;
+
+    this.saplingEdit = false
   }
 
   openDetailedView(event: any) {
@@ -767,36 +812,61 @@ export class SchemesComponent implements OnInit {
     this.saplingListForm = this.fb.group({
       schemeSaplingId: [0],
       saplingId: [0],
-      saplingName: ["", Validators.required],
+      saplingName: [
+        "",
+        [
+          this.validatorService.saplingNameExistsValidator(
+            this.saplingDataList
+          ),
+        ],
+      ],
       quantity: [
         ,
-        [Validators.required, this.validateQuantityGreaterThanZero.bind(this)],
+        [
+          Validators.required,
+          this.validatorService.validateQuantityGreaterThanZero(),
+        ],
       ],
     });
+  }
+
+  saplingNameExistsValidator() {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const saplingName = control.value;
+      console.log("sapling name", saplingName);
+
+      console.log(
+        this.saplingDataList.some(
+          (item: any) => item.saplingName == saplingName
+        )
+      );
+
+      if (
+        this.saplingDataList.some(
+          (item: any) => item.saplingName == saplingName
+        )
+      ) {
+        return null; // Validation passes
+      }
+
+      return { saplingNameNotFound: true }; // Validation fails
+    };
   }
 
   // Function to check if a control has errors
   saplingControlHasErrors(controlName: string): boolean {
     const control = this.saplingListForm.get(controlName);
-    console.log("form", this.saplingListForm);
 
-    console.log(
-      "corntrol errpr",
-      !!control && control.invalid && (control.touched || control.dirty)
-    );
+    return !!control && control.invalid && (control.touched || control.dirty);
+  }
+  nosaplingControlHasErrors(controlName: string): boolean {
+    const control = this.noSaplingForm.get(controlName);
 
-    return (
-      !!control &&
-      control.invalid &&
-      (control.touched || control.dirty) &&
-      this.schemesSaplingDataList.length == 0
-    );
+    return !!control && control.invalid && (control.touched || control.dirty);
   }
 
   isValid(): boolean {
-    // return  ()
-    return this.saplingListForm.valid
-    
+    return this.saplingListForm.valid;
   }
 
   validateQuantityGreaterThanZero(
@@ -809,23 +879,24 @@ export class SchemesComponent implements OnInit {
     return null;
   }
 
+  clearSapling(event: any) {
+    if (event) {
+      // Check if the saplingId is 0 indicating new data, clear only sapling name
+      if (this.saplingListForm.get("saplingId")?.value === 0) {
+        this.saplingListForm.get("saplingName")?.setValue("");
+      } else {
+        // For existing data, clear only sapling name, retain the quantity
+        this.saplingListForm.get("saplingName")?.setValue("");
+      }
+      this.saplingListForm.get("saplingName")?.markAsTouched();
+    }
+  }
+
   getErrorMessageForsaplingControl(controlName: string): string {
-    const control = this.saplingListForm.get(controlName);
-    if (!control || !control.errors) {
-      return "";
-    }
-
-    const errors: ValidationErrors = control.errors;
-
-    if (errors["required"]) {
-      return "This field is required.";
-    }
-
-    if (errors["invalidQuantity"]) {
-      return "Quantity must be greater than 0.";
-    }
-
-    return "";
+    return this.validService.getErrorMessageForControl(
+      controlName,
+      this.saplingListForm
+    );
   }
 
   // For scheme sapling list
@@ -847,16 +918,31 @@ export class SchemesComponent implements OnInit {
 
     this.quantity = parseInt(event, 10);
     this.updateAddButtonState();
+
+    console.log(
+      this.saplingListForm,
+      this.getErrorMessageForsaplingControl("quantity"),
+      this.saplingListForm.value.quantity,
+      typeof this.saplingListForm.value.quantity,
+      this.saplingControlHasErrors("quantity")
+    );
   }
 
   addSapling($event: any) {
     if (this.saplingListForm.valid) {
       this.schemesSaplingDataList.push(this.saplingListForm.value);
       this.initSaplingListForm();
+      this.saplingEdit = false;
+      this.setValuesToNoSaplingform();
 
+      console.log(
+        "chemelist,",
+        this.schemesSaplingDataList,
+        this.noSaplingForm
+      );
+      this.cdr.detectChanges();
       this.updateAddButtonState();
     }
- 
   }
 
   private updateAddButtonState(): void {
@@ -870,34 +956,39 @@ export class SchemesComponent implements OnInit {
   }
 
   isExisting(): boolean {
-    // Check if the selected sapling is already present in the scheme sapling list
-    const existingSapling = this.schemesSaplingDataList.find(
+    return this.schemesSaplingDataList.some(
       (item) =>
-        item.saplingId === this.selectedSapling?.saplingId &&
-        item.saplingName === this.selectedSapling?.saplingName
+        item.saplingId == this.saplingListForm.value.saplingId &&
+        item.saplingName == this.saplingListForm.value.saplingName
     );
-    // Return true if the sapling already exists, otherwise return false
-    return !!existingSapling;
   }
 
   deleteButtonClick(event: any) {
-    const { saplingId, saplingName, quantity, schemeSaplingId } = event.data;
+    this.saplingListForm.markAllAsTouched();
 
-    // Filter out the item that matches the provided saplingId, saplingName, and quantity
-    const updatedList = this.schemesSaplingDataList.filter(
-      (item) =>
-        item.saplingId !== saplingId ||
-        item.saplingName !== saplingName ||
-        item.quantity !== quantity
-    );
+    console.log("event", event, this.saplingListForm);
+
+    const { saplingId, saplingName, quantity, schemeSaplingId } = event.data;
+   
 
     if (event.type === "delete") {
-      const adminID = this.authservice.getUserData()?.adminsDetail?.adminId;
+      console.log(
+        "event",
+        event,
+        "saplingId",
+        saplingId,
+        "saplingName",
+        saplingName,
+        "quantity",
+        quantity,
+        "schemeSaplingId",
+        schemeSaplingId
+      );
       const currentDate = this.commonService.getCurrentDateTime(1);
 
       const deletePayload = {
         is_deleted: true,
-        updated_by: adminID,
+        updated_by: this.adminId,
         updated_on: currentDate,
       };
 
@@ -913,8 +1004,11 @@ export class SchemesComponent implements OnInit {
           .subscribe(
             (response: any) => {
               if (response && response["error"] === false) {
-                this.schemesSaplingDataList = updatedList;
-                this.cdr.detectChanges();
+                console.log("schemem is deleted");
+
+                this.querySchemeSaplingList.filters[0].fieldValue =
+                  this.schemesForm.value.schemeId;
+                this.getSchemeSablingList(this.querySchemeSaplingList);
               }
             },
             (error) => {
@@ -922,20 +1016,91 @@ export class SchemesComponent implements OnInit {
             }
           );
       } else {
-        this.schemesSaplingDataList = updatedList;
-        this.cdr.detectChanges();
+        // this.schemesSaplingDataList = updatedList;
+        // this.cdr.detectChanges();
       }
     } else if (event.type === "edit") {
+      console.log("event", event);
+      // this.saplingEdit = true;
+      const updatedList = this.schemesSaplingDataList.filter(
+        (item) =>
+          item.saplingId !== saplingId ||
+          item.saplingName !== saplingName ||
+          item.quantity !== quantity ||
+          item.schemeSaplingId !== schemeSaplingId
+      );
+      this.saplingEdit = true;
+      this.setValuesToNoSaplingform();
+      this.checkNosaplingError();
+
+      this.saplingEditList = []
+
+   
+      this.saplingListForm.get("schemeSaplingId")?.setValue(schemeSaplingId);
+      this.saplingListForm.get("saplingId")?.setValue(saplingId);
+      this.saplingListForm.get("saplingName")?.setValue(saplingName);
+      this.saplingListForm.get("quantity")?.setValue(quantity);
+
       this.schemesSaplingDataList = updatedList;
       this.cdr.detectChanges();
-      this.selectedSapling = {
-        saplingId: saplingId,
-        saplingName: saplingName,
-      };
-      this.quantity = quantity;
     }
-  this.saplingListForm.markAllAsTouched();
 
+    //   const { saplingId, saplingName, quantity, schemeSaplingId } = event.data;
+
+    //   // Filter out the item that matches the provided saplingId, saplingName, and quantity
+    //   const updatedList = this.schemesSaplingDataList.filter(
+    //     (item) =>
+    //       item.saplingId !== saplingId ||
+    //       item.saplingName !== saplingName ||
+    //       item.quantity !== quantity
+    //   );
+
+    //   console.log("Fitered data",updatedList);
+
+    //   if (event.type === "delete") {
+    //     const adminID = this.authservice.getUserData()?.adminsDetail?.adminId;
+    //     const currentDate = this.commonService.getCurrentDateTime(1);
+
+    //     const deletePayload = {
+    //       is_deleted: true,
+    //       updated_by: adminID,
+    //       updated_on: currentDate,
+    //     };
+
+    //     if (schemeSaplingId !== 0) {
+    //       this.schemesService
+    //         .deleteSchemes(deletePayload, schemeSaplingId)
+    //         .pipe(
+    //           catchError((error) => {
+    //             console.error("Error deleting scheme:", error);
+    //             return throwError(error);
+    //           })
+    //         )
+    //         .subscribe(
+    //           (response: any) => {
+    //             if (response && response["error"] === false) {
+    //               this.schemesSaplingDataList = updatedList;
+    //               this.cdr.detectChanges();
+    //             }
+    //           },
+    //           (error) => {
+    //             console.error("Error deleting scheme:", error);
+    //           }
+    //         );
+    //     } else {
+    //       this.schemesSaplingDataList = updatedList;
+    //       this.cdr.detectChanges();
+    //     }
+    //   } else if (event.type === "edit") {
+    //     this.schemesSaplingDataList = updatedList;
+    //     this.cdr.detectChanges();
+    //     this.selectedSapling = {
+    //       saplingId: saplingId,
+    //       saplingName: saplingName,
+    //     };
+    //     this.quantity = quantity;
+    //   }
+    // this.saplingListForm.markAllAsTouched();
   }
 
   pincodeChange(event: any) {
@@ -953,7 +1118,8 @@ export class SchemesComponent implements OnInit {
 
   addSchemesOnClick(data: any) {
     this.schemesForm.markAllAsTouched();
-    this.saplingListForm.markAllAsTouched();
+    this.checkNosaplingError();
+    console.log("fomr", this.noSaplingForm, this.saplingListForm);
 
     if (this.schemesForm.valid && this.schemesSaplingDataList.length >= 1) {
       const getEndTime = this.schemesForm.value["schemeEndTime"];
@@ -1026,7 +1192,7 @@ export class SchemesComponent implements OnInit {
     } else if (event.type == "delete") {
       this.isEditScenario = true;
       const queryDeleteParams = {
-        updated_by: this.authservice.getUserData()?.adminsDetail?.adminId,
+        updated_by:  this.adminId,
         updated_on: this.commonService.getCurrentDateTime(1),
         is_deleted: true,
       };

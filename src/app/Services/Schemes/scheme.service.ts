@@ -22,7 +22,7 @@ export class SchemeService {
   }
 
   initToken(): void {
-    this.token = this.authservice.getUserData()?.token;
+    this.token = this.authservice.getAdminToken()
   }
 
   storeSchemeId(schemeId: number) {
