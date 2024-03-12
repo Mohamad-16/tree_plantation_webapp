@@ -4,6 +4,7 @@ import { ActivatedRoute,  Router } from "@angular/router";
 import { SaplingServiceService } from '@app/Services/SaplingRequest/sapling-service.service';
 import { AuthService } from '@app/Services/Common/auth.service';
 import { QueryParam } from '@app/Interface/QueryParams/query-param';
+import { Column } from '@app/Interface/QueryParams/filter';
 
 @Component({
   selector: 'app-advance-request',
@@ -13,84 +14,17 @@ import { QueryParam } from '@app/Interface/QueryParams/query-param';
 
 export class AdvanceRequestComponent implements OnInit{
   loading:boolean=false;
-
-
-
-  // tab list
-  tabList = [
-    {
-      name: "Request",
-      routerLink: "",
-      current: true,
-    },
-
-    {
-      name: "Approved",
-      routerLink: "",
-      current: false,
-    },
-    {
-      name: "Rejected",
-      routerLink: "",
-      current: false,
-    },
-  ];
-
-  // table
-  columnlist = [
-    // {
-    //   type: "checkbox",
-    //   columnName: "Checkbox",
-    //   dataField: "checkbox",
-    //   isSorting: true,
-    // },
-    {
-      columnName: "Requester Name",
-      dataField: "fullName",
-      type: "text",
-      isSorting: false,
-      subText: {
-        type: "subText",
-        subDataField: "district",
-        rowCellClass: "text-gray-400 text-xs",
-      },
-    },
-    {
-      columnName: "Request Date",
-      dataField: "requestedOn",
-      type: "date",
-      isSorting: false,
-    },
-    {
-      type: "select",
-      columnName: "RO Approval Status",
-      dataField: "executedStatus",
-
-      isSorting: false,
-
-    },
-    // {
-    //   type: "Action",
-    //   columnName: "Action",
-    //   dataField: "Action",
-    //   isSorting: true,
-    //   isAction: true,
-    //   subStatus: "icon",
-    // },
-  ];
-
+  columnlist: Column[] = [];
   dataList: any;
-
-
   pageList = [10, 25, 50, 75, 100];
   total: number = 20;
-
   limit: number = 10;
   index: number = 0;
   executedStatus: string = 'Pending'
   searchBy: string = ''
   queryOptions!: QueryParam
   selectedItem: any;
+
 
   assignQueryParam(roleId: number) {
     switch (roleId) {
@@ -196,6 +130,28 @@ export class AdvanceRequestComponent implements OnInit{
   }
 
 
+  // tab list
+  tabList = [
+    {
+      name: "Request",
+      routerLink: "",
+      current: true,
+    },
+
+    {
+      name: "Approved",
+      routerLink: "",
+      current: false,
+    },
+    {
+      name: "Rejected",
+      routerLink: "",
+      current: false,
+    },
+  ];
+
+
+
   constructor(public apiService: ApiService, private authService: AuthService, private route: ActivatedRoute, private router: Router, private cdr: ChangeDetectorRef, private saplingService: SaplingServiceService) {
 
   }
@@ -256,19 +212,18 @@ export class AdvanceRequestComponent implements OnInit{
     switch (event.name) {
       case "Request":
         this.executedStatus = 'Pending'
-        this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
-        break;
-      case "Transfer to Ro":
-        this.executedStatus = 'Transferred to RO'
+        this.columnlist = this.getDefaultColumnList();
         this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
         break;
       case "Approved":
         this.executedStatus = 'Approved'
+        this.columnlist = this.getApprovedColumnList(); //column list for 'Approved' tab
         this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
 
         break;
       case "Rejected":
         this.executedStatus = 'Rejected'
+        this.columnlist = this.getRejectedColumnList(); //column list for 'Rejected' tab
         this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
         break;
 
@@ -277,7 +232,113 @@ export class AdvanceRequestComponent implements OnInit{
     }
   }
 
+  getDefaultColumnList():Column[]  {
+    return [
+      {
+        columnName: "Requester Name",
+        dataField: "fullName",
+        type: "text",
+        isSorting: false,
+        subText: {
+          type: "subText",
+          subDataField: "district",
+          rowCellClass: "text-gray-400 text-xs",
+        },
+      },
+      {
+        columnName: "Request Date",
+        dataField: "requestedOn",
+        type: "date",
+        isSorting: false,
+      },
+      {
+        type: "select",
+        columnName: "RO Approval Status",
+        dataField: "executedStatus",
 
+        isSorting: false,
+
+      },
+
+      ];
+
+
+}
+
+
+getApprovedColumnList():Column[] {
+  return [
+    {
+      columnName: "Requester Name",
+      dataField: "fullName",
+      type: "text",
+      isSorting: false,
+      subText: {
+        type: "subText",
+        subDataField: "district",
+        rowCellClass: "text-gray-400 text-xs",
+      },
+    },
+    {
+      columnName: "Request Date",
+      dataField: "requestedOn",
+      type: "date",
+      isSorting: false,
+    },
+    {
+      type: "select",
+      columnName: "RO Approval Status",
+      dataField: "executedStatus",
+
+      isSorting: false,
+
+    },
+    {
+      columnName: "Approved by",
+      dataField: "approved by",
+      type: "text",
+      isSorting: false,
+    },
+
+  ];
+}
+
+getRejectedColumnList() {
+  return [
+    {
+      columnName: "Requester Name",
+      dataField: "fullName",
+      type: "text",
+      isSorting: false,
+      subText: {
+        type: "subText",
+        subDataField: "district",
+        rowCellClass: "text-gray-400 text-xs",
+      },
+    },
+    {
+      columnName: "Request Date",
+      dataField: "requestedOn",
+      type: "date",
+      isSorting: false,
+    },
+    {
+      type: "select",
+      columnName: "RO Approval Status",
+      dataField: "executedStatus",
+
+      isSorting: false,
+
+    },
+    {
+      columnName: "Rejected by",
+      dataField: "approved by",
+      type: "text",
+      isSorting: false,
+    },
+
+  ];
+}
   showDetailView(item: any) {
     this.selectedItem = item;
   }

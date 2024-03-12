@@ -34,7 +34,7 @@ export class SaplingManagementComponent implements OnInit {
   isModalVisible = false;
   pageList = [10, 25, 50, 75, 100];
   excutedName = ''
-
+  text: string = '';
   assignQueryParam(roleId: number) {
     switch (roleId) {
       case 3:
@@ -166,7 +166,7 @@ export class SaplingManagementComponent implements OnInit {
     }
 
     this.executedStatus = 'Pending';
-    this.columnlist = this.getDefaultColumnList(); 
+    this.columnlist = this.getDefaultColumnList();
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
   }
 

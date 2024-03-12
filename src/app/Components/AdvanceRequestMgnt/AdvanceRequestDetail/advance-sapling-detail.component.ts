@@ -131,9 +131,7 @@ export class AdvanceSaplingDetailComponent implements OnInit {
 
   async getSaplingsDetailById() {
     const saplingId = await this.saplingService.getSaplingId()
-    console.log("Scheme", saplingId);
     const response = await this.apiService.getSaplingById(saplingId)
-    console.log("Res", response);
     this.assignValuesToSaplingDetails(response.saplingRequestsDetail)
   }
 
@@ -143,7 +141,6 @@ export class AdvanceSaplingDetailComponent implements OnInit {
       console.error('Error: saplingData is undefined.');
       return;
     }
-    console.log("sapling Data", saplingData);
     const eventStartDatee = saplingData.eventStartDate ? this.timeFormat.formatDate(saplingData.eventStartDate) : ''
     const eventEndDatee = saplingData.eventEndDate ? this.timeFormat.formatDate(saplingData.eventEndDate) : ''
     const eventStartTimee = saplingData.eventStartTime ? this.timeFormat.formatTime(saplingData.eventStartTime) : '';
