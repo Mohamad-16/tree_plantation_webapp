@@ -168,6 +168,8 @@ export class SaplingManagementComponent implements OnInit {
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
   }
 
+
+
   FilterIcon(event: any) {
     if (!this.isSlideOverOpen) {
       this.cdr.detectChanges();
@@ -358,56 +360,61 @@ export class SaplingManagementComponent implements OnInit {
 }
 
 // Function to get default column list
-getDefaultColumnList():Column[]  {
-    return [
-        {
-          type: "checkbox",
-          columnName: "Checkbox",
-          dataField: "checkbox",
-          isSorting: true,
-        },
-        {
-          columnName: "Event Name",
-          dataField: "eventName",
-          type: "text",
-          isSorting: false,
-          subText: {
-            type: "subText",
-            subDataField: "district",
-            rowCellClass: "text-gray-400 text-xs",
-          },
-        },
-        {
-          columnName: "Event Date",
-          dataField: "eventStartDate",
-          type: "date",
-          isSorting: false,
-        },
-        {
-          columnName: "Requester Name",
-          dataField: "fullName",
-          type: "text",
-          isSorting: false,
-        },
-        {
-          columnName: "Nursery Name",
-          dataField: "nurseryName",
-          type: "text",
-          isSorting: false,
-        },
-        {
-          columnName: "Approval Status",
-          dataField: "executedStatus",
-          columnIcon: "",
-          isAction: true,
-          type: "select",
-          isSorting: false,
-        },
+getDefaultColumnList(): Column[] {
+  const isAdmin = this.authService.isAdmin(); // Assuming isAdmin() returns true if the user is not a superadmin
+  const columns: Column[] = [
+    {
+      columnName: "Event Name",
+      dataField: "eventName",
+      type: "text",
+      isSorting: false,
+      subText: {
+        type: "subText",
+        subDataField: "district",
+        rowCellClass: "text-gray-400 text-xs",
+      },
+    },
+    {
+      columnName: "Event Date",
+      dataField: "eventStartDate",
+      type: "date",
+      isSorting: false,
+    },
+    {
+      columnName: "Requester Name",
+      dataField: "fullName",
+      type: "text",
+      isSorting: false,
+    },
+    {
+      columnName: "Nursery Name",
+      dataField: "nurseryName",
+      type: "text",
+      isSorting: false,
+    },
+    {
+      columnName: "Approval Status",
+      dataField: "executedStatus",
+      columnIcon: "",
+      isAction: true,
+      type: "select",
+      isSorting: false,
+    },
+  ];
 
-      ];
+  // Add checkbox column only if the user is not a superadmin
+  if (!isAdmin) {
+    columns.unshift({
+      type: "checkbox",
+      columnName: "Checkbox",
+      dataField: "checkbox",
+      isSorting: true,
+    });
+  }
 
-
+  return columns;
 }
+
 // Function to get column list for Request tab
 getDefaultColumn():Column[]  {
   return [

@@ -1,9 +1,11 @@
 <div class="shrink-0 justify-start items-start w-[100%] relative min-h-[800px]">
-  <div class="flex flex-col w-full h-auto lt-sm:h-fit shrink-0 justify-start items-start bg-white bg-[#ffffffff]">
+
     <div
-      class="gap-[32px] flex flex-col w-[100%] lt-sm:h-fit shrink-0 justify-center items-start self-stretch pl-[24px] pr-[24px] pt-[32px] pb-[90px] bg-gray-25 bg-[#fcfdfdff]">
-      <div
-        class="gap-[24px] flex flex-col w-[100%] min-h-[34px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+    class="gap-[32px] flex flex-col w-full min-h-[747px] lt-sm:h-fit shrink-0 justify-start items-center pl-[24px] pr-[24px] pt-[32px] pb-[32px] bg-gray-25 bg-[#fcfdfdff]">
+
+    <div
+      class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch">
+
         <HmTab
          [tabList]="tabList" tabVariant="Underline"
 
@@ -21,7 +23,9 @@
               class="gap-[16px] flex flex-row w-[100%] min-h-[42px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[12px]">
               <div
                 class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0">
+
                 <div class="flex flex-row w-full justify-between items-center">
+
                   <span class="text-gray-900 text-lg font-semibold">All Saplings </span>
                   <div class="flex flex-row items-center">
                   <HmInputBox
@@ -39,8 +43,6 @@
               </div>
 
             </div>
-            <div class="w-[100%] h-[1px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"></div>
-          </div>
 
           <HmTable [columnList]="columnlist" [dataList]="dataList"  [selectedRowIds]="selectedRowIds"
             class="flex-row shrink-0 justify-start items-start self-stretch"
@@ -53,7 +55,8 @@
             paginationVariant="primary" variant="secondary" (onPageEvent)="pageOnChange($event)"></HmPagination>
         </div>
       </div>
-    </div>
+      </div>
+
     <HmSlideOver *ngIf="isSlideOverOpen" [slideOverWidth]="'25%'" (closeSlide)="closeSlide($event)">
       <div class="flex flex-col w-full min-h-full justify-start items-start bg-base-white bg-[#ffffffff]">
         <div class="flex flex-row w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start pl-[12px] pr-[12px] pt-[24px] pb-[12px] bg-success-25 bg-[#e2fbed]">

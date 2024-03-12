@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { ApiService } from "@app/api.service";
 import {
@@ -25,8 +25,10 @@ interface CircleItem {
   templateUrl: "./NurseryManagement.component.html",
   styleUrls: ["./NurseryManagement.component.css"],
 })
-export class NurseryManagementComponent implements OnInit {
+export class NurseryManagementComponent implements OnInit, OnDestroy {
   isSlideOverVisible = false;
+  roleHide:boolean = false;
+  isSlideOverOpen: boolean= false;
   nurseryForm!: FormGroup;
   dataList: any[] = [];
   editID: any;
@@ -139,16 +141,7 @@ export class NurseryManagementComponent implements OnInit {
       columnIcon: "",
       isSorting: true,
       isAction: true,
-    },
-
-    {
-      type: "multiActionIcon",
-      columnName: "Action",
-      dataField: "multiIcon",
-      isSorting: true,
-      isAction: true,
-      subStatus: "icon",
-    },
+    }
   ];
 
   // Payload
@@ -210,6 +203,7 @@ export class NurseryManagementComponent implements OnInit {
     this.adminID = this.authservice.getAdminId()
     this.InicialForm();
     this.getNurseryList();
+    this.checkRole();
   }
 
   // Inicial form
@@ -238,12 +232,47 @@ export class NurseryManagementComponent implements OnInit {
     this.nurseryForm.markAsUntouched();
   }
 
+  // check & change role by ID
+
+  checkRole(){
+    let roleID = this.authservice.getAdminRoleID();
+    if(roleID === 3){
+      this.roleHide = true;
+      this.columnList = this.columnList.filter(column => column.type !== "multiActionIcon");
+    }else{
+      this.columnList.push({
+        type: "multiActionIcon",
+        columnName: "Action",
+        dataField: "multiIcon",
+        isSorting: true,
+        isAction: true,
+        subStatus: "icon",
+      } as any);
+    }    
+  }
+
   transformArrayToObjects(arr: string[]): { key: string; value: string }[] {
     return arr.map((item, index) => ({
       key: (index + 1).toString(),
       value: item,
     }));
   }
+
+  FilterIcon(event: any) {    
+    if (!this.isSlideOverOpen) {
+      this.isSlideOverOpen = true;
+    }
+  }
+
+  closeSlide(event: any) {
+    // Reset the flag once the slide-over is closed
+    this.isSlideOverOpen = false;
+  }
+
+  closeSlides() {
+    this.isSlideOverOpen = false; //  flag to close the slide-over component
+  }
+
 
   // Get Nursery List Function
 
@@ -791,5 +820,9 @@ export class NurseryManagementComponent implements OnInit {
     if(event){
       this.selectedSapling = null;
     }
+  }
+
+  ngOnDestroy(): void {
+    this.roleHide = false;
   }
 }

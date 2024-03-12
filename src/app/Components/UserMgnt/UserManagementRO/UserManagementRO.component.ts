@@ -2,6 +2,8 @@ import {
   ChangeDetectorRef,
   Component,
   EventEmitter,
+  OnDestroy,
+  OnInit,
   Output,
 } from "@angular/core";
 import { Router } from "@angular/router";
@@ -46,11 +48,13 @@ interface NewOrExistData {
   templateUrl: "./UserManagementRO.component.html",
   styleUrls: ["./UserManagementRO.component.css"],
 })
-export class UserManagementROComponent {
+export class UserManagementROComponent implements OnInit, OnDestroy {
   @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
   newOrExistData: any;
+
   isIconOpen: boolean = false;
   icon: string = "i-[hm--eyeoff]";
+  roleHide:boolean = false;
   inputtype: string = "password";
   limit: number = 10;
   index: number = 0;
@@ -128,17 +132,12 @@ export class UserManagementROComponent {
       name: "Range Officer",
       routerLink: "layout/usermanagementro",
       current: true,
-    },
-    {
-      name: "DFO",
-      routerLink: "layout/usermanagementadmin",
-      current: false,
-    },
+    }
   ];
 
   // column list
 
-  columnlist = [
+  columnList = [
     {
       columnName: "UserId",
       dataField: "departmentId",
@@ -177,14 +176,7 @@ export class UserManagementROComponent {
       columnIcon: "",
       isSorting: true,
       isAction: true,
-    },
-    {
-      type: "multiActionIcon",
-      columnName: "Action",
-      dataField: "multiIcon",
-      columnIcon: "",
-      isSorting: true,
-    },
+    }
   ];
 
   //sapling list
@@ -224,6 +216,7 @@ export class UserManagementROComponent {
     this.getROList(10, 0, null,'','');
     this.InicialsetValue();
     this.initROFrom();
+    this.checkRole();
   }
 
   // add RO area function
@@ -307,9 +300,9 @@ export class UserManagementROComponent {
 
   async detailsPageLoad(event: any) {
     const type = "User RO page Details";
-    const roId = event.admin_id;
-    // await this.areaListPayload(roId);   // details page pending
-    this.detailService.UserDetails(event, type, this.ListOfArea);
+    const data = Number(event.admin_id);
+    // await this.areaListPayload(data);   // details page pending
+    this.detailService.UserDetails(data, type, this.ListOfArea);
     this.router.navigate(["/layout/userdetails"]);
   }
 
@@ -343,6 +336,30 @@ export class UserManagementROComponent {
     this.roForm.markAsPristine();
     this.roForm.markAsUntouched();
     this.cdr.detectChanges();
+  }
+
+  //check role 
+
+  checkRole(){
+    let roleID = this.authservice.getAdminRoleID();    
+    if(roleID === 3){
+      this.roleHide = true;
+      this.columnList = this.columnList.filter(column => column.type !== "Action");
+      this.tabList.push({
+        name: "DFO",
+        routerLink: "layout/usermanagementadmin",
+        current: false,
+      }as any);
+    }else{
+      this.columnList.push({
+        type: "multiActionIcon",
+        columnName: "Action",
+        dataField: "multiIcon",
+        columnIcon: "",
+        isSorting: true,
+      } as any);
+      this.tabList = this.tabList.filter(tab => tab.name !== "DFO");
+    }    
   }
 
   // RO form assign value
@@ -664,10 +681,6 @@ export class UserManagementROComponent {
     this.inputtype = "text";
   }
 
-  openDetailedView(event: any) {
-    // console.log("Detail_view", event)
-  }
-
   multiIconClick(event: any) {
     if (event.type == "edit") {
       this.isSlideOverVisible = true;
@@ -868,5 +881,9 @@ export class UserManagementROComponent {
         this.loading = false;
       }
     );
+  }
+
+  ngOnDestroy(): void {
+    this.roleHide = false;
   }
 }

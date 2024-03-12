@@ -5,31 +5,43 @@
 
     <div
       class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch">
+
       <HmInputBox placeHolder="Search for Scheme Name, Owner" leadingIcon="i-[hm--searchlg]"
         class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="tableOnSearch($event)"></HmInputBox>
       <div class="gap-[12px] flex flex-row min-w-[154px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center">
-        <HmButton class="flex-row shrink-0 justify-center items-center text-white" text="Add Schemes" size="sm"
-          variant="success" iconLeading="i-[hm--plus]" (onClick)="addOnClick($event)"></HmButton>
+      <!-- Your component template -->
+
+      <div *ngIf="authService.isAdmin()">
+     <HmButton class="flex-row shrink-0 justify-center items-center text-white" text="Add Schemes" size="sm" variant="success" iconLeading="i-[hm--plus]" (onClick)="addOnClick($event)"></HmButton>
+      </div>
+
       </div>
     </div>
 
     <!-- schemes data table -->
-    <div
-      class="flex flex-col w-[100%] min-h-[auto] lt-sm:h-fit shrink-0 justify-start items-start  rounded-[12px]  bg-base-white bg-[#ffffffff] border-gray-200 border-[1px]  ">
+    <div class="gap-[25px] flex flex-col w-[100%] lt-sm:h-fit shrink-0 justify-center items-start self-stretch">
       <div
-        class="gap-[20px] flex flex-col w-[100%] min-h-[63px] lt-sm:h-fit rounded-tl-[12px] rounded-tr-[12px] shrink-0 justify-start items-start self-stretch bg-base-white bg-[#ffffffff]">
+        class="flex flex-col w-[100%] shrink-0 rounded-[12px] justify-start items-start self-stretch basis-0 bg-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]">
         <div
-          class="gap-[16px] flex flex-row w-[100%] min-h-[42px] lt-sm:h-fit  shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[20px]">
-          <div class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0">
-            <span
-              class="w-[100%] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-lg text-left font-semibold font-'Inter' text-[18px] leading-[21.784090042114258px]">
-              All Schemes
-            </span>
-          </div>
-        </div>
-        <div class="w-[100%] h-[1px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"></div>
-      </div>
+          class="gap-[20px] flex flex-col w-[100%] min-h-[63px] rounded-[12px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch bg-white bg-[#ffffffff]">
+          <div
+            class="gap-[16px] flex flex-row w-[100%] min-h-[42px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[12px]">
+            <div
+              class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0">
 
+              <div class="flex flex-row w-full justify-between items-center">
+
+                <span class="text-gray-900 text-lg font-semibold">All Schemes </span>
+                <div class="flex flex-row items-center">
+                <div class = "ml-2">
+                <HmButton class="flex-shrink-0 justify-start items-start" variant="secondary3" text="Filter" (onClick)="FilterIcon($event)" iconLeading="i-[hm--filterfunnel01]" size="xs"></HmButton>
+              </div>
+              </div>
+              </div>
+          </div>
+            </div>
+
+          </div>
       <HmTable (onActionRowClick)="openDetailedView($event) " (iconMultiActionClick)="multiIconClick($event)"
         [columnList]="columnList" [dataList]="dataList" idColumnName="scheme_id" minHeight="400px"
         (onHeadOrRowCheckboxChange)="handleRowCheckboxChange($event.data,$event.isChecked)"
@@ -79,7 +91,40 @@
 
     </div>
   </div>
+  <HmSlideOver *ngIf="isSlideOverOpen" [slideOverWidth]="'25%'" (closeSlide)="closeSlide($event)">
+    <div class="flex flex-col w-full min-h-full justify-start items-start bg-base-white bg-[#ffffffff]">
+      <div class="flex flex-row w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start pl-[12px] pr-[12px] pt-[24px] pb-[12px] bg-success-25 bg-[#e2fbed]">
+        <span class="flex w-[70%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start text-base-black text-lg text-left font-semibold font-Inter text-[20px] leading-[24.204544067382812px]">
+          Filter
+        </span>
+        <div class="flex w-[30%] min-h-[24px] lt-sm:h-fit shrink-0 justify-end items-start">
+          <HmButton (click)="closeSlides(); $event.preventDefault()" variant="transparent" class="flex"
+            [isRoundButton]="false" size="xs" iconTrailing="i-[hm--xclose]">
+          </HmButton>
+        </div>
+      </div>
 
+      <div class="bg-white pl-[12px] pr-[12px] transform transition-all py-7 sm:max-w-lg sm:w-full">
+        <!-- Content of your Slide Over -->
+        <!--  dropdowns for Circle, Division, Range, and Nursery -->
+        <HmDropdown label="Circle" placeHolder="Select Circle" class="w-full py-3 text-gray-500"></HmDropdown>
+        <div class="py-1"></div>
+        <HmDropdown label="Division" placeHolder="Select Circle for Division" class="w-full py-3 text-gray-500"></HmDropdown>
+        <div class="py-1"></div>
+        <HmDropdown label="Range" placeHolder="Select Division for Range" class="w-full py-3 text-gray-500"></HmDropdown>
+        <div class="py-1"></div>
+        <HmDropdown label="Nursery" placeHolder="Select Range for Nursery" class="w-full py-3 text-gray-500"></HmDropdown>
+      </div>
+      <!-- Cancel and Submit Buttons -->
+      <div class="flex flex-col w-full min-h-full justify-end items-center self-stretch pt-[182px]">
+        <div class="flex-grow"></div>
+        <div class="gap-[40px] flex flex-row w-full min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center">
+          <HmButton text="Cancel" size="sm" variant="link_lightgray" textSize="sm" class="flex-row shrink-0 justify-center items-center" (onClick)="closeSlide($event)"></HmButton>
+          <HmButton text="Submit" size="xl" variant="success" textSize="sm" class="flex-row shrink-0 justify-center items-center text-white" (onClick)="onSubmit()"></HmButton>
+        </div>
+      </div>
+    </div>
+  </HmSlideOver>
   <!-- Add/edit page -->
   <HmSlideOver *ngIf="isSlideOverVisible">
 
@@ -326,7 +371,7 @@
                     <HmLabel textColor="text-red-500" fontSize="sm" [text]="getErrorMessageForsaplingTableControl('error')"></HmLabel>
                   </form>
                 </ng-template>
-                
+
       </form>
 
 
@@ -484,6 +529,7 @@
 
 </div>
 </form>
+
 
 <div
   class="gap-[639px] flex flex-row w-[100%] min-h-[73px] lt-sm:h-fit shrink-0 justify-end items-center self-stretch pl-[32px] pr-[32px] pt-[20px] pb-[20px] bg-base-white bg-[#ffffffff] border-gray-300 border-t-[1px]">

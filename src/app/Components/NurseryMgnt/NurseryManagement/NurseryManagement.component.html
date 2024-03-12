@@ -13,7 +13,7 @@
         leadingIcon="i-[hm--searchlg]"
         (onKeyup)="tableOnSearch($event)"
       ></HmInputBox>
-      <div
+      <div *ngIf="!roleHide"
         class="gap-[12px] flex flex-row min-w-[146px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center"
       >
         <!-- Add nursery button -->
@@ -32,19 +32,25 @@
       class="flex flex-col w-[100%] min-h-[530px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-start self-stretch bg-white bg-[#ffffffff] border-gray-200 border-[1px]"
     >
       <div
-        class="gap-[20px] flex flex-col w-[100%] min-h-[63px] lt-sm:h-fit rounded-tl-[12px] rounded-tr-[12px] shrink-0 justify-start items-start self-stretch bg-white bg-[#ffffffff]"
+        class="gap-[20px] flex flex-col w-[100%] h-[60px] lt-sm:h-fit rounded-tl-[12px] rounded-tr-[12px] shrink-0 justify-start items-start self-stretch bg-white bg-[#ffffffff]"
       >
         <div
-          class="gap-[16px] flex flex-row w-[100%] min-h-[42px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[20px]"
+          class="gap-[16px] flex flex-row w-[100%] h-auto lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[10px] pb-[10px]"
         >
           <div
-            class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0"
+            class="gap-[4px] flex flex-col w-[100%] h-auto shrink-0 justify-center items-start self-stretch grow basis-0"
           >
+          <span class="flex flex-row w-[100%] my-auto">
+            
             <span
-              class="w-[100%] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-lg text-left font-semibold font-'Inter' text-[18px] leading-[21.784090042114258px]"
+              class="w-[100%] lt-sm:h-fit justify-start flex items-center self-stretch text-gray-900 text-lg text-left font-semibold font-'Inter' text-[18px] leading-[21.784090042114258px]"
             >
               All Nursery
             </span>
+            <span class="flex justify-end items-end">
+              <HmButton class="flex-shrink-0 justify-start items-start" variant="secondary3" text="Filter" (onClick)="FilterIcon($event)" iconLeading="i-[hm--filterfunnel01]" size="xs"></HmButton>
+            </span>
+          </span>
           </div>
         </div>
         <div
@@ -466,6 +472,40 @@
           </div>
         </div>
       </form>
+    </div>
+  </HmSlideOver>
+  <HmSlideOver *ngIf="isSlideOverOpen" [slideOverWidth]="'25%'" (closeSlide)="closeSlide($event)">
+    <div class="flex flex-col w-full min-h-full justify-start items-start bg-base-white bg-[#ffffffff]">
+      <div class="flex flex-row w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start pl-[12px] pr-[12px] pt-[24px] pb-[12px] bg-success-25 bg-[#e2fbed]">
+        <span class="flex w-[70%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start text-base-black text-lg text-left font-semibold font-Inter text-[20px] leading-[24.204544067382812px]">
+          Filter
+        </span>
+        <div class="flex w-[30%] min-h-[24px] lt-sm:h-fit shrink-0 justify-end items-start">
+          <HmButton (click)="closeSlides(); $event.preventDefault()" variant="transparent" class="flex"
+            [isRoundButton]="false" size="xs" iconTrailing="i-[hm--xclose]">
+          </HmButton>
+        </div>
+      </div>
+
+      <div class="bg-white pl-[12px] pr-[12px] transform transition-all py-7 sm:max-w-lg sm:w-full">
+        <!-- Content of your Slide Over -->
+        <!--  dropdowns for Circle, Division, Range, and Nursery -->
+        <HmDropdown label="Circle" placeHolder="Select Circle" class="w-full py-3 text-gray-500"></HmDropdown>
+        <div class="py-1"></div>
+        <HmDropdown label="Division" placeHolder="Select Circle for Division" class="w-full py-3 text-gray-500"></HmDropdown>
+        <div class="py-1"></div>
+        <HmDropdown label="Range" placeHolder="Select Division for Range" class="w-full py-3 text-gray-500"></HmDropdown>
+        <div class="py-1"></div>
+        <HmDropdown label="Nursery" placeHolder="Select Range for Nursery" class="w-full py-3 text-gray-500"></HmDropdown>
+      </div>
+      <!-- Cancel and Submit Buttons -->
+      <div class="flex flex-col w-full min-h-full justify-end items-center self-stretch pt-[182px]">
+        <div class="flex-grow"></div>
+        <div class="gap-[40px] flex flex-row w-full min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center">
+          <HmButton text="Cancel" size="sm" variant="link_lightgray" textSize="sm" class="flex-row shrink-0 justify-center items-center" (onClick)="closeSlide($event)"></HmButton>
+          <HmButton text="Submit" size="xl" variant="success" textSize="sm" class="flex-row shrink-0 justify-center items-center text-white" (onClick)="onSubmit()"></HmButton>
+        </div>
+      </div>
     </div>
   </HmSlideOver>
 </div>

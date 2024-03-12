@@ -164,6 +164,7 @@ export class AdvanceRequestComponent implements OnInit {
       districtFilter.fieldValue = workLocationDistrict;
     }
     this.executedStatus = "Pending";
+    this.columnlist = this.getDefaultColumnList();
     this.loadTableData(
       this.limit,
       this.index,
