@@ -40,9 +40,12 @@ import { Subscription, catchError, throwError } from "rxjs";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SchemesComponent implements OnInit {
+onSubmit() {
+throw new Error('Method not implemented.');
+}
   // loader
   loading: boolean = false;
-
+  isSlideOverOpen: boolean= false;
   // table data
   columnList = [
     // {
@@ -214,7 +217,7 @@ export class SchemesComponent implements OnInit {
       error: this.fb.group({
         isedit: [false], // Initial value for isedit
         schemesaplingList: [[]],
-        
+
       // Initial value for schemesaplingList
       }),
     });
@@ -251,6 +254,18 @@ export class SchemesComponent implements OnInit {
     ?.get("isedit")
    )
   }
+
+
+  closeSlide(event: any) {
+    // Reset the flag once the slide-over is closed
+    this.isSlideOverOpen = false;
+  }
+
+
+  closeSlides() {
+    this.isSlideOverOpen = false; //  flag to close the slide-over component
+  }
+
 
   assignQueryParam(roleId: number) {
     switch (roleId) {
@@ -323,12 +338,11 @@ export class SchemesComponent implements OnInit {
     private route: Router,
     public apiService: ApiService,
     private alertService: AlertService,
-    private authService: AuthService,
+    public authService: AuthService,
     private schemesService: SchemeService,
     private timeFormat: TimeFormatService,
     private commonService: CommonService,
     private validService: ValidateService,
-    private authservice: AuthService,
     private cdr: ChangeDetectorRef,
     private validatorService: ValidateService
   ) {}
@@ -385,6 +399,15 @@ export class SchemesComponent implements OnInit {
         }
       );
   }
+
+
+  FilterIcon(event: any) {
+    if (!this.isSlideOverOpen) {
+      this.isSlideOverOpen = true;
+      console.log("filter",this.isSlideOverOpen);
+    }
+  }
+
 
   getSaplingList(payload: QueryParam) {
     this.schemesService.getSablingsList(payload).subscribe(
@@ -574,7 +597,7 @@ export class SchemesComponent implements OnInit {
   }
 
   initSchmesForm() {
-   
+
     const currentDate = this.commonService.getCurrentDateTime(1);
 
     this.schemesForm = this.fb.group({
@@ -695,7 +718,7 @@ export class SchemesComponent implements OnInit {
       return; // Exit early if schemeData is undefined
     }
 
-   
+
     const currentDate = this.commonService.getCurrentDateTime(1);
 
     const schemeStartDate = schemeData.schemeStartDate
@@ -969,7 +992,7 @@ export class SchemesComponent implements OnInit {
     console.log("event", event, this.saplingListForm);
 
     const { saplingId, saplingName, quantity, schemeSaplingId } = event.data;
-   
+
 
     if (event.type === "delete") {
       console.log(
@@ -1035,7 +1058,7 @@ export class SchemesComponent implements OnInit {
 
       this.saplingEditList = []
 
-   
+
       this.saplingListForm.get("schemeSaplingId")?.setValue(schemeSaplingId);
       this.saplingListForm.get("saplingId")?.setValue(saplingId);
       this.saplingListForm.get("saplingName")?.setValue(saplingName);

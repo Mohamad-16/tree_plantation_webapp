@@ -14,7 +14,7 @@ export class AuthService {
   dataUpdated$ = this.dataUpdatedSource.asObservable();
 
   isLoggedIn: boolean = false;
-   
+
 
   constructor() {}
 
@@ -24,6 +24,8 @@ export class AuthService {
       roleId: data["roleId"],
       workLocationDistrict : data["workLocationDistrict"]
     };
+    console.log("Admin",adminsDetail);
+
 
     const encryptedAdminDetail = CryptoJS.AES.encrypt(
       JSON.stringify(adminsDetail),
@@ -62,8 +64,8 @@ export class AuthService {
     return null;
 
 
-  } 
-  
+  }
+
   getWorkLocationDistrict(): any {
     const encryptedAdminDetail = localStorage.getItem("adminsDetail");
 
@@ -95,6 +97,13 @@ export class AuthService {
     }
     return null;
   }
+
+  isAdmin(): boolean {
+    console.log(this.getAdminRoleID(),"roleid");
+    const roleId = this.getAdminRoleID();
+    return roleId !== 3; // Assuming role id 3 represents the "superadmin" role
+  }
+
 
   getAdminToken(): any {
     const encryptedToken = localStorage.getItem("token");
