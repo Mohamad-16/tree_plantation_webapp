@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { DetailService } from '@app/Services/UsersMgnt/Common/detail.service';
+import { UserService } from '@app/Services/UsersMgnt/User/user.service';
 import * as CryptoJS from 'crypto-js';
 
 @Component({
@@ -17,7 +18,7 @@ export class UserdetailsComponent implements OnInit{
   userROdetailsData:any;
   userDFOdetails:any;
   userDFOdetailsData:any;
-  constructor(private router: Router, private detailService: DetailService) {
+  constructor(private router: Router, private detailService: DetailService, private userService:UserService) {
     
   }  
 
@@ -27,53 +28,64 @@ export class UserdetailsComponent implements OnInit{
     this.getUserDFOdetails();
   }
 
-  getUserDetails(){
+  getUserDetails() {
+    this.userDetails = [];
+    this.userDetailsData = [];
     const encryptedData = localStorage.getItem('details-user');
     if (encryptedData) {
       const decryptedData = CryptoJS.AES.decrypt(encryptedData, 'details-user').toString(CryptoJS.enc.Utf8);
       const userData = JSON.parse(decryptedData);
       this.userDetails = userData;
-    }
-    
-    // this.userDetails = this.detailService.userData;    
-    if (this.userDetails && this.userDetails.length > 0) {
-      this.userDetailsData = this.userDetails[0].event;
-      this.userDetails.is_active = this.userDetailsData?.is_active ? "Active" : "Inactive";
-    } else {
-      console.error("User details not found or empty.");
+      this.userService.getUserDetils(userData[0].event).subscribe(
+        (response) => {
+          this.userDetailsData = response.usersDetail;
+          this.userDetailsData.is_active = this.userDetailsData?.is_active ? "Active" : "Inactive";
+          this.userDetailsData.gender = this.userDetailsData?.gender.trim() === "1" ? "Female" : "Male";
+          this.userDetailsData.dateOfBirth = new Date(this.userDetailsData.dateOfBirth).toLocaleDateString('en-GB').split('/').join('-')
+        },
+        (error) => {
+          console.error(error, 'details page error');
+        }
+      )
     }
   }
+  
 
   getUserROdetails(){
-    const encryptedData = localStorage.getItem('details-user');
+    const encryptedData = localStorage.getItem('details-RO-user');
     if (encryptedData) {
-      const decryptedData = CryptoJS.AES.decrypt(encryptedData, 'details-user').toString(CryptoJS.enc.Utf8);
+      const decryptedData = CryptoJS.AES.decrypt(encryptedData, 'details-RO-user').toString(CryptoJS.enc.Utf8);
       const userData = JSON.parse(decryptedData);
       this.userROdetails = userData;
-    }
-    // this.userROdetails = this.detailService.userROdata;    
-    if (this.userROdetails && this.userROdetails.length > 0) {
-      this.userROdetailsData = this.userROdetails[0].event;
-      this.userRoareas = this.userROdetails[0].areas;
-      this.userROdetails.is_active = this.userROdetailsData?.isActive ? "Active" : "Inactive";
-    } else {
-      console.error("User details not found or empty.");
+      
+      this.userService.UserRODFODetils(userData[0].event).subscribe(
+        (response) => {
+          this.userROdetailsData = response.adminsDetail;
+          this.userRoareas = this.userROdetails[0].areas;
+          this.userROdetailsData.isActive = this.userROdetailsData?.isActive ? "Active" : "Inactive";
+        },
+        (error) => {
+          console.error(error, 'details page error');
+        }
+      )
     }
   }
 
   getUserDFOdetails(){
-    const encryptedData = localStorage.getItem('details-user');
+    const encryptedData = localStorage.getItem('details-DFO-user');
     if (encryptedData) {
-      const decryptedData = CryptoJS.AES.decrypt(encryptedData, 'details-user').toString(CryptoJS.enc.Utf8);
+      const decryptedData = CryptoJS.AES.decrypt(encryptedData, 'details-DFO-user').toString(CryptoJS.enc.Utf8);
       const userData = JSON.parse(decryptedData);
       this.userDFOdetails = userData;
-    }
-    // this.userDFOdetails = this.detailService.userDFOdata;    
-    if (this.userDFOdetails && this.userDFOdetails.length > 0) {
-      this.userDFOdetailsData = this.userDFOdetails[0].event;
-      this.userDFOdetails.is_active = this.userDFOdetailsData?.isActive ? "Active" : "Inactive";
-    } else {
-      console.error("User details not found or empty.");
+      this.userService.UserRODFODetils(userData[0].event).subscribe(
+        (response) => {          
+          this.userDFOdetailsData = response.adminsDetail;
+          this.userDFOdetailsData.isActive = this.userDFOdetailsData?.isActive ? "Active" : "Inactive";
+        },
+        (error) => {
+          console.error(error, 'details page error');
+        }
+      )
     }
   }
 
@@ -96,11 +108,17 @@ export class UserdetailsComponent implements OnInit{
   ];
 
   breadCrumbData(event: any) {
-
+    if(event && event.name === "All Users"){
+      localStorage.removeItem('details-user');
+      localStorage.removeItem('details-RO-user');
+      localStorage.removeItem('details-DFO-user');
+    }
     this.router.navigate([event.href]);
-
   }
   cancelDetails(event:any){    
     this.router.navigate(["layout/usermanagementuser"]);
+    localStorage.removeItem('details-user');
+    localStorage.removeItem('details-RO-user');
+    localStorage.removeItem('details-DFO-user');
   }
 }
