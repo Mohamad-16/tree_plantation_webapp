@@ -45,7 +45,7 @@
           class="gap-[6px] flex flex-col w-[50%] min-w-[294px] min-h-[64px] lt-sm:h-fit shrink-0 justify-start items-start  ">
 
           <HmFileUpload *ngIf="isEditSenario" [transform]="'normal'" [fontSize]="'sm'" [fontWeight]="'400'"
-            [color]="'text-text-red-600'" (onUpload)="handleUpload($event)" (errorEvent)="handleError($event)"
+            [color]="'text-text-red-600'" (onUpload)="handleUpload($event)"  
             [isMultiple]=false [accept]="'image/*'" [maxFileCount]="1" [maxSize]=".3"
             class="flex-grow-1 w-full  justify-start items-start" [fileUploadUniqueName]="'file-upload'"
             [disableFile]="false" [disable]="false" [showUploadFile]="false" [allowedTypes]="allowedTypes"

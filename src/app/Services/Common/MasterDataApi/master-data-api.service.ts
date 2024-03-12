@@ -19,7 +19,7 @@ export class MasterDataApiService {
   }
 
   initToken(): void {
-    this.token = this.authservice.getUserData().token;
+    this.token = this.authservice.getAdminToken()
   }
   
   getCircleList(): Observable<any> {

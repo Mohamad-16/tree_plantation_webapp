@@ -4,6 +4,7 @@ import * as CryptoJS from "crypto-js";
 import { Observable, catchError, throwError } from "rxjs";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { QueryParam } from "@app/Interface/QueryParams/query-param";
+import { AuthService } from "../Common/auth.service";
 
 @Injectable({
   providedIn: "root",
@@ -13,9 +14,12 @@ export class NurseryService {
   apiUrl = environment.baseApiUrl;
   private token: string = "";
 
-  constructor(private http: HttpClient) {
-    this.token =
-      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbklkIjoiMzMiLCJpYXQiOjE3MDkwMjcxNjZ9.EOVO1H_TI1gNS4augvO1ly3j21e1cmHTrAnZAzE8nvY";
+  constructor(private http: HttpClient, private authservice: AuthService) {
+    this.initToken();
+  }
+
+  initToken(): void {
+    this.token = this.authservice.getAdminToken()
   }
 
   // Get nursery List

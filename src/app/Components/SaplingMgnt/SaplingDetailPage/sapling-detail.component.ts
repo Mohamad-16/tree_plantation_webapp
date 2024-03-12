@@ -54,7 +54,7 @@ export class SaplingDetailComponent {
     ]
   }
 
-  
+
   constructor(private apiService: ApiService, private saplingService: SaplingServiceService, private router: Router, private fb: FormBuilder, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private timeFormat: TimeFormatService, private cdr: ChangeDetectorRef) { }
 
 
@@ -149,24 +149,18 @@ export class SaplingDetailComponent {
 
   async getSaplingsDetailById() {
     const saplingId = await this.saplingService.getSaplingId()
-    console.log("Scheme", saplingId);
     const response = await this.apiService.getSaplingById(saplingId)
-    console.log("Res", response);
     this.assignValuesToSaplingDetails(response.saplingRequestsDetail)
   }
 
 
   async getSablingsListDetail() {
-    console.log("getsaplinglistdetails");
     try {
       const saplingId = await this.saplingService.getSaplingId()
-      console.log("saplinggg", saplingId);
       this.querySaplingList.filters[0].fieldValue = parseInt(saplingId);
       const response = await this.apiService.getSablingListDetail(this.querySaplingList);
-      console.log("Responses", response);
       this.saplingDataList = [];
       this.assignSaplingDataList(this.mapToSaplingsTableList(response.saplingRequestDetailsList))
-      console.log("sss", (response.saplingRequestDetailsList));
     } catch (error) {
       // Handle error here
       console.error('Error fetching sAPLING table list:', error);
@@ -192,7 +186,6 @@ export class SaplingDetailComponent {
 
   assignSaplingDataList(value: saplingList[]): void {
     this.saplingDataList = value;
-    console.log("sapling data list", this.saplingDataList);
     this.cdr.detectChanges()
   }
 
@@ -202,7 +195,6 @@ export class SaplingDetailComponent {
       console.error('Error: saplingData is undefined.');
       return;
     }
-    console.log("scheme Data", saplingData);
     const eventStartDate = saplingData.eventStartDate ? this.timeFormat.formatDate(saplingData.eventStartDate) : ''
     const eventEndDate = saplingData.eventEndDate ? this.timeFormat.formatDate(saplingData.eventEndDate) : ''
     const eventStartTimeValue = saplingData.eventStartTime ? this.timeFormat.formatTime(saplingData.eventStartTime) : '';
@@ -277,7 +269,6 @@ export class SaplingDetailComponent {
       userType: saplingData.userType || ''
     });
 
-    console.log("Assigned value to scheme details", this.saplingDetailForm.value);
     this.setBadgeValue(saplingData.executedStatus)
     this.cdr.detectChanges();
   }

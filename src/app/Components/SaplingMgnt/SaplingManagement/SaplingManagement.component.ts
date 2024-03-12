@@ -34,7 +34,7 @@ export class SaplingManagementComponent implements OnInit {
   isModalVisible = false;
   pageList = [10, 25, 50, 75, 100];
   excutedName = ''
-
+  text: string = '';
   assignQueryParam(roleId: number) {
     switch (roleId) {
       case 3:
@@ -153,20 +153,18 @@ export class SaplingManagementComponent implements OnInit {
 
   }
   ngOnInit(): void {
-    const userDetail = this.authService.getUserData().adminsDetail;
-
-  // <- Call to loadTableData
+    const roleId = this.authService.getAdminRoleID()
     // Assign query parameters based on user role
-    this.assignQueryParam(userDetail.roleId);
+    this.assignQueryParam(roleId);
 
     // Modify district filter if exists
     const districtFilter = this.queryOptions.filters.find(filter => filter.fieldName === "district");
     if (districtFilter) {
-      districtFilter.fieldValue = userDetail.workLocationDistrict;
+      districtFilter.fieldValue =this.authService.getWorkLocationDistrict()
     }
 
     this.executedStatus = 'Pending';
-    this.columnlist = this.getDefaultColumnList(); 
+    this.columnlist = this.getDefaultColumnList();
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
   }
 

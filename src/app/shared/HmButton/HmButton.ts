@@ -114,10 +114,10 @@ export class HmButton implements OnInit {
     link_lightgray: 'text-gray-500',
     danger: 'text-red-700',
     transparent: 'text-gray-900 border-transparent dark:border-transparent shadow-none',
-    error: "text-red-700 bg-error-300 border border-red-800",
-    success: "text-grey-900 bg-[#29BC72]",
-    transfertoro: "text-blue-600 bg-error-300 border border-blue-700",
-
+    error: "bg-red-400 text-white",
+    success: "text-white-900 bg-[#29BC72]",
+    transfertoro: "bg-blue-400 text-white",
+    success_plain:"bg-green-400 text-white",
 
     green: 'text-green-500 border border-green-500 dark:border-green-500 shadow-none hover:shadow hover:text-black',
     secondary1: ' text-black border border-gray-300 bg-white',

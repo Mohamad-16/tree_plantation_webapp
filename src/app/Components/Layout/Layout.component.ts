@@ -12,6 +12,7 @@ import { filter } from "rxjs";
 import { AuthService } from "@app/Services/Common/auth.service";
 import { AlertService } from "@app/Services/Common/alert.service";
 import { environment } from "environments/environment";
+import { LayoutService } from "@app/Services/Layout/layout.service";
 
 @Component({
   selector: "layout-component, LayoutComponent",
@@ -39,6 +40,7 @@ export class LayoutComponent implements OnInit {
     private elRef: ElementRef,
     public apiService: ApiService,
     public authService: AuthService,
+    private layoutService: LayoutService,
     private cdr: ChangeDetectorRef,
     private route: ActivatedRoute
   ) {
@@ -85,24 +87,28 @@ export class LayoutComponent implements OnInit {
 
     this.cdr.detectChanges();
   }
+
   assignProfileImage() {
-    const userData = this.authService.getUserData();
 
-    const imageUrl = environment.imageApiUrl;
+    const adminId = this.authService.getAdminId();
 
-    const photoUrl = userData.adminsDetail.photo
-      ? imageUrl + userData.adminsDetail.photo
-      : "assets/ProfileImage.jpg";
+    this.layoutService.getUserDetails(adminId).subscribe((data: any) => {
+      const imageUrl = environment.imageApiUrl;
+      const imagePath = data.adminsDetail.photo;
 
+      const photoUrl = imagePath
+        ? imageUrl + imagePath
+        : "assets/ProfileImage.jpg";
 
-    const img = new Image();
-    img.onload = () => {
-      this.profileImage = photoUrl;
-    };
-    img.onerror = () => {
-      this.profileImage = "assets/ProfileImage.jpg";
-    };
-    img.src = imageUrl;
+      const img = new Image();
+      img.onload = () => {
+        this.profileImage = photoUrl;
+      };
+      img.onerror = () => {
+        this.profileImage = "assets/ProfileImage.jpg";
+      };
+      img.src = photoUrl;
+    });
   }
 
   check() {
