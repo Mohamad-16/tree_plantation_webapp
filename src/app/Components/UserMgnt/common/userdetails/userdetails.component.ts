@@ -77,13 +77,15 @@ export class UserdetailsComponent implements OnInit{
       const decryptedData = CryptoJS.AES.decrypt(encryptedData, 'details-DFO-user').toString(CryptoJS.enc.Utf8);
       const userData = JSON.parse(decryptedData);
       this.userDFOdetails = userData;
-    }
-    // this.userDFOdetails = this.detailService.userDFOdata;    
-    if (this.userDFOdetails && this.userDFOdetails.length > 0) {
-      this.userDFOdetailsData = this.userDFOdetails[0].event;
-      this.userDFOdetails.is_active = this.userDFOdetailsData?.isActive ? "Active" : "Inactive";
-    } else {
-      console.error("User details not found or empty.");
+      this.userService.UserRODFODetils(userData[0].event).subscribe(
+        (response) => {          
+          this.userDFOdetailsData = response.adminsDetail;
+          this.userDFOdetailsData.isActive = this.userDFOdetailsData?.isActive ? "Active" : "Inactive";
+        },
+        (error) => {
+          console.error(error, 'details page error');
+        }
+      )
     }
   }
 

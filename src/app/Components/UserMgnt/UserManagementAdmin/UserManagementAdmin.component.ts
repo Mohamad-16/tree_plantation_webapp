@@ -715,7 +715,8 @@ export class UserManagementAdminComponent {
 
   openDetailedView(event: any) {
     const type = "User Admin Details page";
-    this.detailService.UserDetails(event, type, null);
+    const data = Number(event.admin_id);
+    this.detailService.UserDetails(data, type, null);
     this.router.navigate(["/layout/userdetails"]);
   }
   onStatusToggleChange(event: Event) {
