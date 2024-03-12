@@ -39,7 +39,7 @@ export class MasterDataApiService {
       Authorization: `Bearer ${this.token}`,
     });
 
-    return this.http.get<any>(this.apiUrl + "/webAdmin/divisionList", {
+    return this.http.get<any>(this.apiUrl + "webAdmin/divisionList", {
       headers: headers,
     });
   }
