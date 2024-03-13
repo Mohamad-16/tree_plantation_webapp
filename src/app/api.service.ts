@@ -886,23 +886,25 @@ export class ApiService {
       throw error; // Rethrow the error to be handled by the caller
     }
   }
-  async getfilterdivision(): Promise<any> {
+  async getfilterdivision(circle:string): Promise<any> {
     const headers = new HttpHeaders({
       'content-type': 'application/json',
       Authorization: `Bearer ${this.token}`,
     });
 
     try {
-      const response = await this.http.get<any>(this.apiUrl + 'webAdmin/divisionList', {
+      const response = await this.http.get<any>(`${this.apiUrl}webAdmin/divisionListByCircle?circle=${circle}`, {
         headers: headers,
       }).toPromise();
-
+      console.log("URL:", `${this.apiUrl}webAdmin/divisionListByCircle?circle=${circle}`);
+      console.log("Response:", response);
       // You can modify the response here if needed
       return response;
     } catch (error) {
       throw error; // Rethrow the error to be handled by the calling code
     }
-  }
+}
+
 
   async getfiltercircle(): Promise<any> {
     const headers = new HttpHeaders({

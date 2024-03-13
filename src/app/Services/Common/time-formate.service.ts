@@ -63,17 +63,37 @@ export class TimeFormatService {
     return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}:00`;
   }
 
+  // formatDate(dateString: string): string {
+  //   // Parse the input date string
+  //   const date = new Date(dateString);
+  
+  //   // Get the year, month, and day components
+  //   const year = date.getFullYear();
+  //   const month = (date.getMonth() + 1).toString().padStart(2, '0'); // Month is zero-based
+  //   const day = date.getDate().toString().padStart(2, '0');
+  
+  //   // Construct the formatted date string in "YYYY-MM-DD" format
+  //   const formattedDate = `${day}-${month}-${year}`;
+  
+  //   return formattedDate;
+  // }
   formatDate(dateString: string): string {
     // Parse the input date string
     const date = new Date(dateString);
   
+    // Define month names
+    const monthNames = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    ];
+  
     // Get the year, month, and day components
     const year = date.getFullYear();
-    const month = (date.getMonth() + 1).toString().padStart(2, '0'); // Month is zero-based
+    const month = monthNames[date.getMonth()]; // Use the month names array
     const day = date.getDate().toString().padStart(2, '0');
   
-    // Construct the formatted date string in "YYYY-MM-DD" format
-    const formattedDate = `${year}-${month}-${day}`;
+    // Construct the formatted date string in "DD MMM YYYY" format
+    const formattedDate = `${day} ${month} ${year}`;
   
     return formattedDate;
   }

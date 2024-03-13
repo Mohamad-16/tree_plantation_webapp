@@ -16,7 +16,7 @@
     class="gap-[20px] flex flex-col w-[100%] lt-sm:h-fit justify-start items-start ml-[3px] mr-[24px] l-[32px] p-[32px] bg-white border-2 border-gray-350 rounded-2xl h-auto">
 
       <div class="gap-[8px] flex flex-row w-[100%] min-h-[37px] lt-sm:h-fit    items-center self-stretch ">
-        <HmLabel textColor="#027A48" fontStyle="Inter"  fontSize="xxl" formControlName="eventName"></HmLabel>
+        <HmLabel textColor="text-[#027A48]"fontStyle="Inter" fontWeight="600"  fontSize="xxl" formControlName="eventName"></HmLabel>
         <HmBadge [variant]="badgeVarient" size="sm" [text]="bageValue"></HmBadge>
       </div>
 
@@ -32,7 +32,7 @@
             class="gap-[20px] flex flex-col  lt-sm:h-fit  justify-start items-start self-stretch  w-[100%]   ">
             <div
               class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
-              <HmLabel text="REQUEST DETAILS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+              <HmLabel text="REQUEST DETAILS" [fontSize]="headerFontSize" [fontWeight]="'700'"
                 [textColor]="headerTextColor"></HmLabel>
             </div>
 
@@ -84,7 +84,7 @@
 
             <div
               class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
-              <HmLabel text="USER DETAILS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+              <HmLabel text="USER DETAILS" [fontSize]="headerFontSize"[fontWeight]="'700'"
                 [textColor]="headerTextColor"></HmLabel>
             </div>
             <div
@@ -143,7 +143,7 @@
 
             <div
               class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
-              <HmLabel text="LAND DETAILS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+              <HmLabel text="LAND DETAILS" [fontSize]="headerFontSize" [fontWeight]="'700'"
                 [textColor]="headerTextColor"></HmLabel>
             </div>
             <div
@@ -178,7 +178,7 @@
 
             <div
               class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
-              <HmLabel text="NURSERY DETAILS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+              <HmLabel text="NURSERY DETAILS" [fontSize]="headerFontSize"[fontWeight]="'700'"
                 [textColor]="headerTextColor"></HmLabel>
             </div>
             <div
@@ -205,11 +205,11 @@
 
               <div
                 class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
-                <HmLabel text="STATUS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+                <HmLabel text="STATUS" [fontSize]="headerFontSize" [fontWeight]="'700'"
                   [textColor]="headerTextColor"></HmLabel>
               </div>
               <div>
-                <HmLabel text="REJECTED BY" [fontSize]="labelTextFontSize" [fontWeight]="headerFontWeight"
+                <HmLabel text="REJECTED BY" [fontSize]="labelTextFontSize" [fontWeight]="'700'"
                   [textColor]="headerTextColor"></HmLabel>
               </div>
               <div
@@ -253,11 +253,11 @@
 
               <div
                 class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
-                <HmLabel text="STATUS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+                <HmLabel text="STATUS" [fontSize]="headerFontSize" [fontWeight]="'700'"
                   [textColor]="headerTextColor"></HmLabel>
               </div>
               <div>
-                <HmLabel text="APPROVED BY" [fontSize]="labelHeaderFontSize" [fontWeight]="headerFontWeight"
+                <HmLabel text="APPROVED BY" [fontSize]="labelHeaderFontSize" [fontWeight]="'700'"
                   [textColor]="headerTextColor"></HmLabel>
               </div>
               <div
@@ -308,7 +308,7 @@
 
               <div
                 class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
-                <HmLabel text="SAPLING PLANTED DETAILS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+                <HmLabel text="SAPLING PLANTED DETAILS" [fontSize]="headerFontSize"[fontWeight]="'700'"
                   [textColor]="headerTextColor"></HmLabel>
               </div>
               <div
@@ -341,30 +341,31 @@
           <div
             class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
 
-            <HmLabel text="SAPLING DETAILS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+            <HmLabel text="SAPLING DETAILS" [fontSize]="headerFontSize" [fontWeight]="'700'"
               [textColor]="headerTextColor"></HmLabel>
 
           </div>
 
 
           <div class="border border-gray-300 rounded-2xl w-full h-[712px] overflow-hidden">
-            <div class="flex flex-row justify-between py-3 pl-4 pr-8 rounded-t-2xl bg-green-300">
+            <div class="flex flex-row justify-between py-3 pl-4 pr-8 rounded-t-2xl bg-[#EDFCF2]">
               <HmLabel text="Saplings" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
-                [textColor]="headerTextColor" class="w-80"></HmLabel>
+                [textColor]="'text-[#475467]'" class="w-[19rem]"></HmLabel>
               <HmLabel text="Qty" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
-                [textColor]="headerTextColor" class="pr-[15px]"></HmLabel>
+                [textColor]="'text-[#475467]'" class="pr-[15px]"></HmLabel>
             </div>
 
             <div id="list" class="overflow-y-scroll h-[664px]  max-h-[664px]">
               <div *ngFor="let item of saplingDataList"
                 class="flex flex-row justify-between py-3 pl-4 pr-8 border border-b-2 border-b-gray-300">
                 <HmLabel [text]="item.saplingName" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
-                  [textColor]="headerTextColor" class="w-80"></HmLabel>
+                  [textColor]="'text-[#101828]'" class="w-[19rem]"></HmLabel>
                 <HmLabel [text]="item.quantity.toString()" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
-                  [textColor]="headerTextColor"></HmLabel>
+                  [textColor]="item.quantity > 0 ? 'text-[#29BC72]' : 'text-[#D92D20]'"></HmLabel>
               </div>
             </div>
           </div>
+
         </div>
         </div>
       </div>

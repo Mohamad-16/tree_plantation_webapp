@@ -1,5 +1,5 @@
 <ng-container *ngIf="text">
-    <label class="block dark:text-darkhmc-300 dark:bg-darkhmc-800" (click)="emitData($event)"
+    <label class="block  dark:text-darkhmc-300 dark:bg-darkhmc-800 font-inter "  (click)="emitData($event)"
       [ngClass]="[transformTypes[transform] ? transformTypes[transform] : 'normal-case', fontSizes[fontSize] ? fontSizes[fontSize] : 'text-base', fontWeights[fontWeight] ? fontWeights[fontWeight] : 'font-normal', textColor, fontStyle === 'italic' ? 'italic' : 'not-italic']">
       <ng-content></ng-content>
       {{ text }}

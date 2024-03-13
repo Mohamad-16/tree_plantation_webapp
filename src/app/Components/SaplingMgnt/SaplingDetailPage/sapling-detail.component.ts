@@ -19,23 +19,28 @@ import { environment } from 'environments/environment';
 })
 export class SaplingDetailComponent {
   executedStatus: string = 'Pending';
+  
+  // title style
 
-  headerFontSize: string = '14px'
-  headerFontWeight: string = '700'
-  headerTextColor: string = '#475467'
+  headerFontSize: string = "sm";
+  headerFontWeight: string = "600";
+  headerTextColor: string = "text-[#475467]";
 
-  labelHeaderColor: string = '#475467'
-  labelHeaderFontSize: string = '14px'
-  labelHeaderFontWeight: string = '500'
+  // field style
 
-  labelTextColor: string = '#101828'
-  labelTextFontSize: string = '14px'
-  labelTextFontWeight: string = '600'
-  labeGap: string = 'gap-[2px]'
-  // header text
-  headerText: string = 'Nuresery'
-  badgeVarient: string = 'noIssue'
-  bageValue: string = 'text'
+  labelHeaderColor: string = "text-[#475467]";
+  labelHeaderFontSize: string = "sm";
+  labelHeaderFontWeight: string = "500";
+  labelTextColor: string = "text-[#101828]";
+  labelTextFontSize: string = "sm";
+  labelTextFontWeight: string = "600";
+  labeGap: string = "gap-[5px]";
+
+ // header text
+ headerText: string = "Nuresery";
+ badgeVarient: string = "noIssue";
+ bageValue: string = "text";
+
   saplingDataList: saplingList[] = []
   saplingDetailForm!: FormGroup;
 
@@ -198,13 +203,17 @@ export class SaplingDetailComponent {
       return;
     }
     const eventStartDate = saplingData.eventStartDate ? this.timeFormat.formatDate(saplingData.eventStartDate) : ''
+    const requestedOn = saplingData.requestedOn ? this.timeFormat.formatDate(saplingData.requestedOn) : ''
+    const approvedOn = saplingData.approvedOn ? this.timeFormat.formatDate(saplingData.approvedOn) : ''
+    
+    const plantingDate = saplingData.plantingDate ? this.timeFormat.formatDate(saplingData.plantingDate) : ''
     const eventEndDate = saplingData.eventEndDate ? this.timeFormat.formatDate(saplingData.eventEndDate) : ''
     const eventStartTimeValue = saplingData.eventStartTime ? this.timeFormat.formatTime(saplingData.eventStartTime) : '';
     const eventEndTimeValue = saplingData.eventEndTime ? this.timeFormat.formatTime(saplingData.eventEndTime) : '';
     const collecteddate = saplingData.collectedDate?this.timeFormat.formatDate(saplingData.collectedDate):'';
     const baseUrl = environment.imageApiUrl;
     const profileImageUrl = saplingData.photo ? baseUrl + saplingData.photo : 'assets/forest1.png'; // Concatenate with baseUrl if necessary
-
+    
 
     // Assign values to form controls
     this.saplingDetailForm.setValue({
@@ -223,17 +232,17 @@ export class SaplingDetailComponent {
       requestedLongitude: saplingData.requestedLongitude || null,
       attachment: saplingData.attachment || null,
       nurseryId: saplingData.nurseryId || '',
-      requestedOn: saplingData.requestedOn || null,
+      requestedOn: requestedOn,
       assignedTo: saplingData.assignedTo || '',
       executedStatus: saplingData.executedStatus || '',
       approvedBy: saplingData.approvedBy || '',
-      approvedOn: saplingData.approvedOn || null,
+      approvedOn:approvedOn,
       collectedDate: collecteddate,
       currentBooking: saplingData.currentBooking || false,
       description: saplingData.description || '',
       saplingTotalCount: saplingData.saplingTotalCount || 0,
       autoApproved: saplingData.autoApproved || false,
-      plantingDate: saplingData.plantingDate || null,
+      plantingDate: plantingDate,
       noOfLikes: saplingData.noOfLikes || 0,
       landType: saplingData.landType || '',
       advSaplingList: saplingData.advSaplingList || null,
