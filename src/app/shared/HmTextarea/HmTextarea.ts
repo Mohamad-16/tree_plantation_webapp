@@ -88,17 +88,14 @@ export class HmTextarea implements OnInit,ControlValueAccessor  {
 
   
   onValueChange(newValue: any) {
-    if (newValue !== undefined && newValue !== null) {
-      if (this.value === undefined || this.value === null) {
-        this.value = newValue;
-      } else if (newValue.length <= 6) {
+    if (newValue === undefined) {
+        this.onChange(this.value);
+      } else {
+        this.onChange(newValue);
         this.value = newValue;
       }
-      this.onChange(this.value);
-
       this.onTextChange.emit(newValue);
     }
-  }
   
 
   onKeyupChange(events: any) {
