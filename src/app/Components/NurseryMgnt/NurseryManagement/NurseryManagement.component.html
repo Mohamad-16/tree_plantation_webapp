@@ -138,7 +138,7 @@
                 formControlName="nurseryName"
                 [requiredMsg]="getErrorMessageForControl('nurseryName')"
                 [isRequired]="controlHasErrors('nurseryName')"
-                class="flex-col shrink-0 md:w-[50%] w-full justify-start items-start"
+                class="flex-col shrink-0 md:w-[50%] w-full justify-start items-start"   [restrictNumberInput]="true"
               ></HmInputBox>
             </div>
           </div>
@@ -169,7 +169,7 @@
                   formControlName="owner"
                   [requiredMsg]="getErrorMessageForControl('owner')"
                   [isRequired]="controlHasErrors('owner')"
-                  class="flex-col shrink-0 justify-start md:w-[50%] w-full items-start self-stretch"
+                  class="flex-col shrink-0 justify-start md:w-[50%] w-full items-start self-stretch"  [restrictNumberInput]="true"
                 >
                 </HmInputBox>
 

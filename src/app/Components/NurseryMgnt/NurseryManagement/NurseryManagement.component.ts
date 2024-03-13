@@ -96,7 +96,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     {
       columnName: "Name",
       dataField: "nurseryName",
-      type: "text",
+      type: "headerText",
       subText: {
         type: "subText",
         subDataField: "subText",

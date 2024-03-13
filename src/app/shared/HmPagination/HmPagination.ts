@@ -70,6 +70,7 @@ export class HmPagination implements OnInit,OnChanges {
         this.pages=[]
         for (let index = 1; index <= pages; index++) {
          this.pages.push(index)
+         
           
         }
         
@@ -113,6 +114,7 @@ export class HmPagination implements OnInit,OnChanges {
     const startIndex = (this.pageNumber - 1) * this.pageSize;
     const endIndex = startIndex + this.pageSize;
     this.displayedItems = this.paginationData.slice(startIndex, endIndex);
+    
   }
 
   // It contains  paginationSize

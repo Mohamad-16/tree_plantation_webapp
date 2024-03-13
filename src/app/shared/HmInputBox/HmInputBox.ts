@@ -4,35 +4,32 @@
  *
  * @author COE
  */
-import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, forwardRef } from '@angular/core';
+import { CommonModule } from "@angular/common";
+import { ChangeDetectorRef, Component, forwardRef } from "@angular/core";
+import { EventEmitter, Input, OnInit, Output } from "@angular/core";
+import { HmIcon } from "@app/shared/HmIcon/HmIcon";
+import { HmLabel } from "@app/shared/HmLabel/HmLabel";
 import {
-  EventEmitter,
-  Input,
-  OnInit,
-  Output,
-} from '@angular/core';
-import { HmIcon } from '@app/shared/HmIcon/HmIcon';
-import { HmLabel } from '@app/shared/HmLabel/HmLabel';
-import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { HmDropdown } from '../HmDropdown/HmDropdown';
+  ControlValueAccessor,
+  FormsModule,
+  NG_VALUE_ACCESSOR,
+} from "@angular/forms";
+import { HmDropdown } from "../HmDropdown/HmDropdown";
 
 @Component({
-  selector: 'HmInputBox',
-  templateUrl: './HmInputBox.html',
+  selector: "HmInputBox",
+  templateUrl: "./HmInputBox.html",
   standalone: true,
   imports: [CommonModule, HmLabel, HmIcon, FormsModule],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => HmInputBox),
-      multi: true
-    }
-  ]
+      multi: true,
+    },
+  ],
 })
 export class HmInputBox implements OnInit, ControlValueAccessor {
-
-
   writeValue(value: any) {
     this.value = value;
   }
@@ -46,19 +43,20 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
   }
 
   @Input() inputType = "text"; // text | date | number | email | password -its defines input type
-  @Input() label: string = '';
-  @Input() color: string = 'text-gray-700';// It contains a lable text
-  @Input() borderColor: string = ''; // Border color
-  @Input() placeHolder: string = ''; // It contains a placeholder text
-  @Input() helpText: string = ''; // It contains extra details about onKeyup
-  @Input() leadingIcon: string = ''; // It contains a icon
-  @Input() trailingIcon: string = ''; // It contains a icon
+  @Input() label: string = "";
+  @Input() color: string = "text-gray-700"; // It contains a lable text
+  @Input() borderColor: string = ""; // Border color
+  @Input() placeHolder: string = ""; // It contains a placeholder text
+  @Input() helpText: string = ""; // It contains extra details about onKeyup
+  @Input() leadingIcon: string = ""; // It contains a icon
+  @Input() trailingIcon: string = ""; // It contains a icon
   @Input() value: any;
   @Input() isRequired: boolean = false;
-  @Input() requiredMsg: any = ''
+  @Input() requiredMsg: any = "";
   @Input() minLength!: any;
   @Input() maxLength!: any;
-  @Input() autoComplete: string = 'on';
+  @Input() restrictNumberInput: boolean = false;
+  @Input() autoComplete: string = "on";
   @Input() disable: boolean = false;
   @Output() onKeyup = new EventEmitter();
   @Output() onKeychange = new EventEmitter();
@@ -68,16 +66,14 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
   @Output() onInputvalueChange = new EventEmitter();
   @Output() onIconClicked = new EventEmitter();
 
+  onChange: (newValue: Object | string) => void = () => {};
+  onTouch: (newValue: Object | string) => void = () => {};
 
-  onChange: (newValue: Object | string) => void = () => { };
-  onTouch: (newValue: Object | string) => void = () => { };
-
-  constructor(private cdr: ChangeDetectorRef) { }
+  constructor(private cdr: ChangeDetectorRef) {}
 
   showPassword: boolean = false;
 
-  ngOnInit() {
-  }
+  ngOnInit() {}
 
   /**
    * Determines whether value change on
@@ -98,8 +94,8 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
   onValueChange(newValue: any) {
     let convertedValue: number | null;
 
-    if (this.inputType === 'number') {
-      if (typeof newValue === 'string' && !isNaN(parseFloat(newValue))) {
+    if (this.inputType === "number") {
+      if (typeof newValue === "string" && !isNaN(parseFloat(newValue))) {
         convertedValue = parseFloat(newValue);
       } else {
         convertedValue = null; // Invalid input for number type
@@ -108,12 +104,31 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
       convertedValue = newValue;
     }
 
-
     this.onChange(convertedValue as string | Object);
     this.value = convertedValue;
     this.onInputvalueChange.emit(convertedValue as string | Object);
-
   }
+
+  onKeyDown(event: KeyboardEvent) {
+    if (this.restrictNumberInput) {
+      // Allow backspace, delete, and arrow keys
+      if (
+        event.key === 'Backspace' ||
+        event.key === 'Delete' ||
+        event.key === 'ArrowLeft' ||
+        event.key === 'ArrowRight'
+      ) {
+        return;
+      }
+
+      // Allow input if it's not a number
+      const isNumeric = /^[0-9]$/.test(event.key);
+      if (isNumeric) {
+        event.preventDefault();
+      }
+    }
+  }
+  
 
   onKeyupChange(events: any) {
     this.onKeyup.emit(events);
@@ -123,20 +138,19 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
     this.onBlur.emit(events);
   }
   onFocusChange(events: any) {
-    this.onFocus.emit(events)
+    this.onFocus.emit(events);
   }
   onInputChange(event: any) {
     this.onKeyInput.emit(event);
   }
 
   iconClick(event: Event) {
-    event.stopPropagation()
-    this.onIconClicked.emit(event)
+    event.stopPropagation();
+    this.onIconClicked.emit(event);
     this.showPassword = !this.showPassword;
   }
-  onClickIcon(event:Event): void {
-    console.log('Clicked on eye icon');
+  onClickIcon(event: Event): void {
+    console.log("Clicked on eye icon");
     this.showPassword = !this.showPassword;
   }
-  
 }

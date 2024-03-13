@@ -184,10 +184,8 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
 
   async tableOnSearch(event: any) {
     this.search_by = event.target.value;
-    if (this.search_by) {
       this.filter = true;
       await this.getUserData();
-    }
   }
   editIconClick(event: any) { }
   rowCheck(event: any) {

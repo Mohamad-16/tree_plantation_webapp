@@ -99,14 +99,14 @@
 
           
 
-          <HmInputBox label="First Name" formControlName="firstName" placeHolder="Stephen"
+          <HmInputBox label="First Name" formControlName="firstName" placeHolder="Stephen" [restrictNumberInput]="true"
             [isRequired]="profileControlHasErrors('firstName')"
             [requiredMsg]="getErrorMessageForProfileControl('firstName')"
             class="flex-col shrink-0 w-96 justify-start items-start">
           </HmInputBox>
 
 
-          <HmInputBox label="Last Name" formControlName="lastName" placeHolder="Raj"
+          <HmInputBox label="Last Name" formControlName="lastName" placeHolder="Raj" [restrictNumberInput]="true"
             class="flex-col shrink-0 w-96 justify-start items-start">
           </HmInputBox>
 

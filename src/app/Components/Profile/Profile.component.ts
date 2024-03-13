@@ -174,8 +174,7 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
       password: [
         "",
         [
-          Validators.minLength(8),
-          Validators.maxLength(11),
+          
          this.validatorService.passwordValidator()
         ],
       ],
@@ -264,7 +263,6 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
           );
         }
 
-        console.log("Profile updated successfully:", response);
       },
       (error: any) => {
         this.loading = false;
@@ -306,7 +304,6 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
           );
         }
 
-        console.log("Profile updated successfully:", response);
       },
       (error: any) => {
         this.loading = false;
@@ -378,7 +375,6 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
                 );
               }
 
-              console.log("Password updated successfully:", response);
             },
             (error: any) => {
               this.loading = false;

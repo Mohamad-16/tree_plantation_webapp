@@ -267,7 +267,6 @@ export class LayoutComponent implements OnInit {
   }
 
   getMenuData(event: any) {
-    console.log(event, "editttttt");
     if (event.label === "View Profile") {
       this.router.navigate([event.date]);
     }
@@ -295,14 +294,11 @@ export class LayoutComponent implements OnInit {
     this.ispopoveropen = !this.ispopoveropen;
   }
   showOptions(ev: any) {
-    console.log(ev);
   }
 
   markAsread(event: any) {
-    // console.log(event,'notification');
     this.ispopoveropen = !this.ispopoveropen;
   }
   notificationRow(event: any) {
-    // console.log(event,'readdd');
   }
 }

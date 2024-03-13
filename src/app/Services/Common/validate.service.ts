@@ -27,7 +27,7 @@ export class ValidateService {
   }
 
   initToken(): void {
-    this.token = this.authservice.getAdminToken()
+    this.token = this.authservice.getAdminToken();
   }
 
   emailExistValidator(dfoService: DfoService, adminId: number): ValidatorFn {
@@ -79,22 +79,15 @@ export class ValidateService {
     };
   }
 
-  saplingNameExistsValidator(saplingDataList: any) {
+  saplingNameExistsValidator(saplingNameNotFound: boolean) {
     return (control: AbstractControl): ValidationErrors | null => {
+      console.log("Noda found", saplingNameNotFound);
+
       const saplingName = control.value;
-
-      // Check if saplingName is required
-      if (!saplingName) {
-        return { required: true };
-      }
-
-      // Check if saplingName exists in saplingDataList
-      const saplingExists = saplingDataList.some(
-        (item: any) => item.saplingName === saplingName
-      );
-
-      if (!saplingExists) {
-        return { saplingNameNotFound: true }; // Validation fails
+      if (saplingName) {
+        if (saplingNameNotFound) {
+          return { saplingNameNotFound: true };
+        }
       }
 
       return null; // Validation passes
@@ -106,62 +99,15 @@ export class ValidateService {
       const quantity = control.value;
 
       // Check if quantity is required
-      if (quantity === "") {
-        return { require: true };
-      }
+      // if (quantity === "") {
+      //   return { require: true };
+      // }
 
       // Check if quantity is greater than zero
       if (quantity == 0) {
         return { invalidQuantity: true };
       }
 
-      return null;
-    };
-  }
-  nosaplingvalidator(saplingForm: any): ValidatorFn {
-    return (control: AbstractControl): { [key: string]: any } | null => {
-      // Check if schemesaplingList is empty
-
-      const { isedit, schemesaplingList, saplingList } = control.value;
-
-      const isSchemesaplingListEmpty = schemesaplingList.length === 0;
-
-      // Check if it's an edit scenario and saplingForm is empty
-      const expectedValue = {
-        schemeSaplingId: 0,
-        saplingId: 0,
-        saplingName: "",
-        quantity: null,
-      };
-
-      const isSaplingFormEmpty =
-        isedit && JSON.stringify(saplingList) === JSON.stringify(expectedValue);
-
-      const isSaplingFormEmpty2 =
-        !isedit &&
-        (saplingForm.value.schemeSaplingId !== expectedValue.schemeSaplingId ||
-          saplingForm.value.saplingId !== expectedValue.saplingId ||
-          saplingForm.value.saplingName !== expectedValue.saplingName ||
-          saplingForm.value.quantity !== expectedValue.quantity);
-
-      console.log("schemesaplingList:", schemesaplingList);
-      console.log("saplingForm:", saplingForm);
-      console.log("isEditScenario:", isedit);
-
-      // Log values for debugging
-      console.log("isSchemesaplingListEmpty:", isSchemesaplingListEmpty);
-      console.log("isSaplingFormEmpty:", isSaplingFormEmpty);
-      console.log("isSaplingFormEmpty2:", isSaplingFormEmpty2);
-
-      // If schemesaplingList is empty or it's an edit scenario and saplingForm is empty, set error
-      if (isSchemesaplingListEmpty) {
-        return { noSapling: true };
-      } else if (isSaplingFormEmpty) {
-        return { editSapling: true };
-      } else if (isSaplingFormEmpty2) {
-        return { uncompletedadd: true };
-      }
-      // Always return null to indicate that there are no errors directly associated with this control
       return null;
     };
   }
@@ -191,44 +137,46 @@ export class ValidateService {
       const numberRegex = /[0-9]/;
       const specialCharRegex = /[!@#$%^&*(),.?":{}|<>]/;
 
-
-      const containsUppercase =uppercaseRegex.test(password)
-      const containsLowercase=lowercaseRegex.test(password)
+      const minLength = 8;
+      const containsUppercase = uppercaseRegex.test(password);
+      const containsLowercase = lowercaseRegex.test(password);
       const containsSpecialChar = specialCharRegex.test(password);
       const containsNumber = numberRegex.test(password);
+
+      const hasMinLength = password.length >= minLength; // Check minimum length
 
       if (!password) {
         return { required: true };
       }
 
-      // if (password.length < 8) {
-        
-      //   return { minlength: true };
+      if (
+        !containsUppercase ||
+        !containsLowercase ||
+        !containsSpecialChar ||
+        !containsNumber || !hasMinLength
+      ) {
+        return { pattern: true };
+      }
+
+      // if (!containsUppercase) {
+      //   return { uppercase: true };
       // }
 
-      // if (password.length > 11) {
-      //   return { maxlength: true };
+      // // Check if password contains at least one lowercase letter
+      // if (!containsLowercase) {
+      //   return { lowercase: true };
       // }
 
-      if (!containsUppercase) {
-        return { uppercase: true };
-      }
-  
-      // Check if password contains at least one lowercase letter
-      if (!containsLowercase) {
-        return { lowercase: true };
-      }
-  
-      // Check if password contains at least one number
-      if (!containsNumber) {
-        return { number: true };
-      }
-  
+      // // Check if password contains at least one number
+      // if (!containsNumber) {
+      //   return { number: true };
+      // }
+
       // Check if password contains at least one special character
-      if (!containsSpecialChar) {
-        return { specialChar: true };
-      }
-      return null
+      // if (!containsSpecialChar) {
+      //   return { specialChar: true };
+      // }
+      return null;
     };
   }
 
@@ -255,7 +203,7 @@ export class ValidateService {
     if (errors["maxlength"]) {
       return `Value cannot exceed ${errors["maxlength"].requiredLength} characters.`;
     }
-  
+
     if (errors["uppercase"]) {
       return `Value must be at least one uppercase character`;
     }
@@ -270,9 +218,9 @@ export class ValidateService {
     }
 
     if (errors["pattern"]) {
-      return "Invalid format.";
+      return "Password must be at least 8 characters and must include at least one uppercase letter, one special character, and one numeric digit."
     }
-
+    
     if (errors["emailExists"]) {
       return "Email already exists.";
     }

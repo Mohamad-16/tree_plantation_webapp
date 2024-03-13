@@ -257,7 +257,7 @@ export class AdvanceRequestComponent implements OnInit {
       {
         columnName: "Requester Name",
         dataField: "fullName",
-        type: "text",
+        type: "headerText",
         isSorting: false,
         subText: {
           type: "subText",
@@ -286,7 +286,7 @@ export class AdvanceRequestComponent implements OnInit {
       {
         columnName: "Requester Name",
         dataField: "fullName",
-        type: "text",
+        type: "headerText",
         isSorting: false,
         subText: {
           type: "subText",
@@ -321,7 +321,7 @@ export class AdvanceRequestComponent implements OnInit {
       {
         columnName: "Requester Name",
         dataField: "fullName",
-        type: "text",
+        type: "headerText",
         isSorting: false,
         subText: {
           type: "subText",
