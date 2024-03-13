@@ -1105,6 +1105,7 @@ export class SchemesComponent implements OnInit {
         this.saplingListForm.get("saplingId")?.setValue(saplingId);
         this.saplingListForm.get("saplingName")?.setValue(saplingName);
         this.saplingListForm.get("quantity")?.setValue(quantity);
+        
         this.setValuesToNoSaplingform();
         this.checkNosaplingError();
         this.cdr.detectChanges();

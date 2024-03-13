@@ -73,7 +73,7 @@ export class TimeFormatService {
     const day = date.getDate().toString().padStart(2, '0');
   
     // Construct the formatted date string in "YYYY-MM-DD" format
-    const formattedDate = `${year}-${month}-${day}`;
+    const formattedDate = `${day}-${month}-${year}`;
   
     return formattedDate;
   }

@@ -115,7 +115,7 @@ export class HmButton implements OnInit {
     danger: 'text-red-700',
     transparent: 'text-gray-900 border-transparent dark:border-transparent shadow-none',
     error: "bg-red-400 text-white",
-    success: "text-white-900 bg-[#29BC72]",
+    success: "text-white bg-[#29BC72]",
     transfertoro: "bg-blue-400 text-white",
     success_plain:"bg-green-400 text-white",
 
@@ -157,7 +157,7 @@ export class HmButton implements OnInit {
     error: "text-red-800",
     danger: 'text-red-700',
     success: "text-grey-900",
-    fileVariant:"text-blue-500"
+    fileVariant:"text-[#175CD3]"
 
   };
 

@@ -3,12 +3,12 @@
     class=" flex flex-col w-[100%] min-h-[45px] lt-sm:h-fit  shrink-0 justify-start items-start self-stretch"
     [ngClass]="gap ? gap: 'gap-[10px]' ">
 
-    <label class="block dark:text-darkhmc-300 dark:bg-darkhmc-800 font-'Inter'"
+    <label class="block dark:text-darkhmc-300 dark:bg-darkhmc-800 font-inter"
       [ngClass]="[transformTypes[transform] ? transformTypes[transform] : 'normal-case', fontSizes[headerFontSize] ? fontSizes[headerFontSize] : 'text-base', fontWeights[headerFontWeight] ? fontWeights[headerFontWeight] : 'font-normal', textHeaderColor, headerFontStyle === 'italic' ? 'italic' : 'not-italic']">
       <ng-content></ng-content>
       {{ labelHeaderText }}
     </label>
-    <label class="block dark:text-darkhmc-300 dark:bg-darkhmc-800 font-'Inter'"
+    <label class="block dark:text-darkhmc-300 dark:bg-darkhmc-800 font-inter"
       [ngClass]="[transformTypes[transform] ? transformTypes[transform] : 'normal-case', fontSizes[fontSize] ? fontSizes[fontSize] : 'text-base', fontWeights[fontWeight] ? fontWeights[fontWeight] : 'font-normal', textColor, fontStyle === 'italic' ? 'italic' : 'not-italic']">
       <ng-content></ng-content>
       {{ labelText ? labelText : '-' }}
