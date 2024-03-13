@@ -151,7 +151,7 @@
                                                                 ? 'bg-green-700'
                                                                 : 'bg-red-600'" class="rounded-full w-3 h-3"></div>
                             </ng-template>
-                            <ng-template [ngIf]="table.type === 'date'">
+                            <!-- <ng-template [ngIf]="table.type === 'date'">
                               <div class="group !text-[#475467] font-normal">
                                 <span
                                   class="rounded invisible absolute shadow-lg p-1 bg-gray-100 -mt-8">{{
@@ -159,7 +159,14 @@
                                   }}</span>
                                 {{ data[table.dataField] | date : 'short' }}
                               </div>
+                            </ng-template> -->
+                            <ng-template [ngIf]="table.type === 'date'">
+                              <div class="group !text-[#475467] font-normal">
+                                <span class="rounded invisible absolute shadow-lg p-1 bg-gray-100 -mt-8">{{ data[table.dataField] | date: 'dd-MM-yyyy' }}</span>
+                                {{ data[table.dataField] | date: 'dd-MM-yyyy' }}
+                              </div>
                             </ng-template>
+                            
                             <ng-template [ngIf]="table.type == 'action'">
                               <div class="flex items-center">
                                 <HmIcon color="text-gray-600" (click)="cellEvent(data, 'add')"

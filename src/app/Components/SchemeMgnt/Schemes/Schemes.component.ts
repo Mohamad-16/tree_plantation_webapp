@@ -335,6 +335,8 @@ export class SchemesComponent implements OnInit {
             this.loading = false;
 
             this.dataList = response.schemesList;
+
+
             this.total = response.total;
             this.cdr.detectChanges();
           } else {
@@ -1246,6 +1248,7 @@ export class SchemesComponent implements OnInit {
   }
 
   multiIconClick(event: any) {
+    
     const schemeId = event.data.schemeId;
     const pincode = event.data.pincode;
     if (event.type == "edit") {
