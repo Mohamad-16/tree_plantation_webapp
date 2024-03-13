@@ -57,7 +57,7 @@ throw new Error('Method not implemented.');
     {
       columnName: "Name",
       dataField: "schemeName",
-      type: "text",
+      type: "headerText",
       isSorting: false,
       subText: {
         type: "subText",
