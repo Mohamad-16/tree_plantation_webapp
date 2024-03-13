@@ -16,7 +16,7 @@
     class="gap-[20px] flex flex-col w-[100%] lt-sm:h-fit justify-start items-start ml-[3px] mr-[24px] l-[32px] p-[32px] bg-white border-2 border-gray-350 rounded-2xl h-auto">
 
       <div class="gap-[8px] flex flex-row w-[100%] min-h-[37px] lt-sm:h-fit    items-center self-stretch ">
-        <HmLabel textColor="text-green-600" fontSize="xxl" formControlName="eventName"></HmLabel>
+        <HmLabel textColor="#027A48" fontStyle="Inter"  fontSize="xxl" formControlName="eventName"></HmLabel>
         <HmBadge [variant]="badgeVarient" size="sm" [text]="bageValue"></HmBadge>
       </div>
 
@@ -231,14 +231,14 @@
                   <LabelText [gap]="labeGap" class="w-[50%]"  [labelHeaderText]="'Rejected Date'"
                   [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
                   [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="-"></LabelText>
+                  [fontSize]="labelTextFontSize" formControlName="approvedOn"></LabelText>
 
               </div>
               <div>
                 <LabelText [gap]="labeGap" class="w-[50%]"  labelText="" [labelHeaderText]="'REMARKS'"
                   [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
                   [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="-"></LabelText>
+                  [fontSize]="labelTextFontSize" formControlName="rejectedResaon"></LabelText>
 
               </div>
 
@@ -266,7 +266,7 @@
                 <LabelText [gap]="labeGap" class="w-[50%]"  labelText="" [labelHeaderText]="'User ID'"
                   [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
                   [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="userId"></LabelText>
+                  [fontSize]="labelTextFontSize" formControlName="approvedBy"></LabelText>
                 <LabelText [gap]="labeGap" class="w-[50%]"  [labelHeaderText]="'User Name'"
                   [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
                   [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
@@ -280,14 +280,8 @@
                   <LabelText [gap]="labeGap" class="w-[50%]"  [labelHeaderText]="'Approved Date'"
                   [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
                   [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="fullName"></LabelText>
+                  [fontSize]="labelTextFontSize" formControlName="approvedOn"></LabelText>
 
-              </div>
-              <div>
-                <LabelText [gap]="labeGap" class="w-[50%]"  labelText="" [labelHeaderText]="'REMARKS'"
-                  [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                  [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="--"></LabelText>
               </div>
             </div>
 
@@ -323,11 +317,11 @@
             <LabelText [gap]="labeGap" class="w-[50%]" labelText="" [labelHeaderText]="'PlantedDate'"
                   [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
                   [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="PlantedDate"></LabelText>
+                  [fontSize]="labelTextFontSize" formControlName="plantingDate"></LabelText>
                 <LabelText [gap]="labeGap" class="w-[50%]" [labelHeaderText]="'Number of Likes'"
                   [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
                   [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="likes"></LabelText>
+                  [fontSize]="labelTextFontSize" formControlName="noOfLikes"></LabelText>
               </div>
               <div>
                 <HmLabel text="Images" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
