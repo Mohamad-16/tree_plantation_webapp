@@ -366,7 +366,7 @@ getDefaultColumnList(): Column[] {
     {
       columnName: "Event Name",
       dataField: "eventName",
-      type: "text",
+      type: "headerText",
       isSorting: false,
       subText: {
         type: "subText",
@@ -422,7 +422,7 @@ getDefaultColumn():Column[]  {
       {
         columnName: "Event Name",
         dataField: "eventName",
-        type: "text",
+        type: "headerText",
         isSorting: false,
         subText: {
           type: "subText",
@@ -469,7 +469,7 @@ getApprovedColumnList():Column[] {
     {
       columnName: "Event Name",
       dataField: "eventName",
-      type: "text",
+      type: "headerText",
       isSorting: false,
       subText: {
         type: "subText",
@@ -519,7 +519,7 @@ getRejectedColumnList() {
     {
       columnName: "Event Name",
       dataField: "eventName",
-      type: "text",
+      type: "headerText",
       isSorting: false,
       subText: {
         type: "subText",

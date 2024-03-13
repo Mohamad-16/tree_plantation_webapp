@@ -57,7 +57,7 @@ export class SchemesComponent implements OnInit {
     {
       columnName: "Name",
       dataField: "schemeName",
-      type: "text",
+      type: "headerText",
       isSorting: false,
       subText: {
         type: "subText",
