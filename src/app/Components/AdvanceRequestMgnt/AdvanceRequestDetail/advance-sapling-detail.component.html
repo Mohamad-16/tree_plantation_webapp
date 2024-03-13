@@ -94,13 +94,13 @@ class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center 
       <div
       class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
 
-          <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'User ID'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="userId" ></LabelText>
+          <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'User ID'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="approvedBy" ></LabelText>
           <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'User Name'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="fullName" ></LabelText>
 </div>
 <div
 class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
 
-        <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Rejected Date'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="" ></LabelText>
+        <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Rejected Date'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="approvedOn"></LabelText>
      </div>
      <div>
 
@@ -126,7 +126,7 @@ class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center 
       <div
       class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
 
-            <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'User ID'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="userId" ></LabelText>
+            <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'User ID'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="approvedBy" ></LabelText>
             <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'User Name'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="fullName" ></LabelText>
 </div>
 <div
@@ -135,12 +135,6 @@ class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center 
             <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'Role'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="--" ></LabelText>
             <LabelText [gap]="labeGap"  class="w-80"  [labelHeaderText]="'Approved Date'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="approvedOn" ></LabelText>
            </div>
-           <div
-           class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
-
-            <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'REMARKS'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="userId" ></LabelText>
-
-          </div>
 
       </div>
 
@@ -156,7 +150,7 @@ class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center 
       <div
       class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
 
-            <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'Images'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="---"></LabelText>
+            <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'Images'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="attachment"></LabelText>
 </div>
 
       </div>

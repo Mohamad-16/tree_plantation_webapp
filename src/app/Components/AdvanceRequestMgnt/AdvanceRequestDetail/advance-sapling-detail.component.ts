@@ -18,8 +18,8 @@ import { TimeFormatService } from '@app/Services/Common/time-formate.service';
 export class AdvanceSaplingDetailComponent implements OnInit {
 
   headerFontSize: string = 'sm'
-  headerFontWeight: string = '600'
-  headerTextColor: string = 'text-gray-500'
+  headerFontWeight: string = '500'
+  headerTextColor: string = 'text-[#29BC72]'
   labelHeaderColor: string = 'text-gray-500'
   labelHeaderFontSize: string = 'sm'
   labelHeaderFontWeight: string = '600'

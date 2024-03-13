@@ -19,15 +19,17 @@ import { environment } from 'environments/environment';
 })
 export class SaplingDetailComponent {
   executedStatus: string = 'Pending';
-  headerFontSize: string = 'sm'
-  headerFontWeight: string = '600'
-  headerTextColor: string = 'text-gray-500'
-  // field style
-  labelHeaderColor: string = 'text-gray-500'
-  labelHeaderFontSize: string = 'sm'
-  labelHeaderFontWeight: string = '600'
-  labelTextColor: string = ''
-  labelTextFontSize: string = 'sm'
+
+  headerFontSize: string = '14px'
+  headerFontWeight: string = '700'
+  headerTextColor: string = '#475467'
+
+  labelHeaderColor: string = '#475467'
+  labelHeaderFontSize: string = '14px'
+  labelHeaderFontWeight: string = '500'
+
+  labelTextColor: string = '#101828'
+  labelTextFontSize: string = '14px'
   labelTextFontWeight: string = '600'
   labeGap: string = 'gap-[2px]'
   // header text

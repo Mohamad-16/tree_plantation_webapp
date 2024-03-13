@@ -25,6 +25,7 @@ export class SaplingManagementComponent implements OnInit {
   selectedItem: any;
   selectedRowIds: any = []
   dataList: any[] = [];
+  dataLists: any[] = [];
   autoApproved: boolean | undefined;
   loading: boolean = false;
   queryOptions!: QueryParam
@@ -156,7 +157,7 @@ export class SaplingManagementComponent implements OnInit {
     const roleId = this.authService.getAdminRoleID()
     // Assign query parameters based on user role
     this.assignQueryParam(roleId);
-
+    this.division()
     // Modify district filter if exists
     const districtFilter = this.queryOptions.filters.find(filter => filter.fieldName === "district");
     if (districtFilter) {
@@ -195,6 +196,14 @@ export class SaplingManagementComponent implements OnInit {
       console.log("data", this.dataList);
       console.log("total", this.total);
     }
+  }
+
+  async division(){
+    const response = await this.apiService.getfilterdivision();
+    this.dataLists = response.divisionList.map((division: any) => {
+      return { value: division.division, key: division.division };
+    });
+    console.log("resss",this.dataLists);
   }
 
 
@@ -371,7 +380,7 @@ getDefaultColumnList(): Column[] {
       subText: {
         type: "subText",
         subDataField: "district",
-        rowCellClass: "text-gray-400 text-xs",
+        rowCellClass: "text-gray-500 text-xs",
       },
     },
     {
@@ -623,6 +632,16 @@ getRejectedColumnList() {
     this.executedStatus = "Pending";
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
   }
+  // getErrorMessageForControl(controlName: string): string {
+  //   return this.validService.getErrorMessageForControl(
+  //     controlName,
+  //     this.schemesForm
+  //   );
+  // }
+
+  // datalist: any[]=[{"key":1,"value":2},
+  //                   {            }
+  //                 ]
 
 
   tranferToROClick(event: any) {
