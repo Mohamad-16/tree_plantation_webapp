@@ -111,7 +111,7 @@
                       class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
                       <span
                         class="min-w-[90px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#475467] text-sm text-left font-normal font-'Inter' text-[14px] leading-[16.94318199157715px]">
-                        {{upcommingEvent.formattedStartDate}}
+                        {{upcommingEvent.schemeStartDate| date: 'dd MMM yyyy'}}
                       </span>
                       <div
                         class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
@@ -191,7 +191,7 @@
                       class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
                       <span
                         class="min-w-[90px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#475467] text-sm text-left font-normal font-'Inter' text-[14px] leading-[16.94318199157715px]">
-                        {{requestEvent.formattedStartDate}}
+                        {{requestEvent.eventStartDate| date: 'dd MMM yyyy'}}
                       </span>
                       <div
                         class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">

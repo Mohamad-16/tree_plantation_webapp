@@ -154,6 +154,11 @@ export class AdvanceSaplingDetailComponent implements OnInit {
     const eventEndDatee = saplingData.eventEndDate ? this.timeFormat.formatDate(saplingData.eventEndDate) : ''
     const eventStartTimee = saplingData.eventStartTime ? this.timeFormat.formatTime(saplingData.eventStartTime) : '';
     const eventEndTimee = saplingData.eventEndTime ? this.timeFormat.formatTime(saplingData.eventEndTime) : '';
+ 
+
+   const requestedOn = saplingData.requestedOn ? this.timeFormat.formatDate(saplingData.requestedOn) : ''
+   const approvedOn = saplingData.approvedOn ? this.timeFormat.formatDate(saplingData.approvedOn) : ''
+   
     const baseUrl = this.apiService.getApiUrl()
     //  const profileImageUrl = saplingData.profileImage ? baseUrl + saplingData.profileImage : 'assets/forest1.png'; // Concatenate with baseUrl if necessary
 
@@ -175,11 +180,11 @@ export class AdvanceSaplingDetailComponent implements OnInit {
       requestedLongitude: saplingData.requestedLongitude || null,
       attachment: saplingData.attachment || '',
       nurseryId: saplingData.nurseryId || '',
-      requestedOn: saplingData.requestedOn || null,
+      requestedOn: requestedOn,
       assignedTo: saplingData.assignedTo || '',
       executedStatus: saplingData.executedStatus || '',
       approvedBy: saplingData.approvedBy || '',
-      approvedOn: saplingData.approvedOn || null,
+      approvedOn:approvedOn,
       collectedDate: saplingData.collectedDate || null,
       currentBooking: saplingData.currentBooking || false,
       description: saplingData.description || '',
@@ -223,6 +228,8 @@ export class AdvanceSaplingDetailComponent implements OnInit {
       userType: saplingData.userType || ''
     });
 
+    console.log(this.saplingDetailForm.value);
+    
 
     this.saplingDetailForm.patchValue(saplingData);
     this.setBadgeValue(saplingData.executedStatus)
