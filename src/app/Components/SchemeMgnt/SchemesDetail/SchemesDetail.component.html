@@ -1,5 +1,5 @@
 <div
-  class="gap-[15px] flex flex-col  lt-sm:h-fit justify-start items-start    pl-[16px] pr-[16px] pt-[16px] pb-[16px] bg-gray-50 bg-[#f9fafcff] w-full   min-h-[713px]  ">
+  class="gap-[15px] flex flex-col   font-'Inter' lt-sm:h-fit justify-start items-start     pl-[16px] pr-[16px] pt-[16px] pb-[16px] bg-gray-50 bg-[#f9fafcff] w-full   min-h-[713px]  ">
   <div
     class="gap-[8px] flex flex-row w-[100%] pl-[17px] min-h-[32px] lt-sm:h-fit justify-between items-center self-stretch ">
 
@@ -14,7 +14,7 @@
 
 
   <div
-    class="gap-[20px] flex flex-col w-[100%] lt-sm:h-fit justify-start items-start ml-[3px] mr-[24px]   pl-[32px] pr-[32px] pt-[32px] pb-[32px] bg-white border border-gray-350 rounded-2xl    min-h-[713px]">
+    class="gap-[20px] font-'Inter' flex flex-col w-[100%] lt-sm:h-fit justify-start items-start ml-[3px] mr-[24px]   pl-[32px] pr-[32px] pt-[32px] pb-[32px] bg-white border border-gray-350 rounded-2xl    min-h-[713px]">
 
     <form action="" [formGroup]="schemesDetailForm" class="w-full">
       <div class="gap-[8px] flex flex-row w-[100%]   min-h-[37px] lt-sm:h-fit   items-center self-stretch ">
@@ -191,18 +191,18 @@
           <div class="border border-gray-300 rounded-2xl w-full h-[712px] overflow-hidden">
             <div class="flex flex-row justify-between py-3 pl-4 pr-8 rounded-t-2xl bg-green-300">
               <HmLabel text="Saplings" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
-                [textColor]="headerTextColor" class="w-[19rem]"></HmLabel>
+                [textColor]="'text-[#475467]'" class="w-[19rem]"></HmLabel>
               <HmLabel text="Qty" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
-                [textColor]="headerTextColor" class="pr-[15px]"></HmLabel>
+                [textColor]="'text-[#475467]'" class="pr-[15px]"></HmLabel>
             </div>
 
             <div id="list" class="overflow-y-scroll h-[664px]  max-h-[664px]">
               <div *ngFor="let item of saplingDataList"
                 class="flex flex-row justify-between py-3 pl-4 pr-8 border border-b-2 border-b-gray-300">
                 <HmLabel [text]="item.saplingName" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
-                  [textColor]="headerTextColor" class="w-[19rem]"></HmLabel>
+                  [textColor]="'text-[#101828]'" class="w-[19rem]"></HmLabel>
                 <HmLabel [text]="item.quantity.toString()" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
-                  [textColor]="headerTextColor"></HmLabel>
+                [textColor]="item.quantity > 0 ? 'text-[#29BC72]' : 'text-[#D92D20]'"></HmLabel>
               </div>
             </div>
           </div>

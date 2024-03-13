@@ -96,7 +96,6 @@ export class AuthService {
   }
 
   isAdmin(): boolean {
-    console.log(this.getAdminRoleID(),"roleid");
     const roleId = this.getAdminRoleID();
     return roleId !== 3; // Assuming role id 3 represents the "superadmin" role
   }

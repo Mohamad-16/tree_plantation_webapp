@@ -40,12 +40,12 @@ import { Subscription, catchError, throwError } from "rxjs";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SchemesComponent implements OnInit {
-onSubmit() {
-throw new Error('Method not implemented.');
-}
+  onSubmit() {
+    throw new Error("Method not implemented.");
+  }
   // loader
   loading: boolean = false;
-  isSlideOverOpen: boolean= false;
+  isSlideOverOpen: boolean = false;
   // table data
   columnList = [
     // {
@@ -135,9 +135,9 @@ throw new Error('Method not implemented.');
 
   saplingDataList: any;
 
-  adminId : number = 0
-  roleId : number = 0
-  workLocationDistrict : string = ''
+  adminId: number = 0;
+  roleId: number = 0;
+  workLocationDistrict: string = "";
 
   private schemeTableListSubscription: Subscription | undefined;
 
@@ -207,65 +207,14 @@ throw new Error('Method not implemented.');
     ],
   };
 
-  saplingEdit: boolean = false;
-  saplingEditList : any = []
-  noSaplingForm!: FormGroup;
-
-  initNosaplingform() {
-    // Initialize noSaplingForm with proper validation
-    this.noSaplingForm = this.fb.group({
-      error: this.fb.group({
-        isedit: [false], // Initial value for isedit
-        schemesaplingList: [[]],
-
-      // Initial value for schemesaplingList
-      }),
-    });
-
-    // Apply validator to the error control
-    this.noSaplingForm
-      .get("error")
-      ?.setValidators(
-        this.validatorService.nosaplingvalidator(this.saplingListForm)
-      );
-
-    // Trigger revalidation by updating the form value
-    this.noSaplingForm.get("error")?.updateValueAndValidity();
-  }
-
-  setValuesToNoSaplingform() {
-    this.noSaplingForm
-      .get("error")
-      ?.get("isedit")
-      ?.setValue(this.saplingEdit);
-    this.noSaplingForm
-      .get("error")
-      ?.get("schemesaplingList")
-      ?.setValue(this.schemesSaplingDataList);
-
-    console.log(
-      this.noSaplingForm
-        .get("error")
-        ?.get("schemesaplingList")
-        ,
-      "nosapling control"
-    , this.noSaplingForm
-    .get("error")
-    ?.get("isedit")
-   )
-  }
-
-
   closeSlide(event: any) {
     // Reset the flag once the slide-over is closed
     this.isSlideOverOpen = false;
   }
 
-
   closeSlides() {
     this.isSlideOverOpen = false; //  flag to close the slide-over component
   }
-
 
   assignQueryParam(roleId: number) {
     switch (roleId) {
@@ -348,11 +297,9 @@ throw new Error('Method not implemented.');
   ) {}
 
   ngOnInit(): void {
-
-
-     this.roleId = this.authService.getAdminRoleID()
-     this.adminId = this.authService.getAdminId()
-     this.workLocationDistrict = this.authService.getWorkLocationDistrict()
+    this.roleId = this.authService.getAdminRoleID();
+    this.adminId = this.authService.getAdminId();
+    this.workLocationDistrict = this.authService.getWorkLocationDistrict();
 
     this.assignQueryParam(this.roleId);
     const districtFilter = this.queryOptionsSchemes.filters.find(
@@ -360,7 +307,7 @@ throw new Error('Method not implemented.');
     );
 
     if (districtFilter) {
-      districtFilter.fieldValue =  this.workLocationDistrict
+      districtFilter.fieldValue = this.workLocationDistrict;
     }
 
     this.getSchemeTableData(this.limit, this.index, this.searchBy);
@@ -369,8 +316,8 @@ throw new Error('Method not implemented.');
     this.getSaplingList(this.queryOptionsSaplings);
     this.initSaplingListForm();
 
-    this.initNosaplingform();
-    this.setValuesToNoSaplingform();
+    // this.initNosaplingform();
+    // this.setValuesToNoSaplingform();
   }
 
   getSchemeTableData(limit: number, index: number, searchBy: string) {
@@ -388,6 +335,8 @@ throw new Error('Method not implemented.');
             this.loading = false;
 
             this.dataList = response.schemesList;
+
+
             this.total = response.total;
             this.cdr.detectChanges();
           } else {
@@ -400,28 +349,21 @@ throw new Error('Method not implemented.');
       );
   }
 
-
   FilterIcon(event: any) {
     if (!this.isSlideOverOpen) {
       this.isSlideOverOpen = true;
-      console.log("filter",this.isSlideOverOpen);
     }
   }
-
 
   getSaplingList(payload: QueryParam) {
     this.schemesService.getSablingsList(payload).subscribe(
       (response) => {
         if (response) {
-          console.log("sapling list", response);
-
           this.saplingDataList = [];
           this.saplingDataList = response.saplingsList;
 
           this.cdr.detectChanges();
         }
-
-        console.log("Response:", response);
       },
       (error) => {
         console.error("Error:", error);
@@ -489,8 +431,6 @@ throw new Error('Method not implemented.');
             3000
           );
         }
-
-        console.log("Scheme added successfully:", response);
       },
       (error: any) => {
         this.loading = false;
@@ -535,7 +475,6 @@ throw new Error('Method not implemented.');
           );
         }
 
-        console.log("Scheme updated successfully:", response);
         // Handle success here
       },
       (error: any) => {
@@ -584,7 +523,6 @@ throw new Error('Method not implemented.');
       )
       .subscribe(
         (response: any) => {
-          console.log("Response", response);
           this.schemesSaplingDataList = [];
           this.assignSchemesSaplingDataList(
             this.mapToSchemesSaplingsTableList(response.schemeSaplingsList)
@@ -597,7 +535,6 @@ throw new Error('Method not implemented.');
   }
 
   initSchmesForm() {
-
     const currentDate = this.commonService.getCurrentDateTime(1);
 
     this.schemesForm = this.fb.group({
@@ -663,10 +600,9 @@ throw new Error('Method not implemented.');
   }
 
   checkNosaplingError() {
-    // Trigger revalidation by updating the form valuethis
     this.noSaplingForm.markAllAsTouched();
 
-    this.noSaplingForm.controls["error"].updateValueAndValidity();
+    // this.noSaplingForm.controls["error"].updateValueAndValidity();
   }
 
   // Function to check if a control has errors
@@ -717,7 +653,6 @@ throw new Error('Method not implemented.');
       console.error("Error: schemeData is undefined.");
       return; // Exit early if schemeData is undefined
     }
-
 
     const currentDate = this.commonService.getCurrentDateTime(1);
 
@@ -784,13 +719,13 @@ throw new Error('Method not implemented.');
     this.isSlideOverVisible = !this.isSlideOverVisible;
     this.initSchmesForm();
     this.initImageForm();
-    this.initSaplingListForm();
     this.getSaplingList(this.queryOptionsSaplings);
     this.schemesSaplingDataList = [];
     this.cdr.detectChanges();
     this.isEditScenario = false;
 
-    this.saplingEdit = false
+    this.initNosaplingform();
+    this.saplingEdit = false;
   }
 
   openDetailedView(event: any) {
@@ -803,9 +738,7 @@ throw new Error('Method not implemented.');
     this.isSlideOverVisible = false;
   }
 
-  uploadFile(event: any) {
-    console.log(this.schemesForm.value);
-  }
+  uploadFile(event: any) {}
 
   uploadImage(event: any) {
     const image = environment.imageApiUrl + event[0].fileName;
@@ -830,39 +763,39 @@ throw new Error('Method not implemented.');
   }
 
   saplingListForm!: FormGroup;
+  isNoSaplingNameFound: boolean = false;
 
   initSaplingListForm() {
     this.saplingListForm = this.fb.group({
       schemeSaplingId: [0],
       saplingId: [0],
-      saplingName: [
-        "",
-        [
-          this.validatorService.saplingNameExistsValidator(
-            this.saplingDataList
-          ),
-        ],
-      ],
+      saplingName: ["", this.externalValidationTrigger()],
       quantity: [
-        ,
-        [
-          Validators.required,
-          this.validatorService.validateQuantityGreaterThanZero(),
-        ],
+        null,
+        [this.validatorService.validateQuantityGreaterThanZero()],
       ],
     });
+  }
+
+  externalValidationTrigger() {
+    return (control: AbstractControl): ValidationErrors | null => {
+      if (this.isNoSaplingNameFound) {
+        return { saplingNameNotFound: true };
+      }
+
+      return null;
+    };
+  }
+
+  nodataFound(event: any) {
+    this.isNoSaplingNameFound = event.notFound;
+    this.saplingListForm.controls["saplingName"].setValue("");
+    this.saplingListForm.controls["saplingName"].markAsTouched();
   }
 
   saplingNameExistsValidator() {
     return (control: AbstractControl): ValidationErrors | null => {
       const saplingName = control.value;
-      console.log("sapling name", saplingName);
-
-      console.log(
-        this.saplingDataList.some(
-          (item: any) => item.saplingName == saplingName
-        )
-      );
 
       if (
         this.saplingDataList.some(
@@ -883,13 +816,21 @@ throw new Error('Method not implemented.');
     return !!control && control.invalid && (control.touched || control.dirty);
   }
   nosaplingControlHasErrors(controlName: string): boolean {
+    if (!this.noSaplingForm) {
+      return false; // Return a default value or handle appropriately
+    }
+
     const control = this.noSaplingForm.get(controlName);
 
     return !!control && control.invalid && (control.touched || control.dirty);
   }
 
   isValid(): boolean {
-    return this.saplingListForm.valid;
+    return (
+      this.saplingListForm.valid &&
+      this.saplingListForm.value.saplingName != "" &&
+      this.saplingListForm.value.quantity != null
+    );
   }
 
   validateQuantityGreaterThanZero(
@@ -924,16 +865,23 @@ throw new Error('Method not implemented.');
 
   // For scheme sapling list
   saplingNameChange(event: any) {
-    if (event && event.saplingName != null) {
-      this.saplingListForm.get("saplingId")?.setValue(event.saplingId);
-      this.saplingListForm.get("saplingName")?.setValue(event.saplingName);
+    this.saplingListForm.get("saplingId")?.setValue(event.saplingId);
+    this.saplingListForm.get("saplingName")?.setValue(event.saplingName);
 
-      this.selectedSapling = {
-        saplingId: event.saplingId,
-        saplingName: event.saplingName,
-      };
-      this.updateAddButtonState();
-    }
+    this.selectedSapling = {
+      saplingId: event.saplingId,
+      saplingName: event.saplingName,
+    };
+
+    this.noSaplingForm
+      .get("error")
+      ?.get("saplingForm")
+      ?.setValue(this.saplingListForm.value);
+
+    this.setValuesToNoSaplingform();
+    this.noSaplingForm.markAllAsTouched()
+
+    this.updateAddButtonState();
   }
 
   quantityChange(event: any) {
@@ -942,13 +890,18 @@ throw new Error('Method not implemented.');
     this.quantity = parseInt(event, 10);
     this.updateAddButtonState();
 
-    console.log(
-      this.saplingListForm,
-      this.getErrorMessageForsaplingControl("quantity"),
-      this.saplingListForm.value.quantity,
-      typeof this.saplingListForm.value.quantity,
-      this.saplingControlHasErrors("quantity")
-    );
+    console.log(this.noSaplingForm.get("error")?.get("saplingForm"));
+
+    this.noSaplingForm
+      .get("error")
+      ?.get("saplingForm")
+      ?.setValue(this.saplingListForm.value);
+
+    this.setValuesToNoSaplingform();
+    this.noSaplingForm.markAllAsTouched()
+
+    this;
+    // this.checkNosaplingError();
   }
 
   addSapling($event: any) {
@@ -956,16 +909,115 @@ throw new Error('Method not implemented.');
       this.schemesSaplingDataList.push(this.saplingListForm.value);
       this.initSaplingListForm();
       this.saplingEdit = false;
+      this.saplingEditList = [];
+      this.initNosaplingform()
       this.setValuesToNoSaplingform();
 
-      console.log(
-        "chemelist,",
-        this.schemesSaplingDataList,
-        this.noSaplingForm
-      );
       this.cdr.detectChanges();
       this.updateAddButtonState();
     }
+  }
+
+  saplingEdit: boolean = false;
+  saplingEditList: any = [];
+  noSaplingForm!: FormGroup;
+
+  initNosaplingform() {
+    this.noSaplingForm = this.fb.group({
+      error: this.fb.group({
+        isedit: [false], // Initial value for isedit
+        schemesaplingList: [[]],
+        saplingEditList: [],
+        saplingForm: [],
+      }),
+    });
+
+    this.noSaplingForm.get("error")?.setValidators(this.nosaplingvalidator());
+  }
+
+  setValuesToNoSaplingform() {
+    if (this.noSaplingForm && this.noSaplingForm.get("error")) {
+      const errorGroup = this.noSaplingForm.get("error");
+
+      if (errorGroup?.get("isedit")) {
+        errorGroup.get("isedit")!.setValue(this.saplingEdit);
+      }
+
+      if (errorGroup?.get("schemesaplingList")) {
+        errorGroup
+          .get("schemesaplingList")!
+          .setValue(this.schemesSaplingDataList);
+      }
+
+      if (errorGroup?.get("saplingEditList")) {
+        errorGroup.get("saplingEditList")!.setValue(this.saplingEditList);
+      }
+    }
+  }
+
+  nosaplingvalidator(): ValidatorFn {
+    return (control: AbstractControl): { [key: string]: any } | null => {
+      const expectedValue = {
+        schemeSaplingId: 0,
+        saplingId: 0,
+        saplingName: "",
+        quantity: null,
+      };
+
+      const { isedit, schemesaplingList, saplingForm, saplingEditList } =
+        control.value;
+
+      console.log("schemesaplingList:", schemesaplingList);
+      console.log("isEditScenario:", isedit);
+      console.log("saplingEditList:", saplingEditList);
+      console.log("saplingForm:", saplingForm);
+
+      const isSchemesaplingListEmpty =
+        schemesaplingList && schemesaplingList.length === 0;
+
+      const isEditSaplingNew =
+        saplingEditList &&
+        saplingEditList.length != 0 &&
+        saplingEditList.schemeSaplingId == 0;
+
+      const isEditSaplingExit =
+        saplingEditList &&
+        saplingEditList.length != 0 &&
+        saplingEditList.schemeSaplingId != 0;
+
+      const isAddSapling =
+        isedit == false &&
+        saplingForm.saplingName != expectedValue.saplingName &&
+        saplingForm.quantity != expectedValue.quantity;
+
+      console.log(
+        "second",
+        isAddSapling,
+        isEditSaplingNew,
+        "\n",
+        saplingForm.saplingName,
+        "!=",
+        expectedValue.saplingName,
+        "\n ",
+        saplingForm.quantity,
+        "!=",
+        expectedValue.quantity
+      );
+
+      if (isSchemesaplingListEmpty) {
+        return { noSapling: true };
+      } else if (isEditSaplingExit) {
+        return { editSapling: true };
+      } else if (isEditSaplingNew) {
+        return { uncompletedadd: true };
+      } else if (isAddSapling) {
+        console.log({ uncompletedadd: true });
+        
+        return { uncompletedadd: true };
+      }
+
+      return null;
+    };
   }
 
   private updateAddButtonState(): void {
@@ -989,24 +1041,9 @@ throw new Error('Method not implemented.');
   deleteButtonClick(event: any) {
     this.saplingListForm.markAllAsTouched();
 
-    console.log("event", event, this.saplingListForm);
-
     const { saplingId, saplingName, quantity, schemeSaplingId } = event.data;
 
-
     if (event.type === "delete") {
-      console.log(
-        "event",
-        event,
-        "saplingId",
-        saplingId,
-        "saplingName",
-        saplingName,
-        "quantity",
-        quantity,
-        "schemeSaplingId",
-        schemeSaplingId
-      );
       const currentDate = this.commonService.getCurrentDateTime(1);
 
       const deletePayload = {
@@ -1027,8 +1064,6 @@ throw new Error('Method not implemented.');
           .subscribe(
             (response: any) => {
               if (response && response["error"] === false) {
-                console.log("schemem is deleted");
-
                 this.querySchemeSaplingList.filters[0].fieldValue =
                   this.schemesForm.value.schemeId;
                 this.getSchemeSablingList(this.querySchemeSaplingList);
@@ -1043,29 +1078,44 @@ throw new Error('Method not implemented.');
         // this.cdr.detectChanges();
       }
     } else if (event.type === "edit") {
-      console.log("event", event);
-      // this.saplingEdit = true;
-      const updatedList = this.schemesSaplingDataList.filter(
-        (item) =>
-          item.saplingId !== saplingId ||
-          item.saplingName !== saplingName ||
-          item.quantity !== quantity ||
-          item.schemeSaplingId !== schemeSaplingId
-      );
-      this.saplingEdit = true;
-      this.setValuesToNoSaplingform();
-      this.checkNosaplingError();
+      this.initSaplingListForm();
 
-      this.saplingEditList = []
+      if (this.saplingEditList.length === 0) {
+        // this.saplingEdit = true;
+        const updatedList = this.schemesSaplingDataList.filter(
+          (item) =>
+            item.saplingId !== saplingId ||
+            item.saplingName !== saplingName ||
+            item.quantity !== quantity ||
+            item.schemeSaplingId !== schemeSaplingId
+        );
+        this.saplingEdit = true;
+
+        this.saplingEditList = {
+          saplingId: saplingId,
+          saplingName: saplingName,
+          quantity: quantity,
+          schemeSaplingId: schemeSaplingId,
+        };
+
+        this.schemesSaplingDataList = updatedList;
 
 
-      this.saplingListForm.get("schemeSaplingId")?.setValue(schemeSaplingId);
-      this.saplingListForm.get("saplingId")?.setValue(saplingId);
-      this.saplingListForm.get("saplingName")?.setValue(saplingName);
-      this.saplingListForm.get("quantity")?.setValue(quantity);
-
-      this.schemesSaplingDataList = updatedList;
-      this.cdr.detectChanges();
+        this.saplingListForm.get("schemeSaplingId")?.setValue(schemeSaplingId);
+        this.saplingListForm.get("saplingId")?.setValue(saplingId);
+        this.saplingListForm.get("saplingName")?.setValue(saplingName);
+        this.saplingListForm.get("quantity")?.setValue(quantity);
+        this.setValuesToNoSaplingform();
+        this.checkNosaplingError();
+        this.cdr.detectChanges();
+      } else {
+        this.alertService.show(
+          "warningNew",
+          "topCenter",
+          "At a time one sapling can be edit.",
+          3000
+        );
+      }
     }
 
     //   const { saplingId, saplingName, quantity, schemeSaplingId } = event.data;
@@ -1140,9 +1190,10 @@ throw new Error('Method not implemented.');
   }
 
   addSchemesOnClick(data: any) {
+
     this.schemesForm.markAllAsTouched();
+     
     this.checkNosaplingError();
-    console.log("fomr", this.noSaplingForm, this.saplingListForm);
 
     if (this.schemesForm.valid && this.schemesSaplingDataList.length >= 1) {
       const getEndTime = this.schemesForm.value["schemeEndTime"];
@@ -1197,6 +1248,7 @@ throw new Error('Method not implemented.');
   }
 
   multiIconClick(event: any) {
+    
     const schemeId = event.data.schemeId;
     const pincode = event.data.pincode;
     if (event.type == "edit") {
@@ -1205,6 +1257,7 @@ throw new Error('Method not implemented.');
       this.isSlideOverVisible = true;
       this.isEditScenario = true;
       this.initSaplingListForm();
+      this.initNosaplingform();
       // load the district area & scheme detail for that id
       this.getDistrictArea(pincode);
       this.getSchemeById(schemeId);
@@ -1215,7 +1268,7 @@ throw new Error('Method not implemented.');
     } else if (event.type == "delete") {
       this.isEditScenario = true;
       const queryDeleteParams = {
-        updated_by:  this.adminId,
+        updated_by: this.adminId,
         updated_on: this.commonService.getCurrentDateTime(1),
         is_deleted: true,
       };

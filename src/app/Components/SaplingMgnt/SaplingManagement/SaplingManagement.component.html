@@ -73,10 +73,16 @@
         <div class="bg-white pl-[12px] pr-[12px] transform transition-all py-7 sm:max-w-lg sm:w-full">
           <!-- Content of your Slide Over -->
           <!--  dropdowns for Circle, Division, Range, and Nursery -->
-          <HmDropdown label="Circle" placeHolder="Select Circle" class="w-full py-3 text-gray-500"></HmDropdown>
+          <HmDropdown label="Circle" placeHolder="Select Circle" class="w-full py-3 text-gray-500"
+          [value]="''" ></HmDropdown>
+
           <div class="py-1"></div>
-          <HmDropdown label="Division" placeHolder="Select Circle for Division" class="w-full py-3 text-gray-500"></HmDropdown>
+          <HmDropdown label="Division" placeHolder="Select Circle for Division" class="w-full py-3 text-gray-500"
+          listDisplayKey="value" listValueKey="key" [dataList]="this.dataLists" ></HmDropdown>
+
           <div class="py-1"></div>
+
+
           <HmDropdown label="Range" placeHolder="Select Division for Range" class="w-full py-3 text-gray-500"></HmDropdown>
           <div class="py-1"></div>
           <HmDropdown label="Nursery" placeHolder="Select Range for Nursery" class="w-full py-3 text-gray-500"></HmDropdown>
@@ -134,7 +140,7 @@
         </CustomPop>
 
         <CustomPop
-        [text]="'Tranfer To RO'"
+        [text]="'Tranfer to RO'"
         [variant]="'transfertoro'"
         [transform]="'normal'"
         [Size]="'lg'"
