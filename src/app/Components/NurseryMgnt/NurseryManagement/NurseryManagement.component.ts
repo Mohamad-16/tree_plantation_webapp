@@ -14,6 +14,8 @@ import { QueryParam } from "@app/Interface/QueryParams/query-param";
 import { NurseryService } from "@app/Services/NurseryMgnt/nursery.service";
 import { AlertService } from "@app/Services/Common/alert.service";
 import { ValidateService } from "@app/Services/Common/validate.service";
+import { UserService } from "@app/Services/UsersMgnt/User/user.service";
+import { RoService } from "@app/Services/UsersMgnt/RangeOfficer/ro.service";
 
 interface CircleItem {
   key: string;
@@ -27,6 +29,7 @@ interface CircleItem {
 })
 export class NurseryManagementComponent implements OnInit, OnDestroy {
   isSlideOverVisible = false;
+  adminData:any[]=[];
   roleHide:boolean = false;
   isSlideOverOpen: boolean= false;
   nurseryForm!: FormGroup;
@@ -42,6 +45,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   nurserySaplingDataList: any[] = [];
   quantity: number | null = null;
   submitted: boolean = false;
+  checklatLng:boolean = true;
   limit = 10;
   pageList = [10, 25, 50, 75, 100];
   total = 0;
@@ -58,7 +62,9 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     private authservice: AuthService,
     private commonService: CommonService,
     private alertService: AlertService,
-    private validService: ValidateService
+    private validService: ValidateService,
+    private userService: UserService,
+    private roService: RoService
   ) {}
 
   // Sapling Table column List
@@ -171,37 +177,9 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   // ngOnInit Function call
 
   ngOnInit(): void {
-    const circleList = ["chennai", "coimbatore", "selam"];
-
-    const divisionList = [
-      "chennai North",
-      "chennai South",
-      "coimbatore North",
-      "coimbatore South",
-      "selam North",
-      "selam South",
-    ];
-
-    const rangeList = [
-      "shollinganallur",
-      "koyambedu",
-      "gandhipuram",
-      "mettupalayam",
-      "yercadu",
-      "mettur",
-    ];
-
-    // Add unique IDs to each item in the arrays
-    let circle = this.transformArrayToObjects(circleList);
-    let division = this.transformArrayToObjects(divisionList);
-    let range = this.transformArrayToObjects(rangeList);
-
-    this.circleList.push(...circle);
-    this.divisionList.push(...division);
-    this.rangeList.push(...range);
-
     this.adminID = this.authservice.getAdminId()
     this.InicialForm();
+    this.InicialsetValue();
     this.getNurseryList();
     this.checkRole();
   }
@@ -221,8 +199,8 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
         ]),
       ],
       email: ["", Validators.compose([Validators.email, Validators.required])],
-      division: ["", Validators.required],
-      circle: ["", Validators.required],
+      division: [""],
+      circle: [""],
       range: ["", Validators.required],
       latLng: ["", Validators.required],
       addressLine1: [""],
@@ -231,6 +209,49 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     this.nurseryForm.markAsPristine();
     this.nurseryForm.markAsUntouched();
   }
+
+    //set values in the circle & division
+    InicialsetValue() {
+      this.circleList = [];
+      this.divisionList = [];
+      this.rangeList = [];
+      this.adminID = this.authservice.getAdminId();
+      this.userService.UserRODFODetils(this.adminID).subscribe(
+        (response: any) => {          
+          this.adminData.push(response.adminsDetail);
+          if (Array.isArray(this.adminData)) {
+            const admin = this.adminData[0];
+            this.circleList = [{
+              key: admin.workLocationCircle,
+              value: admin.workLocationCircle
+            }];
+            this.divisionList = [{
+              key: admin.workLocationDistrict,
+              value: admin.workLocationDistrict
+            }];                  
+            this.getRangeData(admin.workLocationDistrict);
+          }          
+        },
+        (error) => {
+          console.error(error, 'details page error');
+        }
+      );
+    }
+    
+    getRangeData(division:any){
+      this.loading = true;
+      this.roService.divisionbyRange(division).subscribe(
+        (response) => {          
+          this.loading = false;
+          const demoRange = response.rangeList;
+          const rangeList = demoRange.map((r:any) => ({ key: r.range, value: r.range }));
+          this.rangeList = rangeList;
+        },
+        (error) => {
+          console.error(error);
+        }
+      )
+    }
 
   // check & change role by ID
 
@@ -325,7 +346,12 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   // Lat and Lng Event
 
   latlngCheck(event: any) {
-    // console.log(event.target.value);
+    if(event){
+      this.checklatLng = false;
+    }
+    else{ 
+      this.checklatLng = true;
+    }
   }
 
   // Edit and Delete button
@@ -542,6 +568,9 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     this.nurserySaplingDataList = newArray.flat();
 
     if (this.nurseryForm.valid) {
+      this.nurseryForm.get('circle')?.setValue(this.circleList[0].value);          
+      this.nurseryForm.get('division')?.setValue(this.divisionList[0].value);
+      
       let payload = this.mapDataToPostFormat(this.nurseryForm.value);
       this.loading = true;
       this.nurseryService.addNursery(payload).subscribe(
@@ -573,22 +602,27 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
   // Function to map input data to the post method
   mapDataToPostFormat(inputData: any): any {
+    const latLngParts = inputData.latLng.split(',');
+    const latitude = parseFloat(latLngParts[0].trim());
+    const longitude = parseFloat(latLngParts[1].trim());
     return {
-      nursery_name: inputData.nurseryName || "",
-      nursery_name_tamil: inputData.nurseryNameTamil
-        ? inputData.nurseryNameTamil
-        : "",
+      nurseryName: inputData.nurseryName || "",
       owner: inputData.owner || "",
-      email_id: inputData.emailId || "",
-      mobile_number: Number(inputData.mobileNumber),
-      address_line1: inputData.addressLine1,
-      address_line2: inputData.addressLine2 ? inputData.addressLine1 : "",
+      emailId: inputData.email || "",
+      mobileNumber: Number(inputData.mobileNumber),
+      addressLine1: inputData.addressLine1,
+      addressLine2: inputData.addressLine2 ? inputData.addressLine1 : "",
       circle: inputData.circle,
-      division: inputData.division,
-      range: inputData.range,
+      district: inputData.division,
+      area: inputData.range,
+      latitude: latitude,
+      longtitude: longitude,
+      geo: { 
+        "lat": latitude,
+        "long": longitude 
+      }, 
       isActive: inputData.isActive,
       saplingDetails: this.nurserySaplingDataList,
-      updated_by: Number(this.adminID),
     };
   }
 
@@ -629,6 +663,9 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
     if (errors["indianMobile"]) {
       return "Invalid mobile number or Enter 10 digit.";
+    }
+    if (controlName === 'latLng') {
+      return "Please enter Latitude & Longitude value.";
     }
     return "";
   }
