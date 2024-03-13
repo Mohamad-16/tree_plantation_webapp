@@ -56,5 +56,17 @@ export class RoService {
       })
     );
   }
+
+  divisionbyRange(id: number): Observable<any> {                  
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+      
+    return this.http.get<any>(this.apiUrl + `user/rangeListByDivision?division=${id}`, {
+      headers: headers,                                        
+    });
+    
+  }
   
 }

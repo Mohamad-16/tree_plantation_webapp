@@ -46,7 +46,7 @@
           class="gap-[8px] flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25  bg-[#e2fbed]">
           <span
             class="w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-base-black text-xl text-left font-semibold font-'Inter' text-[20px] leading-[24.204544067382812px]">
-            {{ !isEditScenario ? "Add Ro" : "Edit RO" }}
+            {{ !isEditScenario ? "Create Ro" : "Update RO" }}
           </span>
           <HmButton (click)="closeSlideover($event); $event.preventDefault()" variant="transparent" class="w-20% flex"
             [isRoundButton]="false" size="xs" iconTrailing="i-[hm--xclose]">
@@ -198,7 +198,7 @@
                       [isRequired]="controlHasErrors('workLocationCircle' )" [disable]="true"
                       [requiredMsg]="getErrorMessageForControl('workLocationCircle')"
                       class="flex-col shrink-0 justify-start items-start flex-grow-1 w-full" listDisplayKey="value"
-                      listValueKey="key" formControlName="workLocationCircle">
+                      listValueKey="key" formControlName="workLocationCircle" [value]="circleList.length > 0 ? circleList[0].value : ''">
                     </HmDropdown>
 
 
@@ -206,10 +206,10 @@
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                     <HmDropdown label="Division" [dataList]="divisionList" placeHolder="Select the Division"
-                      [isRequired]="controlHasErrors('workLocationDistrict' )"
+                      [isRequired]="controlHasErrors('workLocationDistrict' )" [disable]="true"
                       [requiredMsg]="getErrorMessageForControl('workLocationDistrict')"
                       class="flex-col shrink-0 justify-start items-start flex-grow-1 w-full" listDisplayKey="value"
-                      listValueKey="key" formControlName="workLocationDistrict">
+                      listValueKey="key" formControlName="workLocationDistrict" [value]="divisionList.length > 0 ? divisionList[0].value : ''">
                     </HmDropdown>
 
 
@@ -219,10 +219,11 @@
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start">
                     <HmDropdown label="Range" [dataList]="rangeList" placeHolder="Select the Range"
-                      [isRequired]="controlHasErrors('workLocationArea' )"
-                      [requiredMsg]="getErrorMessageForControl('workLocationArea')"
+                      [isRequired]="controlHasErrors('areas' )"
+                      [requiredMsg]="getErrorMessageForControl('areas')"
+                      (onSelect)="areaChange($event)"
                       class="flex-col shrink-0 justify-start items-start flex-grow-1 w-full" listDisplayKey="value"
-                      listValueKey="key" formControlName="workLocationArea">
+                      listValueKey="key" formControlName="areas">
                     </HmDropdown>
 
 
@@ -269,7 +270,7 @@
             class="gap-[10px] flex flex-row w-[100%] min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center grow basis-0">
             <HmButton text="Cancel" size="sm" size="md" variant="transparent"
               class="flex-row shrink-0 justify-center items-center" (onClick)="cancelOnClick($event)"></HmButton>
-            <HmButton text="{{ isEditScenario ? 'Update' : 'Add' }}" size="sm" variant="success" textSize="sm"
+            <HmButton text="{{ isEditScenario ? 'Update' : 'Create' }}" size="sm" variant="success" textSize="sm"
               class="flex-row shrink-0 justify-center items-center" (onClick)="updateOnClick($event)"></HmButton>
           </div>
         </div>
