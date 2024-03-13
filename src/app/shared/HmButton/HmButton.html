@@ -15,7 +15,7 @@
 
       <ng-container *ngIf="text">
         <p
-          [ngClass]="[fontWeight ? fontWeight : 'font-medium', textSize ? textSize : 'text-base', iconLeading ? 'mt-[4px]' : '', ((iconLeading && iconLeading != '') || (iconTrailing && iconTrailing != '')) ? 'mx-1' : '']">
+          [ngClass]="[fontWeight ? fontWeight : 'font-medium', textSize ? textSize : 'text-base', iconLeading ? '' : '', ((iconLeading && iconLeading != '') || (iconTrailing && iconTrailing != '')) ? 'mx-1' : '']">
           {{ text }}
         </p>
       </ng-container>

@@ -18,6 +18,7 @@ export class UserdetailsComponent implements OnInit{
   userROdetailsData:any;
   userDFOdetails:any;
   userDFOdetailsData:any;
+  loading:boolean = false;
   constructor(private router: Router, private detailService: DetailService, private userService:UserService) {
     
   }  
@@ -36,8 +37,10 @@ export class UserdetailsComponent implements OnInit{
       const decryptedData = CryptoJS.AES.decrypt(encryptedData, 'details-user').toString(CryptoJS.enc.Utf8);
       const userData = JSON.parse(decryptedData);
       this.userDetails = userData;
+      this.loading = true;
       this.userService.getUserDetils(userData[0].event).subscribe(
         (response) => {
+          this.loading = false;
           this.userDetailsData = response.usersDetail;
           this.userDetailsData.is_active = this.userDetailsData?.is_active ? "Active" : "Inactive";
           this.userDetailsData.gender = this.userDetailsData?.gender.trim() === "1" ? "Female" : "Male";
@@ -57,9 +60,10 @@ export class UserdetailsComponent implements OnInit{
       const decryptedData = CryptoJS.AES.decrypt(encryptedData, 'details-RO-user').toString(CryptoJS.enc.Utf8);
       const userData = JSON.parse(decryptedData);
       this.userROdetails = userData;
-      
+      this.loading = true;
       this.userService.UserRODFODetils(userData[0].event).subscribe(
         (response) => {
+          this.loading = false;
           this.userROdetailsData = response.adminsDetail;
           this.userRoareas = this.userROdetails[0].areas;
           this.userROdetailsData.isActive = this.userROdetailsData?.isActive ? "Active" : "Inactive";
@@ -77,8 +81,10 @@ export class UserdetailsComponent implements OnInit{
       const decryptedData = CryptoJS.AES.decrypt(encryptedData, 'details-DFO-user').toString(CryptoJS.enc.Utf8);
       const userData = JSON.parse(decryptedData);
       this.userDFOdetails = userData;
+      this.loading = true;
       this.userService.UserRODFODetils(userData[0].event).subscribe(
-        (response) => {          
+        (response) => {     
+          this.loading = false;     
           this.userDFOdetailsData = response.adminsDetail;
           this.userDFOdetailsData.isActive = this.userDFOdetailsData?.isActive ? "Active" : "Inactive";
         },
