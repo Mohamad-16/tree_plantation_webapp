@@ -19,23 +19,27 @@ import { environment } from 'environments/environment';
 })
 export class SaplingDetailComponent {
   executedStatus: string = 'Pending';
+ // title style
 
-  headerFontSize: string = '14px'
-  headerFontWeight: string = '700'
-  headerTextColor: string = '#475467'
+ headerFontSize: string = "sm";
+ headerFontWeight: string = "";
+ headerTextColor: string = "text-[#475467]";
 
-  labelHeaderColor: string = '#475467'
-  labelHeaderFontSize: string = '14px'
-  labelHeaderFontWeight: string = '500'
+ // field style
 
-  labelTextColor: string = '#101828'
-  labelTextFontSize: string = '14px'
-  labelTextFontWeight: string = '600'
-  labeGap: string = 'gap-[2px]'
-  // header text
-  headerText: string = 'Nuresery'
-  badgeVarient: string = 'noIssue'
-  bageValue: string = 'text'
+ labelHeaderColor: string = "text-[#475467]";
+ labelHeaderFontSize: string = "sm";
+ labelHeaderFontWeight: string = "";
+ labelTextColor: string = "text-[#101828]";
+ labelTextFontSize: string = "sm";
+ labelTextFontWeight: string = "";
+ labeGap: string = "gap-[5px]";
+
+ // header text
+ headerText: string = "Nuresery";
+ badgeVarient: string = "noIssue";
+ bageValue: string = "text";
+
   saplingDataList: saplingList[] = []
   saplingDetailForm!: FormGroup;
 

@@ -26,6 +26,7 @@ export class SaplingManagementComponent implements OnInit {
   selectedRowIds: any = []
   dataList: any[] = [];
   dataLists: any[] = [];
+  dataListcircle:any[]=[];
   autoApproved: boolean | undefined;
   loading: boolean = false;
   queryOptions!: QueryParam
@@ -153,11 +154,11 @@ export class SaplingManagementComponent implements OnInit {
   constructor(public apiService: ApiService, private saplingService: SaplingServiceService, private authService: AuthService, private router: Router, private cdr: ChangeDetectorRef) {
 
   }
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
     const roleId = this.authService.getAdminRoleID()
     // Assign query parameters based on user role
     this.assignQueryParam(roleId);
-    this.division()
+    await this.circle();
     // Modify district filter if exists
     const districtFilter = this.queryOptions.filters.find(filter => filter.fieldName === "district");
     if (districtFilter) {
@@ -198,14 +199,37 @@ export class SaplingManagementComponent implements OnInit {
     }
   }
 
-  async division(){
-    const response = await this.apiService.getfilterdivision();
-    this.dataLists = response.divisionList.map((division: any) => {
-      return { value: division.division, key: division.division };
-    });
-    console.log("resss",this.dataLists);
+  async onCircleSelect(data:any) {
+    console.log("dataa",data);
+
+    try {
+      // Call your API to fetch divisions related to the selected circle
+      const response = await this.apiService.getfilterdivision(data.value);
+
+      console.log("dd",data.value);
+
+      console.log("resss",response);
+
+      // Update the division list based on the selected circle
+      this.dataLists = response.divisionList.map((division: any) => {
+        return { value: division.division, key: division.division };
+        console.log("resddd",this.dataLists);
+
+      });
+    } catch (error) {
+      console.error("Error fetching divisions:", error);
+      // Handle error
+    }
   }
 
+  async circle(){
+  const response = await this.apiService.getfiltercircle();
+  this.dataListcircle = response.divisionList.map((division: any)=>{
+    return { value: division.division, key: division.division };
+  });
+  console.log("rws",this.dataListcircle);
+
+  }
 
   tableOnSearch(event: any) {
 
