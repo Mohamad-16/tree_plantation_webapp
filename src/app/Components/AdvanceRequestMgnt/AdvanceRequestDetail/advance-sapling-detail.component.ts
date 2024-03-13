@@ -16,21 +16,24 @@ import { TimeFormatService } from '@app/Services/Common/time-formate.service';
   styleUrls: ['./advance-sapling-detail.component.css']
 })
 export class AdvanceSaplingDetailComponent implements OnInit {
- // title style
 
- headerFontSize: string = "sm";
- headerFontWeight: string = "";
- headerTextColor: string = "text-[#475467]";
+   // title style
 
- // field style
-
- labelHeaderColor: string = "text-[#475467]";
- labelHeaderFontSize: string = "sm";
- labelHeaderFontWeight: string = "";
- labelTextColor: string = "text-[#101828]";
- labelTextFontSize: string = "sm";
- labelTextFontWeight: string = "";
- labeGap: string = "gap-[5px]";
+   headerFontSize: string = "sm";
+   headerFontWeight: string = "600";
+   headerTextColor: string = "text-[#475467]";
+ 
+   // field style
+ 
+   labelHeaderColor: string = "text-[#475467]";
+   labelHeaderFontSize: string = "sm";
+   labelHeaderFontWeight: string = "500";
+   labelTextColor: string = "text-[#101828]";
+   labelTextFontSize: string = "sm";
+   labelTextFontWeight: string = "600";
+   labeGap: string = "gap-[5px]";
+ 
+ 
 
  // header text
  headerText: string = "Nuresery";

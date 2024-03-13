@@ -12,7 +12,7 @@
             <div class="flex flex-row w-[100%]">
                 <div class="flex flex-col min-w-[100%] h-[auto] lt-sm:h-fit shrink-0 justify-start items-start border-2 bg-white border-gray-350 rounded-3xl p-10"
                     >
-                    <div class="flex flex-row text-2xl text-green-900 w-[100%]">
+                    <div class="flex flex-row text-2xl font-semibold text-[#027A48] w-[100%]">
                         {{userDetailsData.fullName}}
                             
                         <span class="relative bottom-2 left-3">
@@ -28,7 +28,7 @@
                         <div
                             class="gap-[8px] mt-5 flex flex-row w-[100%] h-auto lt-sm:h-fit shrink-0 justify-start items-center self-stretch mb-5">
                             <span
-                                class="w-[100%] h-auto text-gray-600 text-[18px] lt-sm:h-fit shrink-0 justify-start items-start text-left leading-[20px]">
+                                class="w-[100%] h-auto text-gray-600 font-bold  text-[14px] lt-sm:h-fit shrink-0 justify-start items-start text-left leading-[20px]">
                                 {{ userDetailsData.userTypeId === 1 ? 'USER' : userDetailsData.userTypeId === 3 ?
                                 'FARMER' : 'ORGANIZATION' }} DETAILS
                             </span>
@@ -37,17 +37,17 @@
                         <div
                             class="gap-[0px] flex flex-row w-[100%] h-auto lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch mb-4">
                 
-                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Type'" [labelText]='userDetailsData.userTypeId === 1 ? "USER" : userDetailsData.userTypeId === 3 ? "FARMER" : "ORGANIZATION"' textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""> </LabelText>
-                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userDetailsData.fullName' [labelHeaderText]="userDetailsData.userTypeId === 2 ? 'Organization Name' : 'Full Name'" textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""></LabelText>                
-                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Email ID'" [labelText]='userDetailsData.emailId' textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""  ></LabelText>                
+                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Type'" [labelText]='userDetailsData.userTypeId === 1 ? "USER" : userDetailsData.userTypeId === 3 ? "FARMER" : "ORGANIZATION"' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"> </LabelText>
+                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userDetailsData.fullName' [labelHeaderText]="userDetailsData.userTypeId === 2 ? 'Organization Name' : 'Full Name'" textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>                
+                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Email ID'" [labelText]='userDetailsData.emailId' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"  ></LabelText>                
                         </div>
     
                         <div *ngIf="userDetailsData.userTypeId != 2"
                             class="gap-[0px] flex flex-row w-[100%] h-auto lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
                 
-                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Date Of Birth'" [labelText]='userDetailsData.dateOfBirth' textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""> </LabelText>
-                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userDetailsData.mobileNumber' [labelHeaderText]="'Mobile Number'" textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""></LabelText>                
-                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Gender'" [labelText]='userDetailsData.gender' textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""  ></LabelText>                
+                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Date Of Birth'" [labelText]='userDetailsData.dateOfBirth' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"> </LabelText>
+                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userDetailsData.mobileNumber' [labelHeaderText]="'Mobile Number'" textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>                
+                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Gender'" [labelText]='userDetailsData.gender' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"  ></LabelText>                
                         </div>
             
                     </div>
@@ -56,7 +56,7 @@
               
                         <div
                             class="gap-[8px] mt-5 flex flex-row w-[100%] h-auto lt-sm:h-fit shrink-0 justify-start items-center self-stretch mb-5">
-                            <span class="w-[100%] h-auto text-gray-600 text-[18px] lt-sm:h-fit shrink-0 justify-start items-start text-left leading-[20px]">
+                            <span class="w-[100%] h-auto text-gray-600 text-[14px] font-bold lt-sm:h-fit shrink-0 justify-start items-start text-left leading-[20px]">
                                LOCATION DETAILS
                             </span>                        
                         </div>  
@@ -64,9 +64,9 @@
                         <div
                             class="gap-[0px] flex flex-row w-[100%] h-auto lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch mb-4">
                 
-                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Pincode'" [labelText]='userDetailsData.pincode' textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""> </LabelText>
-                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userDetailsData.area' [labelHeaderText]="'Area'" textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""></LabelText>                
-                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'District'" [labelText]='userDetailsData.district' textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""  ></LabelText>                
+                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Pincode'" [labelText]='userDetailsData.pincode' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"> </LabelText>
+                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userDetailsData.area' [labelHeaderText]="'Area'" textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>                
+                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'District'" [labelText]='userDetailsData.district' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"  ></LabelText>                
                         </div>
     
                     </div>
@@ -75,7 +75,7 @@
               
                         <div
                             class="gap-[8px] mt-5 flex flex-row w-[100%] h-auto lt-sm:h-fit shrink-0 justify-start items-center self-stretch mb-5">
-                            <span class="w-[100%] h-auto text-gray-600 text-[18px] lt-sm:h-fit shrink-0 justify-start items-start text-left leading-[20px]">
+                            <span class="w-[100%] h-auto text-gray-600 text-[14px] lt-sm:h-fit shrink-0 justify-start items-start text-left leading-[20px]">
                                LAND DETAILS
                             </span>                        
                         </div>  
@@ -83,23 +83,23 @@
                         <div
                             class="gap-[0px] flex flex-row w-[100%] h-auto lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch mb-4">
                 
-                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Land Type'" [labelText]='"Govt Land"' textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""> </LabelText>
-                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='"Yes"' [labelHeaderText]="'Land Availability'" textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""></LabelText>                
-                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Fencing Availability'" [labelText]='"No"' textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""  ></LabelText>                
+                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Land Type'" [labelText]='"Govt Land"' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"> </LabelText>
+                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='"Yes"' [labelHeaderText]="'Land Availability'" textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>                
+                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Fencing Availability'" [labelText]='"No"' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"  ></LabelText>                
                         </div>
     
                         <div
                             class="gap-[0px] flex flex-row w-[100%] h-auto lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
     
                             <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelHeaderText]="'Pincode'"
-                                [labelText]='userDetailsData.pincode' textHeaderColor="text-gray-700" headerFontWeight=""
-                                textColor="" fontWeight=""> </LabelText>
+                                [labelText]='userDetailsData.pincode' textHeaderColor="text-[#475467]" headerfontWeight="600"
+                                textColor="text-[#101828]" fontWeight="600"> </LabelText>
                             <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userDetailsData.area'
-                                [labelHeaderText]="'Area'" textHeaderColor="text-gray-700" headerFontWeight="" textColor=""
-                                fontWeight=""></LabelText>
+                                [labelHeaderText]="'Area'" textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]"
+                                fontWeight="600"></LabelText>
                             <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelHeaderText]="'District'"
-                                [labelText]='userDetailsData.district' textHeaderColor="text-gray-700" headerFontWeight=""
-                                textColor="" fontWeight=""></LabelText>
+                                [labelText]='userDetailsData.district' textHeaderColor="text-[#475467]" headerfontWeight="600"
+                                textColor="text-[#101828]" fontWeight="600"></LabelText>
                         </div>
             
                     </div> -->
@@ -136,7 +136,7 @@
             <div class="flex flex-row w-[100%]">
                 <div
                     class="flex flex-col min-w-[100%] lt-sm:h-fit shrink-0 justify-start items-start border-2 bg-white border-gray-350 rounded-3xl p-10">
-                    <div class="flex flex-row text-2xl text-green-900 w-[100%]">
+                    <div class="flex flex-row text-2xl font-semibold text-[#027A48] w-[100%]">
                         {{userROdetailsData.firstName + " " + userROdetailsData.lastName }}
     
                         <span class="relative bottom-2 left-3">
@@ -152,7 +152,7 @@
                         <div
                             class="gap-[8px] mt-5 flex flex-row w-[100%] h-auto lt-sm:h-fit shrink-0 justify-start items-center self-stretch mb-5">
                             <span
-                                class="w-[100%] h-auto text-gray-600 text-[18px] lt-sm:h-fit shrink-0 justify-start items-start text-left leading-[20px]">
+                                class="w-[100%] h-auto text-gray-600 font-bold  text-[14px] lt-sm:h-fit shrink-0 justify-start items-start text-left leading-[20px]">
                                 RANGER OFFICER DETAILS
                             </span>                        
                         </div>  
@@ -160,23 +160,23 @@
                         <div
                             class="gap-[0px] flex flex-row w-[100%] h-auto lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch mb-4">
                 
-                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Type'" [labelText]='userROdetailsData.roleId === 2 ? "Range Officer" : "DFO"' textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""> </LabelText>
-                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userROdetailsData.departmentId' [labelHeaderText]="'User ID'" textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""></LabelText>                
-                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'First Name'" [labelText]='userROdetailsData.firstName' textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""  ></LabelText>                
+                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Type'" [labelText]='userROdetailsData.roleId === 2 ? "Range Officer" : "DFO"' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"> </LabelText>
+                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userROdetailsData.departmentId' [labelHeaderText]="'User ID'" textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>                
+                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'First Name'" [labelText]='userROdetailsData.firstName' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"  ></LabelText>                
                         </div>
     
                         <div
                             class="gap-[0px] flex flex-row w-[100%] h-auto lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
     
                             <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelHeaderText]="'Last Name'"
-                                [labelText]='userROdetailsData.lastName' textHeaderColor="text-gray-700" headerFontWeight=""
-                                textColor="" fontWeight=""> </LabelText>
+                                [labelText]='userROdetailsData.lastName' textHeaderColor="text-[#475467]" headerfontWeight="600"
+                                textColor="text-[#101828]" fontWeight="600"> </LabelText>
                             <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userROdetailsData.mobileNumber'
-                                [labelHeaderText]="'Mobile Number'" textHeaderColor="text-gray-700" headerFontWeight=""
-                                textColor="" fontWeight=""></LabelText>
+                                [labelHeaderText]="'Mobile Number'" textHeaderColor="text-[#475467]" headerfontWeight="600"
+                                textColor="text-[#101828]" fontWeight="600"></LabelText>
                             <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelHeaderText]="'Email ID'"
-                                [labelText]='userROdetailsData.emailId' textHeaderColor="text-gray-700" headerFontWeight=""
-                                textColor="" fontWeight=""></LabelText>
+                                [labelText]='userROdetailsData.emailId' textHeaderColor="text-[#475467]" headerfontWeight="600"
+                                textColor="text-[#101828]" fontWeight="600"></LabelText>
                         </div>
     
                     </div>
@@ -185,7 +185,7 @@
               
                         <div
                             class="gap-[8px] mt-5 flex flex-row w-[100%] h-auto lt-sm:h-fit shrink-0 justify-start items-center self-stretch mb-5">
-                            <span class="w-[100%] h-auto text-gray-600 text-[18px] lt-sm:h-fit shrink-0 justify-start items-start text-left leading-[20px]">
+                            <span class="w-[100%] h-auto text-gray-600 font-bold  text-[14px] lt-sm:h-fit shrink-0 justify-start items-start text-left leading-[20px]">
                                WORK LOCATION DETAILS
                             </span>                        
                         </div>  
@@ -200,9 +200,9 @@
                                     </span>                        
                                 </div>
                     
-                                <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Pincode'" [labelText]='data.pincode' textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""> </LabelText>
-                                <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='data.area' [labelHeaderText]="'Area'" textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""></LabelText>                
-                                <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'District'" [labelText]='data.district' textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""  ></LabelText>                
+                                <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Pincode'" [labelText]='data.pincode' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"> </LabelText>
+                                <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='data.area' [labelHeaderText]="'Area'" textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>                
+                                <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'District'" [labelText]='data.district' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"  ></LabelText>                
                             </div>
             
                     </div>
@@ -237,7 +237,7 @@
             <div class="flex flex-row w-[100%] h-[480px]">
                 <div
                     class="flex flex-col min-w-[100%] lt-sm:h-fit shrink-0 justify-start items-start border-2 bg-white border-gray-350 rounded-3xl p-10">
-                    <div class="flex flex-row text-2xl text-green-900 w-[100%]">
+                    <div class="flex flex-row text-xxl font-semibold text-[#027A48] w-[100%]">
                         {{userDFOdetailsData ? (userDFOdetailsData.firstName + " " + userDFOdetailsData.lastName) : '-'}}
     
                         <span class="relative bottom-2 left-3">
@@ -253,7 +253,7 @@
                         <div
                             class="gap-[8px] mt-5 flex flex-row w-[100%] h-auto lt-sm:h-fit shrink-0 justify-start items-center self-stretch mb-5">
                             <span
-                                class="w-[100%] h-auto text-gray-600 text-[18px] lt-sm:h-fit shrink-0 justify-start items-start text-left leading-[20px]">
+                                class="w-[100%] h-auto text-gray-600 font-bold  text-[14px] lt-sm:h-fit shrink-0 justify-start items-start text-left leading-[20px]">
                                 DIVISIONAL FOREST OFFICER DETAILS
                             </span>                        
                         </div>  
@@ -261,24 +261,24 @@
                         <div
                             class="gap-[0px] flex flex-row w-[100%] h-auto lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch mb-4">
                 
-                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Type'" [labelText]='userDFOdetailsData ? (userDFOdetailsData.roleId === 1 ? "DFO" : "Range Officer") : "-"' textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""> </LabelText>
-                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userDFOdetailsData ? (userDFOdetailsData.departmentId) : "-"' [labelHeaderText]="'User ID'" textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""></LabelText>                
-                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'First Name'" [labelText]='userDFOdetailsData ? (userDFOdetailsData.firstName) : "-"' textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""  ></LabelText>                
+                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Type'" [labelText]='userDFOdetailsData ? (userDFOdetailsData.roleId === 1 ? "DFO" : "Range Officer") : "-"' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"> </LabelText>
+                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userDFOdetailsData ? (userDFOdetailsData.departmentId) : "-"' [labelHeaderText]="'User ID'" textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>                
+                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'First Name'" [labelText]='userDFOdetailsData ? (userDFOdetailsData.firstName) : "-"' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"  ></LabelText>                
                         </div>
     
                         <div
                             class="gap-[0px] flex flex-row w-[100%] h-auto lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch mb-4">
                 
-                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Last Name'" [labelText]='userDFOdetailsData ? (userDFOdetailsData.lastName) : "-"' textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""> </LabelText>
-                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userDFOdetailsData ? (userDFOdetailsData.mobileNumber) : "-"' [labelHeaderText]="'Mobile Number'" textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""></LabelText>                
-                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Email ID'" [labelText]='userDFOdetailsData ? (userDFOdetailsData.emailId) : "-"' textHeaderColor="text-gray-700" headerFontWeight="" textColor="" fontWeight=""  ></LabelText>                
+                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Last Name'" [labelText]='userDFOdetailsData ? (userDFOdetailsData.lastName) : "-"' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"> </LabelText>
+                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userDFOdetailsData ? (userDFOdetailsData.mobileNumber) : "-"' [labelHeaderText]="'Mobile Number'" textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>                
+                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Email ID'" [labelText]='userDFOdetailsData ? (userDFOdetailsData.emailId) : "-"' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"  ></LabelText>                
                         </div>
     
                         <div
                             class="gap-[0px] flex flex-row w-[100%] h-auto lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
                             <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelHeaderText]="'Active From'"
-                                [labelText]='userDFOdetailsData ? (dateChange(userDFOdetailsData.updatedOn)) : "-"' textHeaderColor="text-gray-700"
-                                headerFontWeight="" textColor="" fontWeight=""></LabelText>
+                                [labelText]='userDFOdetailsData ? (dateChange(userDFOdetailsData.updatedOn)) : "-"' textHeaderColor="text-[#475467]"
+                                headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>
                         </div>
     
                     </div>
@@ -289,7 +289,7 @@
                         <div
                             class="gap-[8px] mt-5 flex flex-row w-[100%] h-auto lt-sm:h-fit shrink-0 justify-start items-center self-stretch mb-5">
                             <span
-                                class="w-[100%] h-auto text-gray-600 text-[18px] lt-sm:h-fit shrink-0 justify-start items-start text-left leading-[20px]">
+                                class="w-[100%] h-auto text-gray-600  font-bold  text-[14px] lt-sm:h-fit shrink-0 justify-start items-start text-left leading-[20px]">
                                 WORK LOCATION DETAILS
                             </span>
                         </div>
@@ -297,8 +297,8 @@
                         <div
                             class="gap-[0px] flex flex-row w-[100%] h-auto lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
                             <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelHeaderText]="'District'"
-                                [labelText]='userDFOdetailsData ? (userDFOdetailsData.workLocationDistrict) : "-"' textHeaderColor="text-gray-700"
-                                headerFontWeight="" textColor="" fontWeight=""></LabelText>
+                                [labelText]='userDFOdetailsData ? (userDFOdetailsData.workLocationDistrict) : "-"' textHeaderColor="text-[#475467]"
+                                headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>
                         </div>
                     </div>
     
