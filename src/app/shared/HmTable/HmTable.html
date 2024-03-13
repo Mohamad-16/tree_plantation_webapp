@@ -160,12 +160,20 @@
                                 {{ data[table.dataField] | date : 'short' }}
                               </div>
                             </ng-template> -->
-                            <ng-template [ngIf]="table.type === 'date'">
+                            <!-- <ng-template [ngIf]="table.type === 'date'">
                               <div class="group !text-[#475467] font-normal">
                                 <span class="rounded invisible absolute shadow-lg p-1 bg-gray-100 -mt-8">{{ data[table.dataField] | date: 'dd-MM-yyyy' }}</span>
                                 {{ data[table.dataField] | date: 'dd-MM-yyyy' }}
                               </div>
+                            </ng-template> -->
+
+                            <ng-template [ngIf]="table.type === 'date'">
+                              <div class="group !text-[#475467] font-normal">
+                                <span class="rounded invisible absolute shadow-lg p-1 bg-gray-100 -mt-8">{{ data[table.dataField] | date: 'dd MMM yyyy' }}</span>
+                                {{ data[table.dataField] | date: 'dd MMM yyyy' }}
+                              </div>
                             </ng-template>
+                            
                             
                             <ng-template [ngIf]="table.type == 'action'">
                               <div class="flex items-center">
