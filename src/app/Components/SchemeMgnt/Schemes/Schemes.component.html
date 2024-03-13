@@ -338,7 +338,7 @@
                     <HmAutocomplete [dataList]="this.saplingDataList" [variant]="'primary'" [label]="'Select Sapling'"
                       formControlName="saplingName" [displayKeyName]="'saplingName'" [placeHolder]="'Type to search...'"
                       class="flex-grow-1 w-full" [isRequired]="saplingControlHasErrors('saplingName')"
-                      [requiredMsg]="getErrorMessageForsaplingControl('saplingName')"
+                      [requiredMsg]="getErrorMessageForsaplingControl('saplingName')"  (noDataFound) = "nodataFound($event)"
                       (onClearInput)=" clearSapling($event) " (onSelectedItem)="saplingNameChange($event)"
                       [disable]="false">
                     </HmAutocomplete>
@@ -366,7 +366,7 @@
 
 
                 </div>
-                <ng-template [ngIf]="nosaplingControlHasErrors('error')">
+                <ng-template [ngIf]="nosaplingControlHasErrors('error') ">
                   <form action="" [formGroup]="noSaplingForm" class="w-full">
                     <HmLabel textColor="text-red-500" fontSize="sm" [text]="getErrorMessageForsaplingTableControl('error')"></HmLabel>
                   </form>

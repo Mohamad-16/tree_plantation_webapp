@@ -20,21 +20,23 @@ export class NurseryDetailComponent implements OnInit {
 
 
   
+  
   // title style
 
-  headerFontSize: string = 'sm'
-  headerFontWeight: string = ''
-  headerTextColor: string = 'text-gray-700'
+  headerFontSize: string = "sm";
+  headerFontWeight: string = "";
+  headerTextColor: string = "text-[#475467]";
 
   // field style
 
-  labelHeaderColor: string = 'text-gray-700'
-  labelHeaderFontSize: string = 'sm'
-  labelHeaderFontWeight: string = ''
-  labelTextColor: string = ''
-  labelTextFontSize: string = 'sm'
-  labelTextFontWeight: string = ''
-  labeGap: string = 'gap-[5px]'
+  labelHeaderColor: string = "text-[#475467]";
+  labelHeaderFontSize: string = "sm";
+  labelHeaderFontWeight: string = "";
+  labelTextColor: string = "text-[#101828]";
+  labelTextFontSize: string = "sm";
+  labelTextFontWeight: string = "";
+  labeGap: string = "gap-[5px]";
+
 
   // header text
   headerText: string = 'Nuresery'
