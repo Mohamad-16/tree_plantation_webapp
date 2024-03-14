@@ -30,7 +30,7 @@ export class LayoutComponent implements OnInit {
   alertTimeout: number = 5000;
 
   dropdownData: any;
-  profileImage: string = "";
+  profileImage: string = "assets/ProfileImage.jpg";
   ispopoveropen = false;
   public logoutPage: boolean = false;
 

@@ -57,13 +57,13 @@ export class RoService {
     );
   }
 
-  divisionbyRange(id: number): Observable<any> {                  
+  divisionbyRange(division: string): Observable<any> {                  
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
       
-    return this.http.get<any>(this.apiUrl + `user/rangeListByDivision?division=${id}`, {
+    return this.http.get<any>(this.apiUrl + `user/rangeListByDivision?division=${division}`, {
       headers: headers,                                        
     });
     

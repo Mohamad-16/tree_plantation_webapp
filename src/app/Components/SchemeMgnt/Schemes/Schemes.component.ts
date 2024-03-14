@@ -33,6 +33,7 @@ import { schemesSaplingsTableListSelect } from "@app/Interface/Schemes/schemesSa
 import { SchemeService } from "@app/Services/Schemes/scheme.service";
 import { TimeFormatService } from "@app/Services/Common/time-formate.service";
 import { Subscription, catchError, throwError } from "rxjs";
+import { MasterDataApiService } from "@app/Services/Common/MasterDataApi/master-data-api.service";
 
 @Component({
   selector: "schemes-component, SchemesComponent",
@@ -41,12 +42,10 @@ import { Subscription, catchError, throwError } from "rxjs";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SchemesComponent implements OnInit, OnDestroy {
-  onSubmit() {
-    throw new Error("Method not implemented.");
-  }
+  onSubmit() {}
   // loader
   loading: boolean = false;
-  roleHide:boolean = false;
+  roleHide: boolean = false;
   isSlideOverOpen: boolean = false;
   // table data
   columnList = [
@@ -92,7 +91,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
       columnIcon: "",
       isSorting: true,
       isAction: true,
-    }
+    },
   ];
   dataList: any;
 
@@ -100,41 +99,26 @@ export class SchemesComponent implements OnInit, OnDestroy {
   pageList = [10, 25, 50, 75, 100];
   total: number = 0;
 
-  districtList: any[] = [];
-  areaList: any[] = [];
-
   autoCompleteDataList: any[] = [];
-  isCreated: boolean = false;
-  buttonText: string = "";
 
-  public schemeDetails: any;
   isSlideOverVisible: boolean = false;
   isEditScenario: boolean = false;
+
+  // image handling
   isImageUpload: boolean = false;
   fileData: any = [];
   allowedTypes: any = ["image/png", "image/jpeg", "application/pdf"];
   allowedTypesImage: any = ["image/png", "image/jpeg", "image/jpg"];
 
-  eventStartDate: any;
-  eventEndDate: any;
-
-  fb: FormBuilder = new FormBuilder();
+  // add/edit form
+  fb!: FormBuilder;
   schemesForm!: FormGroup;
   imageForm!: FormGroup;
+  
+  noSaplingForm!: FormGroup;
+  saplingListForm!: FormGroup;
 
-  // selectedSapling: SchemesSaplingsTableList ;
-  schemesSaplingDataList: schemesSaplingsTableList[] = [];
-  selectedSapling: schemesSaplingsTableListSelect | null = null;
-  quantity: number | null = null;
-
-  saplingDataList: any;
-
-  adminId: number = 0;
-  roleId: number = 0;
-  workLocationDistrict: string = "";
-
-  private schemeTableListSubscription: Subscription | undefined;
-
+  //for scheme sapling table
   columnList2 = [
     {
       columnName: "Name",
@@ -161,15 +145,36 @@ export class SchemesComponent implements OnInit, OnDestroy {
       subStatus: "icon",
     },
   ];
+  circleList: any;
+  divisionalList: any;
+  rangeList: any;
+  saplingDataList: any;
+  schemesSaplingDataList: schemesSaplingsTableList[] = [];
+  selectedSapling: schemesSaplingsTableListSelect | null = null;
+  quantity: number | null = null;
 
-  isSelected: boolean = false;
-  selectedRowIds: any = [];
+  saplingEdit: boolean = false;
+  saplingEditList: any = [];
+
+  isNoSaplingNameFound: boolean = false;
+
+  // role base view change
+  adminId: number = 0;
+  roleId: number = 0;
+  workLocationDistrict: string = "";
+
+  // paginationlist
+  limit: number = 10;
+  index: number = 0;
+  searchBy: string = "";
+
+  private schemeTableListSubscription: Subscription | undefined;
 
   queryOptionsSchemes!: QueryParam;
 
   queryOptionsSaplings: QueryParam = {
     index: 0,
-    limit: 100,
+    limit: 1000,
     orderByTable: "saplings",
     orderByField: "saplingId",
     sort: "asc",
@@ -200,15 +205,6 @@ export class SchemesComponent implements OnInit, OnDestroy {
       },
     ],
   };
-
-  closeSlide(event: any) {
-    // Reset the flag once the slide-over is closed
-    this.isSlideOverOpen = false;
-  }
-
-  closeSlides() {
-    this.isSlideOverOpen = false; //  flag to close the slide-over component
-  }
 
   assignQueryParam(roleId: number) {
     switch (roleId) {
@@ -273,10 +269,6 @@ export class SchemesComponent implements OnInit, OnDestroy {
     }
   }
 
-  limit: number = 10;
-  index: number = 0;
-  searchBy: string = "";
-
   constructor(
     private route: Router,
     public apiService: ApiService,
@@ -287,7 +279,8 @@ export class SchemesComponent implements OnInit, OnDestroy {
     private commonService: CommonService,
     private validService: ValidateService,
     private cdr: ChangeDetectorRef,
-    private validatorService: ValidateService
+    private validatorService: ValidateService,
+    private masterDataService: MasterDataApiService
   ) {}
 
   ngOnInit(): void {
@@ -306,12 +299,9 @@ export class SchemesComponent implements OnInit, OnDestroy {
 
     this.getSchemeTableData(this.limit, this.index, this.searchBy);
     this.initSchmesForm();
-    this.checkRole();
-    this.getSaplingList(this.queryOptionsSaplings);
-    this.initSaplingListForm();
 
-    // this.initNosaplingform();
-    // this.setValuesToNoSaplingform();
+    this.checkRole();
+    this.initSaplingListForm();
   }
 
   getSchemeTableData(limit: number, index: number, searchBy: string) {
@@ -329,7 +319,6 @@ export class SchemesComponent implements OnInit, OnDestroy {
             this.loading = false;
 
             this.dataList = response.schemesList;
-
 
             this.total = response.total;
             this.cdr.detectChanges();
@@ -350,13 +339,14 @@ export class SchemesComponent implements OnInit, OnDestroy {
   }
 
   // check & change role by ID
-
-  checkRole(){
-    let roleID = this.authService.getAdminRoleID();      
-    if(roleID === 3){
+  checkRole() {
+    let roleID = this.authService.getAdminRoleID();
+    if (roleID === 3) {
       this.roleHide = true;
-      this.columnList = this.columnList.filter(column => column.type !== "Action");
-    }else{
+      this.columnList = this.columnList.filter(
+        (column) => column.type !== "Action"
+      );
+    } else {
       this.roleHide = false;
       this.columnList.push({
         type: "multiActionIcon",
@@ -366,55 +356,21 @@ export class SchemesComponent implements OnInit, OnDestroy {
         isAction: true,
         subStatus: "icon",
       } as any);
-    }    
-  }
-
-  getSaplingList(payload: QueryParam) {
-    this.schemesService.getSablingsList(payload).subscribe(
-      (response) => {
-        if (response) {
-          this.saplingDataList = [];
-          this.saplingDataList = response.saplingsList;
-
-          this.cdr.detectChanges();
-        }
-      },
-      (error) => {
-        console.error("Error:", error);
-      }
-    );
-  }
-
-  // load the district & area list
-  async getDistrictArea(pincode: number) {
-    try {
-      const response = await this.apiService.getPincodeDistrictAreaList(
-        pincode
-      );
-      // Check if response is defined and contains saplinglist
-      this.districtList = [];
-      this.areaList = [];
-      if (response && response.pincodesDetail) {
-        this.districtList = response.pincodesDetail.districtList.map(
-          (district: any) => ({ key: district, value: district })
-        );
-        this.areaList = response.pincodesDetail.areaList.map((area: any) => ({
-          key: area,
-          value: area,
-        }));
-      } else {
-        console.error(
-          "Invalid or missing pincodesDetail property in API response"
-        );
-      }
-    } catch (error) {
-      // Handle error here
-      console.error("Error fetching sapling table list:", error);
     }
   }
 
-  // add schemes
+  // load the circle list
+  getCircleList() {
+    this.masterDataService.getCircleList().subscribe((data: any) => {
+      this.circleList = data.circleList.map((item: any) => ({
+        key: item.circle,
+        value: item.circle,
+      }));
+      this.cdr.detectChanges();
+    });
+  }
 
+  // create new schemes
   addScheme(payload: createSchemes) {
     this.loading = true;
     this.schemesService.createScheme(payload).subscribe(
@@ -459,7 +415,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
       }
     );
   }
-
+  // update schemes
   editScheme(payload: createSchemes, id: number) {
     this.loading = true;
     this.schemesService.updateScheme(payload, id).subscribe(
@@ -505,7 +461,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
       }
     );
   }
-
+  //get scheme details by id
   getSchemeById(id: number) {
     this.querySchemeSaplingList.filters[0].fieldValue = id;
     this.schemesService
@@ -525,8 +481,9 @@ export class SchemesComponent implements OnInit, OnDestroy {
         }
       );
   }
-
+  // get scheme sapling details by scheme id
   getSchemeSablingList(payload: QueryParam) {
+    this.loading = true;
     this.schemesService
       .getSchemesSablingList(payload)
       .pipe(
@@ -537,6 +494,8 @@ export class SchemesComponent implements OnInit, OnDestroy {
       )
       .subscribe(
         (response: any) => {
+          this.loading = false;
+
           this.schemesSaplingDataList = [];
           this.assignSchemesSaplingDataList(
             this.mapToSchemesSaplingsTableList(response.schemeSaplingsList)
@@ -546,6 +505,37 @@ export class SchemesComponent implements OnInit, OnDestroy {
           console.error("Error fetching schemessAPLING table list:", error);
         }
       );
+  }
+  getSaplingDropDownList(): void {
+    this.schemesService.getSablingsList(this.queryOptionsSaplings).subscribe(
+      (response) => {
+        if (response) {
+          const saplingsLisResponse = response.saplingsList.map(
+            (sapling: any) => {
+              return {
+                ...sapling,
+                saplingId: parseInt(sapling.saplingId),
+              };
+            }
+          );
+
+          this.saplingDataList = [];
+          const saplingIdsToRemove = this.schemesSaplingDataList.map(
+            (item) => item.saplingId
+          );
+
+          this.saplingDataList = saplingsLisResponse.filter(
+            (sapling: any) =>
+              !saplingIdsToRemove.includes(parseInt(sapling.saplingId))
+          );
+
+          this.cdr.detectChanges();
+        }
+      },
+      (error) => {
+        console.error("Error:", error);
+      }
+    );
   }
 
   initSchmesForm() {
@@ -579,10 +569,25 @@ export class SchemesComponent implements OnInit, OnDestroy {
       circle: ["", Validators.required],
       area: ["", Validators.required],
       district: ["", Validators.required],
-      schemeStartDate: ["", Validators.required],
+      schemeStartDate: [
+        "",
+        [Validators.required, this.validatorService.notDayBeforeValidator()],
+      ],
       schemeEndDate: [null],
-      schemeStartTime: ["", Validators.required],
-      schemeEndTime: ["", Validators.required], // Corrected typo here
+      schemeStartTime: [
+        "",
+        [
+          Validators.required,
+          this.validatorService.notBeforeCurrentTimeValidator(),
+        ],
+      ],
+      schemeEndTime: [
+        "",
+        [
+          Validators.required,
+          this.validatorService.notBeforeOrEqualToCurrentTimeValidator(),
+        ],
+      ], // Corrected typo here
       profileImage: [""],
       organizerName: ["" || null],
       organizerMobileNumber: [
@@ -604,19 +609,31 @@ export class SchemesComponent implements OnInit, OnDestroy {
 
     this.imageForm.reset();
   }
-
-  validateSaplingDetails(): ValidatorFn {
-    return (control: AbstractControl): { [key: string]: boolean } | null => {
-      const saplingArray = control as FormArray;
-      const isValid = saplingArray && saplingArray.length > 0;
-      return isValid ? null : { noSaplingDetails: true };
-    };
+  initSaplingListForm() {
+    this.saplingListForm = this.fb.group({
+      schemeSaplingId: [0],
+      saplingId: [0],
+      saplingName: ["", this.externalValidationTrigger()],
+      quantity: [
+        null,
+        [this.validatorService.validateQuantityGreaterThanZero()],
+      ],
+    });
   }
 
-  checkNosaplingError() {
-    this.noSaplingForm.markAllAsTouched();
+  initNosaplingform() {
+    this.noSaplingForm = this.fb.group({
+      error: this.fb.group({
+        isedit: [false],
+        schemesaplingList: [[]],
+        saplingEditList: [],
+        saplingForm: [],
+      }),
+    });
 
-    // this.noSaplingForm.controls["error"].updateValueAndValidity();
+    this.noSaplingForm
+      .get("error")
+      ?.setValidators(this.validatorService.nosaplingvalidator());
   }
 
   // Function to check if a control has errors
@@ -624,7 +641,18 @@ export class SchemesComponent implements OnInit, OnDestroy {
     const control = this.schemesForm.get(controlName);
     return !!control && control.invalid && (control.touched || control.dirty);
   }
+  saplingControlHasErrors(controlName: string): boolean {
+    const control = this.saplingListForm.get(controlName);
+    return !!control && control.invalid && (control.touched || control.dirty);
+  }
 
+  nosaplingControlHasErrors(controlName: string): boolean {
+    if (!this.noSaplingForm) {
+      return false;
+    }
+    const control = this.noSaplingForm.get(controlName);
+    return !!control && control.invalid && (control.touched || control.dirty);
+  }
   // Function to get error message for a specific control
   getErrorMessageForControl(controlName: string): string {
     return this.validService.getErrorMessageForControl(
@@ -632,49 +660,36 @@ export class SchemesComponent implements OnInit, OnDestroy {
       this.schemesForm
     );
   }
+  getErrorMessageForsaplingControl(controlName: string): string {
+    return this.validService.getErrorMessageForControl(
+      controlName,
+      this.saplingListForm
+    );
+  }
+
   getErrorMessageForsaplingTableControl(controlName: string): string {
     return this.validService.getErrorMessageForControl(
       controlName,
       this.noSaplingForm
     );
   }
-  assignSchemesSaplingDataList(value: schemesSaplingsTableList[]): void {
-    this.schemesSaplingDataList = value;
-    this.cdr.detectChanges();
-  }
-
-  capitalizeFirstLetter(str: string): string {
-    return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
-  }
-
-  mapToSchemesSaplingsTableList(data: any[]): schemesSaplingsTableList[] {
-    if (!Array.isArray(data)) {
-      console.error("Data is not an array:", data);
-      return [];
-    }
-
-    // Now you can safely call map on data
-    return data.map((item) => ({
-      saplingId: parseInt(item.saplingId),
-      saplingName: item.saplingName || "",
-      quantity: item.saplingQuantity || 0,
-      schemeSaplingId: parseInt(item.schemeSaplingId),
-    }));
-  }
 
   assignValuesToSchemeForm(schemeData: any) {
+    this.setDivisionList(schemeData.circle);
+
+    this.setRangeList(schemeData.district);
+
     if (!schemeData) {
-      console.error("Error: schemeData is undefined.");
-      return; // Exit early if schemeData is undefined
+      return;
     }
 
     const currentDate = this.commonService.getCurrentDateTime(1);
 
     const schemeStartDate = schemeData.schemeStartDate
-      ? this.timeFormat.formatDate(schemeData.schemeStartDate)
+      ? this.timeFormat.formatDate1(schemeData.schemeStartDate)
       : null;
     const schemeEndDate = schemeData.schemeEndDate
-      ? this.timeFormat.formatDate(schemeData.schemeEndDate)
+      ? this.timeFormat.formatDate1(schemeData.schemeEndDate)
       : null;
 
     const schemeStartTimeValue = schemeData.schemeStartTime
@@ -688,24 +703,22 @@ export class SchemesComponent implements OnInit, OnDestroy {
       ? environment.imageApiUrl + schemeData.profileImage
       : "";
 
-    this.imageForm.get("image")?.setValue(image);
-    const imageControl = this.imageForm.get("image");
-    if (
-      imageControl &&
-      imageControl.value !== null &&
-      imageControl.value !== ""
-    ) {
-      this.isImageUpload = true;
-    }
+    const img = new Image();
+    img.onload = () => {
+      this.imageForm.get("image")?.setValue(image);
+    };
+    img.onerror = () => {
+      this.imageForm.get("image")?.setValue("");
+      this.isImageUpload = false;
+    };
+    img.src = image;
 
     // Assign values to form controls
     this.schemesForm.setValue({
       schemeId: schemeData.schemeId || null,
       schemeName: schemeData.schemeName || "",
-      attachment: "",
-      // attachment: schemeData.attachment || "",
-      // profileImage: schemeData.profileImage || "",
-      profileImage: "",
+      attachment: schemeData.attachment || "",
+      profileImage: schemeData.profileImage || "",
       description: schemeData.description || "",
       venue: schemeData.venue || "",
       addressLine1: schemeData.addressLine1 || "",
@@ -728,228 +741,16 @@ export class SchemesComponent implements OnInit, OnDestroy {
     this.cdr.detectChanges();
   }
 
-  addOnClick(event: any) {
-    this.initSaplingListForm();
-    this.isSlideOverVisible = !this.isSlideOverVisible;
-    this.initSchmesForm();
-    this.initImageForm();
-    this.getSaplingList(this.queryOptionsSaplings);
-    this.schemesSaplingDataList = [];
+  assignSchemesSaplingDataList(value: schemesSaplingsTableList[]): void {
+    this.schemesSaplingDataList = value;
+    this.getSaplingDropDownList();
+    this.setValuesToNoSaplingform();
     this.cdr.detectChanges();
-    this.isEditScenario = false;
-
-    this.initNosaplingform();
-    this.saplingEdit = false;
-  }
-
-  openDetailedView(event: any) {
-    const schemeId = event.schemeId;
-    this.schemesService.storeSchemeId(schemeId);
-    this.route.navigate(["layout/schemesDetail"]);
-  }
-
-  closeSlideover(event: any) {
-    this.isSlideOverVisible = false;
-  }
-
-  uploadFile(event: any) {}
-
-  uploadImage(event: any) {
-    const image = environment.imageApiUrl + event[0].fileName;
-    const imagepath = this.commonService.removePrefix(
-      image,
-      environment.imageApiUrl
-    );
-    this.schemesForm.get("profileImage")?.setValue(imagepath);
-    this.imageForm.get("image")?.setValue(image);
-    this.isImageUpload = true;
-  }
-
-  clearIconClick($event: Event) {
-    this.isImageUpload = !this.isImageUpload;
-  }
-
-  tableOnSearch(event: any) {
-    this.limit = 10;
-    this.index = 0;
-    this.searchBy = event.target.value;
-    this.getSchemeTableData(this.limit, this.index, this.searchBy);
-  }
-
-  saplingListForm!: FormGroup;
-  isNoSaplingNameFound: boolean = false;
-
-  initSaplingListForm() {
-    this.saplingListForm = this.fb.group({
-      schemeSaplingId: [0],
-      saplingId: [0],
-      saplingName: ["", this.externalValidationTrigger()],
-      quantity: [
-        null,
-        [this.validatorService.validateQuantityGreaterThanZero()],
-      ],
-    });
-  }
-
-  externalValidationTrigger() {
-    return (control: AbstractControl): ValidationErrors | null => {
-      if (this.isNoSaplingNameFound) {
-        return { saplingNameNotFound: true };
-      }
-
-      return null;
-    };
-  }
-
-  nodataFound(event: any) {
-    this.isNoSaplingNameFound = event.notFound;
-    this.saplingListForm.controls["saplingName"].setValue("");
-    this.saplingListForm.controls["saplingName"].markAsTouched();
-  }
-
-  saplingNameExistsValidator() {
-    return (control: AbstractControl): ValidationErrors | null => {
-      const saplingName = control.value;
-
-      if (
-        this.saplingDataList.some(
-          (item: any) => item.saplingName == saplingName
-        )
-      ) {
-        return null; // Validation passes
-      }
-
-      return { saplingNameNotFound: true }; // Validation fails
-    };
-  }
-
-  // Function to check if a control has errors
-  saplingControlHasErrors(controlName: string): boolean {
-    const control = this.saplingListForm.get(controlName);
-
-    return !!control && control.invalid && (control.touched || control.dirty);
-  }
-  nosaplingControlHasErrors(controlName: string): boolean {
-    if (!this.noSaplingForm) {
-      return false; // Return a default value or handle appropriately
-    }
-
-    const control = this.noSaplingForm.get(controlName);
-
-    return !!control && control.invalid && (control.touched || control.dirty);
-  }
-
-  isValid(): boolean {
-    return (
-      this.saplingListForm.valid &&
-      this.saplingListForm.value.saplingName != "" &&
-      this.saplingListForm.value.quantity != null
-    );
-  }
-
-  validateQuantityGreaterThanZero(
-    control: AbstractControl
-  ): ValidationErrors | null {
-    const quantity = control.value;
-    if (quantity <= 0) {
-      return { invalidQuantity: true };
-    }
-    return null;
-  }
-
-  clearSapling(event: any) {
-    if (event) {
-      // Check if the saplingId is 0 indicating new data, clear only sapling name
-      if (this.saplingListForm.get("saplingId")?.value === 0) {
-        this.saplingListForm.get("saplingName")?.setValue("");
-      } else {
-        // For existing data, clear only sapling name, retain the quantity
-        this.saplingListForm.get("saplingName")?.setValue("");
-      }
-      this.saplingListForm.get("saplingName")?.markAsTouched();
-    }
-  }
-
-  getErrorMessageForsaplingControl(controlName: string): string {
-    return this.validService.getErrorMessageForControl(
-      controlName,
-      this.saplingListForm
-    );
-  }
-
-  // For scheme sapling list
-  saplingNameChange(event: any) {
-    this.saplingListForm.get("saplingId")?.setValue(event.saplingId);
-    this.saplingListForm.get("saplingName")?.setValue(event.saplingName);
-
-    this.selectedSapling = {
-      saplingId: event.saplingId,
-      saplingName: event.saplingName,
-    };
-
-    this.noSaplingForm
-      .get("error")
-      ?.get("saplingForm")
-      ?.setValue(this.saplingListForm.value);
-
-    this.setValuesToNoSaplingform();
-    this.noSaplingForm.markAllAsTouched()
-
-    this.updateAddButtonState();
-  }
-
-  quantityChange(event: any) {
-    // this.saplingListForm.get("quantity")?.setValue(parseInt(event, 10));
-
-    this.quantity = parseInt(event, 10);
-    this.updateAddButtonState();
-
-    console.log(this.noSaplingForm.get("error")?.get("saplingForm"));
-
-    this.noSaplingForm
-      .get("error")
-      ?.get("saplingForm")
-      ?.setValue(this.saplingListForm.value);
-
-    this.setValuesToNoSaplingform();
-    this.noSaplingForm.markAllAsTouched()
-
-    this;
-    // this.checkNosaplingError();
-  }
-
-  addSapling($event: any) {
-    if (this.saplingListForm.valid) {
-      this.schemesSaplingDataList.push(this.saplingListForm.value);
-      this.initSaplingListForm();
-      this.saplingEdit = false;
-      this.saplingEditList = [];
-      this.initNosaplingform()
-      this.setValuesToNoSaplingform();
-
-      this.cdr.detectChanges();
-      this.updateAddButtonState();
-    }
-  }
-
-  saplingEdit: boolean = false;
-  saplingEditList: any = [];
-  noSaplingForm!: FormGroup;
-
-  initNosaplingform() {
-    this.noSaplingForm = this.fb.group({
-      error: this.fb.group({
-        isedit: [false], // Initial value for isedit
-        schemesaplingList: [[]],
-        saplingEditList: [],
-        saplingForm: [],
-      }),
-    });
-
-    this.noSaplingForm.get("error")?.setValidators(this.nosaplingvalidator());
   }
 
   setValuesToNoSaplingform() {
+    this.initNosaplingform();
+
     if (this.noSaplingForm && this.noSaplingForm.get("error")) {
       const errorGroup = this.noSaplingForm.get("error");
 
@@ -966,109 +767,90 @@ export class SchemesComponent implements OnInit, OnDestroy {
       if (errorGroup?.get("saplingEditList")) {
         errorGroup.get("saplingEditList")!.setValue(this.saplingEditList);
       }
-    }
-  }
 
-  nosaplingvalidator(): ValidatorFn {
-    return (control: AbstractControl): { [key: string]: any } | null => {
-      const expectedValue = {
-        schemeSaplingId: 0,
-        saplingId: 0,
-        saplingName: "",
-        quantity: null,
-      };
-
-      const { isedit, schemesaplingList, saplingForm, saplingEditList } =
-        control.value;
-
-      console.log("schemesaplingList:", schemesaplingList);
-      console.log("isEditScenario:", isedit);
-      console.log("saplingEditList:", saplingEditList);
-      console.log("saplingForm:", saplingForm);
-
-      const isSchemesaplingListEmpty =
-        schemesaplingList && schemesaplingList.length === 0;
-
-      const isEditSaplingNew =
-        saplingEditList &&
-        saplingEditList.length != 0 &&
-        saplingEditList.schemeSaplingId == 0;
-
-      const isEditSaplingExit =
-        saplingEditList &&
-        saplingEditList.length != 0 &&
-        saplingEditList.schemeSaplingId != 0;
-
-      const isAddSapling =
-        isedit == false &&
-        saplingForm.saplingName != expectedValue.saplingName &&
-        saplingForm.quantity != expectedValue.quantity;
-
-      console.log(
-        "second",
-        isAddSapling,
-        isEditSaplingNew,
-        "\n",
-        saplingForm.saplingName,
-        "!=",
-        expectedValue.saplingName,
-        "\n ",
-        saplingForm.quantity,
-        "!=",
-        expectedValue.quantity
-      );
-
-      if (isSchemesaplingListEmpty) {
-        return { noSapling: true };
-      } else if (isEditSaplingExit) {
-        return { editSapling: true };
-      } else if (isEditSaplingNew) {
-        return { uncompletedadd: true };
-      } else if (isAddSapling) {
-        console.log({ uncompletedadd: true });
-        
-        return { uncompletedadd: true };
+      if (errorGroup?.get("saplingForm")) {
+        errorGroup.get("saplingForm")!.setValue(this.saplingListForm.value);
       }
-
-      return null;
-    };
-  }
-
-  private updateAddButtonState(): void {
-    // Update the disabled state of the "Add" button
-    const addButton = document.querySelector(
-      ".add-button"
-    ) as HTMLButtonElement;
-    if (addButton) {
-      addButton.disabled = !this.isValid();
+      this.noSaplingForm.markAllAsTouched();
     }
   }
 
-  isExisting(): boolean {
-    return this.schemesSaplingDataList.some(
-      (item) =>
-        item.saplingId == this.saplingListForm.value.saplingId &&
-        item.saplingName == this.saplingListForm.value.saplingName
-    );
+  mapToSchemesSaplingsTableList(data: any[]): schemesSaplingsTableList[] {
+    if (!Array.isArray(data)) {
+      console.error("Data is not an array:", data);
+      return [];
+    }
+
+    // Now you can safely call map on data
+    return data.map((item) => ({
+      saplingId: parseInt(item.saplingId),
+      saplingName: item.saplingName || "",
+      quantity: item.saplingQuantity || 0,
+      schemeSaplingId: parseInt(item.schemeSaplingId),
+    }));
   }
 
-  deleteButtonClick(event: any) {
-    this.saplingListForm.markAllAsTouched();
+  addOnClick(event: any) {
+    this.initSaplingListForm();
+    this.isSlideOverVisible = !this.isSlideOverVisible;
+    this.getCircleList();
+    this.initSchmesForm();
+    this.initImageForm();
+    this.getSaplingDropDownList();
+    this.schemesSaplingDataList = [];
+    this.getSaplingDropDownList();
+    this.isEditScenario = false;
+    this.saplingEdit = false;
+  }
 
+  openDetailedView(event: any) {
+    const schemeId = event.schemeId;
+    this.schemesService.storeSchemeId(schemeId);
+    this.route.navigate(["layout/schemesDetail"]);
+  }
+
+  closeSlideover(event: any) {
+    this.isSlideOverVisible = false;
+  }
+
+  // scheme image upload
+  uploadImage(event: any) {
+    const image = environment.imageApiUrl + event[0].fileName;
+    const imagepath = this.commonService.removePrefix(
+      image,
+      environment.imageApiUrl
+    );
+    this.schemesForm.get("profileImage")?.setValue(event[0].fileName);
+    this.imageForm.get("image")?.setValue(image);
+    this.isImageUpload = true;
+  }
+
+  clearIconClick($event: Event) {
+    this.isImageUpload = !this.isImageUpload;
+  }
+
+  tableOnSearch(event: any) {
+    this.limit = 10;
+    this.index = 0;
+    this.searchBy = event.target.value;
+    this.getSchemeTableData(this.limit, this.index, this.searchBy);
+  }
+
+  multiIconButtonClick(event: any) {
+    this.saplingListForm.markAllAsTouched();
     const { saplingId, saplingName, quantity, schemeSaplingId } = event.data;
+    const updatedList = this.schemesSaplingDataList.filter(
+      (item) =>
+        item.saplingId !== saplingId ||
+        item.saplingName !== saplingName ||
+        item.quantity !== quantity ||
+        item.schemeSaplingId !== schemeSaplingId
+    );
 
     if (event.type === "delete") {
-      const currentDate = this.commonService.getCurrentDateTime(1);
-
-      const deletePayload = {
-        is_deleted: true,
-        updated_by: this.adminId,
-        updated_on: currentDate,
-      };
-
       if (schemeSaplingId !== 0) {
         this.schemesService
-          .deleteSchemes(deletePayload, schemeSaplingId)
+          .deleteSchemesSapling(schemeSaplingId)
           .pipe(
             catchError((error) => {
               console.error("Error deleting scheme:", error);
@@ -1078,6 +860,13 @@ export class SchemesComponent implements OnInit, OnDestroy {
           .subscribe(
             (response: any) => {
               if (response && response["error"] === false) {
+                this.alertService.show(
+                  "successNew",
+                  "topCenter",
+                  "Scheme deleted successfully",
+                  3000
+                );
+
                 this.querySchemeSaplingList.filters[0].fieldValue =
                   this.schemesForm.value.schemeId;
                 this.getSchemeSablingList(this.querySchemeSaplingList);
@@ -1085,25 +874,23 @@ export class SchemesComponent implements OnInit, OnDestroy {
             },
             (error) => {
               console.error("Error deleting scheme:", error);
+              this.alertService.show(
+                "dangerNew",
+                "topCenter",
+                "Failed to delete scheme sapling. Try again.",
+                3000
+              );
             }
           );
       } else {
-        // this.schemesSaplingDataList = updatedList;
-        // this.cdr.detectChanges();
+        this.schemesSaplingDataList = updatedList;
+        this.getSaplingDropDownList();
+
+        this.cdr.detectChanges();
       }
     } else if (event.type === "edit") {
-      this.initSaplingListForm();
-
       if (this.saplingEditList.length === 0) {
-        // this.saplingEdit = true;
-        const updatedList = this.schemesSaplingDataList.filter(
-          (item) =>
-            item.saplingId !== saplingId ||
-            item.saplingName !== saplingName ||
-            item.quantity !== quantity ||
-            item.schemeSaplingId !== schemeSaplingId
-        );
-        this.saplingEdit = true;
+        this.initSaplingListForm();
 
         this.saplingEditList = {
           saplingId: saplingId,
@@ -1112,16 +899,26 @@ export class SchemesComponent implements OnInit, OnDestroy {
           schemeSaplingId: schemeSaplingId,
         };
 
-        this.schemesSaplingDataList = updatedList;
+        if (this.saplingEditList.schemeSaplingId != 0) {
+          console.error(
+            this.saplingEditList.saplingId != 0,
+            this.saplingEditList.schemeSaplingId,
+            0
+          );
 
+          this.saplingEdit = true;
+        }
+
+        this.schemesSaplingDataList = updatedList;
+        this.getSaplingDropDownList();
 
         this.saplingListForm.get("schemeSaplingId")?.setValue(schemeSaplingId);
         this.saplingListForm.get("saplingId")?.setValue(saplingId);
         this.saplingListForm.get("saplingName")?.setValue(saplingName);
         this.saplingListForm.get("quantity")?.setValue(quantity);
-        
+
         this.setValuesToNoSaplingform();
-        this.checkNosaplingError();
+        // this.checkNosaplingError();
         this.cdr.detectChanges();
       } else {
         this.alertService.show(
@@ -1132,71 +929,6 @@ export class SchemesComponent implements OnInit, OnDestroy {
         );
       }
     }
-
-    //   const { saplingId, saplingName, quantity, schemeSaplingId } = event.data;
-
-    //   // Filter out the item that matches the provided saplingId, saplingName, and quantity
-    //   const updatedList = this.schemesSaplingDataList.filter(
-    //     (item) =>
-    //       item.saplingId !== saplingId ||
-    //       item.saplingName !== saplingName ||
-    //       item.quantity !== quantity
-    //   );
-
-    //   console.log("Fitered data",updatedList);
-
-    //   if (event.type === "delete") {
-    //     const adminID = this.authservice.getUserData()?.adminsDetail?.adminId;
-    //     const currentDate = this.commonService.getCurrentDateTime(1);
-
-    //     const deletePayload = {
-    //       is_deleted: true,
-    //       updated_by: adminID,
-    //       updated_on: currentDate,
-    //     };
-
-    //     if (schemeSaplingId !== 0) {
-    //       this.schemesService
-    //         .deleteSchemes(deletePayload, schemeSaplingId)
-    //         .pipe(
-    //           catchError((error) => {
-    //             console.error("Error deleting scheme:", error);
-    //             return throwError(error);
-    //           })
-    //         )
-    //         .subscribe(
-    //           (response: any) => {
-    //             if (response && response["error"] === false) {
-    //               this.schemesSaplingDataList = updatedList;
-    //               this.cdr.detectChanges();
-    //             }
-    //           },
-    //           (error) => {
-    //             console.error("Error deleting scheme:", error);
-    //           }
-    //         );
-    //     } else {
-    //       this.schemesSaplingDataList = updatedList;
-    //       this.cdr.detectChanges();
-    //     }
-    //   } else if (event.type === "edit") {
-    //     this.schemesSaplingDataList = updatedList;
-    //     this.cdr.detectChanges();
-    //     this.selectedSapling = {
-    //       saplingId: saplingId,
-    //       saplingName: saplingName,
-    //     };
-    //     this.quantity = quantity;
-    //   }
-    // this.saplingListForm.markAllAsTouched();
-  }
-
-  pincodeChange(event: any) {
-    if (event.toString().length == 6) {
-      this.schemesForm.controls["pincode"].setValue(parseInt(event));
-
-      this.getDistrictArea(event);
-    }
   }
 
   // bottom button
@@ -1205,15 +937,15 @@ export class SchemesComponent implements OnInit, OnDestroy {
   }
 
   addSchemesOnClick(data: any) {
-
     this.schemesForm.markAllAsTouched();
-     
-    this.checkNosaplingError();
 
-    if (this.schemesForm.valid && this.schemesSaplingDataList.length >= 1) {
+    if (
+      this.schemesForm.valid &&
+      this.schemesSaplingDataList.length >= 1 &&
+      this.noSaplingForm.valid
+    ) {
       const getEndTime = this.schemesForm.value["schemeEndTime"];
       const getStartTime = this.schemesForm.value["schemeStartTime"];
-
       const endTime = this.timeFormat.convert12to24(getEndTime);
       const startTime = this.timeFormat.convert12to24(getStartTime);
 
@@ -1250,6 +982,35 @@ export class SchemesComponent implements OnInit, OnDestroy {
     }
   }
 
+  onDivisionSelect(event: any) {
+    this.setRangeList(event.valuekey);
+  }
+
+  setRangeList(division: string) {
+    this.masterDataService
+      .getRangeListByDivision(division)
+      .subscribe((data: any) => {
+        this.rangeList = data.rangeList.map((item: any) => ({
+          key: item.range,
+          value: item.range,
+        }));
+      });
+  }
+  setDivisionList(circle: string) {
+    this.masterDataService
+      .getDivisionListByCircle(circle)
+      .subscribe((data: any) => {
+        this.divisionalList = data.divisionList.map((item: any) => ({
+          key: item.division,
+          value: item.division,
+        }));
+      });
+  }
+
+  onCircleSelect(event: any) {
+    this.setDivisionList(event.valuekey);
+  }
+
   pageOnChange(event: any) {
     this.limit = event.listPerPage;
     this.index = (event.activePage - 1) * 10;
@@ -1263,42 +1024,61 @@ export class SchemesComponent implements OnInit, OnDestroy {
   }
 
   multiIconClick(event: any) {
-    
     const schemeId = event.data.schemeId;
     const pincode = event.data.pincode;
     if (event.type == "edit") {
       this.initSchmesForm();
-      this.initImageForm();
-      this.isSlideOverVisible = true;
-      this.isEditScenario = true;
       this.initSaplingListForm();
       this.initNosaplingform();
-      // load the district area & scheme detail for that id
-      this.getDistrictArea(pincode);
+
+      this.getSaplingDropDownList();
+
+      this.initImageForm();
+
+      this.isSlideOverVisible = true;
+      this.isEditScenario = true;
+      this.getCircleList();
+
       this.getSchemeById(schemeId);
 
-      this.getSaplingList(this.queryOptionsSaplings);
       this.querySchemeSaplingList.filters[0].fieldValue = schemeId;
       this.getSchemeSablingList(this.querySchemeSaplingList);
     } else if (event.type == "delete") {
       this.isEditScenario = true;
+
       const queryDeleteParams = {
         updated_by: this.adminId,
         updated_on: this.commonService.getCurrentDateTime(1),
         is_deleted: true,
       };
-      this.schemesService.deleteSchemes(queryDeleteParams, schemeId);
+      this.loading = true;
 
-      this.limit = 10;
-      this.index = 0;
-      this.searchBy = "";
-      this.getSchemeTableData(this.limit, this.index, this.searchBy);
+      this.schemesService
+        .deleteSchemes(queryDeleteParams, schemeId)
+        .subscribe((response: any) => {
+          this.loading = false;
+          if (response && response["error"] === false) {
+            this.limit = 10;
+            this.index = 0;
+            this.searchBy = "";
+            this.getSchemeTableData(this.limit, this.index, this.searchBy);
+
+            this.alertService.show(
+              "successNew",
+              "topCenter",
+              "Scheme deleted successfully",
+              3000
+            );
+          } else if (response && response["error"] === true) {
+            this.alertService.show(
+              "dangerNew",
+              "topCenter",
+              "Failed to delete scheme. Try again.",
+              3000
+            );
+          }
+        });
     }
-  }
-
-  handleRowCheckboxChange(selectedRowIds: any[], checked: boolean) {
-    this.isSelected = true;
-    this.selectedRowIds = selectedRowIds;
   }
 
   ngOnDestroy() {
@@ -1306,5 +1086,95 @@ export class SchemesComponent implements OnInit, OnDestroy {
     if (this.schemeTableListSubscription) {
       this.schemeTableListSubscription.unsubscribe();
     }
+  }
+
+  // In auto completed component sapling name notfound
+  nodataFound(event: any) {
+    this.isNoSaplingNameFound = event.notFound;
+    this.saplingListForm.controls["saplingName"].setValue("");
+    this.saplingListForm.controls["saplingName"].markAsTouched();
+  }
+
+  clearSapling(event: any) {
+    if (event) {
+      if (this.saplingListForm.get("saplingId")?.value === 0) {
+        this.saplingListForm.get("saplingName")?.setValue("");
+      } else {
+        this.saplingListForm.get("saplingName")?.setValue("");
+      }
+      this.saplingListForm.get("saplingName")?.markAsTouched();
+    }
+  }
+
+  externalValidationTrigger() {
+    return (control: AbstractControl): ValidationErrors | null => {
+      if (this.isNoSaplingNameFound) {
+        return { saplingNameNotFound: true };
+      }
+
+      return null;
+    };
+  }
+  // For scheme sapling list
+  saplingNameChange(event: any) {
+    this.saplingListForm.get("saplingId")?.setValue(event.saplingId);
+    this.saplingListForm.get("saplingName")?.setValue(event.saplingName);
+    this.selectedSapling = {
+      saplingId: event.saplingId,
+      saplingName: event.saplingName,
+    };
+    this.setValuesToNoSaplingform();
+    this.updateAddButtonState();
+  }
+
+  quantityChange(event: any) {
+    this.quantity = parseInt(event, 10);
+    this.updateAddButtonState();
+    this.setValuesToNoSaplingform();
+  }
+
+  addSapling($event: any) {
+    if (this.saplingListForm.valid) {
+      this.schemesSaplingDataList.push(this.saplingListForm.value);
+      this.getSaplingDropDownList();
+      this.initSaplingListForm();
+      this.saplingEdit = false;
+      this.saplingEditList = [];
+      this.setValuesToNoSaplingform();
+      this.cdr.detectChanges();
+      this.updateAddButtonState();
+    }
+  }
+
+  // button enable
+  isValid(): boolean {
+    return (
+      this.saplingListForm.valid &&
+      this.saplingListForm.value.saplingName != "" &&
+      this.saplingListForm.value.quantity != null
+    );
+  }
+  isExisting(): boolean {
+    return this.schemesSaplingDataList.some(
+      (item) =>
+        item.saplingId == this.saplingListForm.value.saplingId &&
+        item.saplingName == this.saplingListForm.value.saplingName
+    );
+  }
+  updateAddButtonState(): void {
+    const addButton = document.querySelector(
+      ".add-button"
+    ) as HTMLButtonElement;
+    if (addButton) {
+      addButton.disabled = !this.isValid();
+    }
+  }
+
+  closeSlide(event: any) {
+    this.isSlideOverOpen = false;
+  }
+
+  closeSlides() {
+    this.isSlideOverOpen = false;
   }
 }
