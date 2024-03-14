@@ -3,7 +3,7 @@
 import { Injectable } from "@angular/core";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { BehaviorSubject, Observable, catchError, tap } from "rxjs";
-import { QueryParam, multiApproval, multiReject } from "./Interface/QueryParams/query-param";
+import { QueryParam3, QueryParam, multiApproval, multiReject } from "./Interface/QueryParams/query-param";
 import { QueryDeleteParam } from "./Interface/QueryParams/query-delete-param";
 import CryptoJS from 'crypto-js';
 import { addDFO } from "./Interface/Dfo/addDFO";
@@ -665,6 +665,24 @@ export class ApiService {
       throw error;
     }
   }
+
+
+  async filtercircledivisionrange(payload: QueryParam3): Promise<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.post<any>(this.apiUrl + `webAdmin/sapReqList`, payload, {
+        headers: headers,
+      }).toPromise();
+      return response;
+    } catch (error) {
+      console.error('Error in get sabling list:', error);
+      throw error;
+    }
+  }
   // async getUserManagementRO(): Promise<any> {
   //   const headers = new HttpHeaders({
   //     'content-type': 'application/json',
@@ -914,6 +932,24 @@ export class ApiService {
 
     try {
       const response = await this.http.get<any>(this.apiUrl + 'webAdmin/divisionList', {
+        headers: headers,
+      }).toPromise();
+
+      // You can modify the response here if needed
+      return response;
+    } catch (error) {
+      throw error; // Rethrow the error to be handled by the calling code
+    }
+  }
+
+  async getfilterrange(division:string): Promise<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    try {
+      const response = await this.http.get<any>(this.apiUrl + `user/rangeListByDivision?division=${division}`, {
         headers: headers,
       }).toPromise();
 

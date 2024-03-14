@@ -93,18 +93,7 @@
               <div
                 class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
               >
-                <LabelText
-                  [gap]="labeGap"
-                  class="w-[50%] flex flex-col"
-                  [labelHeaderText]="'Event End Date'"
-                  [textHeaderColor]="labelHeaderColor"
-                  [headerFontWeight]="labelHeaderFontWeight"
-                  [headerFontSize]="labelHeaderFontSize"
-                  [textColor]="labelTextColor"
-                  [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize"
-                  formControlName="eventEndDate"
-                ></LabelText>
+
                 <LabelText
                   [gap]="labeGap"
                   class="w-[50%] flex flex-col"
@@ -117,10 +106,6 @@
                   [fontSize]="labelTextFontSize"
                   formControlName="eventStartTime"
                 ></LabelText>
-              </div>
-              <div
-                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
-              >
                 <LabelText
                   [gap]="labeGap"
                   class="w-[50%] flex flex-col"
@@ -134,6 +119,9 @@
                   formControlName="eventEndTime"
                 ></LabelText>
               </div>
+
+
+
             </div>
           </div>
 
@@ -303,7 +291,7 @@
                 [textColor]="labelTextColor"
                 [fontWeight]="labelTextFontWeight"
                 [fontSize]="labelTextFontSize"
-                formControlName="waterFacility"
+                formControlName="waterFacilitys"
               ></LabelText>
             </div>
             <div
@@ -331,7 +319,7 @@
                 [textColor]="labelTextColor"
                 [fontWeight]="labelTextFontWeight"
                 [fontSize]="labelTextFontSize"
-                formControlName="fencing"
+                formControlName="fencings"
               ></LabelText>
             </div>
           </div>
@@ -621,13 +609,21 @@
                   [fontWeight]="headerFontWeight"
                   [textColor]="headerTextColor"
                 ></HmLabel>
-                <HmImage
-                  radius="none"
-                  objectFit="cover"
-                  height="80px"
-                  width="80px"
-                  formControlName="photo"
-                ></HmImage>
+                <!-- <div class="container" *ngIf="saplingDetailForm.get('planting_images')?.value.length > 0">
+                  <div class="row">
+                    <div class="col" *ngFor="let imageUrl of saplingDetailForm.get('planting_images')?.value">
+                      <img [src]="imageUrl" alt="Planting Image" class="img-fluid">
+                    </div>
+                  </div>
+                </div> -->
+                <div *ngFor="let image of saplingDetailForm.get('planting_images')?.value">
+                  <img [src]="getImageUrl(image)" />
+              </div>
+
+
+
+
+
               </div>
             </div>
           </ng-container>

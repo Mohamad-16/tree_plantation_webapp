@@ -14,15 +14,17 @@ export class AuthService {
   dataUpdated$ = this.dataUpdatedSource.asObservable();
 
   isLoggedIn: boolean = false;
+  adminId:string='';
 
 
   constructor() {}
 
   storeUserData(data: any) {
+    console.log(data,"gdvbbbcdbhy");
     const adminsDetail = {
       adminID: data["adminId"],
       roleId: data["roleId"],
-      workLocationDistrict : data["workLocationDistrict"]
+      workLocationDistrict : data["workLocationDistrict"],
     };
     console.log("Admin",adminsDetail);
 
@@ -57,12 +59,10 @@ export class AuthService {
         this.encryptionKey
       );
       const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
-
+      this.adminId = decryptedData.adminID;
       return decryptedData.adminID;
     }
     return null;
-
-
   }
 
   getWorkLocationDistrict(): any {

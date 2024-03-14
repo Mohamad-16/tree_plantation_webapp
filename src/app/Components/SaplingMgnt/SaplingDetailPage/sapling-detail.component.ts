@@ -90,8 +90,8 @@ export class SaplingDetailComponent {
       eventEndTime: [],
       location: [""],
       landAvailablity: [""],
-      waterFacility: [""],
-      fencing: [false],
+      waterFacilitys: [""],
+      fencings: [""],
       requestedLatitude: [],
       requestedLongitude: [],
       attachment: [""],
@@ -142,8 +142,25 @@ export class SaplingDetailComponent {
       longtitude: [],
       owner: [""],
       userType: [""],
+      first_name: [''],
+      role:[''],
+      last_name:[''],
+      circle:[''],
+      division:[''],
+      ranges:[''],
+      planting_images:[['']]
     });
   }
+
+  getImageUrl(image: string): string {
+    console.log('img',image);
+
+    const baseUrl = environment.imageApiUrl;
+    console.log("baseurl",baseUrl);
+     // Assuming this is the base URL for your images
+    return `${baseUrl}/ ${image}`;
+  }
+
 
   breadCrumbList = [
     {
@@ -206,6 +223,8 @@ export class SaplingDetailComponent {
       console.error("Error: saplingData is undefined.");
       return;
     }
+    console.log("saplingimagfe",saplingData);
+
     const eventStartDate = saplingData.eventStartDate
       ? this.timeFormat.formatDate(saplingData.eventStartDate)
       : "";
@@ -235,7 +254,8 @@ export class SaplingDetailComponent {
     const profileImageUrl = saplingData.photo
       ? baseUrl + saplingData.photo
       : "assets/forest1.png"; // Concatenate with baseUrl if necessary
-
+      const waterFacilitys= saplingData.waterFacility ? 'Yes' : 'No';
+      const fencings = saplingData.fencing ? 'Yes' : 'No';
     // Assign values to form controls
     this.saplingDetailForm.setValue({
       saplingRequestId: saplingData.saplingRequestId || "",
@@ -247,8 +267,8 @@ export class SaplingDetailComponent {
       eventEndTime: eventEndTimeValue,
       location: saplingData.location || "",
       landAvailablity: saplingData.landAvailablity || null,
-      waterFacility: saplingData.waterFacility || null,
-      fencing: saplingData.fencing || null,
+      waterFacilitys: waterFacilitys ,
+      fencings: fencings,
       requestedLatitude: saplingData.requestedLatitude || null,
       requestedLongitude: saplingData.requestedLongitude || null,
       attachment: saplingData.attachment || null,
@@ -299,10 +319,18 @@ export class SaplingDetailComponent {
       longtitude: saplingData.longtitude || null,
       owner: saplingData.owner || "",
       userType: saplingData.userType || "",
+      first_name: saplingData.first_name || '',
+      last_name: saplingData.last_name || '',
+      role: saplingData.role || '',
+      division: saplingData.division || '',
+      circle : saplingData.circle || '',
+      ranges : saplingData.ranges || '',
+      planting_images :saplingData.planting_images
     });
 
     this.setBadgeValue(saplingData.executedStatus);
     this.cdr.detectChanges();
+
   }
 
   setBadgeValue(executedStatus: string) {
@@ -333,6 +361,7 @@ export class SaplingDetailComponent {
   cancelOnClick(event: any) {
     this.router.navigate(["layout/saplingmanagement"]);
   }
+  
 
   breadCrumbData(event: any) {
     this.router.navigate([event.href]);

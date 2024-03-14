@@ -22,9 +22,9 @@ export class AdvanceSaplingDetailComponent implements OnInit {
    headerFontSize: string = "sm";
    headerFontWeight: string = "600";
    headerTextColor: string = "text-[#475467]";
- 
+
    // field style
- 
+
    labelHeaderColor: string = "text-[#475467]";
    labelHeaderFontSize: string = "sm";
    labelHeaderFontWeight: string = "500";
@@ -32,8 +32,8 @@ export class AdvanceSaplingDetailComponent implements OnInit {
    labelTextFontSize: string = "sm";
    labelTextFontWeight: string = "600";
    labeGap: string = "gap-[5px]";
- 
- 
+
+
 
  // header text
  headerText: string = "Nuresery";
@@ -82,17 +82,17 @@ export class AdvanceSaplingDetailComponent implements OnInit {
       eventEndTimee: [],
       location: [''],
       landAvailablity: [''],
-      waterFacility: [''],
-      fencing: [false],
+      waterFacilitys: [''],
+      fencings: [false],
       requestedLatitude: [''],
       requestedLongitude: [''],
       attachment: [''],
       nurseryId: [''],
-      requestedOn: [''],
+      requestedOnn: [''],
       assignedTo: [''],
       executedStatus: [''],
       approvedBy: [''],
-      approvedOn: [''],
+      approvedOnn: [''],
       collectedDate: [''],
       currentBooking: [''],
       description: [''],
@@ -133,7 +133,14 @@ export class AdvanceSaplingDetailComponent implements OnInit {
       latitude: [''],
       longtitude: [''],
       owner: [''],
-      userType: ['']
+      userType: [''],
+      first_name: [''],
+      role:[''],
+      last_name:[''],
+      circle:[''],
+      division:[''],
+      ranges:['']
+
     });
   }
 
@@ -154,11 +161,12 @@ export class AdvanceSaplingDetailComponent implements OnInit {
     const eventEndDatee = saplingData.eventEndDate ? this.timeFormat.formatDate(saplingData.eventEndDate) : ''
     const eventStartTimee = saplingData.eventStartTime ? this.timeFormat.formatTime(saplingData.eventStartTime) : '';
     const eventEndTimee = saplingData.eventEndTime ? this.timeFormat.formatTime(saplingData.eventEndTime) : '';
- 
+    const waterFacilitys= saplingData.waterFacility ? 'Yes' : 'No';
+    const fencings = saplingData.fencing ? 'Yes' : 'No';
 
-   const requestedOn = saplingData.requestedOn ? this.timeFormat.formatDate(saplingData.requestedOn) : ''
-   const approvedOn = saplingData.approvedOn ? this.timeFormat.formatDate(saplingData.approvedOn) : ''
-   
+   const requestedOnn = saplingData.requestedOn ? this.timeFormat.formatDate(saplingData.requestedOn) : ''
+   const approvedOnn = saplingData.approvedOn ? this.timeFormat.formatDate(saplingData.approvedOn) : ''
+
     const baseUrl = this.apiService.getApiUrl()
     //  const profileImageUrl = saplingData.profileImage ? baseUrl + saplingData.profileImage : 'assets/forest1.png'; // Concatenate with baseUrl if necessary
 
@@ -174,17 +182,17 @@ export class AdvanceSaplingDetailComponent implements OnInit {
       eventEndTimee: eventEndTimee,
       location: saplingData.location || '',
       landAvailablity: saplingData.landAvailablity || '',
-      waterFacility: saplingData.waterFacility || '',
-      fencing: saplingData.fencing || false,
+      waterFacilitys: waterFacilitys ,
+      fencings: fencings,
       requestedLatitude: saplingData.requestedLatitude || null,
       requestedLongitude: saplingData.requestedLongitude || null,
       attachment: saplingData.attachment || '',
       nurseryId: saplingData.nurseryId || '',
-      requestedOn: requestedOn,
+      requestedOnn: requestedOnn,
       assignedTo: saplingData.assignedTo || '',
       executedStatus: saplingData.executedStatus || '',
       approvedBy: saplingData.approvedBy || '',
-      approvedOn:approvedOn,
+      approvedOnn:approvedOnn,
       collectedDate: saplingData.collectedDate || null,
       currentBooking: saplingData.currentBooking || false,
       description: saplingData.description || '',
@@ -225,11 +233,18 @@ export class AdvanceSaplingDetailComponent implements OnInit {
       latitude: saplingData.latitude || '',
       longtitude: saplingData.longtitude || '',
       owner: saplingData.owner || '',
-      userType: saplingData.userType || ''
+      userType: saplingData.userType || '',
+      first_name: saplingData.first_name || '',
+      last_name: saplingData.last_name || '',
+      role: saplingData.role || '',
+      division: saplingData.division || '',
+      circle : saplingData.circle || '',
+      ranges : saplingData.ranges || '',
+
     });
 
     console.log(this.saplingDetailForm.value);
-    
+
 
     this.saplingDetailForm.patchValue(saplingData);
     this.setBadgeValue(saplingData.executedStatus)

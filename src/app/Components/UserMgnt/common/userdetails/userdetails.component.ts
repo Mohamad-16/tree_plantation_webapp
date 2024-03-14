@@ -20,8 +20,8 @@ export class UserdetailsComponent implements OnInit{
   userDFOdetailsData:any;
   loading:boolean = false;
   constructor(private router: Router, private detailService: DetailService, private userService:UserService) {
-    
-  }  
+
+  }
 
   ngOnInit(): void {
     this.getUserDetails();
@@ -52,7 +52,7 @@ export class UserdetailsComponent implements OnInit{
       )
     }
   }
-  
+
 
   getUserROdetails(){
     const encryptedData = localStorage.getItem('details-RO-user');
@@ -67,6 +67,8 @@ export class UserdetailsComponent implements OnInit{
           this.userROdetailsData = response.adminsDetail;
           this.userRoareas = this.userROdetails[0].areas;
           this.userROdetailsData.isActive = this.userROdetailsData?.isActive ? "Active" : "Inactive";
+          console.log("vdxjcszg d",response);
+
         },
         (error) => {
           console.error(error, 'details page error');
@@ -83,10 +85,31 @@ export class UserdetailsComponent implements OnInit{
       this.userDFOdetails = userData;
       this.loading = true;
       this.userService.UserRODFODetils(userData[0].event).subscribe(
-        (response) => {     
-          this.loading = false;     
+        (response) => {
+          this.loading = false;
           this.userDFOdetailsData = response.adminsDetail;
           this.userDFOdetailsData.isActive = this.userDFOdetailsData?.isActive ? "Active" : "Inactive";
+          console.log("vdxjcszdcsdeg d",response);
+        },
+        (error) => {
+          console.error(error, 'details page error');
+        }
+      )
+    }
+  }
+  getUserDFOdetailsFilter(){
+    const encryptedData = localStorage.getItem('details-DFO-user');
+    if (encryptedData) {
+      const decryptedData = CryptoJS.AES.decrypt(encryptedData, 'details-DFO-user').toString(CryptoJS.enc.Utf8);
+      const userData = JSON.parse(decryptedData);
+      this.userDFOdetails = userData;
+      this.loading = true;
+      this.userService.UserRODFODetils(userData[0].event).subscribe(
+        (response) => {
+          this.loading = false;
+          this.userDFOdetailsData = response.adminsDetail;
+          this.userDFOdetailsData.isActive = this.userDFOdetailsData?.isActive ? "Active" : "Inactive";
+          console.log("vdxjcszdcsdeg d",response);
         },
         (error) => {
           console.error(error, 'details page error');
@@ -121,7 +144,7 @@ export class UserdetailsComponent implements OnInit{
     }
     this.router.navigate([event.href]);
   }
-  cancelDetails(event:any){    
+  cancelDetails(event:any){
     this.router.navigate(["layout/usermanagementuser"]);
     localStorage.removeItem('details-user');
     localStorage.removeItem('details-RO-user');

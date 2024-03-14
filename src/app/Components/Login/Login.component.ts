@@ -174,7 +174,7 @@ export class LoginComponent {
             "Invalid email or password. Please try again.";
         } else {
           // Other server errors
-          this.passwordErrorLogin = "Please enter a valid email or password";
+          this.passwordErrorLogin = "try again";
         }
       }
     } else {

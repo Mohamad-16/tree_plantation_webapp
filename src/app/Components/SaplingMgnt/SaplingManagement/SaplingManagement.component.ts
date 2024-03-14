@@ -3,7 +3,7 @@ import { ApiService } from "@app/api.service";
 import { Router } from "@angular/router";
 import { SaplingServiceService } from "@app/Services/SaplingRequest/sapling-service.service";
 import { AuthService } from "@app/Services/Common/auth.service";
-import { QueryParam } from "@app/Interface/QueryParams/query-param";
+import { QueryParam, QueryParam3 } from "@app/Interface/QueryParams/query-param";
 import { Column } from "@app/Interface/QueryParams/filter";
 
 @Component({
@@ -17,6 +17,10 @@ export class SaplingManagementComponent implements OnInit {
   limit: number = 10;
   index: number = 0;
   searchValue = "";
+  selectedCircle: string = "";
+selectedDivision: string = "";
+selectedRange: string = "";
+
   public saplingDetails = [];
   formDisabled: boolean = false;
   formEditable: boolean = false;
@@ -27,9 +31,10 @@ export class SaplingManagementComponent implements OnInit {
   dataList: any[] = [];
   dataLists: any[] = [];
   dataListcircle:any[]=[];
+  dataListrange:any[]=[];
   autoApproved: boolean | undefined;
   loading: boolean = false;
-  queryOptions!: QueryParam
+  queryOptions!: QueryParam3
   columnlist: Column[] = [];
   executedStatus: string = 'Pending'
   searchBy: string = ''
@@ -41,6 +46,10 @@ export class SaplingManagementComponent implements OnInit {
     switch (roleId) {
       case 3:
         this.queryOptions = {
+          "searchBy": "",
+          "circle": "",
+          "division":"",
+          "ranges": "",
           "index": 0,
           "limit": 100,
           "orderByTable": "saplingRequests",
@@ -54,12 +63,12 @@ export class SaplingManagementComponent implements OnInit {
               "operator": "=",
               "fieldValue": "Pending"
             },
-            {
-              "tableName": "users",
-              "fieldName": "fullName",
-              "operator": "Ilike",
-              "fieldValue": ""
-            },
+            // {
+            //   "tableName": "users",
+            //   "fieldName": "fullName",
+            //   "operator": "Ilike",
+            //   "fieldValue": ""
+            // },
             {
               "tableName": "saplingRequests",
               "fieldName": "currentBooking",
@@ -92,6 +101,10 @@ export class SaplingManagementComponent implements OnInit {
 
       case 1:
         this.queryOptions = {
+          "searchBy": "",
+          "circle": "",
+          "division":"",
+          "ranges": "",
           "index": 0,
           "limit": 100,
           "orderByTable": "saplingRequests",
@@ -106,12 +119,12 @@ export class SaplingManagementComponent implements OnInit {
               "operator": "=",
               "fieldValue": "Pending"
             },
-            {
-              "tableName": "users",
-              "fieldName": "fullName",
-              "operator": "Ilike",
-              "fieldValue": ""
-            },
+            // {
+            //   "tableName": "users",
+            //   "fieldName": "fullName",
+            //   "operator": "Ilike",
+            //   "fieldValue": ""
+            // },
             {
               "tableName": "users",
               "fieldName": "district",
@@ -150,7 +163,10 @@ export class SaplingManagementComponent implements OnInit {
 
         break;
     }
+
   }
+
+
   constructor(public apiService: ApiService, private saplingService: SaplingServiceService, private authService: AuthService, private router: Router, private cdr: ChangeDetectorRef) {
 
   }
@@ -183,16 +199,26 @@ export class SaplingManagementComponent implements OnInit {
     this.queryOptions.limit = this.limit;
     this.queryOptions.index = this.index;
     this.queryOptions.filters[0].fieldValue = executedStatus;
-    this.queryOptions.filters[1].fieldValue = searchBy;
+    this.queryOptions.circle = this.selectedCircle;
+    this.queryOptions.division=this.selectedDivision;
+    this.queryOptions.ranges=this.selectedRange;
+    this.queryOptions.searchBy=this.searchBy;
     console.log("limitt", limit);
     console.log("index", index);
+    console.log("searchbyyy",searchBy);
     this.loading = true;
-    const response = await this.apiService.getSaplingsTableList(this.queryOptions);
+    const response = await this.apiService.filtercircledivisionrange(this.queryOptions);
     this.loading = false;
     if (response && 'saplingRequestsList' in response) {
-      this.dataList =  response.saplingRequestsList;
+      this.dataList = response.saplingRequestsList.map((item : any)  => {
+        const approvedByAndRole = `${item["first_name"]} - ${item["role"]}`;
+        return { ...item, approvedByAndRole };
+      });
       this.total = 0;
       this.total =  response.total;
+      console.log("esponsess",response);
+
+      response
 
       console.log("data", this.dataList);
       console.log("total", this.total);
@@ -206,21 +232,37 @@ export class SaplingManagementComponent implements OnInit {
       // Call your API to fetch divisions related to the selected circle
       const response = await this.apiService.getfilterdivision(data.value);
 
-      console.log("dd",data.value);
-
-      console.log("resss",response);
+      this.selectedCircle = data.value;
 
       // Update the division list based on the selected circle
       this.dataLists = response.divisionList.map((division: any) => {
         return { value: division.division, key: division.division };
-        console.log("resddd",this.dataLists);
-
       });
     } catch (error) {
       console.error("Error fetching divisions:", error);
       // Handle error
     }
   }
+  async onCircleSelectrange(data:any) {
+    console.log("dataa",data);
+
+    try {
+      // Call your API to fetch divisions related to the selected circle
+      const response = await this.apiService.getfilterrange(data.value);
+
+      this.selectedDivision=data.value;
+      // Update the division list based on the selected circle
+      this.dataListrange = response.rangeList.map((range: any) => {
+        return { value: range.range, key: range.range };
+
+      });
+      this.selectedDivision = data.value;
+    } catch (error) {
+      console.error("Error fetching divisions:", error);
+      // Handle error
+    }
+  }
+
 
   async circle(){
   const response = await this.apiService.getfiltercircle();
@@ -230,12 +272,17 @@ export class SaplingManagementComponent implements OnInit {
   console.log("rws",this.dataListcircle);
 
   }
+  async onrange(data: any){
+    this.selectedRange = data.value;
+    console.log("datarange",this.selectedRange);
+  }
 
   tableOnSearch(event: any) {
 
     this.searchBy = event.target.value
+    console.log("search",this.searchBy);
+
     // this.autoApproved= event.target.value
-    const autoApproved = true || false
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
   }
 
@@ -285,7 +332,8 @@ export class SaplingManagementComponent implements OnInit {
 
 
   onSubmit() {
-    throw new Error('Method not implemented.');
+    this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
+
   }
 
 
@@ -538,7 +586,7 @@ getApprovedColumnList():Column[] {
     },
     {
       columnName: "Approved by",
-      dataField: "approved by",
+      dataField: "approvedByAndRole",
       type: "text",
       isSorting: false,
     },
@@ -588,7 +636,7 @@ getRejectedColumnList() {
     },
     {
       columnName: "Rejected by",
-      dataField: "approved by",
+      dataField: "approvedByAndRole",
       type: "text",
       isSorting: false,
     },

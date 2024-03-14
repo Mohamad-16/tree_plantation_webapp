@@ -187,7 +187,10 @@ export class AdvanceRequestComponent implements OnInit {
     const response = await this.apiService.getadvanceRequest(this.queryOptions);
     if (response) {
       this.loading = false;
-      this.dataList = response.saplingRequestsList;
+      this.dataList = response.saplingRequestsList.map((item : any)  => {
+        const approvedByAndRole = `${item["first_name"]} - ${item["role"]}`;
+        return { ...item, approvedByAndRole };
+      });
       this.total = response.total;
       this.cdr.detectChanges();
     }
@@ -309,7 +312,7 @@ export class AdvanceRequestComponent implements OnInit {
       },
       {
         columnName: "Approved by",
-        dataField: "approved by",
+        dataField: "approvedByAndRole",
         type: "text",
         isSorting: false,
       },
@@ -344,7 +347,7 @@ export class AdvanceRequestComponent implements OnInit {
       },
       {
         columnName: "Rejected by",
-        dataField: "approved by",
+        dataField: "approvedByAndRole",
         type: "text",
         isSorting: false,
       },

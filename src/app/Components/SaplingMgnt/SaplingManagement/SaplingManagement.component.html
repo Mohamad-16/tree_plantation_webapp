@@ -29,7 +29,7 @@
                   <span class="text-gray-900 text-lg font-semibold">All Saplings </span>
                   <div class="flex flex-row items-center">
                   <HmInputBox
-                    placeHolder="Search by EventName"
+                    placeHolder="Search by EventName,NurseryName,RequesterName"
                     class="flex-shrink-0 w-72 justify-start items-start"
                     leadingIcon="i-[hm--searchlg]"
                     (onKeyup)="tableOnSearch($event)"
@@ -80,15 +80,16 @@
 
         <div class="py-1"></div>
         <HmDropdown label="Division" placeHolder="Select Circle for Division" class="w-full py-3 text-gray-500"
-          listDisplayKey="value" listValueKey="key" [dataList]="this.dataLists"></HmDropdown>
-
-
+          listDisplayKey="value" listValueKey="key" [dataList]="this.dataLists"
+          (onSelect)="onCircleSelectrange($event)"></HmDropdown>
           <div class="py-1"></div>
 
 
-          <HmDropdown label="Range" placeHolder="Select Division for Range" class="w-full py-3 text-gray-500"></HmDropdown>
+          <HmDropdown label="Range" placeHolder="Select Division for Range" class="w-full py-3 text-gray-500"
+          listDisplayKey="value" listValueKey="key" [dataList]="this.dataListrange"
+          (onSelect)="onrange($event)"></HmDropdown>
           <div class="py-1"></div>
-          <HmDropdown label="Nursery" placeHolder="Select Range for Nursery" class="w-full py-3 text-gray-500"></HmDropdown>
+
         </div>
         <!-- Cancel and Submit Buttons -->
         <div class="flex flex-col w-full min-h-full justify-end items-center self-stretch pt-[182px]">
