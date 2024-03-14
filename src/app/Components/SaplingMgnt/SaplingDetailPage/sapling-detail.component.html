@@ -1,383 +1,716 @@
 <div
-  class="gap-[15px] flex flex-col  lt-sm:h-fit justify-start items-start    pl-[16px] pr-[16px] pt-[16px] pb-[16px] bg-gray-50 bg-[#f9fafcff] w-full   min-h-[713px]  ">
+  class="gap-[15px] flex flex-col lt-sm:h-fit justify-start items-start pl-[16px] pr-[16px] pt-[16px] pb-[16px] bg-gray-50 bg-[#f9fafcff] w-full min-h-[713px]"
+>
   <div
-    class="gap-[8px] flex flex-row w-[100%] pl-[17px] min-h-[32px] lt-sm:h-fit justify-between items-center self-stretch ">
-
-
-    <HmBreadCrumb [breadCrumbList]="breadCrumbList" [isIcon]="true" size="sm" breadType="primary" icon="default"
-      variant="primary" breadCrumbIcon="default" (onSelect)="breadCrumbData($event)"
-      class="flex-row  justify-start items-center"></HmBreadCrumb>
+    class="gap-[8px] flex flex-row w-[100%] pl-[17px] min-h-[32px] lt-sm:h-fit justify-between items-center self-stretch"
+  >
+    <HmBreadCrumb
+      [breadCrumbList]="breadCrumbList"
+      [isIcon]="true"
+      size="sm"
+      breadType="primary"
+      icon="default"
+      variant="primary"
+      breadCrumbIcon="default"
+      (onSelect)="breadCrumbData($event)"
+      class="flex-row justify-start items-center"
+    ></HmBreadCrumb>
   </div>
 
-
   <form action="" [formGroup]="saplingDetailForm" class="w-full">
-
     <div
-    class="gap-[20px] flex flex-col w-[100%] lt-sm:h-fit justify-start items-start ml-[3px] mr-[24px] l-[32px] p-[32px] bg-white border-2 border-gray-350 rounded-2xl h-auto">
-
-      <div class="gap-[8px] flex flex-row w-[100%] min-h-[37px] lt-sm:h-fit    items-center self-stretch ">
-        <HmLabel textColor="text-[#027A48]"fontStyle="Inter" fontWeight="600"  fontSize="xxl" formControlName="eventName"></HmLabel>
-        <HmBadge [variant]="badgeVarient" size="sm" [text]="bageValue"></HmBadge>
+      class="gap-[20px] flex flex-col w-[100%] lt-sm:h-fit justify-start items-start ml-[3px] mr-[24px] l-[32px] p-[32px] bg-white border-2 border-gray-350 rounded-2xl h-auto"
+    >
+      <div
+        class="gap-[8px] flex flex-row w-[100%] min-h-[37px] lt-sm:h-fit items-center self-stretch"
+      >
+        <HmLabel
+          textColor="text-[#027A48]"
+          fontStyle="Inter"
+          fontWeight="600"
+          fontSize="xxl"
+          formControlName="eventName"
+        ></HmLabel>
+        <HmBadge
+          [variant]="badgeVarient"
+          size="sm"
+          [text]="bageValue"
+        ></HmBadge>
       </div>
 
       <div
-      class="gap-[24px] flex flex-row  lt-sm:h-fit items-start content-center lg:flex-nowrap md:flex-wrap justify-between self-stretch  w-[100%]  h-auto">
-
+        class="gap-[24px] flex flex-row lt-sm:h-fit items-start content-center lg:flex-nowrap md:flex-wrap justify-between self-stretch w-[100%] h-auto"
+      >
         <!-- left division -->
         <div
-        class="gap-[40px] flex flex-col  lt-sm:h-fit justify-start items-start self-stretch  md:[100%] xl:w-[70%] lg:w-[60%]">
-
-
+          class="gap-[40px] flex flex-col lt-sm:h-fit justify-start items-start self-stretch md:[100%] xl:w-[70%] lg:w-[60%]"
+        >
           <div
-            class="gap-[20px] flex flex-col  lt-sm:h-fit  justify-start items-start self-stretch  w-[100%]   ">
+            class="gap-[20px] flex flex-col lt-sm:h-fit justify-start items-start self-stretch w-[100%]"
+          >
             <div
-              class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
-              <HmLabel text="REQUEST DETAILS" [fontSize]="headerFontSize" [fontWeight]="'700'"
-                [textColor]="headerTextColor"></HmLabel>
+              class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit justify-start items-center self-stretch"
+            >
+              <HmLabel
+                text="REQUEST DETAILS"
+                [fontSize]="headerFontSize"
+                [fontWeight]="'700'"
+                [textColor]="headerTextColor"
+              ></HmLabel>
             </div>
 
-
             <div
-              class="gap-[15px] flex flex-col w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
-
-
+              class="gap-[15px] flex flex-col w-[100%] min-h-[19px] lt-sm:h-fit justify-start items-center self-stretch"
+            >
               <div
-                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
-
-                <LabelText [gap]="labeGap" class="w-[50%] flex flex-col" [labelHeaderText]="'Event Name'"
-                  [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                  [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="eventName"></LabelText>
-                <LabelText [gap]="labeGap" class="w-[50%] flex flex-col" [labelHeaderText]="'Event Start Date'"
-                  [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                  [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="eventStartDate"></LabelText>
-
-                </div>
-                <div
-                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
-
-                <LabelText [gap]="labeGap" class="w-[50%] flex flex-col" [labelHeaderText]="'Event End Date'"
-                  [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                  [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="eventEndDate"></LabelText>
-                <LabelText [gap]="labeGap" class="w-[50%] flex flex-col" [labelHeaderText]="'Event Start Time'"
-                  [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                  [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="eventStartTime"></LabelText>
-                  </div>
-                  <div
-                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
-
-                <LabelText [gap]="labeGap" class="w-[50%] flex flex-col" [labelHeaderText]="'Event End Time'"
-                  [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                  [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="eventEndTime"></LabelText>
+                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
+              >
+                <LabelText
+                  [gap]="labeGap"
+                  class="w-[50%] flex flex-col"
+                  [labelHeaderText]="'Event Name'"
+                  [textHeaderColor]="labelHeaderColor"
+                  [headerFontWeight]="labelHeaderFontWeight"
+                  [headerFontSize]="labelHeaderFontSize"
+                  [textColor]="labelTextColor"
+                  [fontWeight]="labelTextFontWeight"
+                  [fontSize]="labelTextFontSize"
+                  formControlName="eventName"
+                ></LabelText>
+                <LabelText
+                  [gap]="labeGap"
+                  class="w-[50%] flex flex-col"
+                  [labelHeaderText]="'Event Start Date'"
+                  [textHeaderColor]="labelHeaderColor"
+                  [headerFontWeight]="labelHeaderFontWeight"
+                  [headerFontSize]="labelHeaderFontSize"
+                  [textColor]="labelTextColor"
+                  [fontWeight]="labelTextFontWeight"
+                  [fontSize]="labelTextFontSize"
+                  formControlName="eventStartDate"
+                ></LabelText>
               </div>
-
-            </div>
-
-          </div>
-
-          <div
-            class="gap-[20px] flex flex-col  lt-sm:h-fit  justify-start items-start self-stretch  w-[100%]   ">
-
-            <div
-              class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
-              <HmLabel text="USER DETAILS" [fontSize]="headerFontSize"[fontWeight]="'700'"
-                [textColor]="headerTextColor"></HmLabel>
-            </div>
-            <div
-            class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
-
-              <LabelText [gap]="labeGap" class="w-[50%]" [labelHeaderText]="'User Type'"
-                [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                [fontSize]="labelTextFontSize" formControlName="userType"></LabelText>
-              <LabelText [gap]="labeGap" class="w-[50%]" [labelHeaderText]="'User Name'"
-                [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                [fontSize]="labelTextFontSize" formControlName="fullName"></LabelText>
-                </div>
-                <div
-                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
-
-              <LabelText [gap]="labeGap" class="w-[50%]" [labelHeaderText]="'Mobile Number'"
-                [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                [fontSize]="labelTextFontSize" formControlName="mobileNumber"></LabelText>
-              <LabelText [gap]="labeGap" class="w-[50%]" [labelHeaderText]="'Email Id'"
-                [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                [fontSize]="labelTextFontSize" formControlName="emailId"></LabelText>
-                </div>
-                <div
-                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
-
-              <LabelText [gap]="labeGap" class="w-[50%]" [labelHeaderText]="'Pincode'" [textHeaderColor]="labelHeaderColor"
-                [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"
-                [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize"
-                formControlName="pincode"></LabelText>
-              <LabelText [gap]="labeGap" class="w-[50%]" [labelHeaderText]="'Area'" [textHeaderColor]="labelHeaderColor"
-                [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"
-                [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize"
-                formControlName="area"></LabelText>
-                </div>
-                <div
-                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
-
-              <LabelText [gap]="labeGap" class="w-[50%]" [labelHeaderText]="'District'"
-                [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                [fontSize]="labelTextFontSize" formControlName="district"></LabelText>
-              <LabelText [gap]="labeGap" class="w-[50%]"  [labelHeaderText]="'Address'" [textHeaderColor]="labelHeaderColor"
-                [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"
-                [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize"
-                formControlName="addressLine1"></LabelText>
-            </div>
-
-          </div>
-
-          <div
-            class="gap-[20px] flex flex-col  lt-sm:h-fit  justify-start items-start self-stretch  w-[100%]   ">
-
-            <div
-              class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
-              <HmLabel text="LAND DETAILS" [fontSize]="headerFontSize" [fontWeight]="'700'"
-                [textColor]="headerTextColor"></HmLabel>
-            </div>
-            <div
-            class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
-
-              <LabelText [gap]="labeGap" class="w-[50%]"  labelText="" [labelHeaderText]="'LandType'"
-                [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                [fontSize]="labelTextFontSize" formControlName="landType"></LabelText>
-              <LabelText [gap]="labeGap" class="w-[50%]" [labelHeaderText]="'Water Availability' "
-                [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                [fontSize]="labelTextFontSize" formControlName="waterFacility"></LabelText>
-                </div>
-                <div
-                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
-
-              <LabelText [gap]="labeGap" class="w-[50%]" [labelHeaderText]="'Land Availability'"
-                [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                [fontSize]="labelTextFontSize" formControlName="landAvailablity"></LabelText>
-              <LabelText [gap]="labeGap" class="w-[50%]"  [labelHeaderText]="'Fencing Availability'"
-                [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                [fontSize]="labelTextFontSize" formControlName="fencing"></LabelText>
-            </div>
-
-          </div>
-
-
-  <div class="gap-[20px] flex flex-col  lt-sm:h-fit justify-start items-start self-stretch  w-[100%]   ">
-
-            <div
-              class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
-              <HmLabel text="NURSERY DETAILS" [fontSize]="headerFontSize"[fontWeight]="'700'"
-                [textColor]="headerTextColor"></HmLabel>
-            </div>
-            <div
-            class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
-
-              <LabelText [gap]="labeGap" class="w-[50%]" labelText="" [labelHeaderText]="'NurseryName'"
-                [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                [fontSize]="labelTextFontSize" formControlName="nurseryName"></LabelText>
-              <LabelText [gap]="labeGap" class="w-[50%]" [labelHeaderText]="'RO Name'" [textHeaderColor]="labelHeaderColor"
-                [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"
-                [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize"
-                formControlName="owner"></LabelText>
-
-            </div>
-
-          </div>
-
-
-
-          <ng-container *ngIf="saplingDetailForm.value.executedStatus === 'Rejected'">
-
-            <div class="gap-[20px] flex flex-col  lt-sm:h-fit justify-start items-start self-stretch  w-[100%]   ">
-
               <div
-                class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
-                <HmLabel text="STATUS" [fontSize]="headerFontSize" [fontWeight]="'700'"
-                  [textColor]="headerTextColor"></HmLabel>
+                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
+              >
+                <LabelText
+                  [gap]="labeGap"
+                  class="w-[50%] flex flex-col"
+                  [labelHeaderText]="'Event End Date'"
+                  [textHeaderColor]="labelHeaderColor"
+                  [headerFontWeight]="labelHeaderFontWeight"
+                  [headerFontSize]="labelHeaderFontSize"
+                  [textColor]="labelTextColor"
+                  [fontWeight]="labelTextFontWeight"
+                  [fontSize]="labelTextFontSize"
+                  formControlName="eventEndDate"
+                ></LabelText>
+                <LabelText
+                  [gap]="labeGap"
+                  class="w-[50%] flex flex-col"
+                  [labelHeaderText]="'Event Start Time'"
+                  [textHeaderColor]="labelHeaderColor"
+                  [headerFontWeight]="labelHeaderFontWeight"
+                  [headerFontSize]="labelHeaderFontSize"
+                  [textColor]="labelTextColor"
+                  [fontWeight]="labelTextFontWeight"
+                  [fontSize]="labelTextFontSize"
+                  formControlName="eventStartTime"
+                ></LabelText>
+              </div>
+              <div
+                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
+              >
+                <LabelText
+                  [gap]="labeGap"
+                  class="w-[50%] flex flex-col"
+                  [labelHeaderText]="'Event End Time'"
+                  [textHeaderColor]="labelHeaderColor"
+                  [headerFontWeight]="labelHeaderFontWeight"
+                  [headerFontSize]="labelHeaderFontSize"
+                  [textColor]="labelTextColor"
+                  [fontWeight]="labelTextFontWeight"
+                  [fontSize]="labelTextFontSize"
+                  formControlName="eventEndTime"
+                ></LabelText>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="gap-[20px] flex flex-col lt-sm:h-fit justify-start items-start self-stretch w-[100%]"
+          >
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit justify-start items-center self-stretch"
+            >
+              <HmLabel
+                text="USER DETAILS"
+                [fontSize]="headerFontSize"
+                [fontWeight]="'700'"
+                [textColor]="headerTextColor"
+              ></HmLabel>
+            </div>
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
+            >
+              <LabelText
+                [gap]="labeGap"
+                class="w-[50%]"
+                [labelHeaderText]="'User Type'"
+                [textHeaderColor]="labelHeaderColor"
+                [headerFontWeight]="labelHeaderFontWeight"
+                [headerFontSize]="labelHeaderFontSize"
+                [textColor]="labelTextColor"
+                [fontWeight]="labelTextFontWeight"
+                [fontSize]="labelTextFontSize"
+                formControlName="userType"
+              ></LabelText>
+              <LabelText
+                [gap]="labeGap"
+                class="w-[50%]"
+                [labelHeaderText]="'User Name'"
+                [textHeaderColor]="labelHeaderColor"
+                [headerFontWeight]="labelHeaderFontWeight"
+                [headerFontSize]="labelHeaderFontSize"
+                [textColor]="labelTextColor"
+                [fontWeight]="labelTextFontWeight"
+                [fontSize]="labelTextFontSize"
+                formControlName="fullName"
+              ></LabelText>
+            </div>
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
+            >
+              <LabelText
+                [gap]="labeGap"
+                class="w-[50%]"
+                [labelHeaderText]="'Mobile Number'"
+                [textHeaderColor]="labelHeaderColor"
+                [headerFontWeight]="labelHeaderFontWeight"
+                [headerFontSize]="labelHeaderFontSize"
+                [textColor]="labelTextColor"
+                [fontWeight]="labelTextFontWeight"
+                [fontSize]="labelTextFontSize"
+                formControlName="mobileNumber"
+              ></LabelText>
+              <LabelText
+                [gap]="labeGap"
+                class="w-[50%]"
+                [labelHeaderText]="'Email Id'"
+                [textHeaderColor]="labelHeaderColor"
+                [headerFontWeight]="labelHeaderFontWeight"
+                [headerFontSize]="labelHeaderFontSize"
+                [textColor]="labelTextColor"
+                [fontWeight]="labelTextFontWeight"
+                [fontSize]="labelTextFontSize"
+                formControlName="emailId"
+              ></LabelText>
+            </div>
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
+            >
+              <LabelText
+                [gap]="labeGap"
+                class="w-[50%]"
+                [labelHeaderText]="'Pincode'"
+                [textHeaderColor]="labelHeaderColor"
+                [headerFontWeight]="labelHeaderFontWeight"
+                [headerFontSize]="labelHeaderFontSize"
+                [textColor]="labelTextColor"
+                [fontWeight]="labelTextFontWeight"
+                [fontSize]="labelTextFontSize"
+                formControlName="pincode"
+              ></LabelText>
+              <LabelText
+                [gap]="labeGap"
+                class="w-[50%]"
+                [labelHeaderText]="'Area'"
+                [textHeaderColor]="labelHeaderColor"
+                [headerFontWeight]="labelHeaderFontWeight"
+                [headerFontSize]="labelHeaderFontSize"
+                [textColor]="labelTextColor"
+                [fontWeight]="labelTextFontWeight"
+                [fontSize]="labelTextFontSize"
+                formControlName="area"
+              ></LabelText>
+            </div>
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
+            >
+              <LabelText
+                [gap]="labeGap"
+                class="w-[50%]"
+                [labelHeaderText]="'District'"
+                [textHeaderColor]="labelHeaderColor"
+                [headerFontWeight]="labelHeaderFontWeight"
+                [headerFontSize]="labelHeaderFontSize"
+                [textColor]="labelTextColor"
+                [fontWeight]="labelTextFontWeight"
+                [fontSize]="labelTextFontSize"
+                formControlName="district"
+              ></LabelText>
+              <LabelText
+                [gap]="labeGap"
+                class="w-[50%]"
+                [labelHeaderText]="'Address'"
+                [textHeaderColor]="labelHeaderColor"
+                [headerFontWeight]="labelHeaderFontWeight"
+                [headerFontSize]="labelHeaderFontSize"
+                [textColor]="labelTextColor"
+                [fontWeight]="labelTextFontWeight"
+                [fontSize]="labelTextFontSize"
+                formControlName="addressLine1"
+              ></LabelText>
+            </div>
+          </div>
+
+          <div
+            class="gap-[20px] flex flex-col lt-sm:h-fit justify-start items-start self-stretch w-[100%]"
+          >
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit justify-start items-center self-stretch"
+            >
+              <HmLabel
+                text="LAND DETAILS"
+                [fontSize]="headerFontSize"
+                [fontWeight]="'700'"
+                [textColor]="headerTextColor"
+              ></HmLabel>
+            </div>
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
+            >
+              <LabelText
+                [gap]="labeGap"
+                class="w-[50%]"
+                labelText=""
+                [labelHeaderText]="'LandType'"
+                [textHeaderColor]="labelHeaderColor"
+                [headerFontWeight]="labelHeaderFontWeight"
+                [headerFontSize]="labelHeaderFontSize"
+                [textColor]="labelTextColor"
+                [fontWeight]="labelTextFontWeight"
+                [fontSize]="labelTextFontSize"
+                formControlName="landType"
+              ></LabelText>
+              <LabelText
+                [gap]="labeGap"
+                class="w-[50%]"
+                [labelHeaderText]="'Water Availability'"
+                [textHeaderColor]="labelHeaderColor"
+                [headerFontWeight]="labelHeaderFontWeight"
+                [headerFontSize]="labelHeaderFontSize"
+                [textColor]="labelTextColor"
+                [fontWeight]="labelTextFontWeight"
+                [fontSize]="labelTextFontSize"
+                formControlName="waterFacility"
+              ></LabelText>
+            </div>
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
+            >
+              <LabelText
+                [gap]="labeGap"
+                class="w-[50%]"
+                [labelHeaderText]="'Land Availability'"
+                [textHeaderColor]="labelHeaderColor"
+                [headerFontWeight]="labelHeaderFontWeight"
+                [headerFontSize]="labelHeaderFontSize"
+                [textColor]="labelTextColor"
+                [fontWeight]="labelTextFontWeight"
+                [fontSize]="labelTextFontSize"
+                formControlName="landAvailablity"
+              ></LabelText>
+              <LabelText
+                [gap]="labeGap"
+                class="w-[50%]"
+                [labelHeaderText]="'Fencing Availability'"
+                [textHeaderColor]="labelHeaderColor"
+                [headerFontWeight]="labelHeaderFontWeight"
+                [headerFontSize]="labelHeaderFontSize"
+                [textColor]="labelTextColor"
+                [fontWeight]="labelTextFontWeight"
+                [fontSize]="labelTextFontSize"
+                formControlName="fencing"
+              ></LabelText>
+            </div>
+          </div>
+
+          <div
+            class="gap-[20px] flex flex-col lt-sm:h-fit justify-start items-start self-stretch w-[100%]"
+          >
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit justify-start items-center self-stretch"
+            >
+              <HmLabel
+                text="NURSERY DETAILS"
+                [fontSize]="headerFontSize"
+                [fontWeight]="'700'"
+                [textColor]="headerTextColor"
+              ></HmLabel>
+            </div>
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
+            >
+              <LabelText
+                [gap]="labeGap"
+                class="w-[50%]"
+                labelText=""
+                [labelHeaderText]="'NurseryName'"
+                [textHeaderColor]="labelHeaderColor"
+                [headerFontWeight]="labelHeaderFontWeight"
+                [headerFontSize]="labelHeaderFontSize"
+                [textColor]="labelTextColor"
+                [fontWeight]="labelTextFontWeight"
+                [fontSize]="labelTextFontSize"
+                formControlName="nurseryName"
+              ></LabelText>
+              <LabelText
+                [gap]="labeGap"
+                class="w-[50%]"
+                [labelHeaderText]="'RO Name'"
+                [textHeaderColor]="labelHeaderColor"
+                [headerFontWeight]="labelHeaderFontWeight"
+                [headerFontSize]="labelHeaderFontSize"
+                [textColor]="labelTextColor"
+                [fontWeight]="labelTextFontWeight"
+                [fontSize]="labelTextFontSize"
+                formControlName="owner"
+              ></LabelText>
+            </div>
+          </div>
+
+          <ng-container
+            *ngIf="saplingDetailForm.value.executedStatus === 'Rejected'"
+          >
+            <div
+              class="gap-[20px] flex flex-col lt-sm:h-fit justify-start items-start self-stretch w-[100%]"
+            >
+              <div
+                class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit justify-start items-center self-stretch"
+              >
+                <HmLabel
+                  text="STATUS"
+                  [fontSize]="headerFontSize"
+                  [fontWeight]="'700'"
+                  [textColor]="headerTextColor"
+                ></HmLabel>
               </div>
               <div>
-                <HmLabel text="REJECTED BY" [fontSize]="labelTextFontSize" [fontWeight]="'700'"
-                  [textColor]="headerTextColor"></HmLabel>
+                <HmLabel
+                  text="REJECTED BY"
+                  [fontSize]="labelTextFontSize"
+                  [fontWeight]="'700'"
+                  [textColor]="headerTextColor"
+                ></HmLabel>
               </div>
               <div
-              class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
+                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
+              >
+                <LabelText
+                  [gap]="labeGap"
+                  class="w-[50%]"
+                  labelText=""
+                  [labelHeaderText]="'User ID'"
+                  [textHeaderColor]="labelHeaderColor"
+                  [headerFontWeight]="labelHeaderFontWeight"
+                  [headerFontSize]="labelHeaderFontSize"
+                  [textColor]="labelTextColor"
+                  [fontWeight]="labelTextFontWeight"
+                  [fontSize]="labelTextFontSize"
+                  formControlName="approvedBy"
+                ></LabelText>
+                <LabelText
+                  [gap]="labeGap"
+                  class="w-[50%]"
+                  [labelHeaderText]="'User Name'"
+                  [textHeaderColor]="labelHeaderColor"
+                  [headerFontWeight]="labelHeaderFontWeight"
+                  [headerFontSize]="labelHeaderFontSize"
+                  [textColor]="labelTextColor"
+                  [fontWeight]="labelTextFontWeight"
+                  [fontSize]="labelTextFontSize"
+                  formControlName="first_name"
+                ></LabelText>
+              </div>
+              <!-- <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'Role'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="userId" ></LabelText> -->
 
-                <LabelText [gap]="labeGap" class="w-[50%]"  labelText="" [labelHeaderText]="'User ID'"
-                  [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                  [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="approvedBy"></LabelText>
-                <LabelText [gap]="labeGap"class="w-[50%]" [labelHeaderText]="'User Name'"
-                  [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                  [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="first_name"></LabelText>
-                </div>
-                  <!-- <LabelText [gap]="labeGap"  class="w-80" labelText=""  [labelHeaderText]="'Role'" [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"  [textColor]="labelTextColor"[fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="userId" ></LabelText> -->
-
-                  <div
-                  class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
-                  <LabelText [gap]="labeGap" class="w-[50%]"  [labelHeaderText]="'Rejected Date'"
-                  [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                  [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="approvedOn"></LabelText>
-
+              <div
+                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
+              >
+                <LabelText
+                  [gap]="labeGap"
+                  class="w-[50%]"
+                  [labelHeaderText]="'Rejected Date'"
+                  [textHeaderColor]="labelHeaderColor"
+                  [headerFontWeight]="labelHeaderFontWeight"
+                  [headerFontSize]="labelHeaderFontSize"
+                  [textColor]="labelTextColor"
+                  [fontWeight]="labelTextFontWeight"
+                  [fontSize]="labelTextFontSize"
+                  formControlName="approvedOn"
+                ></LabelText>
               </div>
               <div>
-                <LabelText [gap]="labeGap" class="w-[50%]"  labelText="" [labelHeaderText]="'REMARKS'"
-                  [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                  [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="rejectedResaon"></LabelText>
-
+                <LabelText
+                  [gap]="labeGap"
+                  class="w-[50%]"
+                  labelText=""
+                  [labelHeaderText]="'REMARKS'"
+                  [textHeaderColor]="labelHeaderColor"
+                  [headerFontWeight]="labelHeaderFontWeight"
+                  [headerFontSize]="labelHeaderFontSize"
+                  [textColor]="labelTextColor"
+                  [fontWeight]="labelTextFontWeight"
+                  [fontSize]="labelTextFontSize"
+                  formControlName="rejectedResaon"
+                ></LabelText>
               </div>
-
             </div>
-
-
-
           </ng-container>
 
-          <ng-container *ngIf="saplingDetailForm.value.executedStatus === 'Approved'">
-            <div class="gap-[20px] flex flex-col  lt-sm:h-fit justify-start items-start self-stretch  w-[100%]   ">
-
+          <ng-container
+            *ngIf="saplingDetailForm.value.executedStatus === 'Approved'"
+          >
+            <div
+              class="gap-[20px] flex flex-col lt-sm:h-fit justify-start items-start self-stretch w-[100%]"
+            >
               <div
-                class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
-                <HmLabel text="STATUS" [fontSize]="headerFontSize" [fontWeight]="'700'"
-                  [textColor]="headerTextColor"></HmLabel>
+                class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit justify-start items-center self-stretch"
+              >
+                <HmLabel
+                  text="STATUS"
+                  [fontSize]="headerFontSize"
+                  [fontWeight]="'700'"
+                  [textColor]="headerTextColor"
+                ></HmLabel>
               </div>
               <div>
-                <HmLabel text="APPROVED BY" [fontSize]="labelHeaderFontSize" [fontWeight]="'700'"
-                  [textColor]="headerTextColor"></HmLabel>
+                <HmLabel
+                  text="APPROVED BY"
+                  [fontSize]="labelHeaderFontSize"
+                  [fontWeight]="'700'"
+                  [textColor]="headerTextColor"
+                ></HmLabel>
               </div>
               <div
-                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
+                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
+              >
+                <LabelText
+                  [gap]="labeGap"
+                  class="w-[50%]"
+                  labelText=""
+                  [labelHeaderText]="'User ID'"
+                  [textHeaderColor]="labelHeaderColor"
+                  [headerFontWeight]="labelHeaderFontWeight"
+                  [headerFontSize]="labelHeaderFontSize"
+                  [textColor]="labelTextColor"
+                  [fontWeight]="labelTextFontWeight"
+                  [fontSize]="labelTextFontSize"
+                  formControlName="approvedBy"
+                ></LabelText>
+                <LabelText
+                  [gap]="labeGap"
+                  class="w-[50%]"
+                  [labelHeaderText]="'User Name'"
+                  [textHeaderColor]="labelHeaderColor"
+                  [headerFontWeight]="labelHeaderFontWeight"
+                  [headerFontSize]="labelHeaderFontSize"
+                  [textColor]="labelTextColor"
+                  [fontWeight]="labelTextFontWeight"
+                  [fontSize]="labelTextFontSize"
+                  formControlName="first_name"
+                ></LabelText>
+              </div>
 
-                <LabelText [gap]="labeGap" class="w-[50%]"  labelText="" [labelHeaderText]="'User ID'"
-                  [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                  [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="approvedBy"></LabelText>
-                <LabelText [gap]="labeGap" class="w-[50%]"  [labelHeaderText]="'User Name'"
-                  [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                  [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="first_name"></LabelText>
-             </div>
-
-             <div
-             class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
-
-
-                  <LabelText [gap]="labeGap" class="w-[50%]"  [labelHeaderText]="'Approved Date'"
-                  [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                  [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="approvedOn"></LabelText>
-
+              <div
+                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
+              >
+                <LabelText
+                  [gap]="labeGap"
+                  class="w-[50%]"
+                  [labelHeaderText]="'Approved Date'"
+                  [textHeaderColor]="labelHeaderColor"
+                  [headerFontWeight]="labelHeaderFontWeight"
+                  [headerFontSize]="labelHeaderFontSize"
+                  [textColor]="labelTextColor"
+                  [fontWeight]="labelTextFontWeight"
+                  [fontSize]="labelTextFontSize"
+                  formControlName="approvedOn"
+                ></LabelText>
               </div>
             </div>
 
-
-
-            <div class="gap-[20px] flex flex-col  lt-sm:h-fit justify-start items-start self-stretch  w-[100%]   ">
-
+            <div
+              class="gap-[20px] flex flex-col lt-sm:h-fit justify-start items-start self-stretch w-[100%]"
+            >
               <div
-                class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
-                <HmLabel text="SAPLING COLLECTION DETAILS" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
-                  [textColor]="headerTextColor"></HmLabel>
+                class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit justify-start items-center self-stretch"
+              >
+                <HmLabel
+                  text="SAPLING COLLECTION DETAILS"
+                  [fontSize]="headerFontSize"
+                  [fontWeight]="headerFontWeight"
+                  [textColor]="headerTextColor"
+                ></HmLabel>
               </div>
               <div
-                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap  justify-start items-start self-stretch">
-                <LabelText [gap]="labeGap" class="w-[50%]" labelText="" [labelHeaderText]="'Collected Date'"
-                  [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                  [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="collectedDate"></LabelText>
-
+                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap justify-start items-start self-stretch"
+              >
+                <LabelText
+                  [gap]="labeGap"
+                  class="w-[50%]"
+                  labelText=""
+                  [labelHeaderText]="'Collected Date'"
+                  [textHeaderColor]="labelHeaderColor"
+                  [headerFontWeight]="labelHeaderFontWeight"
+                  [headerFontSize]="labelHeaderFontSize"
+                  [textColor]="labelTextColor"
+                  [fontWeight]="labelTextFontWeight"
+                  [fontSize]="labelTextFontSize"
+                  formControlName="collectedDate"
+                ></LabelText>
               </div>
-
             </div>
-            <div class="gap-[20px] flex flex-col  lt-sm:h-fit justify-start items-start self-stretch  w-[100%]   ">
-
+            <div
+              class="gap-[20px] flex flex-col lt-sm:h-fit justify-start items-start self-stretch w-[100%]"
+            >
               <div
-                class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
-                <HmLabel text="SAPLING PLANTED DETAILS" [fontSize]="headerFontSize"[fontWeight]="'700'"
-                  [textColor]="headerTextColor"></HmLabel>
+                class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit justify-start items-center self-stretch"
+              >
+                <HmLabel
+                  text="SAPLING PLANTED DETAILS"
+                  [fontSize]="headerFontSize"
+                  [fontWeight]="'700'"
+                  [textColor]="headerTextColor"
+                ></HmLabel>
               </div>
               <div
-              class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center  justify-start items-start self-stretch">
-
-            <LabelText [gap]="labeGap" class="w-[50%]" labelText="" [labelHeaderText]="'PlantedDate'"
-                  [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                  [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="plantingDate"></LabelText>
-                <LabelText [gap]="labeGap" class="w-[50%]" [labelHeaderText]="'Number of Likes'"
-                  [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                  [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="noOfLikes"></LabelText>
+                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
+              >
+                <LabelText
+                  [gap]="labeGap"
+                  class="w-[50%]"
+                  labelText=""
+                  [labelHeaderText]="'PlantedDate'"
+                  [textHeaderColor]="labelHeaderColor"
+                  [headerFontWeight]="labelHeaderFontWeight"
+                  [headerFontSize]="labelHeaderFontSize"
+                  [textColor]="labelTextColor"
+                  [fontWeight]="labelTextFontWeight"
+                  [fontSize]="labelTextFontSize"
+                  formControlName="plantingDate"
+                ></LabelText>
+                <LabelText
+                  [gap]="labeGap"
+                  class="w-[50%]"
+                  [labelHeaderText]="'Number of Likes'"
+                  [textHeaderColor]="labelHeaderColor"
+                  [headerFontWeight]="labelHeaderFontWeight"
+                  [headerFontSize]="labelHeaderFontSize"
+                  [textColor]="labelTextColor"
+                  [fontWeight]="labelTextFontWeight"
+                  [fontSize]="labelTextFontSize"
+                  formControlName="noOfLikes"
+                ></LabelText>
               </div>
               <div>
-                <HmLabel text="Images" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
-                  [textColor]="headerTextColor"></HmLabel>
-                <HmImage radius="none" objectFit="cover" height="80px" width="80px" formControlName="photo"></HmImage>
+                <HmLabel
+                  text="Images"
+                  [fontSize]="headerFontSize"
+                  [fontWeight]="headerFontWeight"
+                  [textColor]="headerTextColor"
+                ></HmLabel>
+                <HmImage
+                  radius="none"
+                  objectFit="cover"
+                  height="80px"
+                  width="80px"
+                  formControlName="photo"
+                ></HmImage>
               </div>
             </div>
-
-
           </ng-container>
-
         </div>
 
-
-        <div class="gap-[20px] flex flex-col  lt-sm:h-fit justify-start items-start self-stretch  xl:w-[30%] lg:w-[40%] md:w-[100%] h-auto">
+        <div
+          class="gap-[20px] flex flex-col lt-sm:h-fit justify-start items-start self-stretch xl:w-[30%] lg:w-[40%] md:w-[100%] h-auto"
+        >
+          <div
+            class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit justify-start items-center self-stretch"
+          >
+            <HmLabel
+              text="SAPLING DETAILS"
+              [fontSize]="headerFontSize"
+              [fontWeight]="'700'"
+              [textColor]="headerTextColor"
+            ></HmLabel>
+          </div>
 
           <div
-            class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit  justify-start items-center self-stretch">
-
-            <HmLabel text="SAPLING DETAILS" [fontSize]="headerFontSize" [fontWeight]="'700'"
-              [textColor]="headerTextColor"></HmLabel>
-
-          </div>
-
-
-          <div class="border border-gray-300 rounded-2xl w-full h-[712px] overflow-hidden">
-            <div class="flex flex-row justify-between py-3 pl-4 pr-8 rounded-t-2xl bg-[#EDFCF2]">
-              <HmLabel text="Saplings" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
-                [textColor]="'text-[#475467]'" class="w-[19rem]"></HmLabel>
-              <HmLabel text="Qty" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
-                [textColor]="'text-[#475467]'" class="pr-[15px]"></HmLabel>
+            class="border border-gray-300 rounded-2xl w-full h-[712px] overflow-hidden"
+          >
+            <div
+              class="flex flex-row justify-between py-3 pl-4 pr-8 rounded-t-2xl bg-[#EDFCF2]"
+            >
+              <HmLabel
+                text="Saplings"
+                [fontSize]="headerFontSize"
+                [fontWeight]="headerFontWeight"
+                [textColor]="'text-[#475467]'"
+                class="w-[19rem]"
+              ></HmLabel>
+              <HmLabel
+                text="Qty"
+                [fontSize]="headerFontSize"
+                [fontWeight]="headerFontWeight"
+                [textColor]="'text-[#475467]'"
+                class="pr-[15px]"
+              ></HmLabel>
             </div>
 
-            <div id="list" class="overflow-y-scroll h-[664px]  max-h-[664px]">
-              <div *ngFor="let item of saplingDataList"
-                class="flex flex-row justify-between py-3 pl-4 pr-8 border border-b-2 border-b-gray-300">
-                <HmLabel [text]="item.saplingName" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
-                  [textColor]="'text-[#101828]'" class="w-[19rem]"></HmLabel>
-                <HmLabel [text]="item.quantity.toString()" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
-                  [textColor]="item.quantity > 0 ? 'text-[#29BC72]' : 'text-[#D92D20]'"></HmLabel>
+            <div id="list" class="overflow-y-scroll h-[664px] max-h-[664px]">
+              <div
+                *ngFor="let item of saplingDataList"
+                class="flex flex-row justify-between py-3 pl-4 pr-8 border border-b-2 border-b-gray-300"
+              >
+                <HmLabel
+                  [text]="item.saplingName"
+                  [fontSize]="headerFontSize"
+                  [fontWeight]="headerFontWeight"
+                  [textColor]="'text-[#101828]'"
+                  class="w-[19rem]"
+                ></HmLabel>
+                <HmLabel
+                  [text]="item.quantity.toString()"
+                  [fontSize]="headerFontSize"
+                  [fontWeight]="headerFontWeight"
+                  [textColor]="
+                    item.quantity > 0 ? 'text-[#29BC72]' : 'text-[#D92D20]'
+                  "
+                ></HmLabel>
               </div>
             </div>
           </div>
-
-        </div>
         </div>
       </div>
-      </form>
+    </div>
+  </form>
 
   <div
-    class="gap-[20px] flex flex-row w-[100%] min-h-[80px] lt-sm:h-fit  justify-center items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] shadow-[0px_4px_8px_-2px_#10182819]">
-
-    <div id="button"
-      class="gap-[24px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit  justify-end items-start grow basis-0">
-      <HmButton text="Back" size="md" variant="secondary1"
-        class="flex-row  justify-center items-center float-right" (onClick)="cancelOnClick($event)"></HmButton>
+    class="gap-[20px] flex flex-row w-[100%] min-h-[80px] lt-sm:h-fit justify-center items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] shadow-[0px_4px_8px_-2px_#10182819]"
+  >
+    <div
+      id="button"
+      class="gap-[24px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit justify-end items-start grow basis-0"
+    >
+      <HmButton
+        text="Back"
+        size="md"
+        variant="secondary1"
+        class="flex-row justify-center items-center float-right"
+        (onClick)="cancelOnClick($event)"
+      ></HmButton>
     </div>
   </div>
 </div>
