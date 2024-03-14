@@ -112,6 +112,17 @@ export class SchemeService {
     });
   }
 
+  deleteSchemesSapling(id: number): Observable<any> {
+    const headers = new HttpHeaders({
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+  
+    return this.http.delete<any>(this.apiUrl + `schemeSaplings/${id}`, {
+      headers: headers,
+    });
+  }
+  
   getSablingsList(payload: QueryParam): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",

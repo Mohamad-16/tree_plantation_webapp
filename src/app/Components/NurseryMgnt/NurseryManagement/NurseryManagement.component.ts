@@ -52,6 +52,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   circleList: CircleItem[] = [];
   divisionList: CircleItem[] = [];
   rangeList: CircleItem[] = [];
+  rangeOfficerList: any[]=[];
 
   constructor(
     private http: HttpClient,
@@ -118,19 +119,19 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     },
     {
       columnName: "Circle",
-      dataField: "circleList",
+      dataField: "circle",
       type: "text",
       isSorting: false,
     },
     {
       columnName: "Division",
-      dataField: "divisionList",
+      dataField: "workLocationDistrict",
       type: "text",
       isSorting: false,
     },
     {
       columnName: "Range",
-      dataField: "rangeList",
+      dataField: "area",
       type: "text",
       isSorting: false,
     },
@@ -204,6 +205,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       range: ["", Validators.required],
       latLng: ["", Validators.required],
       addressLine1: [""],
+      rangeOfficer:["",Validators.required],
       updated_by: [this.adminID],
     });
     this.nurseryForm.markAsPristine();
@@ -305,7 +307,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       (totalData: any) => {
         this.dataList = totalData.nurseriesList;
         this.total = totalData.total;
-        this.loading = false;
+        this.loading = false;        
       },
       (error: any) => {
         console.error(error, "error");
@@ -357,7 +359,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
   // Edit and Delete button
 
-  buttonClick(event: any) {
+  editDeleteClick(event: any) {
     // edit senario
 
     if (event.type === "edit") {
@@ -496,65 +498,71 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
         event.longtitude ? event.longtitude : ""
       );
     this.nurseryForm.get("addressLine1")?.setValue(event.addressLine1);
+    this.nurseryForm.get('range')?.setValue(event.area);
+    this.nurseryForm.get('division')?.setValue(event.workLocationDistrict);
     return;
   }
 
   // Range Officer
 
-  // async rangeOfficer() {
-  //   let payload = {
-  //     index: 0,
-  //     limit: 10,
-  //     orderByTable: "officerAreas",
-  //     orderByField: "officerAreaId",
-  //     sort: "desc",
-  //     aggregator: "and",
-  //     filters: [
-  //       {
-  //         tableName: "officerAreas",
-  //         fieldName: "pincode",
-  //         operator: "=",
-  //         fieldValue: this.pincodeData?.pincode,
-  //       },
-  //       {
-  //         tableName: "officerAreas",
-  //         fieldName: "area",
-  //         operator: "like",
-  //         fieldValue: this.areaValue,
-  //       },
-  //       {
-  //         tableName: "admins",
-  //         fieldName: "isActive",
-  //         operator: "=",
-  //         fieldValue: true,
-  //       },
-  //       {
-  //         tableName: "admins",
-  //         fieldName: "isDeleted",
-  //         operator: "=",
-  //         fieldValue: false,
-  //       },
-  //     ],
-  //   };
+  getRangeOfficer() {
+    let payload = {
+      index: 0,
+      limit: 10,
+      orderByTable: "officerAreas",
+      orderByField: "officerAreaId",
+      sort: "desc",
+      aggregator: "and",
+      filters: [
+          {
+              "tableName": "officerAreas",
+              "fieldName": "district",
+              "operator": "=",
+              "fieldValue": this.nurseryForm.get('division')?.value
+          },
+                  {
+              "tableName": "officerAreas",
+              "fieldName": "area",
+              "operator": "=",
+              "fieldValue": this.nurseryForm.get('range')?.value
+          },
+          {
+              "tableName": "officerAreas",
+              "fieldName": "isActive",
+              "operator": "=",
+              "fieldValue": true
+          },
+                  {
+              "tableName": "admins",
+              "fieldName": "isActive",
+              "operator": "=",
+              "fieldValue": true
+          },
+          {
+              "tableName": "admins",
+              "fieldName": "isDeleted",
+              "operator": "=",
+              "fieldValue": false
+          }
+      ]
+    };
 
-  //   try {
-  //     let getFO = await this.apiService.getFieldOfficer(payload);
-  //     let fieldofficerData = getFO.officerAreasList;
-  //     if (fieldofficerData && Array.isArray(fieldofficerData)) {
-  //       this.rangeOfficerList = fieldofficerData.map((data: any) => {
-  //         return {
-  //           key: Number(data.adminId),
-  //           value: `${data.firstName} ${data.lastName}`,
-  //         };
-  //       });
-  //     } else {
-  //       // Handle the case when fieldofficerData is undefined or not an array
-  //       console.error("Error: fieldofficerData is undefined or not an array");
-  //     }
-  //   } catch (error) {
-  //     console.error(error, "error");
-  //   }
-  // }
+
+      this.roService.getFieldOfficer(payload).subscribe(
+        (response) => {
+          const rangeofficedata = response.officerAreasList;
+          this.rangeOfficerList = rangeofficedata.map((data: any) => {
+            return {
+              key: Number(data.adminId),
+              value: `${data.firstName} ${data.lastName}`,
+            };
+          });          
+        },
+        (error) => {
+          console.error(error,'error');
+        }
+      )   
+  }
 
   // Add Nursery Function
 
@@ -567,10 +575,9 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     });
     this.nurserySaplingDataList = [];
     this.nurserySaplingDataList = newArray.flat();
-
+    this.nurseryForm.get('circle')?.setValue(this.circleList[0].value);          
+    this.nurseryForm.get('division')?.setValue(this.divisionList[0].value);
     if (this.nurseryForm.valid) {
-      this.nurseryForm.get('circle')?.setValue(this.circleList[0].value);          
-      this.nurseryForm.get('division')?.setValue(this.divisionList[0].value);
       
       let payload = this.mapDataToPostFormat(this.nurseryForm.value);
       this.loading = true;
@@ -602,10 +609,11 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   }
 
   // Function to map input data to the post method
+
   mapDataToPostFormat(inputData: any): any {
-    const latLngParts = inputData.latLng.split(',');
-    const latitude = parseFloat(latLngParts[0].trim());
-    const longitude = parseFloat(latLngParts[1].trim());
+    // const latLngParts = inputData.latLng.split(',');
+    // const latitude = parseFloat(latLngParts[0].trim());
+    // const longitude = parseFloat(latLngParts[1].trim());
     return {
       nurseryName: inputData.nurseryName || "",
       owner: inputData.owner || "",
@@ -616,14 +624,15 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       circle: inputData.circle,
       district: inputData.division,
       area: inputData.range,
-      latitude: latitude,
-      longtitude: longitude,
+      // latitude: latitude,
+      // longtitude: longitude,
       geo: { 
-        "lat": latitude,
-        "long": longitude 
+        "lat": null,
+        "long": null 
       }, 
       isActive: inputData.isActive,
       saplingDetails: this.nurserySaplingDataList,
+      rangeOfficerId: this.rangeOfficerList[0].key
     };
   }
 
@@ -673,7 +682,11 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
   circleChange(event: any) {}
   divisionChange(event: any) {}
-  rangeChange(event: any) {}
+  rangeChange(event: any) {
+    this.nurseryForm.get('division')?.setValue(this.divisionList[0].value);
+    this.nurseryForm.get('range')?.setValue(event.value);
+    this.getRangeOfficer();
+  }
 
   closeSlideover(event: any) {
     this.isSlideOverVisible = false;

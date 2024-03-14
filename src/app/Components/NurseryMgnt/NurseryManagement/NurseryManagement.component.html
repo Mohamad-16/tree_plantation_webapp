@@ -20,7 +20,7 @@
 
         <HmButton
           class="flex-row shrink-0 justify-center items-center text-white"
-          text="Add Nursery"
+          text="Create Nursery"
           size="md"
           variant="success"
           iconLeading="i-[hm--plus]"
@@ -64,7 +64,7 @@
         [columnList]="columnList"
         [dataList]="dataList"
         (onActionRowClick)="detailviewOnClick($event)"
-        (iconMultiActionClick)="buttonClick($event)"
+        (iconMultiActionClick)="editDeleteClick($event)"
         minHeight="400px"
         class="flex-row shrink-0 justify-start items-start self-stretch"
       ></HmTable>
@@ -97,7 +97,7 @@
         <span
           class="flex w-[80%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-base-black text-xl text-left font-semibold font-inter text-[20px] leading-[24.204544067382812px]"
         >
-          {{ editSenario ? "Edit Nursery Details" : "Add Nursery Details" }}
+          {{ editSenario ? "Update nursery details" : "Create nursery details" }}
         </span>
         <HmButton
           (click)="cancelOnClick($event); $event.preventDefault()"
@@ -354,7 +354,7 @@
             <div
               class="gap-[24px] flex md:flex-row flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
-              <!-- Range officer -->
+              <!-- Range dropdown -->
 
               <HmDropdown
                 label="Range"
@@ -366,7 +366,7 @@
                 [isRequired]="controlHasErrors('range')"
                 listValueKey="key"
                 listDisplayKey="value"
-                (ngModelChange)="rangeChange($event)"
+                (onSelect)="rangeChange($event)"
                 [dataList]="rangeList"
               ></HmDropdown>
 
@@ -402,7 +402,7 @@
 
             </div>
           </div>
-          <!-- <div
+          <div
             class="gap-[12px] flex flex-col w-[100%] min-h-[92px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
             <div
               class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
@@ -415,11 +415,11 @@
               class="gap-[24px] flex flex-row w-[100%] min-h-[61px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
               <HmDropdown label="Range Officer" placeHolder="Select the Range Officer"
                 class="flex-col shrink-0 justify-start items-start" formControlName="rangeOfficer"
-                [isRequired]="isFormControlCheck('rangeOfficer', 'Range Officer')"
-                [requiredMsg]="requiredMsgRangeOfficer" name="rangeOfficer" listValueKey="key" listDisplayKey="value"
+                [isRequired]="controlHasErrors('rangeOfficer')"
+                [requiredMsg]="getErrorMessageForControl('rangeOfficer')" name="rangeOfficer" listValueKey="key" listDisplayKey="value"
                 [dataList]="rangeOfficerList"></HmDropdown>
             </div>
-          </div> -->
+          </div>
 
           <!-- Status -->
 

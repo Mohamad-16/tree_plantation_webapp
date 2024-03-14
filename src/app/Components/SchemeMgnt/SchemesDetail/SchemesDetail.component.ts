@@ -39,7 +39,6 @@ export class SchemesDetailComponent implements OnInit {
   labelTextFontWeight: string = "600";
   labeGap: string = "gap-[5px]";
 
-
   // header text
   headerText: string = "Nuresery";
   badgeVarient: string = "noIssue";
@@ -284,10 +283,14 @@ export class SchemesDetailComponent implements OnInit {
 
   cancelOnClick(event: any) {
     this.router.navigate(["layout/schemes"]);
+    this.schemesService.removeSchemeId();
   }
 
   breadCrumbData(event: any) {
     this.router.navigate([event.href]);
+    if (event && event.name === "All Users") {
+      this.schemesService.removeSchemeId();
+    }
   }
 
   onFilePathClicked(file: fileUploadDownload): void {

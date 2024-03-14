@@ -63,20 +63,20 @@ export class TimeFormatService {
     return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}:00`;
   }
 
-  // formatDate(dateString: string): string {
-  //   // Parse the input date string
-  //   const date = new Date(dateString);
+  formatDate1(dateString: string): string {
+    // Parse the input date string
+    const date = new Date(dateString);
   
-  //   // Get the year, month, and day components
-  //   const year = date.getFullYear();
-  //   const month = (date.getMonth() + 1).toString().padStart(2, '0'); // Month is zero-based
-  //   const day = date.getDate().toString().padStart(2, '0');
+    // Get the year, month, and day components
+    const year = date.getFullYear();
+    const month = (date.getMonth() + 1).toString().padStart(2, '0'); // Month is zero-based
+    const day = date.getDate().toString().padStart(2, '0');
   
-  //   // Construct the formatted date string in "YYYY-MM-DD" format
-  //   const formattedDate = `${day}-${month}-${year}`;
+    // Construct the formatted date string in "YYYY-MM-DD" format
+    const formattedDate = `${day}-${month}-${year}`;
   
-  //   return formattedDate;
-  // }
+    return formattedDate;
+  }
   formatDate(dateString: string): string {
     // Parse the input date string
     const date = new Date(dateString);

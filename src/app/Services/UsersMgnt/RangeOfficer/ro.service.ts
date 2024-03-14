@@ -57,16 +57,29 @@ export class RoService {
     );
   }
 
-  divisionbyRange(id: number): Observable<any> {                  
+  divisionbyRange(division: string): Observable<any> {                  
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
       
-    return this.http.get<any>(this.apiUrl + `user/rangeListByDivision?division=${id}`, {
+    return this.http.get<any>(this.apiUrl + `user/rangeListByDivision?division=${division}`, {
       headers: headers,                                        
     });
     
   }
   
+  getFieldOfficer(body: any): Observable<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    return this.http.post<any>(this.apiUrl + 'officerAreas/list', body, { headers: headers })
+      .pipe(
+        catchError(error => {
+          return throwError(error); // Rethrow the error to be handled by the calling code
+        })
+      );
+  }
 }

@@ -422,24 +422,6 @@ export class ApiService {
 
   }
 
-  async getFieldOfficer(body: any): Promise<any> {
-    const headers = new HttpHeaders({
-      'content-type': 'application/json',
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http.post<any>(this.apiUrl + 'officerAreas/list', body, {
-        headers: headers,
-      }).toPromise();
-
-      // You can modify the response here if needed
-      return response;
-    } catch (error) {
-      throw error; // Rethrow the error to be handled by the calling code
-    }
-  }
-
   async getNurseryById(value: number): Promise<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",

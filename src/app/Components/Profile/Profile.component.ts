@@ -102,7 +102,7 @@ export class ProfileComponent implements OnInit {
 
     this.profileForm = this.fb.group({
       roleId: [this.roleId, Validators.required],
-      photo: [],
+      photo: ['assets/ProfileImage.jpg'],
       adminId: [null],
       firstName: ["", Validators.required],
       lastName: [""],
@@ -174,6 +174,7 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
       password: [
         "",
         [
+          Validators.minLength(8),
           
          this.validatorService.passwordValidator()
         ],
@@ -208,7 +209,6 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
  
   getErrorMessageForControl(controlName: string): string {
     return this.validatorService.getErrorMessageForControl(controlName,this.passwordForm)
-
   }
 
   breadCrumbData(event: any) {

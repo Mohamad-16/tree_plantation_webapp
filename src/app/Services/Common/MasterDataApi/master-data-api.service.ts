@@ -19,9 +19,9 @@ export class MasterDataApiService {
   }
 
   initToken(): void {
-    this.token = this.authservice.getAdminToken()
+    this.token = this.authservice.getAdminToken();
   }
-  
+
   getCircleList(): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
@@ -58,6 +58,19 @@ export class MasterDataApiService {
     );
   }
 
+  getRangeListByDivision(division: string): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    return this.http.get<any>(
+      this.apiUrl + `user/rangeListByDivision?division=${division}`,
+      {
+        headers: headers,
+      }
+    );
+  }
   changePassword(payload: changePassword, adminId: number): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",

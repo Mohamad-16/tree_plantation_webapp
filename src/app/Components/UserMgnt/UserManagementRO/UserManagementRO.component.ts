@@ -60,6 +60,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
   totalCount: number = 1;
   search_user_type_id: number | undefined;
   loading: boolean = false;
+  transfer_range: boolean = false;
   pageNo: number = 0;
   pageSize: number = 10;
   areaList: any[] = [];
@@ -222,6 +223,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
   }
   
   getRangeData(division:any){
+    this.rangeList = [];
     this.loading = true;
     this.roService.divisionbyRange(division).subscribe(
       (response) => {
@@ -361,9 +363,9 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
 
   async getRODetails(data: any) {
     try {
-      const response = await this.apiService.getFieldOfficer(data);
+      const response = await this.roService.getFieldOfficer(data);
 
-      const roDetail = response.officerAreasList;
+      // const roDetail = response.officerAreasList;
 
       // this.assignValuesToRoForm(roDetail)
       this.cdr.detectChanges();
@@ -382,7 +384,6 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       this.isSlideOverVisible = true;
       this.isEditScenario = true;
       
-      // this.divisionListSet();
       this.assignValuesToRoForm(event.data);
 
       // this.getRODetails(payload)
@@ -391,16 +392,17 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
     }
   }
 
-  divisionListSet() {
+  divisionListSet() {    
     this.loading = true;
-    this.masterDataService.getDivisionList().subscribe(
-      (response) => {
+    this.masterDataService.getDivisionListByCircle(this.circleList[0].value).subscribe(
+      (response) => {        
         this.loading = false;
         let division = response.divisionList;
           this.divisionList = [];
           division.forEach((data:any)=>{
             this.divisionList.push({ "key": data.division, "value": data.division });
-          });
+          });          
+        this.getRangeData(this.divisionList[0].value);
       },
       (error) => {
         console.error(error); // Handle error
@@ -503,38 +505,53 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
     }
   }
 
-  async getDistrictArea(data: any) {
-    try {
-      const response = await this.apiService.getFieldOfficer(data);
-      // Check if response is defined and contains saplinglist
-      this.ListOfArea = [];
-      if (
-        response &&
-        response.officerAreasList &&
-        Array.isArray(response.officerAreasList)
-      ) {
-        response.officerAreasList.forEach((ele: any) => {
-          const obj = {
-            pincode: Number(ele.pincode),
-            district: ele.district,
-            area: ele.area,
-            officerAreaId: Number(ele.officerAreaId)
-              ? Number(ele.officerAreaId)
-              : 0,
-          };
-          this.ListOfArea.push(obj);
-          this.cdr.detectChanges();
-        });
-      } else {
-        console.error(
-          "Invalid or missing officerAreasList property in API response"
-        );
-      }
-    } catch (error) {
-      // Handle error here
-      console.error("Error fetching sapling table list:", error);
-    }
+  transferRO(event:any){
+    this.transfer_range = true;
+    this.divisionListSet();
   }
+
+  saveRangedata(event:any){
+    this.transfer_range = false;
+    this.roForm.get('division')?.setValue(this.roForm.get('division')?.value);    
+  }
+
+  cancelRO(event:any){
+    this.transfer_range = false;
+    this.InicialsetValue();
+  }
+
+  // async getDistrictArea(data: any) {
+  //   try {
+  //     const response = await this.roService.getFieldOfficer(data);
+  //     // Check if response is defined and contains saplinglist
+  //     this.ListOfArea = [];
+  //     if (
+  //       response &&
+  //       response.officerAreasList &&
+  //       Array.isArray(response.officerAreasList)
+  //     ) {
+  //       response.officerAreasList.forEach((ele: any) => {
+  //         const obj = {
+  //           pincode: Number(ele.pincode),
+  //           district: ele.district,
+  //           area: ele.area,
+  //           officerAreaId: Number(ele.officerAreaId)
+  //             ? Number(ele.officerAreaId)
+  //             : 0,
+  //         };
+  //         this.ListOfArea.push(obj);
+  //         this.cdr.detectChanges();
+  //       });
+  //     } else {
+  //       console.error(
+  //         "Invalid or missing officerAreasList property in API response"
+  //       );
+  //     }
+  //   } catch (error) {
+  //     // Handle error here
+  //     console.error("Error fetching sapling table list:", error);
+  //   }
+  // }
 
   // control error fucntion
 
@@ -636,6 +653,9 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
 
   // delete function
 
+  divisionChange(event:any){
+    this.getRangeData(event.value);
+  }
 
   areaChange(event: any) {
     this.ListOfArea = [];
