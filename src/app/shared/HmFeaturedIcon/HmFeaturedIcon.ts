@@ -43,11 +43,11 @@ export class HmFeaturedIcon implements OnInit {
    * Variant type of hm featured icon component
    */
   variantType: IvariantList = {
-    Success: 'bg-green-500',
-    Warning: 'bg-amber-300',
+    Success: 'bg-[#12B76A]',
+    Warning: 'bg-[#F79009]',
     Error: 'red',
     Gray: 'gray',
-    Primary: 'bg-sky-300',
+    Primary: 'bg-[#06AED4]',
     orbis:"bg-orbis-50"
   };
 
