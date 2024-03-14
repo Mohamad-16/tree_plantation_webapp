@@ -1,5 +1,7 @@
 // validate.service.ts
 import { Injectable } from "@angular/core";
+import * as moment from 'moment';
+
 import {
   AbstractControl,
   FormControl,
@@ -94,16 +96,11 @@ export class ValidateService {
     };
   }
 
+ 
   validateQuantityGreaterThanZero() {
     return (control: AbstractControl): ValidationErrors | null => {
       const quantity = control.value;
-
-      // Check if quantity is required
-      // if (quantity === "") {
-      //   return { require: true };
-      // }
-
-      // Check if quantity is greater than zero
+ 
       if (quantity == 0) {
         return { invalidQuantity: true };
       }
@@ -153,32 +150,96 @@ export class ValidateService {
         !containsUppercase ||
         !containsLowercase ||
         !containsSpecialChar ||
-        !containsNumber || !hasMinLength
+        !containsNumber ||
+        !hasMinLength
       ) {
         return { pattern: true };
       }
 
-      // if (!containsUppercase) {
-      //   return { uppercase: true };
-      // }
-
-      // // Check if password contains at least one lowercase letter
-      // if (!containsLowercase) {
-      //   return { lowercase: true };
-      // }
-
-      // // Check if password contains at least one number
-      // if (!containsNumber) {
-      //   return { number: true };
-      // }
-
-      // Check if password contains at least one special character
-      // if (!containsSpecialChar) {
-      //   return { specialChar: true };
-      // }
+       
       return null;
     };
   }
+  notDayBeforeValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const selectedDate = moment(control.value, 'YYYY-MM-DD'); 
+      const currentDate = moment().startOf('day'); 
+  
+      if (selectedDate.isSameOrBefore(currentDate.subtract(1, 'day'))) {
+        return { notDayBefore: true };  
+      }
+      
+      return null; 
+    };
+  }
+ notBeforeCurrentTimeValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const currentTime = moment();
+      const selectedTime = moment(control.value, 'hh:mm A');
+  
+      if (selectedTime.isBefore(currentTime)) {
+        return { notBeforeCurrentTime: true };
+      }
+  
+      return null;
+    };
+  }
+  
+  notBeforeOrEqualToCurrentTimeValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const currentTime = moment();
+      const selectedTime = moment(control.value, 'hh:mm A');
+  
+      if (selectedTime.isBefore(currentTime) || selectedTime.isSame(currentTime, 'minute')) {
+        return { notBeforeOrEqualToCurrentTime: true };
+      }
+  
+      return null;
+    };
+  }
+
+  nosaplingvalidator(): ValidatorFn {
+    return (control: AbstractControl): { [key: string]: any } | null => {
+      const expectedValue = {
+        schemeSaplingId: 0,
+        saplingId: 0,
+        saplingName: "",
+        quantity: null,
+      };
+
+      const { isedit, schemesaplingList, saplingForm, saplingEditList } =
+        control.value;
+
+      const isSchemesaplingListEmpty =
+        schemesaplingList && schemesaplingList.length === 0;
+
+      let isEditSaplingExit;
+      if (saplingEditList !== null) {
+        isEditSaplingExit =
+          saplingEditList &&
+          saplingEditList.length != 0 &&
+          saplingEditList.schemeSaplingId != 0;
+      }
+
+      let isAddSapling;
+      if (saplingEditList !== null && saplingForm !== null) {
+        isAddSapling =
+          isedit == false &&
+          saplingForm.saplingName != expectedValue.saplingName &&
+          saplingForm.quantity != expectedValue.quantity;
+      }
+
+      if (isSchemesaplingListEmpty) {
+        return { noSapling: true };
+      } else if (isEditSaplingExit) {
+        return { editSapling: true };
+      } else if (isAddSapling) {
+        return { uncompletedadd: true };
+      }
+      return null;
+    };
+  }
+
 
   getErrorMessageForControl(controlName: string, form: any): string {
     const control = form.get(controlName) as FormControl;
@@ -207,20 +268,20 @@ export class ValidateService {
     if (errors["uppercase"]) {
       return `Value must be at least one uppercase character`;
     }
-    if (errors["lowercase"]) {
-      return `Value must be at least one lowercase character`;
+    if (errors["notBeforeOrEqualToCurrentTime"]) {
+      return ` End time cannot be before or equal to the current time.`;
     }
-    if (errors["number"]) {
-      return `Value must be at least one number character`;
+    if (errors["notBeforeCurrentTime"]) {
+      return `Start time cannot be before the current time`;
     }
-    if (errors["specialChar"]) {
-      return `Value must be at least one special character`;
+    if (errors["notDayBefore"]) {
+      return `Selected date cannot be the day before today`;
     }
 
     if (errors["pattern"]) {
-      return "Password must be at least 8 characters and must include at least one uppercase letter, one special character, and one numeric digit."
+      return "Password must be at least 8 characters and must include at least one uppercase letter, one special character, and one numeric digit.";
     }
-    
+
     if (errors["emailExists"]) {
       return "Email already exists.";
     }

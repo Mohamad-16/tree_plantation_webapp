@@ -174,6 +174,7 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
       password: [
         "",
         [
+          Validators.minLength(8),
           
          this.validatorService.passwordValidator()
         ],
