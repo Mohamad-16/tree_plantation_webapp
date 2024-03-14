@@ -11,7 +11,7 @@
       <div class="gap-[12px] flex flex-row min-w-[154px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center">
       <!-- Your component template -->
 
-      <div *ngIf="authService.isAdmin()">
+      <div *ngIf="!roleHide">
      <HmButton class="flex-row shrink-0 justify-center items-center text-white" text="Add Schemes" size="sm" variant="success" iconLeading="i-[hm--plus]" (onClick)="addOnClick($event)"></HmButton>
       </div>
 
@@ -97,7 +97,7 @@
       <div
         class="gap-[8px] flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25  bg-[#e2fbed]">
         <span
-          class="flex w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-base-black text-xl text-left font-semibold font-'Inter' text-[20px] leading-[24.204544067382812px]">
+          class="flex w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-base-black text-xl text-left font-semibold font-inter text-[20px] leading-[24.204544067382812px]">
           {{ !isEditScenario ? "Add Schemes" : "Edit Schemes" }}
         </span>
         <HmButton (click)="closeSlideover($event); $event.preventDefault()" variant="transparent" class="w-20% flex"
@@ -118,7 +118,7 @@
             <div
               class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
               <span
-                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-success-800 text-md text-left font-semibold font-inter text-[16px] leading-[19.363636016845703px]">
                 Scheme Details
               </span>
             </div>
@@ -178,7 +178,7 @@
                   class="gap-[6px] flex flex-col w-[50%] min-w-[294px] min-h-[152px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
                   <span
-                    class="min-w-[66px] min-h-[15px] lt-sm:h-fit shrink-0 justify-start items-start text-sm text-left font-normal font-'Inter' text-[12px] leading-[14.522727012634277px]">
+                    class="min-w-[66px] min-h-[15px] lt-sm:h-fit shrink-0 justify-start items-start text-sm text-left font-normal font-inter text-[12px] leading-[14.522727012634277px]">
                     Attachment
                   </span>
 
@@ -282,7 +282,7 @@
             <div
               class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch">
               <span
-                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-success-800 text-md text-left font-semibold font-inter text-[16px] leading-[19.363636016845703px]">
                 Saplings
               </span>
             </div>
@@ -358,7 +358,7 @@
   <div
     class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch">
     <span
-      class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+      class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-success-800 text-md text-left font-semibold font-inter text-[16px] leading-[19.363636016845703px]">
       Organizer Details
     </span>
   </div>
@@ -395,7 +395,7 @@
   <div
     class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch">
     <span
-      class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+      class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-success-800 text-md text-left font-semibold font-inter text-[16px] leading-[19.363636016845703px]">
       Location
     </span>
   </div>
@@ -475,7 +475,7 @@
   <div
     class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
     <span
-      class="w-[707px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-success-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+      class="w-[707px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-success-800 text-md text-left font-semibold font-inter text-[16px] leading-[19.363636016845703px]">
       Status
     </span>
   </div>

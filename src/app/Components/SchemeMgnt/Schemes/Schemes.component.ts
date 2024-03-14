@@ -3,6 +3,7 @@ import {
   ChangeDetectorRef,
   Component,
   ElementRef,
+  OnDestroy,
   OnInit,
   ViewChild,
 } from "@angular/core";
@@ -40,14 +41,13 @@ import { MasterDataApiService } from "@app/Services/Common/MasterDataApi/master-
   styleUrls: ["./Schemes.component.css"],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-
-
-export class SchemesComponent implements OnInit {
+export class SchemesComponent implements OnInit, OnDestroy {
   onSubmit() {
      
   }
   // loader
   loading: boolean = false;
+  roleHide:boolean = false;
   isSlideOverOpen: boolean = false;
   // table data
   columnList = [
@@ -93,15 +93,7 @@ export class SchemesComponent implements OnInit {
       columnIcon: "",
       isSorting: true,
       isAction: true,
-    },
-    {
-      type: "multiActionIcon",
-      columnName: "Action",
-      dataField: "multiIcon",
-      isSorting: true,
-      isAction: true,
-      subStatus: "icon",
-    },
+    }
   ];
   dataList: any;
 
@@ -319,6 +311,7 @@ export class SchemesComponent implements OnInit {
     this.initSchmesForm();
 
     this.getSaplingDropDownList();
+    this.checkRole();
     this.initSaplingListForm();
   }
 
@@ -354,6 +347,26 @@ export class SchemesComponent implements OnInit {
     if (!this.isSlideOverOpen) {
       this.isSlideOverOpen = true;
     }
+  }
+
+  // check & change role by ID
+
+  checkRole(){
+    let roleID = this.authService.getAdminRoleID();      
+    if(roleID === 3){
+      this.roleHide = true;
+      this.columnList = this.columnList.filter(column => column.type !== "Action");
+    }else{
+      this.roleHide = false;
+      this.columnList.push({
+        type: "multiActionIcon",
+        columnName: "Action",
+        dataField: "multiIcon",
+        isSorting: true,
+        isAction: true,
+        subStatus: "icon",
+      } as any);
+    }    
   }
 
   getSaplingList(payload: QueryParam) {
@@ -1012,6 +1025,7 @@ export class SchemesComponent implements OnInit {
   }
 
   ngOnDestroy() {
+    this.roleHide = false;
     if (this.schemeTableListSubscription) {
       this.schemeTableListSubscription.unsubscribe();
     }
