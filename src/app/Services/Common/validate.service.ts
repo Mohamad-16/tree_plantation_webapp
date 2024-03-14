@@ -1,6 +1,6 @@
 // validate.service.ts
 import { Injectable } from "@angular/core";
-import * as moment from 'moment';
+import * as moment from "moment";
 
 import {
   AbstractControl,
@@ -96,11 +96,10 @@ export class ValidateService {
     };
   }
 
- 
   validateQuantityGreaterThanZero() {
     return (control: AbstractControl): ValidationErrors | null => {
       const quantity = control.value;
- 
+
       if (quantity == 0) {
         return { invalidQuantity: true };
       }
@@ -140,7 +139,7 @@ export class ValidateService {
       const containsSpecialChar = specialCharRegex.test(password);
       const containsNumber = numberRegex.test(password);
 
-      const hasMinLength = password.length >= minLength; // Check minimum length
+      const hasMinLength = password.length >= minLength;
 
       if (!password) {
         return { required: true };
@@ -156,44 +155,46 @@ export class ValidateService {
         return { pattern: true };
       }
 
-       
       return null;
     };
   }
   notDayBeforeValidator(): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
-      const selectedDate = moment(control.value, 'YYYY-MM-DD'); 
-      const currentDate = moment().startOf('day'); 
-  
-      if (selectedDate.isSameOrBefore(currentDate.subtract(1, 'day'))) {
-        return { notDayBefore: true };  
+      const selectedDate = moment(control.value, "YYYY-MM-DD");
+      const currentDate = moment().startOf("day");
+
+      if (selectedDate.isSameOrBefore(currentDate.subtract(1, "day"))) {
+        return { notDayBefore: true };
       }
-      
-      return null; 
-    };
-  }
- notBeforeCurrentTimeValidator(): ValidatorFn {
-    return (control: AbstractControl): ValidationErrors | null => {
-      const currentTime = moment();
-      const selectedTime = moment(control.value, 'hh:mm A');
-  
-      if (selectedTime.isBefore(currentTime)) {
-        return { notBeforeCurrentTime: true };
-      }
-  
+
       return null;
     };
   }
-  
+  notBeforeCurrentTimeValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const currentTime = moment();
+      const selectedTime = moment(control.value, "hh:mm A");
+
+      if (selectedTime.isBefore(currentTime)) {
+        return { notBeforeCurrentTime: true };
+      }
+
+      return null;
+    };
+  }
+
   notBeforeOrEqualToCurrentTimeValidator(): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
       const currentTime = moment();
-      const selectedTime = moment(control.value, 'hh:mm A');
-  
-      if (selectedTime.isBefore(currentTime) || selectedTime.isSame(currentTime, 'minute')) {
+      const selectedTime = moment(control.value, "hh:mm A");
+
+      if (
+        selectedTime.isBefore(currentTime) ||
+        selectedTime.isSame(currentTime, "minute")
+      ) {
         return { notBeforeOrEqualToCurrentTime: true };
       }
-  
+
       return null;
     };
   }
@@ -239,7 +240,6 @@ export class ValidateService {
       return null;
     };
   }
-
 
   getErrorMessageForControl(controlName: string, form: any): string {
     const control = form.get(controlName) as FormControl;
