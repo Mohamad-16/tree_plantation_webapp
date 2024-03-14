@@ -19,7 +19,7 @@
         <div *ngIf="!roleHide" class="gap-[12px] flex flex-row min-w-[111px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center">
 
           <!-- Add new Range officer -->
-          <HmButton class="flex-row shrink-0 justify-center items-center text-white" text="Add Ro" size="md"
+          <HmButton class="flex-row shrink-0 justify-center items-center text-white" text="Create Range officer" size="md"
             variant="success" iconLeading="i-[hm--plus]" (onClick)="addOnClick($event)"></HmButton>
         </div>
       </div>
@@ -46,7 +46,7 @@
           class="gap-[8px] flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25  bg-[#e2fbed]">
           <span
             class="w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-base-black text-xl text-left font-semibold font-inter text-[20px] leading-[24.204544067382812px]">
-            {{ !isEditScenario ? "Create Ro" : "Update RO" }}
+            {{ !isEditScenario ? "Create range officer details" : "Update range officer details" }}
           </span>
           <HmButton (click)="closeSlideover($event); $event.preventDefault()" variant="transparent" class="w-20% flex"
             [isRoundButton]="false" size="xs" iconTrailing="i-[hm--xclose]">
@@ -206,8 +206,9 @@
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                     <HmDropdown label="Division" [dataList]="divisionList" placeHolder="Select the Division"
-                      [isRequired]="controlHasErrors('workLocationDistrict' )" [disable]="true"
+                      [isRequired]="controlHasErrors('workLocationDistrict' )" [disable]="!transfer_range"
                       [requiredMsg]="getErrorMessageForControl('workLocationDistrict')"
+                      (onSelect)="divisionChange($event)"
                       class="flex-col shrink-0 justify-start items-start flex-grow-1 w-full" listDisplayKey="value"
                       listValueKey="key" formControlName="workLocationDistrict" [value]="divisionList.length > 0 ? divisionList[0].value : ''">
                     </HmDropdown>
@@ -227,6 +228,13 @@
                     </HmDropdown>
 
 
+                  </div>
+
+                  <div *ngIf="isEditScenario" class="gap-[6px] flex flex-row w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-end">
+                    <HmButton text="{{ transfer_range ? 'Save' : 'Transfer range officer' }}" size="sm" [variant]="transfer_range ? 'success' : 'transfertoro'" textSize="sm"
+                      class="flex-row shrink-0 justify-center items-center" (onClick)="transfer_range ? saveRangedata($event) : transferRO($event)"></HmButton>
+                    <HmButton *ngIf="transfer_range" text="Cancel" size="sm" variant="danger" textSize="sm"
+                      class="flex-row shrink-0 justify-center items-center" (onClick)="cancelRO($event)"></HmButton>
                   </div>
 
                 </div>

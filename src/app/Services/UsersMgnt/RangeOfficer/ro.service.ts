@@ -69,4 +69,17 @@ export class RoService {
     
   }
   
+  getFieldOfficer(body: any): Observable<any> {
+    const headers = new HttpHeaders({
+      'content-type': 'application/json',
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    return this.http.post<any>(this.apiUrl + 'officerAreas/list', body, { headers: headers })
+      .pipe(
+        catchError(error => {
+          return throwError(error); // Rethrow the error to be handled by the calling code
+        })
+      );
+  }
 }
