@@ -179,9 +179,9 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.adminID = this.authservice.getAdminId()
     this.InicialForm();
+    this.checkRole();
     this.InicialsetValue();
     this.getNurseryList();
-    this.checkRole();
   }
 
   // Inicial form
@@ -261,6 +261,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       this.roleHide = true;
       this.columnList = this.columnList.filter(column => column.type !== "multiActionIcon");
     }else{
+      this.roleHide = false;
       this.columnList.push({
         type: "multiActionIcon",
         columnName: "Action",
@@ -269,7 +270,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
         isAction: true,
         subStatus: "icon",
       } as any);
-    }    
+    }        
   }
 
   transformArrayToObjects(arr: string[]): { key: string; value: string }[] {

@@ -4,7 +4,7 @@
         variants[variant], isFullWidth ? 'w-full {{ justifyContent }}': '',
          isRoundButton ? 'rounded-full' : 'rounded-md',
          variant === ('plain') ? 'hover:bg-gray-50' : '']"
-      class="dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:hover:text-darkhmc-100 font-'Inter' flex h-full items-center {{ justifyContent }} cursor-pointer font-medium focus:outline-none disabled:opacity-60 disabled:pointer-events-none text-center"
+      class="dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:hover:text-darkhmc-100 font-inter flex h-full items-center {{ justifyContent }} cursor-pointer font-medium focus:outline-none disabled:opacity-60 disabled:pointer-events-none text-center"
       (click)="handleClick($event)">
       <div *ngIf="iconLeading" [ngClass]="[text && !(iconLeading) ? (suffixIconPlacement[size] ? suffixIconPlacement[size] : suffixIconPlacement['md']) : 'flex items-center justify-center align-middle',
               iconBg[variant] ? iconBg[variant] : iconBg['plain']]">
@@ -47,7 +47,7 @@
                             variants[variant], isFullWidth ? 'w-full justify-start': '', padding_right ? padding_right : '' ,
                             isRoundButton ? 'rounded-full' : 'rounded-md',
                             variant === ('plain') ? 'hover:bg-gray-50' : '']" class="dark:bg-darkhmc-800 dark:text-darkhmc-300 dark:hover:text-darkhmc-100
-                       flex h-full capitalize items-center cursor-pointer font-medium font-'Inter'
+                       flex h-full capitalize items-center cursor-pointer font-medium font-inter
                        focus:outline-none disabled:opacity-60 disabled:pointer-events-none text-center"
             (click)="handleFileClick(file)">
 
