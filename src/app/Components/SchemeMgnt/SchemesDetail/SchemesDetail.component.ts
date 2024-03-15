@@ -156,7 +156,7 @@ export class SchemesDetailComponent implements OnInit {
     return data.map((item) => ({
       saplingId: parseInt(item.saplingId),
       saplingName: item.saplingName || "",
-      quantity: item.saplingQuantity || 0,
+      saplingQuantity: item.saplingQuantity || 0,
       schemeSaplingId: parseInt(item.schemeSaplingId),
     }));
   }

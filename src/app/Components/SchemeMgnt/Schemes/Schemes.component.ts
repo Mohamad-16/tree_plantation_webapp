@@ -34,6 +34,7 @@ import { SchemeService } from "@app/Services/Schemes/scheme.service";
 import { TimeFormatService } from "@app/Services/Common/time-formate.service";
 import { Subscription, catchError, throwError } from "rxjs";
 import { MasterDataApiService } from "@app/Services/Common/MasterDataApi/master-data-api.service";
+import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
 
 @Component({
   selector: "schemes-component, SchemesComponent",
@@ -42,6 +43,19 @@ import { MasterDataApiService } from "@app/Services/Common/MasterDataApi/master-
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SchemesComponent implements OnInit, OnDestroy {
+  onSelectRangeFilter(event: any) {}
+  onSelectDivisionFilter(event: any) {
+    this.setRangeList(event.valuekey);
+    this.hiddenRangeFilter = false
+
+  }
+  onSelecCircleFilter(event: any) {
+    this.setDivisionList(event.valuekey);
+    this.hiddenDivisionFilter= false
+
+  }
+  circle: any;
+
   onSubmit() {}
   // loader
   loading: boolean = false;
@@ -111,10 +125,10 @@ export class SchemesComponent implements OnInit, OnDestroy {
   allowedTypesImage: any = ["image/png", "image/jpeg", "image/jpg"];
 
   // add/edit form
-  fb!: FormBuilder;
+  fb: FormBuilder = new FormBuilder();
   schemesForm!: FormGroup;
   imageForm!: FormGroup;
-  
+
   noSaplingForm!: FormGroup;
   saplingListForm!: FormGroup;
 
@@ -132,7 +146,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
     },
     {
       columnName: "Saplings Quantity",
-      dataField: "quantity",
+      dataField: "saplingQuantity",
       type: "number",
       isSorting: false,
     },
@@ -151,7 +165,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
   saplingDataList: any;
   schemesSaplingDataList: schemesSaplingsTableList[] = [];
   selectedSapling: schemesSaplingsTableListSelect | null = null;
-  quantity: number | null = null;
+  saplingQuantity: number | null = null;
 
   saplingEdit: boolean = false;
   saplingEditList: any = [];
@@ -167,6 +181,28 @@ export class SchemesComponent implements OnInit, OnDestroy {
   limit: number = 10;
   index: number = 0;
   searchBy: string = "";
+
+  // fliter params
+  filterCircleList: any;
+  filterRangeList: any;
+  filterDivisionList: any;
+
+  circleFilter: string = "";
+  divisionFilter: string = "";
+  rangeFilter: string = "";
+
+  hiddenDivisionFilter: boolean = true;
+  hiddenRangeFilter: boolean = true;
+
+  initFilterForm() {
+    if (this.roleId != 3) {
+      this.rangeFilter = "";
+      return;
+    }
+    this.circleFilter = "";
+    this.divisionFilter = "";
+    this.rangeFilter = "";
+  }
 
   private schemeTableListSubscription: Subscription | undefined;
 
@@ -280,13 +316,24 @@ export class SchemesComponent implements OnInit, OnDestroy {
     private validService: ValidateService,
     private cdr: ChangeDetectorRef,
     private validatorService: ValidateService,
-    private masterDataService: MasterDataApiService
+    private masterDataService: MasterDataApiService,
+    private adminService: DfoService
   ) {}
 
   ngOnInit(): void {
     this.roleId = this.authService.getAdminRoleID();
+
     this.adminId = this.authService.getAdminId();
+
     this.workLocationDistrict = this.authService.getWorkLocationDistrict();
+
+    if (this.roleId != 3) {
+
+      this.divisionFilter = this.authService.getWorkLocationDistrict();
+      this.getAdminDetails();
+      this.hiddenDivisionFilter = false
+      this.hiddenRangeFilter = false
+    }
 
     this.assignQueryParam(this.roleId);
     const districtFilter = this.queryOptionsSchemes.filters.find(
@@ -302,6 +349,16 @@ export class SchemesComponent implements OnInit, OnDestroy {
 
     this.checkRole();
     this.initSaplingListForm();
+    this.getCircleList();
+  }
+
+  getAdminDetails() {
+    this.adminService.getDFODetails(this.adminId).subscribe((data: any) => {
+      this.circle = data.adminsDetail.workLocationCircle;
+      this.circleFilter = data.adminsDetail.workLocationCircle;
+      this.setDivisionList(this.circle);
+      this.setRangeList(this.workLocationDistrict);
+    });
   }
 
   getSchemeTableData(limit: number, index: number, searchBy: string) {
@@ -332,9 +389,13 @@ export class SchemesComponent implements OnInit, OnDestroy {
       );
   }
 
-  FilterIcon(event: any) {
+  filterIcon(event: any) {
     if (!this.isSlideOverOpen) {
       this.isSlideOverOpen = true;
+      this.getCircleList();
+      if (this.roleId != 3) {
+        this.setDivisionList(this.circle);
+      }
     }
   }
 
@@ -362,10 +423,12 @@ export class SchemesComponent implements OnInit, OnDestroy {
   // load the circle list
   getCircleList() {
     this.masterDataService.getCircleList().subscribe((data: any) => {
-      this.circleList = data.circleList.map((item: any) => ({
+      const circleList = data.circleList.map((item: any) => ({
         key: item.circle,
         value: item.circle,
       }));
+      this.circleList = circleList;
+      this.filterCircleList = circleList;
       this.cdr.detectChanges();
     });
   }
@@ -562,18 +625,15 @@ export class SchemesComponent implements OnInit, OnDestroy {
         ],
       ],
       addressLine1: ["" || null, Validators.maxLength(350)],
-      pincode: [
-        "" || null,
-        [Validators.required, this.validService.pincodeValidator()],
-      ],
-      circle: ["", Validators.required],
+
+      circle: [this.circle, Validators.required],
       area: ["", Validators.required],
-      district: ["", Validators.required],
+      district: [this.workLocationDistrict, Validators.required],
       schemeStartDate: [
         "",
         [Validators.required, this.validatorService.notDayBeforeValidator()],
       ],
-      schemeEndDate: [null],
+      // schemeEndDate: [null],
       schemeStartTime: [
         "",
         [
@@ -614,7 +674,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
       schemeSaplingId: [0],
       saplingId: [0],
       saplingName: ["", this.externalValidationTrigger()],
-      quantity: [
+      saplingQuantity: [
         null,
         [this.validatorService.validateQuantityGreaterThanZero()],
       ],
@@ -722,12 +782,11 @@ export class SchemesComponent implements OnInit, OnDestroy {
       description: schemeData.description || "",
       venue: schemeData.venue || "",
       addressLine1: schemeData.addressLine1 || "",
-      pincode: schemeData.pincode || null,
       area: schemeData.area || "",
       circle: schemeData.circle || "",
       district: schemeData.district || "",
       schemeStartDate: schemeStartDate,
-      schemeEndDate: schemeEndDate,
+      // schemeEndDate: schemeEndDate,
       schemeStartTime: schemeStartTimeValue,
       schemeEndTime: schemeEndTimeValue,
       organizerName: schemeData.organizerName || "",
@@ -785,16 +844,17 @@ export class SchemesComponent implements OnInit, OnDestroy {
     return data.map((item) => ({
       saplingId: parseInt(item.saplingId),
       saplingName: item.saplingName || "",
-      quantity: item.saplingQuantity || 0,
+      saplingQuantity: item.saplingQuantity || 0,
       schemeSaplingId: parseInt(item.schemeSaplingId),
     }));
   }
 
   addOnClick(event: any) {
+    this.isImageUpload = false;
+    this.initSchmesForm();
     this.initSaplingListForm();
     this.isSlideOverVisible = !this.isSlideOverVisible;
     this.getCircleList();
-    this.initSchmesForm();
     this.initImageForm();
     this.getSaplingDropDownList();
     this.schemesSaplingDataList = [];
@@ -838,12 +898,13 @@ export class SchemesComponent implements OnInit, OnDestroy {
 
   multiIconButtonClick(event: any) {
     this.saplingListForm.markAllAsTouched();
-    const { saplingId, saplingName, quantity, schemeSaplingId } = event.data;
+    const { saplingId, saplingName, saplingQuantity, schemeSaplingId } =
+      event.data;
     const updatedList = this.schemesSaplingDataList.filter(
       (item) =>
         item.saplingId !== saplingId ||
         item.saplingName !== saplingName ||
-        item.quantity !== quantity ||
+        item.saplingQuantity !== saplingQuantity ||
         item.schemeSaplingId !== schemeSaplingId
     );
 
@@ -895,7 +956,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
         this.saplingEditList = {
           saplingId: saplingId,
           saplingName: saplingName,
-          quantity: quantity,
+          saplingQuantity: saplingQuantity,
           schemeSaplingId: schemeSaplingId,
         };
 
@@ -915,7 +976,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
         this.saplingListForm.get("schemeSaplingId")?.setValue(schemeSaplingId);
         this.saplingListForm.get("saplingId")?.setValue(saplingId);
         this.saplingListForm.get("saplingName")?.setValue(saplingName);
-        this.saplingListForm.get("quantity")?.setValue(quantity);
+        this.saplingListForm.get("saplingQuantity")?.setValue(saplingQuantity);
 
         this.setValuesToNoSaplingform();
         // this.checkNosaplingError();
@@ -939,11 +1000,17 @@ export class SchemesComponent implements OnInit, OnDestroy {
   addSchemesOnClick(data: any) {
     this.schemesForm.markAllAsTouched();
 
+  
     if (
       this.schemesForm.valid &&
       this.schemesSaplingDataList.length >= 1 &&
       this.noSaplingForm.valid
     ) {
+      const getStartDate = this.schemesForm.value["schemeStartDate"];
+      const StartDate = this.timeFormat.formatDate2(getStartDate);
+
+      this.schemesForm.controls["schemeStartDate"].setValue(StartDate);
+
       const getEndTime = this.schemesForm.value["schemeEndTime"];
       const getStartTime = this.schemesForm.value["schemeStartTime"];
       const endTime = this.timeFormat.convert12to24(getEndTime);
@@ -990,20 +1057,24 @@ export class SchemesComponent implements OnInit, OnDestroy {
     this.masterDataService
       .getRangeListByDivision(division)
       .subscribe((data: any) => {
-        this.rangeList = data.rangeList.map((item: any) => ({
+        const rangeList = data.rangeList.map((item: any) => ({
           key: item.range,
           value: item.range,
         }));
+        this.rangeList = rangeList;
+        this.filterRangeList = rangeList;
       });
   }
   setDivisionList(circle: string) {
     this.masterDataService
       .getDivisionListByCircle(circle)
       .subscribe((data: any) => {
-        this.divisionalList = data.divisionList.map((item: any) => ({
+        const divisionalList = data.divisionList.map((item: any) => ({
           key: item.division,
           value: item.division,
         }));
+        this.divisionalList = divisionalList;
+        this.filterDivisionList = this.divisionalList;
       });
   }
 
@@ -1032,12 +1103,12 @@ export class SchemesComponent implements OnInit, OnDestroy {
       this.initNosaplingform();
 
       this.getSaplingDropDownList();
+      this.isImageUpload = true;
 
       this.initImageForm();
 
       this.isSlideOverVisible = true;
       this.isEditScenario = true;
-      this.getCircleList();
 
       this.getSchemeById(schemeId);
 
@@ -1128,7 +1199,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
   }
 
   quantityChange(event: any) {
-    this.quantity = parseInt(event, 10);
+    this.saplingQuantity = parseInt(event, 10);
     this.updateAddButtonState();
     this.setValuesToNoSaplingform();
   }
@@ -1151,7 +1222,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
     return (
       this.saplingListForm.valid &&
       this.saplingListForm.value.saplingName != "" &&
-      this.saplingListForm.value.quantity != null
+      this.saplingListForm.value.saplingQuantity != null
     );
   }
   isExisting(): boolean {

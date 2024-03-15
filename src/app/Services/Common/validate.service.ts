@@ -158,15 +158,28 @@ export class ValidateService {
       return null;
     };
   }
+  // notDayBeforeValidator(): ValidatorFn {
+  //   return (control: AbstractControl): ValidationErrors | null => {
+  //     const selectedDate = moment(control.value, "YYYY-MM-DD");
+  //     const currentDate = moment().startOf("day");
+
+  //     if (selectedDate.isSameOrBefore(currentDate.subtract(1, "day"))) {
+  //       return { notDayBefore: true };
+  //     }
+
+  //     return null;
+  //   };
+  // }
+
   notDayBeforeValidator(): ValidatorFn {
-    return (control: AbstractControl): ValidationErrors | null => {
-      const selectedDate = moment(control.value, "YYYY-MM-DD");
-      const currentDate = moment().startOf("day");
-
-      if (selectedDate.isSameOrBefore(currentDate.subtract(1, "day"))) {
-        return { notDayBefore: true };
+    return (control: AbstractControl): { [key: string]: any } | null => {
+      
+      const enteredDate = new Date(control.value);
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);  
+      if (enteredDate <= yesterday) {
+        return { 'notDayBefore': true };
       }
-
       return null;
     };
   }
