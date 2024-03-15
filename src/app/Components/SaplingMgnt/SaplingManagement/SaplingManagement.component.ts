@@ -5,6 +5,7 @@ import { SaplingServiceService } from "@app/Services/SaplingRequest/sapling-serv
 import { AuthService } from "@app/Services/Common/auth.service";
 import { QueryParam, QueryParam3 } from "@app/Interface/QueryParams/query-param";
 import { Column } from "@app/Interface/QueryParams/filter";
+import { MasterDataApiService } from "@app/Services/Common/MasterDataApi/master-data-api.service";
 
 @Component({
   selector: "sapling-management-component, SaplingManagementComponent",
@@ -167,14 +168,14 @@ selectedRange: string = "";
   }
 
 
-  constructor(public apiService: ApiService, private saplingService: SaplingServiceService, private authService: AuthService, private router: Router, private cdr: ChangeDetectorRef) {
+  constructor(public apiService: ApiService, private saplingService: SaplingServiceService, private authService: AuthService, private router: Router, private cdr: ChangeDetectorRef, private masterDataService: MasterDataApiService) {
 
   }
   async ngOnInit(): Promise<void> {
     const roleId = this.authService.getAdminRoleID()
     // Assign query parameters based on user role
     this.assignQueryParam(roleId);
-    await this.circle();
+    await this.getCircleList();
     // Modify district filter if exists
     const districtFilter = this.queryOptions.filters.find(filter => filter.fieldName === "district");
     if (districtFilter) {
@@ -264,13 +265,14 @@ selectedRange: string = "";
   }
 
 
-  async circle(){
-  const response = await this.apiService.getfiltercircle();
-  this.dataListcircle = response.divisionList.map((division: any)=>{
-    return { value: division.division, key: division.division };
-  });
-  console.log("rws",this.dataListcircle);
-
+  getCircleList() {
+    this.masterDataService.getCircleList().subscribe((data: any) => {
+      this.dataListcircle = data.circleList.map((item: any) => ({
+        key: item.circle,
+        value: item.circle,
+      }));
+      this.cdr.detectChanges();
+    });
   }
   async onrange(data: any){
     this.selectedRange = data.value;
