@@ -150,7 +150,6 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
     this.showPassword = !this.showPassword;
   }
   onClickIcon(event: Event): void {
-    console.log("Clicked on eye icon");
     this.showPassword = !this.showPassword;
   }
 }

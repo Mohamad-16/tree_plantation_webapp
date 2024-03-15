@@ -91,7 +91,6 @@ export class HmInlineTable implements OnInit,OnChanges {
       row: index,
       column: column
     };
-    console.log(response);
   }
 
   onValueChange(newValue: any, index: number, column: number) {
@@ -137,7 +136,6 @@ export class HmInlineTable implements OnInit,OnChanges {
       column: column
     };
     this.onSelectAutocompleteItems.emit(response);
-    console.log(response)
   }
 
   autocompleteClearEvent(event: any, index: number, column: number) {

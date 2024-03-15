@@ -105,7 +105,6 @@ export class HmFileUpload implements ControlValueAccessor, OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['fileData']) {
       this.writeValue(this.fileData);
-      console.log("this");
 
     }
   }
@@ -184,7 +183,6 @@ export class HmFileUpload implements ControlValueAccessor, OnChanges {
    * @param event 
    */
   removeFile(item: any) {
-    console.log(item)
     this.fileList.splice(this.fileList.findIndex((element: any) => element.fileName === item.fileName), 1);
     this.fileData.splice(this.fileData.findIndex((element: any) => element.fileName === item.fileName), 1);
     this.onUpload.emit(this.fileData);
@@ -192,10 +190,10 @@ export class HmFileUpload implements ControlValueAccessor, OnChanges {
 
   uploadById() {
     let fileInput = document.getElementById(this.fileUploadUniqueName);
-    if (fileInput)
+    if (fileInput){
       fileInput.click();
-    else
-      console.log('ERROR: cannot find file input');
+
+    }
   }
 
   trimPrefix(value: any): string {
@@ -236,7 +234,6 @@ export class HmFileUpload implements ControlValueAccessor, OnChanges {
   }
 
   async addFileToList(file: File, fileSize: number) {
-    console.log("Files", file)
     const formData = new FormData();
     if (fileSize <= this.maxSize) {
       const baseUrl = environment.imageApiUrl;
@@ -286,7 +283,6 @@ export class HmFileUpload implements ControlValueAccessor, OnChanges {
   }
 
   moreMenuClickEvent(e: any) {
-    console.log(e);
     this.onMoreMenuOption.emit(e)
   }
 

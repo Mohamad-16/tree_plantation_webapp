@@ -20,13 +20,11 @@ export class AuthService {
   constructor() {}
 
   storeUserData(data: any) {
-    console.log(data,"gdvbbbcdbhy");
     const adminsDetail = {
       adminID: data["adminId"],
       roleId: data["roleId"],
       workLocationDistrict : data["workLocationDistrict"],
     };
-    console.log("Admin",adminsDetail);
 
 
     const encryptedAdminDetail = CryptoJS.AES.encrypt(

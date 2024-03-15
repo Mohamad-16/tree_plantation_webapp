@@ -1,10 +1,11 @@
+import { DatePipe } from "@angular/common";
 import { Injectable } from "@angular/core";
 
 @Injectable({
   providedIn: "root",
 })
 export class TimeFormatService {
-  constructor() {}
+  constructor(private datePipe: DatePipe) {}
 
   // Parse the time string and format it
   formatTime(timeString: string): string {
@@ -78,7 +79,7 @@ export class TimeFormatService {
 
     return formattedDate;
   }
-  
+
   formatDate(dateString: string): string {
     // Parse the input date string
     const date = new Date(dateString);
@@ -100,7 +101,7 @@ export class TimeFormatService {
     ];
 
     const year = date.getFullYear();
-    const month = monthNames[date.getMonth()];  
+    const month = monthNames[date.getMonth()];
     const day = date.getDate().toString().padStart(2, "0");
     // Construct the formatted date string in "DD MMM YYYY" format
     const formattedDate = `${day} ${month} ${year}`;
@@ -108,9 +109,18 @@ export class TimeFormatService {
     return formattedDate;
   }
 
-  formatDate2(inputDate: string) {
-    const parts = inputDate.split("-");
-    const formattedDate = parts[2] + "-" + parts[1] + "-" + parts[0];
-    return formattedDate;
+ 
+
+  formatDate2(inputDate: string): string {
+    const dateParts = inputDate.split("-");
+    const year = parseInt(dateParts[2]);
+    const month = parseInt(dateParts[1]) - 1;  
+    const day = parseInt(dateParts[0]);
+    const formattedDate = new Date(year, month, day);
+    if (formattedDate && !isNaN(formattedDate.getTime())) {
+      return this.datePipe.transform(formattedDate, "yyyy-MM-dd") || ""; 
+    } else {
+      return "";  
+    }
   }
 }

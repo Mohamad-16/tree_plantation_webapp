@@ -285,7 +285,6 @@ export class HmDatePicker implements OnInit {
       data.push(d)
       let generate = data.join('-');   
       this.customDate = generate;
-      console.log("datepicker",this.customDate,generate);
       this.onChange(this.customDate);
       
     }

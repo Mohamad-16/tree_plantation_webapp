@@ -83,7 +83,6 @@ export class ValidateService {
 
   saplingNameExistsValidator(saplingNameNotFound: boolean) {
     return (control: AbstractControl): ValidationErrors | null => {
-      console.log("Noda found", saplingNameNotFound);
 
       const saplingName = control.value;
       if (saplingName) {

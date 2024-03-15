@@ -243,7 +243,6 @@ export class AdvanceSaplingDetailComponent implements OnInit {
 
     });
 
-    console.log(this.saplingDetailForm.value);
 
 
     this.saplingDetailForm.patchValue(saplingData);

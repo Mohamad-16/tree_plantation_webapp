@@ -195,7 +195,6 @@ data: any;
    */
 
   cellEvent(event: any, addEdit: any) {
-    console.log("Cellevent", event, addEdit);
 
     const response = {
       data: event,
