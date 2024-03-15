@@ -153,10 +153,8 @@ export class SaplingDetailComponent {
   }
 
   getImageUrl(image: string): string {
-    console.log('img',image);
 
     const baseUrl = environment.imageApiUrl;
-    console.log("baseurl",baseUrl);
      // Assuming this is the base URL for your images
     return `${baseUrl}/ ${image}`;
   }
@@ -223,7 +221,6 @@ export class SaplingDetailComponent {
       console.error("Error: saplingData is undefined.");
       return;
     }
-    console.log("saplingimagfe",saplingData);
 
     const eventStartDate = saplingData.eventStartDate
       ? this.timeFormat.formatDate(saplingData.eventStartDate)

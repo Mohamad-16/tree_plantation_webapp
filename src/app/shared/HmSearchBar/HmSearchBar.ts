@@ -50,10 +50,6 @@ export class HmSearchBar implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
-<<<<<<< HEAD
-    // console.log('HmSearch-LabelData', this.searchLabel);
-=======
->>>>>>> working
 
   }
 
@@ -86,10 +82,6 @@ export class HmSearchBar implements OnInit {
         );
     if (this.filteredResults.length === 0) {
       this.value = 'No matches found';
-<<<<<<< HEAD
-      // console.log('No matches found');
-=======
->>>>>>> working
     } else {
       this.value = '';
     }

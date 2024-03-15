@@ -896,8 +896,7 @@ export class ApiService {
       const response = await this.http.get<any>(`${this.apiUrl}webAdmin/divisionListByCircle?circle=${circle}`, {
         headers: headers,
       }).toPromise();
-      console.log("URL:", `${this.apiUrl}webAdmin/divisionListByCircle?circle=${circle}`);
-      console.log("Response:", response);
+    
       // You can modify the response here if needed
       return response;
     } catch (error) {

@@ -141,7 +141,6 @@ export class NurseryDetailComponent implements OnInit {
 
   assignNurserySaplingDataList(value: nurserySaplingList[]): void {
     this.saplingDataList = value;
-    console.log("sapling data list", this.saplingDataList);
 
     this.cdr.detectChanges();
   }
@@ -201,11 +200,7 @@ export class NurseryDetailComponent implements OnInit {
       owner: nurseryData.owner || "",
     });
 
-    console.log(
-      "Assigned value to nursery details",
-      this.nurseryDetailForm.value
-    );
-
+  
     this.setBadgeValue(nurseryData.isActive);
 
     this.cdr.detectChanges();

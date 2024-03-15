@@ -203,9 +203,7 @@ selectedRange: string = "";
     this.queryOptions.division=this.selectedDivision;
     this.queryOptions.ranges=this.selectedRange;
     this.queryOptions.searchBy=this.searchBy;
-    console.log("limitt", limit);
-    console.log("index", index);
-    console.log("searchbyyy",searchBy);
+ 
     this.loading = true;
     const response = await this.apiService.filtercircledivisionrange(this.queryOptions);
     this.loading = false;
@@ -216,17 +214,12 @@ selectedRange: string = "";
       });
       this.total = 0;
       this.total =  response.total;
-      console.log("esponsess",response);
 
-      response
-
-      console.log("data", this.dataList);
-      console.log("total", this.total);
+    
     }
   }
 
   async onCircleSelect(data:any) {
-    console.log("dataa",data);
 
     try {
       // Call your API to fetch divisions related to the selected circle
@@ -244,7 +237,6 @@ selectedRange: string = "";
     }
   }
   async onCircleSelectrange(data:any) {
-    console.log("dataa",data);
 
     try {
       // Call your API to fetch divisions related to the selected circle
@@ -275,13 +267,11 @@ selectedRange: string = "";
   }
   async onrange(data: any){
     this.selectedRange = data.value;
-    console.log("datarange",this.selectedRange);
   }
 
   tableOnSearch(event: any) {
 
     this.searchBy = event.target.value
-    console.log("search",this.searchBy);
 
     // this.autoApproved= event.target.value
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
@@ -289,14 +279,12 @@ selectedRange: string = "";
 
 
   openDetailedView(event: any) {
-    console.log("Event:", event);
-    console.log("Router:", this.router);
+ 
 
     const saplingId = event?.saplingRequestId; // Using optional chaining in case event is undefined
     if (saplingId) {
       this.saplingService.setSaplingId(saplingId);
-      console.log("Navigating to saplingdetails");
-      console.log("saplingId", saplingId);
+   
 
       this.router.navigate(["/layout/saplingDetail"]);
     } else {
@@ -308,10 +296,8 @@ selectedRange: string = "";
   // Edit and Delete button click event function
   iconClickView(event: any) {
     if (event.type === 'edit') {
-      // console.log('event edit',event);
     }
     else {
-      // console.log('event delete',event);
     }
   }
 
@@ -384,7 +370,6 @@ selectedRange: string = "";
 
 
   tabChange(event: any) {
-    console.log("event",event);
 
     switch (event.name) {
         case "RO Request":
@@ -394,11 +379,9 @@ selectedRange: string = "";
             this.columnlist = this.getDefaultColumnList(); // column list for 'Request' tab
             this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
             this.isSlideOverOpen=false;
-            console.log("roreq");
 
             break;
             case "DFO Request":
-              console.log("dfo");
 
             this.executedStatus = 'Pending';
             this.index = 0;
@@ -414,7 +397,6 @@ selectedRange: string = "";
             this.columnlist = this.getDefaultColumn(); // column list for 'Transfer to Ro' tab
             this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
             this.isSlideOverOpen=false;
-            console.log("datass", this.executedStatus);
             break;
         case "Approved":
             this.executedStatus = 'Approved';
@@ -662,15 +644,10 @@ getRejectedColumnList() {
 
 
   pageOnChange(event: any) {
-    console.log("eventt", event);
-
-    console.log("listss", event.listPerPage);
-
+   
     this.limit = event.listPerPage;
     this.index = (event.activePage - 1) * 10;
-    // this.autoApproved = true || false;
-    console.log("liomiuy", this.queryOptions.limit);
-    console.log("indexxx", this.index);
+    
 
 
 

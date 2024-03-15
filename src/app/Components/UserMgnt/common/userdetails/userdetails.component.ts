@@ -67,7 +67,6 @@ export class UserdetailsComponent implements OnInit{
           this.userROdetailsData = response.adminsDetail;
           this.userRoareas = this.userROdetails[0].areas;
           this.userROdetailsData.isActive = this.userROdetailsData?.isActive ? "Active" : "Inactive";
-          console.log("vdxjcszg d",response);
 
         },
         (error) => {
@@ -89,7 +88,6 @@ export class UserdetailsComponent implements OnInit{
           this.loading = false;
           this.userDFOdetailsData = response.adminsDetail;
           this.userDFOdetailsData.isActive = this.userDFOdetailsData?.isActive ? "Active" : "Inactive";
-          console.log("vdxjcszdcsdeg d",response);
         },
         (error) => {
           console.error(error, 'details page error');
@@ -109,7 +107,6 @@ export class UserdetailsComponent implements OnInit{
           this.loading = false;
           this.userDFOdetailsData = response.adminsDetail;
           this.userDFOdetailsData.isActive = this.userDFOdetailsData?.isActive ? "Active" : "Inactive";
-          console.log("vdxjcszdcsdeg d",response);
         },
         (error) => {
           console.error(error, 'details page error');
