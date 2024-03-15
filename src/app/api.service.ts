@@ -24,10 +24,13 @@ export class ApiService {
 
   private token: string = ''
   private apiUrl = "https://tsserver.hakunamatatatech.io/";
-
+  
   constructor(private http: HttpClient, private authservice: AuthService) {
+    this.initToken();
+  }
 
-   this.token= "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbklkIjoiMzMiLCJpYXQiOjE3MDkwMjcxNjZ9.EOVO1H_TI1gNS4augvO1ly3j21e1cmHTrAnZAzE8nvY";
+  initToken(): void {
+    this.token = this.authservice.getAdminToken()
   }
 
   private currentTitleSubject = new BehaviorSubject<string>('');
