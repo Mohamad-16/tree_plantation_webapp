@@ -67,12 +67,14 @@
                   [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
                   [fontSize]="labelTextFontSize" formControlName="schemeStartDate">
                 </LabelText>
-
+<!-- 
                 <LabelText [gap]="labeGap" class="w-[19rem]" [labelHeaderText]="'Scheme End Date'"
                   [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
                   [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
                   [fontSize]="labelTextFontSize" formControlName="schemeEndDate">
-                </LabelText>
+                </LabelText> -->
+                <div
+                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap justify-start items-start self-stretch">
 
                 <LabelText [gap]="labeGap" class="w-[19rem]" [labelHeaderText]="'Scheme Start Time'"
                   [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
@@ -85,7 +87,7 @@
                   [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
                   [fontSize]="labelTextFontSize" formControlName="schemeEndTime">
                 </LabelText>
-
+                </div>
               </div>
 
             </div>
@@ -201,8 +203,8 @@
                 class="flex flex-row justify-between py-3 pl-4 pr-8 border border-b-2 border-b-gray-300">
                 <HmLabel [text]="item.saplingName" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
                   [textColor]="'text-[#101828]'" class="w-[19rem]"></HmLabel>
-                <HmLabel [text]="item.quantity.toString()" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
-                [textColor]="item.quantity > 0 ? 'text-[#29BC72]' : 'text-[#D92D20]'"></HmLabel>
+                <HmLabel [text]="item.saplingQuantity.toString()" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+                [textColor]="item.saplingQuantity > 0 ? 'text-[#29BC72]' : 'text-[#D92D20]'"></HmLabel>
               </div>
             </div>
           </div>

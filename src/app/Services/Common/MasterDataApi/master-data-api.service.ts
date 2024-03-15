@@ -78,7 +78,7 @@ export class MasterDataApiService {
     });
 
     return this.http.post<any>(
-      this.apiUrl + `/webAdmin/changePassword/${adminId}`,
+      this.apiUrl + `/webAdmin/changePassword/${adminId}`,payload,
       {
         headers: headers,
       }
