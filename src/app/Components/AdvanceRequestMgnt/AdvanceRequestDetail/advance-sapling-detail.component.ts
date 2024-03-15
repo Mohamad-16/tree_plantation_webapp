@@ -17,36 +17,60 @@ import { TimeFormatService } from '@app/Services/Common/time-formate.service';
 })
 export class AdvanceSaplingDetailComponent implements OnInit {
 
-  headerFontSize: string = 'sm'
-  headerFontWeight: string = '600'
-  headerTextColor: string = 'text-gray-500'
-  labelHeaderColor: string = 'text-gray-500'
-  labelHeaderFontSize: string = 'sm'
-  labelHeaderFontWeight: string = '600'
-  labelTextColor: string = ''
-  labelTextFontSize: string = 'sm'
-  labelTextFontWeight: string = '600'
-  labeGap: string = 'gap-[5px]'
+   // title style
 
-  // header text
-  headerText: string = 'Nuresery'
-  badgeVarient: string = 'noIssue'
-  bageValue: string = 'text'
+   headerFontSize: string = "sm";
+   headerFontWeight: string = "600";
+   headerTextColor: string = "text-[#475467]";
+
+   // field style
+
+   labelHeaderColor: string = "text-[#475467]";
+   labelHeaderFontSize: string = "sm";
+   labelHeaderFontWeight: string = "500";
+   labelTextColor: string = "text-[#101828]";
+   labelTextFontSize: string = "sm";
+   labelTextFontWeight: string = "600";
+   labeGap: string = "gap-[5px]";
+
+
+
+ // header text
+ headerText: string = "Nuresery";
+ badgeVarient: string = "noIssue";
+ bageValue: string = "text";
 
   saplingDataList: saplingList[] = []
-
   saplingDetailForm!: FormGroup;
-advSaplingList: any;
-
+  advSaplingList: any;
+  executedStatus: string = '';
+  autoApproved:string="";
+  querySaplingList: QueryParam = {
+    "index": 0,
+    "limit": 30,
+    "orderByTable": "saplingRequestDetails",
+    "orderByField": "saplingRequestDetailId",
+    "sort": "asc",
+    "aggregator": "and",
+    "filters": [
+      {
+        "tableName": "saplingRequestDetails",
+        "fieldName": "saplingRequestId",
+        "operator": "=",
+        "fieldValue": 0
+      }
+    ]
+  }
 
   constructor(private apiService: ApiService, private saplingService: SaplingServiceService, private router: Router, private fb: FormBuilder, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private timeFormat: TimeFormatService, private cdr: ChangeDetectorRef) { }
- 
-  
+
 
   ngOnInit():void{
     this.initSaplingForm()
     this.getSaplingsDetailById()
   }
+
+
   initSaplingForm() {
     this.saplingDetailForm = this.fb.group({
       saplingRequestId: [''],
@@ -58,17 +82,17 @@ advSaplingList: any;
       eventEndTimee: [],
       location: [''],
       landAvailablity: [''],
-      waterFacility: [''],
-      fencing: [false],
+      waterFacilitys: [''],
+      fencings: [false],
       requestedLatitude: [''],
       requestedLongitude: [''],
       attachment: [''],
       nurseryId: [''],
-      requestedOn: [''],
+      requestedOnn: [''],
       assignedTo: [''],
       executedStatus: [''],
       approvedBy: [''],
-      approvedOn: [''],
+      approvedOnn: [''],
       collectedDate: [''],
       currentBooking: [''],
       description: [''],
@@ -109,60 +133,41 @@ advSaplingList: any;
       latitude: [''],
       longtitude: [''],
       owner: [''],
-      userType: ['']
+      userType: [''],
+      first_name: [''],
+      role:[''],
+      last_name:[''],
+      circle:[''],
+      division:[''],
+      ranges:['']
+
     });
   }
-  querySaplingList: QueryParam = {
-    "index": 0,
-    "limit": 30,
-    "orderByTable": "saplingRequestDetails",
-    "orderByField": "saplingRequestDetailId",
-    "sort": "asc",
-    "aggregator": "and",
-    "filters": [
-      {
-        "tableName": "saplingRequestDetails",
-        "fieldName": "saplingRequestId",
-        "operator": "=",
-        "fieldValue": 0
-      }
-    ]
-  }
+
+
   async getSaplingsDetailById() {
     const saplingId = await this.saplingService.getSaplingId()
-    console.log("Scheme", saplingId);
-
-
     const response = await this.apiService.getSaplingById(saplingId)
-
-    console.log("Res", response);
-
     this.assignValuesToSaplingDetails(response.saplingRequestsDetail)
- 
-    
-
-
   }
+
+
   assignValuesToSaplingDetails(saplingData: any) {
     if (!saplingData) {
       console.error('Error: saplingData is undefined.');
       return;
     }
-    console.log("sapling Data", saplingData);
-
-
     const eventStartDatee = saplingData.eventStartDate ? this.timeFormat.formatDate(saplingData.eventStartDate) : ''
     const eventEndDatee = saplingData.eventEndDate ? this.timeFormat.formatDate(saplingData.eventEndDate) : ''
     const eventStartTimee = saplingData.eventStartTime ? this.timeFormat.formatTime(saplingData.eventStartTime) : '';
     const eventEndTimee = saplingData.eventEndTime ? this.timeFormat.formatTime(saplingData.eventEndTime) : '';
-    
+    const waterFacilitys= saplingData.waterFacility ? 'Yes' : 'No';
+    const fencings = saplingData.fencing ? 'Yes' : 'No';
+
+   const requestedOnn = saplingData.requestedOn ? this.timeFormat.formatDate(saplingData.requestedOn) : ''
+   const approvedOnn = saplingData.approvedOn ? this.timeFormat.formatDate(saplingData.approvedOn) : ''
 
     const baseUrl = this.apiService.getApiUrl()
-console.log("eventstartdate",eventStartDatee);
-console.log("eventEndDate",eventEndDatee);
-
-
-   
     //  const profileImageUrl = saplingData.profileImage ? baseUrl + saplingData.profileImage : 'assets/forest1.png'; // Concatenate with baseUrl if necessary
 
 
@@ -177,17 +182,17 @@ console.log("eventEndDate",eventEndDatee);
       eventEndTimee: eventEndTimee,
       location: saplingData.location || '',
       landAvailablity: saplingData.landAvailablity || '',
-      waterFacility: saplingData.waterFacility || '',
-      fencing: saplingData.fencing || false,
+      waterFacilitys: waterFacilitys ,
+      fencings: fencings,
       requestedLatitude: saplingData.requestedLatitude || null,
       requestedLongitude: saplingData.requestedLongitude || null,
       attachment: saplingData.attachment || '',
       nurseryId: saplingData.nurseryId || '',
-      requestedOn: saplingData.requestedOn || null,
+      requestedOnn: requestedOnn,
       assignedTo: saplingData.assignedTo || '',
       executedStatus: saplingData.executedStatus || '',
       approvedBy: saplingData.approvedBy || '',
-      approvedOn: saplingData.approvedOn || null,
+      approvedOnn:approvedOnn,
       collectedDate: saplingData.collectedDate || null,
       currentBooking: saplingData.currentBooking || false,
       description: saplingData.description || '',
@@ -228,16 +233,22 @@ console.log("eventEndDate",eventEndDatee);
       latitude: saplingData.latitude || '',
       longtitude: saplingData.longtitude || '',
       owner: saplingData.owner || '',
-      userType: saplingData.userType || ''
+      userType: saplingData.userType || '',
+      first_name: saplingData.first_name || '',
+      last_name: saplingData.last_name || '',
+      role: saplingData.role || '',
+      division: saplingData.division || '',
+      circle : saplingData.circle || '',
+      ranges : saplingData.ranges || '',
+
     });
-    // console.log("eventdtae",this.eventStartDate);
+
+    console.log(this.saplingDetailForm.value);
+
 
     this.saplingDetailForm.patchValue(saplingData);
     this.setBadgeValue(saplingData.executedStatus)
-    
     this.cdr.detectChanges();
-    
-    
 
     if (saplingData.advSaplingList) {
       const advSaplingList = saplingData.advSaplingList.map((item: any) => {
@@ -248,8 +259,7 @@ console.log("eventEndDate",eventEndDatee);
       });
       this.saplingDetailForm.setControl('advSaplingList', this.fb.array(advSaplingList));
     }
-    
-    console.log("Assigned value to scheme details", this.saplingDetailForm.value);
+
     const newdata = this.saplingDetailForm?.value.advSaplingList;
     if(newdata && Array.isArray(newdata)){
       newdata.forEach((data:any)=>{
@@ -260,9 +270,9 @@ console.log("eventEndDate",eventEndDatee);
         this.saplingDataList.push(obj);
       })
     }
-    
-    
   }
+
+
   setBadgeValue(executedStatus: string) {
     switch (executedStatus) {
         case 'Approved':
@@ -282,13 +292,11 @@ console.log("eventEndDate",eventEndDatee);
             this.bageValue = 'Pending';
             break;
         default:
-            this.badgeVarient = 'default'; // Set default variant if needed
-            this.bageValue = 'Unknown'; // Set default value if needed
+            this.badgeVarient = 'default'; //  default variant if needed
+            this.bageValue = 'Unknown'; //  default value if needed
             break;
     }
 }
-
-  
 
 
   breadCrumbList = [
@@ -307,36 +315,13 @@ console.log("eventEndDate",eventEndDatee);
 
 
   breadCrumbData(event: any) {
-
     this.router.navigate([event.href]);
-
   }
+
+
   cancelOnClick(event: any) {
     this.router.navigate(['layout/advancerequest']);
     }
-  //   getLabelColor(executedStatus: string): string {
-  //     switch (executedStatus) {
-  //         case "Approved":
-  //             return "text-green-600" ;
-  //         case "Rejected":
-  //             return "text-red-600";
-  //         case "Pending":
-  //             return "text-orange-600";
-  //         case "Transfer to Ro":
-  //             return "text-indigo-700";
-  //         default:
-  //             return "";
-  //     }
-  // }
-  executedStatus: string = ''; 
-  autoApproved:string="";
-  // getLabelSize(executedStatus: string): string {
-  //     // You can define the font size logic based on executedStatus if needed
-  //     // For simplicity, let's return "sm" for all cases
-  //     return "sm";
-  // }
-  
-
 
 
 }

@@ -1,5 +1,8 @@
 /* You can add global styles to this file, and also import other style files */
 @import url("./assets/font/stylesheet.css");
+/* styles.css or your main CSS file */
+@import url('https://rsms.me/inter/inter.css');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -27,3 +30,5 @@ body {
   ::-webkit-scrollbar-thumb:hover {
     background: #d3d4d6; 
   }
+
+ 

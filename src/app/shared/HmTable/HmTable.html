@@ -61,11 +61,14 @@
                               radius="full" size="md">
                             </HmImage>
                           </div>
-                          <div class="text-gray-900 flex space-x-2 items-start font-medium text-xs gap-1">
+                          <div class="text-[#101828] flex space-x-2 items-start font-normal text-sm gap-1">
                             <ng-template [ngIf]="table.type === 'text' || table.type === 'number'">
-                              <div> {{ data[table.dataField] }}</div>
+                              <div class="text-[#475467]"> {{ data[table.dataField] }}</div>
                             </ng-template>
                             <ng-template [ngIf]="table.type === 'input'">
+                              {{ data[table.dataField] }}
+                            </ng-template>
+                            <ng-template [ngIf]="table.type === 'headerText'" class="text-[#101828] font-medium">
                               {{ data[table.dataField] }}
                             </ng-template>
                             <ng-template [ngIf]="table.type === 'currency'">
@@ -148,15 +151,30 @@
                                                                 ? 'bg-green-700'
                                                                 : 'bg-red-600'" class="rounded-full w-3 h-3"></div>
                             </ng-template>
-                            <ng-template [ngIf]="table.type === 'date'">
-                              <div class="group">
+                            <!-- <ng-template [ngIf]="table.type === 'date'">
+                              <div class="group !text-[#475467] font-normal">
                                 <span
-                                  class="rounded invisible absolute  shadow-lg p-1 bg-gray-100 -mt-8">{{
+                                  class="rounded invisible absolute shadow-lg p-1 bg-gray-100 -mt-8">{{
                                   data[table.dataField] | date : 'full'
                                   }}</span>
                                 {{ data[table.dataField] | date : 'short' }}
                               </div>
+                            </ng-template> -->
+                            <!-- <ng-template [ngIf]="table.type === 'date'">
+                              <div class="group !text-[#475467] font-normal">
+                                <span class="rounded invisible absolute shadow-lg p-1 bg-gray-100 -mt-8">{{ data[table.dataField] | date: 'dd-MM-yyyy' }}</span>
+                                {{ data[table.dataField] | date: 'dd-MM-yyyy' }}
+                              </div>
+                            </ng-template> -->
+
+                            <ng-template [ngIf]="table.type === 'date'">
+                              <div class="group !text-[#475467] font-normal">
+                                <span class="rounded invisible absolute shadow-lg p-1 bg-gray-100 -mt-8">{{ data[table.dataField] | date: 'dd MMM yyyy' }}</span>
+                                {{ data[table.dataField] | date: 'dd MMM yyyy' }}
+                              </div>
                             </ng-template>
+                            
+                            
                             <ng-template [ngIf]="table.type == 'action'">
                               <div class="flex items-center">
                                 <HmIcon color="text-gray-600" (click)="cellEvent(data, 'add')"
@@ -246,7 +264,7 @@
 
                         </div>
                         <div *ngIf="table && table.subText"
-                          [ngClass]="table.subText.rowCellClass">
+                          [ngClass]="table.subText.rowCellClass" class="font-normal !text-[#475467]" style="font-family: Inter!important">
                           <ng-template [ngIf]="table.subText.type === 'subText'">
                             {{ data[table.subText.subDataField] }}
                           </ng-template>

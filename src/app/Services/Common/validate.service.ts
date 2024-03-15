@@ -1,5 +1,7 @@
 // validate.service.ts
 import { Injectable } from "@angular/core";
+import * as moment from "moment";
+
 import {
   AbstractControl,
   FormControl,
@@ -19,7 +21,6 @@ import { DfoService } from "../UsersMgnt/DFO/dfo.service";
 export class ValidateService {
   private emailerror: { [key: string]: any } | null = null;
   private token: string = "";
-  
 
   private res: { [key: string]: any } | null = null;
 
@@ -28,13 +29,12 @@ export class ValidateService {
   }
 
   initToken(): void {
-    this.token = this.authservice.getUserData().token;
+    this.token = this.authservice.getAdminToken();
   }
 
   emailExistValidator(dfoService: DfoService, adminId: number): ValidatorFn {
     return (control: AbstractControl): { [key: string]: any } | null => {
       const email = control.value;
-
 
       // Check if email is required
       if (Validators.required(control)) {
@@ -69,21 +69,45 @@ export class ValidateService {
       dfoService.isEmailExist(payload).subscribe((data) => {
         const totalAdmins = data.total;
         const adminDetail = data.adminsList;
-          
+
         control.setErrors(
           totalAdmins > 0 && adminDetail[0].adminId != adminId
             ? { emailExists: true }
             : null
         );
-
-       
       });
 
       return null;
     };
   }
 
-  
+  saplingNameExistsValidator(saplingNameNotFound: boolean) {
+    return (control: AbstractControl): ValidationErrors | null => {
+      console.log("Noda found", saplingNameNotFound);
+
+      const saplingName = control.value;
+      if (saplingName) {
+        if (saplingNameNotFound) {
+          return { saplingNameNotFound: true };
+        }
+      }
+
+      return null; // Validation passes
+    };
+  }
+
+  validateQuantityGreaterThanZero() {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const quantity = control.value;
+
+      if (quantity == 0) {
+        return { invalidQuantity: true };
+      }
+
+      return null;
+    };
+  }
+
   pincodeValidator(): ValidatorFn {
     const pincodePattern = /^[5|6]\d{5}$/;
     return (control: AbstractControl): { [key: string]: any } | null => {
@@ -102,9 +126,131 @@ export class ValidateService {
 
   passwordValidator(): ValidatorFn {
     return (control: AbstractControl): { [key: string]: any } | null => {
-      const passwordPattern = /^((?!.*[s])(?=.*[A-Z])(?=.*\d).{8,99})$/;
-      const valid = passwordPattern.test(control.value);
-      return valid ? null : { invalidPassword: true };
+      const password = control.value;
+
+      const uppercaseRegex = /[A-Z]/;
+      const lowercaseRegex = /[a-z]/;
+      const numberRegex = /[0-9]/;
+      const specialCharRegex = /[!@#$%^&*(),.?":{}|<>]/;
+
+      const minLength = 8;
+      const containsUppercase = uppercaseRegex.test(password);
+      const containsLowercase = lowercaseRegex.test(password);
+      const containsSpecialChar = specialCharRegex.test(password);
+      const containsNumber = numberRegex.test(password);
+
+      const hasMinLength = password.length >= minLength;
+
+      if (!password) {
+        return { required: true };
+      }
+
+      if (
+        !containsUppercase ||
+        !containsLowercase ||
+        !containsSpecialChar ||
+        !containsNumber ||
+        !hasMinLength
+      ) {
+        return { pattern: true };
+      }
+
+      return null;
+    };
+  }
+  // notDayBeforeValidator(): ValidatorFn {
+  //   return (control: AbstractControl): ValidationErrors | null => {
+  //     const selectedDate = moment(control.value, "YYYY-MM-DD");
+  //     const currentDate = moment().startOf("day");
+
+  //     if (selectedDate.isSameOrBefore(currentDate.subtract(1, "day"))) {
+  //       return { notDayBefore: true };
+  //     }
+
+  //     return null;
+  //   };
+  // }
+
+  notDayBeforeValidator(): ValidatorFn {
+    return (control: AbstractControl): { [key: string]: any } | null => {
+      
+      const enteredDate = new Date(control.value);
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);  
+      if (enteredDate <= yesterday) {
+        return { 'notDayBefore': true };
+      }
+      return null;
+    };
+  }
+  notBeforeCurrentTimeValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const currentTime = moment();
+      const selectedTime = moment(control.value, "hh:mm A");
+
+      if (selectedTime.isBefore(currentTime)) {
+        return { notBeforeCurrentTime: true };
+      }
+
+      return null;
+    };
+  }
+
+  notBeforeOrEqualToCurrentTimeValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const currentTime = moment();
+      const selectedTime = moment(control.value, "hh:mm A");
+
+      if (
+        selectedTime.isBefore(currentTime) ||
+        selectedTime.isSame(currentTime, "minute")
+      ) {
+        return { notBeforeOrEqualToCurrentTime: true };
+      }
+
+      return null;
+    };
+  }
+
+  nosaplingvalidator(): ValidatorFn {
+    return (control: AbstractControl): { [key: string]: any } | null => {
+      const expectedValue = {
+        schemeSaplingId: 0,
+        saplingId: 0,
+        saplingName: "",
+        quantity: null,
+      };
+
+      const { isedit, schemesaplingList, saplingForm, saplingEditList } =
+        control.value;
+
+      const isSchemesaplingListEmpty =
+        schemesaplingList && schemesaplingList.length === 0;
+
+      let isEditSaplingExit;
+      if (saplingEditList !== null) {
+        isEditSaplingExit =
+          saplingEditList &&
+          saplingEditList.length != 0 &&
+          saplingEditList.schemeSaplingId != 0;
+      }
+
+      let isAddSapling;
+      if (saplingEditList !== null && saplingForm !== null) {
+        isAddSapling =
+          isedit == false &&
+          saplingForm.saplingName != expectedValue.saplingName &&
+          saplingForm.quantity != expectedValue.quantity;
+      }
+
+      if (isSchemesaplingListEmpty) {
+        return { noSapling: true };
+      } else if (isEditSaplingExit) {
+        return { editSapling: true };
+      } else if (isAddSapling) {
+        return { uncompletedadd: true };
+      }
+      return null;
     };
   }
 
@@ -132,8 +278,21 @@ export class ValidateService {
       return `Value cannot exceed ${errors["maxlength"].requiredLength} characters.`;
     }
 
+    if (errors["uppercase"]) {
+      return `Value must be at least one uppercase character`;
+    }
+    if (errors["notBeforeOrEqualToCurrentTime"]) {
+      return ` End time cannot be before or equal to the current time.`;
+    }
+    if (errors["notBeforeCurrentTime"]) {
+      return `Start time cannot be before the current time`;
+    }
+    if (errors["notDayBefore"]) {
+      return `Selected date cannot be the day before today`;
+    }
+
     if (errors["pattern"]) {
-      return "Invalid format.";
+      return "Password must be at least 8 characters and must include at least one uppercase letter, one special character, and one numeric digit.";
     }
 
     if (errors["emailExists"]) {
@@ -143,7 +302,24 @@ export class ValidateService {
     if (errors["indianMobile"]) {
       return "Invalid mobile number or Enter 10 digit.";
     }
-
+    if (errors["saplingNameNotFound"]) {
+      return "Sapling name not found";
+    }
+    if (errors["saplingListEmpty"]) {
+      return "Add minimum one sapling data to list";
+    }
+    if (errors["invalidQuantity"]) {
+      return "Quantity must be greater than 0.";
+    }
+    if (errors["editSapling"]) {
+      return "Complete the edit sapling details.";
+    }
+    if (errors["noSapling"]) {
+      return "Add minimum one sapling to the table.";
+    }
+    if (errors["uncompletedadd"]) {
+      return "Complete the add action.";
+    }
     return "";
   }
 }

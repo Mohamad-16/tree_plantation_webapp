@@ -29,7 +29,7 @@ import { HmIcon } from '../HmIcon/HmIcon';
               [ngClass]="{'translate-x-full': !customClass,'right-0 fixed': customClass === true}"
               [style.width]="slideOverWidth">
 
-              <div class="flex h-full flex-col overflow-y-scroll bg-white shadow-xl dark:bg-darkhmc-800 dark:text-darkhmc-300">
+              <div class="flex h-full flex-col {{overflow}} bg-white shadow-xl dark:bg-darkhmc-800 dark:text-darkhmc-300">
                   <div >
                       <div class="flex items-start  justify-between">
                           <div *ngIf="slideOvertitle" class="text-lg capitalize  font-medium text-gray-900 dark:text-darkhmc-300">
@@ -84,6 +84,7 @@ export class HmSlideOver implements OnInit {
   @Input() slideOverWidth: string = '50%';
   @Input() slideOvertitle!: string; // slideover header title
   @Output() closeSlide: EventEmitter<any> = new EventEmitter();
+  @Input() overflow ='overflow-y-scroll'
   constructor() { }
 
   ngOnInit(): void {

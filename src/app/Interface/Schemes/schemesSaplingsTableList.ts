@@ -1,7 +1,7 @@
 export interface schemesSaplingsTableList {
     saplingId: number,
     saplingName: string,
-    quantity: number,
+    saplingQuantity: number,
     schemeSaplingId: number
 }
 

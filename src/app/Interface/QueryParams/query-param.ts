@@ -40,3 +40,17 @@ export interface QueryParam2 {
     aggregator: 'and' | 'or';
     filters: filter[];
 }
+export interface QueryParam3{
+    searchBy?: string;
+    circle?: string;
+    division?: string;
+    ranges?: string;
+    index?: number;
+    limit?: number;
+    orderByTable?: string;
+    orderByField?: string;
+    sort?: 'asc' | 'desc' | 'DESC';
+    aggregator: 'and' | 'or';
+    filters: filter[];
+
+}

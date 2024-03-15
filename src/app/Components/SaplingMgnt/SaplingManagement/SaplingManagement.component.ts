@@ -3,34 +3,25 @@ import { ApiService } from "@app/api.service";
 import { Router } from "@angular/router";
 import { SaplingServiceService } from "@app/Services/SaplingRequest/sapling-service.service";
 import { AuthService } from "@app/Services/Common/auth.service";
-import { QueryParam } from "@app/Interface/QueryParams/query-param";
+import { QueryParam, QueryParam3 } from "@app/Interface/QueryParams/query-param";
 import { Column } from "@app/Interface/QueryParams/filter";
+import { MasterDataApiService } from "@app/Services/Common/MasterDataApi/master-data-api.service";
 
 @Component({
   selector: "sapling-management-component, SaplingManagementComponent",
   templateUrl: './SaplingManagement.component.html', styleUrls: ['./SaplingManagement.component.css']
 })
 export class SaplingManagementComponent implements OnInit {
-i: any;
-cancelOn($event: any) {
-throw new Error('Method not implemented.');
-}
-closeSlides() {
-  this.isSlideOverOpen = false; // Set the flag to close the slide-over component
-}
-
-onSubmit() {
-throw new Error('Method not implemented.');
-}
- 
-
   isSlideOverOpen: boolean= false;
-
   total: number = 0;
   currentTabIndex: number = 0;
   limit: number = 10;
   index: number = 0;
   searchValue = "";
+  selectedCircle: string = "";
+selectedDivision: string = "";
+selectedRange: string = "";
+
   public saplingDetails = [];
   formDisabled: boolean = false;
   formEditable: boolean = false;
@@ -39,18 +30,27 @@ throw new Error('Method not implemented.');
   selectedItem: any;
   selectedRowIds: any = []
   dataList: any[] = [];
+  dataLists: any[] = [];
+  dataListcircle:any[]=[];
+  dataListrange:any[]=[];
   autoApproved: boolean | undefined;
   loading: boolean = false;
-
-
-
-  constructor(public apiService: ApiService, private saplingService: SaplingServiceService, private authService: AuthService, private router: Router, private cdr: ChangeDetectorRef) {
-
-  }
+  queryOptions!: QueryParam3
+  columnlist: Column[] = [];
+  executedStatus: string = 'Pending'
+  searchBy: string = ''
+  isModalVisible = false;
+  pageList = [10, 25, 50, 75, 100];
+  excutedName = ''
+  text: string = '';
   assignQueryParam(roleId: number) {
     switch (roleId) {
       case 3:
         this.queryOptions = {
+          "searchBy": "",
+          "circle": "",
+          "division":"",
+          "ranges": "",
           "index": 0,
           "limit": 100,
           "orderByTable": "saplingRequests",
@@ -64,12 +64,12 @@ throw new Error('Method not implemented.');
               "operator": "=",
               "fieldValue": "Pending"
             },
-            {
-              "tableName": "users",
-              "fieldName": "fullName",
-              "operator": "Ilike",
-              "fieldValue": ""
-            },
+            // {
+            //   "tableName": "users",
+            //   "fieldName": "fullName",
+            //   "operator": "Ilike",
+            //   "fieldValue": ""
+            // },
             {
               "tableName": "saplingRequests",
               "fieldName": "currentBooking",
@@ -102,6 +102,10 @@ throw new Error('Method not implemented.');
 
       case 1:
         this.queryOptions = {
+          "searchBy": "",
+          "circle": "",
+          "division":"",
+          "ranges": "",
           "index": 0,
           "limit": 100,
           "orderByTable": "saplingRequests",
@@ -116,12 +120,12 @@ throw new Error('Method not implemented.');
               "operator": "=",
               "fieldValue": "Pending"
             },
-            {
-              "tableName": "users",
-              "fieldName": "fullName",
-              "operator": "Ilike",
-              "fieldValue": ""
-            },
+            // {
+            //   "tableName": "users",
+            //   "fieldName": "fullName",
+            //   "operator": "Ilike",
+            //   "fieldValue": ""
+            // },
             {
               "tableName": "users",
               "fieldName": "district",
@@ -160,31 +164,30 @@ throw new Error('Method not implemented.');
 
         break;
     }
+
   }
 
-  queryOptions!: QueryParam
 
-  columnlist: Column[] = [];
-  executedStatus: string = 'Pending'
-  searchBy: string = ''
+  constructor(public apiService: ApiService, private saplingService: SaplingServiceService, private authService: AuthService, private router: Router, private cdr: ChangeDetectorRef, private masterDataService: MasterDataApiService) {
 
-  ngOnInit(): void {
-    const userDetail = this.authService.getUserData().adminsDetail;
-
-  // <- Call to loadTableData
+  }
+  async ngOnInit(): Promise<void> {
+    const roleId = this.authService.getAdminRoleID()
     // Assign query parameters based on user role
-    this.assignQueryParam(userDetail.roleId);
-
+    this.assignQueryParam(roleId);
+    await this.getCircleList();
     // Modify district filter if exists
     const districtFilter = this.queryOptions.filters.find(filter => filter.fieldName === "district");
     if (districtFilter) {
-      districtFilter.fieldValue = userDetail.workLocationDistrict;
+      districtFilter.fieldValue =this.authService.getWorkLocationDistrict()
     }
 
     this.executedStatus = 'Pending';
-    this.columnlist = this.getDefaultColumnList(); // <- Should be called after assigning executedStatus
-    this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy); 
+    this.columnlist = this.getDefaultColumnList();
+    this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
   }
+
+
 
   FilterIcon(event: any) {
     if (!this.isSlideOverOpen) {
@@ -197,60 +200,94 @@ throw new Error('Method not implemented.');
     this.queryOptions.limit = this.limit;
     this.queryOptions.index = this.index;
     this.queryOptions.filters[0].fieldValue = executedStatus;
-    this.queryOptions.filters[1].fieldValue = searchBy;
+    this.queryOptions.circle = this.selectedCircle;
+    this.queryOptions.division=this.selectedDivision;
+    this.queryOptions.ranges=this.selectedRange;
+    this.queryOptions.searchBy=this.searchBy;
     console.log("limitt", limit);
     console.log("index", index);
+    console.log("searchbyyy",searchBy);
     this.loading = true;
-    const response = await this.apiService.getSaplingsTableList(this.queryOptions);
+    const response = await this.apiService.filtercircledivisionrange(this.queryOptions);
     this.loading = false;
     if (response && 'saplingRequestsList' in response) {
-      this.dataList =  response.saplingRequestsList;
+      this.dataList = response.saplingRequestsList.map((item : any)  => {
+        const approvedByAndRole = `${item["first_name"]} - ${item["role"]}`;
+        return { ...item, approvedByAndRole };
+      });
       this.total = 0;
       this.total =  response.total;
+      console.log("esponsess",response);
+
+      response
 
       console.log("data", this.dataList);
       console.log("total", this.total);
     }
   }
 
-  // loat the table data for schemes
-  //   async getTableData(payload: QueryParam) {
-  //     try {
-  //       console.log(payload,'payload');
-  //       // this.loading = true;
-  //       const response = await this.apiService.getSaplingsTableList(payload);
-  //       // this.loading = false;
-  //       // Check if response is defined and contains schemesList
-  //       if (response && 'saplingRequestsList' in response) {
-  //         this.dataList = (response as SaplingsTableResponse).saplingRequestsList;
-  //         this.total = 0;
-  //         this.total = (response as SaplingsTableResponse).total;
+  async onCircleSelect(data:any) {
+    console.log("dataa",data);
 
-  //          console.log("data",this.dataList);
-  //          console.log("total",this.total);
+    try {
+      // Call your API to fetch divisions related to the selected circle
+      const response = await this.apiService.getfilterdivision(data.value);
+
+      this.selectedCircle = data.value;
+
+      // Update the division list based on the selected circle
+      this.dataLists = response.divisionList.map((division: any) => {
+        return { value: division.division, key: division.division };
+      });
+    } catch (error) {
+      console.error("Error fetching divisions:", error);
+      // Handle error
+    }
+  }
+  async onCircleSelectrange(data:any) {
+    console.log("dataa",data);
+
+    try {
+      // Call your API to fetch divisions related to the selected circle
+      const response = await this.apiService.getfilterrange(data.value);
+
+      this.selectedDivision=data.value;
+      // Update the division list based on the selected circle
+      this.dataListrange = response.rangeList.map((range: any) => {
+        return { value: range.range, key: range.range };
+
+      });
+      this.selectedDivision = data.value;
+    } catch (error) {
+      console.error("Error fetching divisions:", error);
+      // Handle error
+    }
+  }
 
 
-  //       } else {
-  //         // Handle the case when response is undefined or schemesList is not present
-  //         console.error('Invalid response format');
-  //       }
-  //     } catch (error) {
-  //       // Handle error here
-  //       console.error('Error fetching schemes table list:', error);
-  //     }
-  // }
-
-
-
-
+  getCircleList() {
+    this.masterDataService.getCircleList().subscribe((data: any) => {
+      this.dataListcircle = data.circleList.map((item: any) => ({
+        key: item.circle,
+        value: item.circle,
+      }));
+      this.cdr.detectChanges();
+    });
+  }
+  async onrange(data: any){
+    this.selectedRange = data.value;
+    console.log("datarange",this.selectedRange);
+  }
 
   tableOnSearch(event: any) {
 
     this.searchBy = event.target.value
+    console.log("search",this.searchBy);
+
     // this.autoApproved= event.target.value
-    const autoApproved = true || false
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
   }
+
 
   openDetailedView(event: any) {
     console.log("Event:", event);
@@ -270,7 +307,6 @@ throw new Error('Method not implemented.');
 
 
   // Edit and Delete button click event function
-
   iconClickView(event: any) {
     if (event.type === 'edit') {
       // console.log('event edit',event);
@@ -279,40 +315,40 @@ throw new Error('Method not implemented.');
       // console.log('event delete',event);
     }
   }
+
+
   closeSlide(event: any) {
     // Reset the flag once the slide-over is closed
     this.isSlideOverOpen = false;
   }
 
+
+  cancelOn($event: any) {
+    throw new Error('Method not implemented.');
+  }
+
+
+  closeSlides() {
+    this.isSlideOverOpen = false; //  flag to close the slide-over component
+  }
+
+
+  onSubmit() {
+    this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
+
+  }
+
+
   cancelButtonClick($event: any) {
     this.isModalVisible = false;
   }
-  isModalVisible = false;
+
+
   AddSaplingsClick($event: any) {
     this.isModalVisible = !this.isModalVisible
   }
-  // ngOnInit(): void {
-  //   this.dataList = this.RequestDataList
 
-  //     // this.route.params.subscribe(params => {
-  //   this.tableName = params['TableName'];
-  //   this.id = params['id'] ? params['id'].toString() : '';
-  //   if (this.tableName && this.id) {
-  //     this.apiService.GetDataById(this.tableName, parseInt(this.id)).subscribe(
-  //       (data:any) => {
-  //         this.fillFormWithData(data);
-  //       },
-  //       (error: any) => {
-  //         console.error('Error fetching data by ID:', error);
-  //       }
-  //     );
-  //   }
-  // });
-  // this.form = this.formBuilder.group({});
-
-
-
-
+//List of tabs
   tabList = [
     {
       name: "RO Request",
@@ -346,102 +382,7 @@ throw new Error('Method not implemented.');
     },
 
   ];
-//  columnlist = [
-//     {
-//       type: "checkbox",
-//       columnName: "Checkbox",
-//       dataField: "checkbox",
-//       isSorting: true,
-//     },
-//     {
-//       columnName: "Event Name",
-//       dataField: "eventName",
-//       type: "text",
-//       isSorting: false,
-//       subText: {
-//         type: "subText",
-//         subDataField: "district",
-//         rowCellClass: "text-gray-400 text-xs",
-//       },
-//     },
-//     {
-//       columnName: "Event Date",
-//       dataField: "eventStartDate",
-//       type: "date",
-//       isSorting: false,
-//     },
-//     {
-//       columnName: "Requester Name",
-//       dataField: "fullName",
-//       type: "text",
-//       isSorting: false,
-//     },
-//     {
-//       columnName: "Nursery Name",
-//       dataField: "nurseryName",
-//       type: "text",
-//       isSorting: false,
-//     },
-//     {
-//       columnName: "Approval Status",
-//       dataField: "executedStatus",
-//       columnIcon: "",
-//       isAction: true,
-//       type: "select",
-//       isSorting: false,
-//     },
 
-//   ];
-
-  pageList = [10, 25, 50, 75, 100];
-
-  excutedName = ''
-  // tabChange(event: any) {
-  //   // console.log(event ,'event tabbb');
-  //   switch (event.name) {
-  //     case "Request":
-  //       this.queryOptions.filters[0].fieldValue = "Pending";
-  //       this.getTableData(this.queryOptions);
-  //       break;
-  //     case "Transfer to Ro":
-  //       this.queryOptions.filters[0].fieldValue = "Transferred to RO";
-  //       this.getTableData(this.queryOptions);
-  //       break;
-  //     case "Approved":
-  //       this.queryOptions.filters[0].fieldValue = "Approved";
-  //       this.getTableData(this.queryOptions);
-  //       break;
-  //     case "Rejected":
-  //       this.queryOptions.filters[0].fieldValue = "Rejected";
-  //       this.getTableData(this.queryOptions);
-  //       break;
-  //     case "Auto Approved":
-  //       this.queryOptions.filters[2].fieldValue = "true";
-  //       this.getTableData(this.queryOptions);
-  //       break;
-  //       case "Transfer to Ro":
-  //         this.queryOptions.filters[0].fieldValue = "Transferred to RO";
-  //         this.getTableData(this.queryOptions);
-  //         break;
-  //         case "Approved":
-  //           this.queryOptions.filters[0].fieldValue = "Approved";
-  //           this.getTableData(this.queryOptions);
-  //           break;
-  //       case "Rejected":
-  //         this.queryOptions.filters[0].fieldValue = "Rejected";
-  //         this.getTableData(this.queryOptions);
-  //         break;
-  //         case "Auto Approved":
-  //           this.queryOptions.filters[0].fieldValue = "Approved";
-  //           this.queryOptions.filters[2].fieldValue = "true";
-  //         this.getTableData(this.queryOptions);
-  //         break;
-  //     default:
-  //       break;
-  //   }
-
-
-  // }
 
   tabChange(event: any) {
     switch (event.name) {
@@ -449,7 +390,7 @@ throw new Error('Method not implemented.');
             this.executedStatus = 'Pending';
             this.index = 0;
             this.queryOptions.filters[5].fieldValue = false;
-            this.columnlist = this.getDefaultColumnList(); // Update column list for 'Request' tab
+            this.columnlist = this.getDefaultColumnList(); // column list for 'Request' tab
             this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
             this.isSlideOverOpen=false;
             console.log("roreq");
@@ -459,7 +400,7 @@ throw new Error('Method not implemented.');
             this.executedStatus = 'Pending';
             this.index = 0;
             this.queryOptions.filters[5].fieldValue = false;
-            this.columnlist = this.getDefaultColumnList(); // Update column list for 'Request' tab
+            this.columnlist = this.getDefaultColumnList(); // column list for 'Request' tab
             this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
             this.isSlideOverOpen=false;
             break;
@@ -467,7 +408,7 @@ throw new Error('Method not implemented.');
             this.executedStatus = 'Transferred to RO';
             this.index = 0;
             this.queryOptions.filters[5].fieldValue = false;
-            this.columnlist = this.getDefaultColumn(); // Update column list for 'Transfer to Ro' tab
+            this.columnlist = this.getDefaultColumn(); // column list for 'Transfer to Ro' tab
             this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
             this.isSlideOverOpen=false;
             console.log("datass", this.executedStatus);
@@ -476,7 +417,7 @@ throw new Error('Method not implemented.');
             this.executedStatus = 'Approved';
             this.index = 0;
             this.queryOptions.filters[5].fieldValue = false;
-            this.columnlist = this.getApprovedColumnList(); // Update column list for 'Approved' tab
+            this.columnlist = this.getApprovedColumnList(); //column list for 'Approved' tab
             this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
             this.isSlideOverOpen=false;
             break;
@@ -484,7 +425,7 @@ throw new Error('Method not implemented.');
             this.executedStatus = 'Rejected';
             this.index = 0;
             this.queryOptions.filters[5].fieldValue = false;
-            this.columnlist = this.getRejectedColumnList(); // Update column list for 'Rejected' tab
+            this.columnlist = this.getRejectedColumnList(); //column list for 'Rejected' tab
             this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
             this.isSlideOverOpen = false;
             break;
@@ -492,7 +433,7 @@ throw new Error('Method not implemented.');
             this.executedStatus = 'Approved';
             this.index = 0;
             this.queryOptions.filters[5].fieldValue = true;
-            this.columnlist = this.getDefaultColumn(); // Update column list for 'Auto Approved' tab
+            this.columnlist = this.getDefaultColumn(); // column list for 'Auto Approved' tab
             this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
             this.isSlideOverOpen=false;
             break;
@@ -502,64 +443,69 @@ throw new Error('Method not implemented.');
 }
 
 // Function to get default column list
-getDefaultColumnList():Column[]  {
-    return [
-        {
-          type: "checkbox",
-          columnName: "Checkbox",
-          dataField: "checkbox",
-          isSorting: true,
-        },
-        {
-          columnName: "Event Name",
-          dataField: "eventName",
-          type: "text",
-          isSorting: false,
-          subText: {
-            type: "subText",
-            subDataField: "district",
-            rowCellClass: "text-gray-400 text-xs",
-          },
-        },
-        {
-          columnName: "Event Date",
-          dataField: "eventStartDate",
-          type: "date",
-          isSorting: false,
-        },
-        {
-          columnName: "Requester Name",
-          dataField: "fullName",
-          type: "text",
-          isSorting: false,
-        },
-        {
-          columnName: "Nursery Name",
-          dataField: "nurseryName",
-          type: "text",
-          isSorting: false,
-        },
-        {
-          columnName: "Approval Status",
-          dataField: "executedStatus",
-          columnIcon: "",
-          isAction: true,
-          type: "select",
-          isSorting: false,
-        },
+getDefaultColumnList(): Column[] {
+  const isAdmin = this.authService.isAdmin(); // Assuming isAdmin() returns true if the user is not a superadmin
+  const columns: Column[] = [
+    {
+      columnName: "Event Name",
+      dataField: "eventName",
+      type: "headerText",
+      isSorting: false,
+      subText: {
+        type: "subText",
+        subDataField: "district",
+        rowCellClass: "text-gray-500 text-xs",
+      },
+    },
+    {
+      columnName: "Event Date",
+      dataField: "eventStartDate",
+      type: "date",
+      isSorting: false,
+    },
+    {
+      columnName: "Requester Name",
+      dataField: "fullName",
+      type: "text",
+      isSorting: false,
+    },
+    {
+      columnName: "Nursery Name",
+      dataField: "nurseryName",
+      type: "text",
+      isSorting: false,
+    },
+    {
+      columnName: "Approval Status",
+      dataField: "executedStatus",
+      columnIcon: "",
+      isAction: true,
+      type: "select",
+      isSorting: false,
+    },
+  ];
 
-      ];
+  // Add checkbox column only if the user is not a superadmin
+  if (!isAdmin) {
+    columns.unshift({
+      type: "checkbox",
+      columnName: "Checkbox",
+      dataField: "checkbox",
+      isSorting: true,
+    });
+  }
 
-
+  return columns;
 }
 
+// Function to get column list for Request tab
 getDefaultColumn():Column[]  {
   return [
 
       {
         columnName: "Event Name",
         dataField: "eventName",
-        type: "text",
+        type: "headerText",
         isSorting: false,
         subText: {
           type: "subText",
@@ -606,7 +552,7 @@ getApprovedColumnList():Column[] {
     {
       columnName: "Event Name",
       dataField: "eventName",
-      type: "text",
+      type: "headerText",
       isSorting: false,
       subText: {
         type: "subText",
@@ -642,7 +588,7 @@ getApprovedColumnList():Column[] {
     },
     {
       columnName: "Approved by",
-      dataField: "approved by",
+      dataField: "approvedByAndRole",
       type: "text",
       isSorting: false,
     },
@@ -656,7 +602,7 @@ getRejectedColumnList() {
     {
       columnName: "Event Name",
       dataField: "eventName",
-      type: "text",
+      type: "headerText",
       isSorting: false,
       subText: {
         type: "subText",
@@ -692,7 +638,7 @@ getRejectedColumnList() {
     },
     {
       columnName: "Rejected by",
-      dataField: "approved by",
+      dataField: "approvedByAndRole",
       type: "text",
       isSorting: false,
     },
@@ -729,10 +675,6 @@ getRejectedColumnList() {
   }
 
 
-  deleteButtonClick(event: any) { }
-
-  deleteIconClick(event: any) { }
-
   approveOnClick(event: any) {
 
     if (event.isConfirmed) {
@@ -742,14 +684,13 @@ getRejectedColumnList() {
       this.apiService.multiApproval(payload)
     }
     this.selectedRowIds = []
-    // this.queryOptions.filters[0].fieldValue = "Pending";
     this.index = 0;
     this.searchBy = ''
     this.executedStatus = "Pending";
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
-
-    // this.cdr.detectChanges()
+     this.cdr.detectChanges()
   }
+
 
   rejectOnClick(event: any) {
     if (event.isConfirmed) {
@@ -757,47 +698,46 @@ getRejectedColumnList() {
         saplingRequestIds: this.selectedRowIds,
         rejectedResaon: event.reason
       }
-
-
       this.apiService.multiReject(payload)
     }
     this.selectedRowIds = []
-    // this.queryOptions.filters[0].fieldValue = "Pending";
     this.index = 0;
     this.searchBy = ''
     this.executedStatus = "Pending";
-    // this.getTableData(this.queryOptions);
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
-
   }
+  // getErrorMessageForControl(controlName: string): string {
+  //   return this.validService.getErrorMessageForControl(
+  //     controlName,
+  //     this.schemesForm
+  //   );
+  // }
+
+  // datalist: any[]=[{"key":1,"value":2},
+  //                   {            }
+  //                 ]
+
 
   tranferToROClick(event: any) {
     if (event.isConfirmed) {
       const payload = {
         saplingRequestIds: this.selectedRowIds
       }
-
-
       this.apiService.multiTransfertoRO(payload)
     }
     this.selectedRowIds = []
-    // this.queryOptions.filters[0].fieldValue = "Pending";
     this.index = 0;
     this.searchBy = ''
     this.executedStatus = "Pending";
-    // this.getTableData(this.queryOptions);
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
-
-
   }
+
 
   cancelOnClick(event: any) {
     this.selectedRowIds = []
-    // this.queryOptions.filters[0].fieldValue = "Pending";
     this.index = 0;
     this.searchBy = ''
     this.executedStatus = "Pending";
-    // this.getTableData(this.queryOptions);
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
 
   }

@@ -29,8 +29,8 @@ export class DetailService {
       this.userROdata = [];
       this.userROdata.push({ event: event, type: type, areas: details });
       const userDataString = JSON.stringify(this.userROdata);
-      const encryptedTitle = CryptoJS.AES.encrypt(userDataString, 'details-user').toString();
-      localStorage.setItem('details-user', encryptedTitle);
+      const encryptedTitle = CryptoJS.AES.encrypt(userDataString, 'details-RO-user').toString();
+      localStorage.setItem('details-RO-user', encryptedTitle);
       this.userData = [];
       this.userDFOdata = [];
       return;
@@ -39,8 +39,8 @@ export class DetailService {
       this.userDFOdata = [];
       this.userDFOdata.push({ event: event, type: type });
       const userDataString = JSON.stringify(this.userDFOdata);
-      const encryptedTitle = CryptoJS.AES.encrypt(userDataString, 'details-user').toString();
-      localStorage.setItem('details-user', encryptedTitle);
+      const encryptedTitle = CryptoJS.AES.encrypt(userDataString, 'details-DFO-user').toString();
+      localStorage.setItem('details-DFO-user', encryptedTitle);
       this.userROdata = [];
       this.userData = [];
       return;

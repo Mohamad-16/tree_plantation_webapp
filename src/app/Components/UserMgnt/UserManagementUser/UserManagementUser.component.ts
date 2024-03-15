@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from "@angular/core";
+import { Component, EventEmitter, OnDestroy, OnInit, Output } from "@angular/core";
 import { Router } from '@angular/router';
 import { HttpClient } from "@angular/common/http";
 import { ApiService } from "@app/api.service";
@@ -9,15 +9,12 @@ import { AuthService } from "@app/Services/Common/auth.service";
 interface User {
   id: any;
   name: any;
-  address: any;
   mobileNo: any;
   email: any;
   type: any;
-  dob: any;
   pincode: any;
   area: any;
   district: any;
-  gender: any;
   is_active: any;
   state: any;
 }
@@ -27,7 +24,7 @@ interface User {
   templateUrl: './UserManagementUser.component.html',
   styleUrls: ['./UserManagementUser.component.css']
 })
-export class UserManagementUserComponent implements OnInit {
+export class UserManagementUserComponent implements OnInit, OnDestroy {
   activeFarmerCount: Number = 0;
   activeVolunteerCount: Number = 0;
   activeIndividualsCount: Number = 0;
@@ -36,6 +33,7 @@ export class UserManagementUserComponent implements OnInit {
   @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
   public userManagementUserDetails: any;
   dataList: any;
+  roleHide:boolean = false;
   totalCount: number = 0;
   search_user_type_id: number | undefined
   search_by: any
@@ -50,6 +48,7 @@ export class UserManagementUserComponent implements OnInit {
 
   ngOnInit(): void {
     this.getData();
+    this.checkRole();
   }
 
   async getData() {
@@ -120,12 +119,9 @@ export class UserManagementUserComponent implements OnInit {
           email: data.emailId,
           type: data.userType,
           is_active: data.isActive,
-          address: data.addressLine1,
-          dob: new Date(data.dateOfBirth).toLocaleDateString('en-GB').split('/').join('-'),
           district: data.district,
           pincode: data.pincode,
           state: data.state ? data.state : "Tamil Nadu",
-          gender: Number(data.gender) === 0 ? "Male" : "Female"
         }
         this.getUsers.push(newObj);
       })
@@ -137,7 +133,7 @@ export class UserManagementUserComponent implements OnInit {
   async actionDelete(event: any) {
     let date = new Date();
     let formattedDate = date.toISOString().slice(0, 19).replace('T', ' ');
-    let admin_Id = this.authservice.getUserData().adminsDetail.adminId;
+    let admin_Id = this.authservice.getAdminId()
     let dltData = {
       "is_deleted": true, //true
       "updated_by": admin_Id, // admin id
@@ -155,18 +151,41 @@ export class UserManagementUserComponent implements OnInit {
 
   }
 
+    // check & change role by ID
+
+    checkRole(){
+      let roleID = this.authservice.getAdminRoleID();      
+      if(roleID === 3){
+        this.roleHide = true;
+        this.tablist.push({
+          name: "DFO",
+          routerLink: "layout/usermanagementadmin",
+          current: false,
+        }as any);
+        this.columnList = this.columnList.filter(column => column.type !== "Action");
+      }else{
+        this.columnList.push({
+          type: "Action",
+          columnName: "Action",
+          dataField: "multiIcon",
+          columnIcon: "",
+          isSorting: true,
+        } as any);
+        this.tablist = this.tablist.filter(tab => tab.name !== "DFO");
+      }    
+    }
+
   detailsPageLoad(event: any) {
+    const data = event.id;
     const type = "User page Details";
-    this.detailService.UserDetails(event, type, null);
+    this.detailService.UserDetails(data, type, null);
     this.router.navigate(["/layout/userdetails"]);
   }
 
   async tableOnSearch(event: any) {
     this.search_by = event.target.value;
-    if (this.search_by) {
       this.filter = true;
       await this.getUserData();
-    }
   }
   editIconClick(event: any) { }
   rowCheck(event: any) {
@@ -188,12 +207,7 @@ export class UserManagementUserComponent implements OnInit {
       name: "Range Officer",
       routerLink: "layout/usermanagementro",
       current: false,
-    },
-    {
-      name: "DFO",
-      routerLink: "layout/usermanagementadmin",
-      current: false,
-    },
+    }
   ];
 
   columnList = [
@@ -236,13 +250,7 @@ export class UserManagementUserComponent implements OnInit {
       isSorting: true,
       isAction: true,
     },
-    {
-      type: "Action",
-      columnName: "Action",
-      dataField: "multiIcon",
-      columnIcon: "",
-      isSorting: true,
-    },
+    
   ];
 
   isSelectOrMultiSelect: boolean = false
@@ -251,7 +259,6 @@ export class UserManagementUserComponent implements OnInit {
   total = 10;
 
   tabChange(event: any) {
-    // console.log("event", event);
     this.onSelectTabs.emit(event);
     this.router.navigate([event.routerLink])
   }
@@ -262,6 +269,7 @@ export class UserManagementUserComponent implements OnInit {
 
   ngOnDestroy(): void {
     this.subscription.unsubscribe();
+    this.roleHide = false;
   }
 
 }

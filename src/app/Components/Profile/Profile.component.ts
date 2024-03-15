@@ -69,7 +69,7 @@ export class ProfileComponent implements OnInit {
     private router: Router,
     private fb: FormBuilder,
     private commonService: CommonService,
-    private validService: ValidateService,
+    private validatorService: ValidateService,
     private authservice: AuthService,
     private timeFormat: TimeFormatService,
     private cdr: ChangeDetectorRef
@@ -83,15 +83,13 @@ export class ProfileComponent implements OnInit {
   }
 
   initAdminDetails() {
-    const userData = this.authservice.getUserData();
-    this.adminId = userData.adminsDetail.adminId;
-    this.roleId = userData.adminsDetail.roleId;
+    this.adminId = this.authservice.getAdminId()
+    this.roleId = this.authservice.getAdminRoleID()
   }
 
   fillProfileForm() {
-    const adminId = this.authservice.getUserData().adminsDetail.adminId;
-    this.apiService.getDFODetails(adminId).subscribe((data: any) => {
-      this.authService.storeUserData(data);
+     
+    this.apiService.getDFODetails(this.adminId).subscribe((data: any) => {
       this.authService.notifyDataUpdated();
       const detail = data.adminsDetail;
       this.assignValuesToProfileForm(detail);
@@ -99,18 +97,18 @@ export class ProfileComponent implements OnInit {
   }
 
   initProfileForm() {
-    // date with time : 2024-02-20 17:37:40
+
     const currentDate = this.commonService.getCurrentDateTime(1);
 
     this.profileForm = this.fb.group({
       roleId: [this.roleId, Validators.required],
-      photo: [],
+      photo: ['assets/ProfileImage.jpg'],
       adminId: [null],
       firstName: ["", Validators.required],
       lastName: [""],
       mobileNumber: [
         "",
-        [Validators.required, this.validService.indianMobileValidator()],
+        [Validators.required, this.validatorService.indianMobileValidator()],
       ],
       emailId: ["", [Validators.email, Validators.required]],
       department: ["Tamil Nadu Forest Department"],
@@ -167,8 +165,6 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
     updated_on: currentDate,
     updated_by: this.adminId,
   });
-
-  console.log(photoUrl);
   this.cdr.detectChanges();
 }
 
@@ -178,9 +174,9 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
       password: [
         "",
         [
-          Validators.required,
-          Validators.minLength(6),
-          Validators.maxLength(11),
+          Validators.minLength(8),
+          
+         this.validatorService.passwordValidator()
         ],
       ],
     });
@@ -194,81 +190,31 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
     });
   }
 
+  controlHasErrors(controlName: string): boolean {
+    const control = this.passwordForm.get(controlName);
+    return !!control && control.invalid && (control.touched || control.dirty);
+  }
   // Function to check if a control has errors
   profileControlHasErrors(controlName: string): boolean {
+   
     const control = this.profileForm.get(controlName);
     return !!control && control.invalid && (control.touched || control.dirty);
   }
 
   // Function to get error message for a specific control
   getErrorMessageForProfileControl(controlName: string): string {
-    const control = this.profileForm.get(controlName);
-    if (!control || !control.errors) {
-      return "";
-    }
-
-    const errors: ValidationErrors = control.errors;
-
-    if (errors["required"]) {
-      return "This field is required.";
-    }
-
-    if (errors["email"]) {
-      return "Invalid email format.";
-    }
-
-    if (errors["minlength"]) {
-      return `Value must be at least ${errors["minlength"].requiredLength} characters long.`;
-    }
-
-    if (errors["maxlength"]) {
-      return `Value cannot exceed ${errors["maxlength"].requiredLength} characters.`;
-    }
-
-    if (errors["pattern"]) {
-      return "Invalid format.";
-    }
-
-    if (errors["indianMobile"]) {
-      return "Invalid mobile number or Enter 10 digit.";
-    }
-
-    return "";
+    return this.validatorService.getErrorMessageForControl(controlName,this.profileForm)
+    
   }
-
-  controlHasErrors(controlName: string): boolean {
-    const control = this.passwordForm.get(controlName);
-    return !!control && control.invalid && (control.touched || control.dirty);
-  }
-
+ 
   getErrorMessageForControl(controlName: string): string {
-    const control = this.passwordForm.get(controlName);
-    if (!control || !control.errors) {
-      return "";
-    }
-
-    const errors = control.errors;
-
-    if (errors["required"]) {
-      return "This field is required.";
-    }
-
-    if (errors["minlength"]) {
-      return `Value must be at least ${errors["minlength"].requiredLength} characters long.`;
-    }
-
-    if (errors["maxlength"]) {
-      return `Value cannot exceed ${errors["maxlength"].requiredLength} characters.`;
-    }
-
-    return "";
+    return this.validatorService.getErrorMessageForControl(controlName,this.passwordForm)
   }
 
   breadCrumbData(event: any) {
     this.router.navigate([event.href]);
   }
-
-  handleError(event: any) {}
+ 
 
   async handleUpload(event: any) {
     if (event) {
@@ -284,7 +230,6 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
  
 
   cancelOnClick(event: any) {
-    // this.router.navigate(['/dashboard']);
     this.isEditSenario = false;
     this.fillProfileForm();
     this.isChangepwdClick = false;
@@ -318,7 +263,6 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
           );
         }
 
-        console.log("Profile updated successfully:", response);
       },
       (error: any) => {
         this.loading = false;
@@ -360,7 +304,6 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
           );
         }
 
-        console.log("Profile updated successfully:", response);
       },
       (error: any) => {
         this.loading = false;
@@ -381,17 +324,10 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
     this.profileForm.markAllAsTouched();
 
     if (this.profileForm.valid) {
-      const image = this.profileForm.value.photo;
       const imageUrl = environment.imageApiUrl;
-
-      const imageConverted = this.commonService.removePrefix(image, imageUrl);
-
-      this.profileForm.get("photo")?.setValue(imageConverted);
-      const editPayload = this.profileForm.value;
+      let editPayload = this.profileForm.value;
+      editPayload.photo = this.commonService.removePrefix(editPayload.photo, imageUrl);
       delete editPayload.role;
-
-      let response;
-
       if (this.roleId == 3) {
         this.editSuperAdmin(editPayload, this.adminId);
       } else {
@@ -439,7 +375,6 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
                 );
               }
 
-              console.log("Password updated successfully:", response);
             },
             (error: any) => {
               this.loading = false;

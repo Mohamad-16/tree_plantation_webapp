@@ -1,91 +1,137 @@
-import { Injectable } from '@angular/core';
+import { Injectable } from "@angular/core";
 
-import * as CryptoJS from 'crypto-js';
-import { environment } from 'environments/environment';
-import { Subject } from 'rxjs';
-
+import * as CryptoJS from "crypto-js";
+import { environment } from "environments/environment";
+import { Subject } from "rxjs";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class AuthService {
   private readonly encryptionKey = environment.securityKey;
 
-
   private dataUpdatedSource = new Subject<void>();
   dataUpdated$ = this.dataUpdatedSource.asObservable();
-  isLoggedIn: boolean = false;
-  emailId: any;
-  constructor() {
-    const data = {
-      "adminsDetail": {
-        "adminId": 33,
-        "roleId": 3,
-        "userTypeId": 0,
-        "department": "",
-        "departmentId": "",
-        "emailId": "superadmin@hakunamatata.in",
-        "mobileNumber": 0,
-        "phoneNumber": 0,
-        "workLocationDistrict": "",
-        "createdBy": 0,
-        "createdOn": "2024-02-05T09:10:55.108Z",
-        "updatedBy": 33,
-        "updatedOn": "2024-02-23T05:55:10.246Z",
-        "isActive": true,
-        "photo": "",
-        "isDeleted": false,
-        "workLocationAddress": "test",
-        "firstName": "",
-        "lastName": "",
-        "oraganization": "",
-        "userId": ""
-      },
-      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbklkIjoiMzMiLCJpYXQiOjE3MDg2ODAwNjJ9._hcobMHjf2RGyCyjbWIVEvaP6EK6p_mZKGh4yzXL_ys"
-    }
 
-    // this.storeUserData(data)
-  }
-  storeUserData(response: any) {
-    // Encrypt and store response in local storage
-    const encryptedResponse = CryptoJS.AES.encrypt(JSON.stringify(response), this.encryptionKey).toString();
-    localStorage.setItem('user', encryptedResponse);
+  isLoggedIn: boolean = false;
+  adminId:string='';
+
+
+  constructor() {}
+
+  storeUserData(data: any) {
+    console.log(data,"gdvbbbcdbhy");
+    const adminsDetail = {
+      adminID: data["adminId"],
+      roleId: data["roleId"],
+      workLocationDistrict : data["workLocationDistrict"],
+    };
+    console.log("Admin",adminsDetail);
+
+
+    const encryptedAdminDetail = CryptoJS.AES.encrypt(
+      JSON.stringify(adminsDetail),
+      this.encryptionKey
+    ).toString();
+
+    localStorage.setItem("adminsDetail", encryptedAdminDetail);
+
     this.isLoggedIn = true;
   }
 
-  getUserData(): any {
-    // Retrieve and decrypt data from local storage
-    const encryptedResponse = localStorage.getItem('user');
-    if (encryptedResponse) {
-      const bytes = CryptoJS.AES.decrypt(encryptedResponse, this.encryptionKey);
+  storeToken(token: string) {
+    const encryptedToken = CryptoJS.AES.encrypt(
+      JSON.stringify(token),
+      this.encryptionKey
+    ).toString();
+
+    localStorage.setItem("token", encryptedToken);
+
+    this.isLoggedIn = true;
+  }
+
+  getAdminId(): any {
+    const encryptedAdminDetail = localStorage.getItem("adminsDetail");
+
+    if (encryptedAdminDetail) {
+      const bytes = CryptoJS.AES.decrypt(
+        encryptedAdminDetail,
+        this.encryptionKey
+      );
       const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
-      console.log(decryptedData,"data");
-      
-      return decryptedData;
+      this.adminId = decryptedData.adminID;
+      return decryptedData.adminID;
+    }
+    return null;
+  }
+
+  getWorkLocationDistrict(): any {
+    const encryptedAdminDetail = localStorage.getItem("adminsDetail");
+
+    if (encryptedAdminDetail) {
+      const bytes = CryptoJS.AES.decrypt(
+        encryptedAdminDetail,
+        this.encryptionKey
+      );
+      const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
+
+      return decryptedData.workLocationDistrict;
+    }
+    return null;
+  }
+
+  getAdminRoleID(): any {
+    const encryptedAdminDetail = localStorage.getItem("adminsDetail");
+
+    if (encryptedAdminDetail) {
+      const bytes = CryptoJS.AES.decrypt(
+        encryptedAdminDetail,
+        this.encryptionKey
+      );
+      const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
+
+      return decryptedData.roleId;
+    }
+    return null;
+  }
+
+  isAdmin(): boolean {
+    const roleId = this.getAdminRoleID();
+    return roleId !== 3; // Assuming role id 3 represents the "superadmin" role
+  }
+
+
+  getAdminToken(): any {
+    const encryptedToken = localStorage.getItem("token");
+
+    if (encryptedToken) {
+      const bytes = CryptoJS.AES.decrypt(encryptedToken, this.encryptionKey);
+      const decryptedToken = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
+
+      return decryptedToken;
     }
     return null;
   }
 
   removeUserData() {
-    // Clear user data from local storage on logout
-    localStorage.removeItem('user');
+    localStorage.removeItem("adminsDetail");
     this.isLoggedIn = false;
   }
 
-  getUseremail(): any {
-    return this.emailId;
+  removeToken() {
+    localStorage.removeItem("token");
+    this.isLoggedIn = false;
   }
 
   isAuthenticated(): boolean {
-    const encryptedResponse = localStorage.getItem('user');
+    const encryptedResponse = localStorage.getItem("user");
     if (encryptedResponse) {
       const bytes = CryptoJS.AES.decrypt(encryptedResponse, this.encryptionKey);
       const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
-      return !!decryptedData; // Convert decryptedData to boolean
+      return !!decryptedData;
     }
-    return this.isLoggedIn; // Return isLoggedIn if no encrypted data is found
+    return this.isLoggedIn;
   }
-  
 
   notifyDataUpdated() {
     this.dataUpdatedSource.next();

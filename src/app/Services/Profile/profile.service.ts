@@ -21,8 +21,7 @@ export class ProfileService {
   }
 
   initToken(): void {
-    this.token = this.authservice.getUserData().token;
-    
+    this.token = this.authservice.getAdminToken()
   }
 
   

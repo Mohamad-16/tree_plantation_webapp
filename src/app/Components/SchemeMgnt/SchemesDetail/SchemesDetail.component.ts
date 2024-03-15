@@ -23,19 +23,20 @@ export class SchemesDetailComponent implements OnInit {
   iconEvent(event: Event) {}
 
   // title style
+  // title style
 
   headerFontSize: string = "sm";
-  headerFontWeight: string = "";
-  headerTextColor: string = "text-gray-700";
+  headerFontWeight: string = "600";
+  headerTextColor: string = "text-[#475467]";
 
   // field style
 
-  labelHeaderColor: string = "text-gray-700";
+  labelHeaderColor: string = "text-[#475467]";
   labelHeaderFontSize: string = "sm";
-  labelHeaderFontWeight: string = "";
-  labelTextColor: string = "";
+  labelHeaderFontWeight: string = "500";
+  labelTextColor: string = "text-[#101828]";
   labelTextFontSize: string = "sm";
-  labelTextFontWeight: string = "";
+  labelTextFontWeight: string = "600";
   labeGap: string = "gap-[5px]";
 
   // header text
@@ -134,7 +135,6 @@ export class SchemesDetailComponent implements OnInit {
         )
         .subscribe(
           (response: any) => {
-            console.log("Response", response);
             this.saplingDataList = [];
             this.assignSchemesSaplingDataList(
               this.mapToSchemesSaplingsTableList(response.schemeSaplingsList)
@@ -156,7 +156,7 @@ export class SchemesDetailComponent implements OnInit {
     return data.map((item) => ({
       saplingId: parseInt(item.saplingId),
       saplingName: item.saplingName || "",
-      quantity: item.saplingQuantity || 0,
+      saplingQuantity: item.saplingQuantity || 0,
       schemeSaplingId: parseInt(item.schemeSaplingId),
     }));
   }
@@ -187,7 +187,7 @@ export class SchemesDetailComponent implements OnInit {
       profileImage: [""],
     });
   }
- async assignValuesToSchemeDetails(schemeData: any) {
+  async assignValuesToSchemeDetails(schemeData: any) {
     if (!schemeData) {
       console.error("Error: schemeData is undefined.");
       return;
@@ -213,24 +213,14 @@ export class SchemesDetailComponent implements OnInit {
       defaultProfileImageUrl
     );
 
-    // const fileList = schemeData.attachment.map((file: FileDown, index: number) => {
-    //   return {
-    //     fileName: `Attachment ${index + 1}`,
-    //     filePath: file.filePath
-    //   };
-    // });
-
-    const file = [
-      { filePath: "/path/to/file1" },
-      { filePath: "/path/to/file2" },
-    ];
-
-    const fileList = file.map((file: { filePath: string }, index: number) => {
-      return {
-        fileName: `Attachment ${index + 1}`,
-        filePath: file.filePath,
-      };
-    });
+    const fileList = schemeData.attachment.map(
+      (file: fileUploadDownload, index: number) => {
+        return {
+          fileName: `Attachment ${index + 1}`,
+          filePath: file.fileName,
+        };
+      }
+    );
 
     // Assign values to form controls
     this.schemesDetailForm.setValue({
@@ -256,8 +246,6 @@ export class SchemesDetailComponent implements OnInit {
     this.cdr.detectChanges();
   }
 
- 
-
   private async imageExists(url: string): Promise<boolean> {
     return new Promise<boolean>((resolve) => {
       const img = new Image();
@@ -266,19 +254,23 @@ export class SchemesDetailComponent implements OnInit {
       img.src = url;
     });
   }
-  
-  private async getProfileImageUrl(imageName: string, baseUrl: string, defaultImageUrl: string): Promise<string> {
+
+  private async getProfileImageUrl(
+    imageName: string,
+    baseUrl: string,
+    defaultImageUrl: string
+  ): Promise<string> {
     if (!imageName) {
       return defaultImageUrl;
     }
-  
+
     const imageUrl = baseUrl + imageName;
-  
+
     const imageExists = await this.imageExists(imageUrl);
-  
+
     return imageExists ? imageUrl : defaultImageUrl;
   }
-  
+
   setBadgeValue(value: boolean) {
     if (value) {
       this.badgeVarient = "noIssue";
@@ -291,18 +283,19 @@ export class SchemesDetailComponent implements OnInit {
 
   cancelOnClick(event: any) {
     this.router.navigate(["layout/schemes"]);
+    this.schemesService.removeSchemeId();
   }
 
   breadCrumbData(event: any) {
     this.router.navigate([event.href]);
+    if (event && event.name === "All Users") {
+      this.schemesService.removeSchemeId();
+    }
   }
 
   onFilePathClicked(file: fileUploadDownload): void {
     const baseUrl = environment.imageApiUrl;
-
-    const fileUrl =
-      "https://tsserver.hakunamatatatech.io/uploads/67b1281e-6326-4760-ae2a-e7a040a23f7c.pdf";
-
+    const fileUrl = baseUrl + file.filePath;
     const filename = this.getFilenameFromUrl(fileUrl);
 
     this.fileDownloader.downloadFile(fileUrl).subscribe((blob) => {
@@ -312,7 +305,7 @@ export class SchemesDetailComponent implements OnInit {
       link.click();
     });
   }
-  private getFilenameFromUrl(url: string): string {
+  getFilenameFromUrl(url: string): string {
     return url.substring(url.lastIndexOf("/") + 1);
   }
 }

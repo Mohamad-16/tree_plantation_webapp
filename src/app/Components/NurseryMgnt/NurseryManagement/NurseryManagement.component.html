@@ -13,14 +13,14 @@
         leadingIcon="i-[hm--searchlg]"
         (onKeyup)="tableOnSearch($event)"
       ></HmInputBox>
-      <div
+      <div *ngIf="!roleHide"
         class="gap-[12px] flex flex-row min-w-[146px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center"
       >
         <!-- Add nursery button -->
 
         <HmButton
           class="flex-row shrink-0 justify-center items-center text-white"
-          text="Add Nursery"
+          text="Create Nursery"
           size="md"
           variant="success"
           iconLeading="i-[hm--plus]"
@@ -32,19 +32,25 @@
       class="flex flex-col w-[100%] min-h-[530px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-start self-stretch bg-white bg-[#ffffffff] border-gray-200 border-[1px]"
     >
       <div
-        class="gap-[20px] flex flex-col w-[100%] min-h-[63px] lt-sm:h-fit rounded-tl-[12px] rounded-tr-[12px] shrink-0 justify-start items-start self-stretch bg-white bg-[#ffffffff]"
+        class="gap-[20px] flex flex-col w-[100%] h-[60px] lt-sm:h-fit rounded-tl-[12px] rounded-tr-[12px] shrink-0 justify-start items-start self-stretch bg-white bg-[#ffffffff]"
       >
         <div
-          class="gap-[16px] flex flex-row w-[100%] min-h-[42px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[20px]"
+          class="gap-[16px] flex flex-row w-[100%] h-auto lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[10px] pb-[10px]"
         >
           <div
-            class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0"
+            class="gap-[4px] flex flex-col w-[100%] h-auto shrink-0 justify-center items-start self-stretch grow basis-0"
           >
+          <span class="flex flex-row w-[100%] my-auto">
+            
             <span
-              class="w-[100%] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-lg text-left font-semibold font-'Inter' text-[18px] leading-[21.784090042114258px]"
+              class="w-[100%] lt-sm:h-fit justify-start flex items-center self-stretch text-gray-900 text-lg text-left font-semibold font-inter text-[18px] leading-[21.784090042114258px]"
             >
               All Nursery
             </span>
+            <span class="flex justify-end items-end">
+              <HmButton class="flex-shrink-0 justify-start items-start" variant="secondary3" text="Filter" (onClick)="FilterIcon($event)" iconLeading="i-[hm--filterfunnel01]" size="xs"></HmButton>
+            </span>
+          </span>
           </div>
         </div>
         <div
@@ -58,7 +64,7 @@
         [columnList]="columnList"
         [dataList]="dataList"
         (onActionRowClick)="detailviewOnClick($event)"
-        (iconMultiActionClick)="buttonClick($event)"
+        (iconMultiActionClick)="editDeleteClick($event)"
         minHeight="400px"
         class="flex-row shrink-0 justify-start items-start self-stretch"
       ></HmTable>
@@ -89,9 +95,9 @@
         class="gap-[8px] flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25 bg-[#e2fbed]"
       >
         <span
-          class="flex w-[80%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-base-black text-xl text-left font-semibold font-'Inter' text-[20px] leading-[24.204544067382812px]"
+          class="flex w-[80%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-base-black text-xl text-left font-semibold font-inter text-[20px] leading-[24.204544067382812px]"
         >
-          {{ editSenario ? "Edit Nursery Details" : "Add Nursery Details" }}
+          {{ editSenario ? "Update nursery details" : "Create nursery details" }}
         </span>
         <HmButton
           (click)="cancelOnClick($event); $event.preventDefault()"
@@ -115,7 +121,7 @@
               class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
               <span
-                class="w-[100%] h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+                class="w-[100%] h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-green-800 text-md text-left font-semibold font-inter text-[16px] leading-[19.363636016845703px]"
               >
                 Company Information
               </span>
@@ -132,7 +138,7 @@
                 formControlName="nurseryName"
                 [requiredMsg]="getErrorMessageForControl('nurseryName')"
                 [isRequired]="controlHasErrors('nurseryName')"
-                class="flex-col shrink-0 md:w-[50%] w-full justify-start items-start"
+                class="flex-col shrink-0 md:w-[50%] w-full justify-start items-start"   [restrictNumberInput]="true"
               ></HmInputBox>
             </div>
           </div>
@@ -143,7 +149,7 @@
               class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
               <span
-                class="w-[100%] h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+                class="w-[100%] h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-inter text-[16px] leading-[19.363636016845703px]"
               >
                 Details
               </span>
@@ -163,7 +169,7 @@
                   formControlName="owner"
                   [requiredMsg]="getErrorMessageForControl('owner')"
                   [isRequired]="controlHasErrors('owner')"
-                  class="flex-col shrink-0 justify-start md:w-[50%] w-full items-start self-stretch"
+                  class="flex-col shrink-0 justify-start md:w-[50%] w-full items-start self-stretch"  [restrictNumberInput]="true"
                 >
                 </HmInputBox>
 
@@ -211,7 +217,7 @@
               class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
               <span
-                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-green-800 text-md text-left font-semibold font-inter text-[16px] leading-[19.363636016845703px]"
               >
                 Sapling
               </span>
@@ -299,7 +305,7 @@
               class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
               <span
-                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-green-800 text-md text-left font-semibold font-inter text-[16px] leading-[19.363636016845703px]"
               >
                 Work Location
               </span>
@@ -320,6 +326,8 @@
                 [isRequired]="controlHasErrors('circle')"
                 listValueKey="key"
                 listDisplayKey="value"
+                [disable]="true"
+                [value]="circleList.length > 0 ? circleList[0].value : ''"
                 [dataList]="circleList"
               >
               </HmDropdown>
@@ -332,11 +340,13 @@
                 class="flex-col shrink-0 justify-start items-start md:w-[50%] w-full"
                 formControlName="division"
                 name="division"
+                [disable]="true"
                 [requiredMsg]="getErrorMessageForControl('division')"
                 [isRequired]="controlHasErrors('division')"
                 listValueKey="key"
                 listDisplayKey="value"
                 [dataList]="divisionList"
+                [value]="divisionList.length > 0 ? divisionList[0].value : ''"
                 (ngModelChange)="divisionChange($event)"
               >
               </HmDropdown>
@@ -344,7 +354,7 @@
             <div
               class="gap-[24px] flex md:flex-row flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
-              <!-- Range officer -->
+              <!-- Range dropdown -->
 
               <HmDropdown
                 label="Range"
@@ -356,15 +366,15 @@
                 [isRequired]="controlHasErrors('range')"
                 listValueKey="key"
                 listDisplayKey="value"
-                (ngModelChange)="rangeChange($event)"
+                (onSelect)="rangeChange($event)"
                 [dataList]="rangeList"
               ></HmDropdown>
 
                 <!-- Lat & lng -->
 
                 <HmInputBox
-                label="Lat Lng"
-                placeHolder="Enter Lat & Lng"
+                label="Latitude & Longtitude"
+                placeHolder="Enter Latitude & Longtitude"
                 class="flex-col shrink-0 md:w-[50%] w-full justify-start items-start w[40%]"
                 name="latLng"
                 formControlName="latLng"
@@ -373,7 +383,9 @@
                 (onInputvalueChange)="latlngCheck($event)"
               ></HmInputBox>
 
+              
             </div>
+            <div *ngIf="checklatLng" class="font-medium text-red-500 flex justify-end w-[100%]">Please enter Latitude & Longtitude value</div>
             <div
               class="gap-[24px] flex md:flex-row flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
@@ -390,12 +402,12 @@
 
             </div>
           </div>
-          <!-- <div
+          <div
             class="gap-[12px] flex flex-col w-[100%] min-h-[92px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
             <div
               class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
               <span
-                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]">
+                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-inter text-[16px] leading-[19.363636016845703px]">
                 Range Officer
               </span>
             </div>
@@ -403,11 +415,11 @@
               class="gap-[24px] flex flex-row w-[100%] min-h-[61px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
               <HmDropdown label="Range Officer" placeHolder="Select the Range Officer"
                 class="flex-col shrink-0 justify-start items-start" formControlName="rangeOfficer"
-                [isRequired]="isFormControlCheck('rangeOfficer', 'Range Officer')"
-                [requiredMsg]="requiredMsgRangeOfficer" name="rangeOfficer" listValueKey="key" listDisplayKey="value"
+                [isRequired]="controlHasErrors('rangeOfficer')"
+                [requiredMsg]="getErrorMessageForControl('rangeOfficer')" name="rangeOfficer" listValueKey="key" listDisplayKey="value"
                 [dataList]="rangeOfficerList"></HmDropdown>
             </div>
-          </div> -->
+          </div>
 
           <!-- Status -->
 
@@ -418,7 +430,7 @@
               class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
               <span
-                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-'Inter' text-[16px] leading-[19.363636016845703px]"
+                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-inter text-[16px] leading-[19.363636016845703px]"
               >
                 Status
               </span>
@@ -456,7 +468,7 @@
             ></HmButton>
 
             <HmButton
-              text="{{ editSenario ? 'Update' : 'Add' }}"
+              text="{{ editSenario ? 'Update' : 'Create' }}"
               size="xl"
               variant="success"
               textSize="sm"
@@ -466,6 +478,40 @@
           </div>
         </div>
       </form>
+    </div>
+  </HmSlideOver>
+  <HmSlideOver *ngIf="isSlideOverOpen" [slideOverWidth]="'25%'" (closeSlide)="closeSlide($event)">
+    <div class="flex flex-col w-full min-h-full justify-start items-start bg-base-white bg-[#ffffffff]">
+      <div class="flex flex-row w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start pl-[12px] pr-[12px] pt-[24px] pb-[12px] bg-success-25 bg-[#e2fbed]">
+        <span class="flex w-[70%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start text-base-black text-lg text-left font-semibold font-Inter text-[20px] leading-[24.204544067382812px]">
+          Filter
+        </span>
+        <div class="flex w-[30%] min-h-[24px] lt-sm:h-fit shrink-0 justify-end items-start">
+          <HmButton (click)="closeSlides(); $event.preventDefault()" variant="transparent" class="flex"
+            [isRoundButton]="false" size="xs" iconTrailing="i-[hm--xclose]">
+          </HmButton>
+        </div>
+      </div>
+
+      <div class="bg-white pl-[12px] pr-[12px] transform transition-all py-7 sm:max-w-lg sm:w-full">
+        <!-- Content of your Slide Over -->
+        <!--  dropdowns for Circle, Division, Range, and Nursery -->
+        <HmDropdown label="Circle" placeHolder="Select Circle" class="w-full py-3 text-gray-500"></HmDropdown>
+        <div class="py-1"></div>
+        <HmDropdown label="Division" placeHolder="Select Circle for Division" class="w-full py-3 text-gray-500"></HmDropdown>
+        <div class="py-1"></div>
+        <HmDropdown label="Range" placeHolder="Select Division for Range" class="w-full py-3 text-gray-500"></HmDropdown>
+        <div class="py-1"></div>
+        <HmDropdown label="Nursery" placeHolder="Select Range for Nursery" class="w-full py-3 text-gray-500"></HmDropdown>
+      </div>
+      <!-- Cancel and Submit Buttons -->
+      <div class="flex flex-col w-full min-h-full justify-end items-center self-stretch pt-[182px]">
+        <div class="flex-grow"></div>
+        <div class="gap-[40px] flex flex-row w-full min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center">
+          <HmButton text="Cancel" size="sm" variant="link_lightgray" textSize="sm" class="flex-row shrink-0 justify-center items-center" (onClick)="closeSlide($event)"></HmButton>
+          <HmButton text="Submit" size="xl" variant="success" textSize="sm" class="flex-row shrink-0 justify-center items-center text-white" (onClick)="onSubmit()"></HmButton>
+        </div>
+      </div>
     </div>
   </HmSlideOver>
 </div>
