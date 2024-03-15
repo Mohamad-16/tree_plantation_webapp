@@ -181,7 +181,6 @@ selectedRange: string = "";
     if (districtFilter) {
       districtFilter.fieldValue =this.authService.getWorkLocationDistrict()
     }
-
     this.executedStatus = 'Pending';
     this.columnlist = this.getDefaultColumnList();
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
@@ -385,6 +384,8 @@ selectedRange: string = "";
 
 
   tabChange(event: any) {
+    console.log("event",event);
+
     switch (event.name) {
         case "RO Request":
             this.executedStatus = 'Pending';
@@ -397,9 +398,11 @@ selectedRange: string = "";
 
             break;
             case "DFO Request":
+              console.log("dfo");
+
             this.executedStatus = 'Pending';
             this.index = 0;
-            this.queryOptions.filters[5].fieldValue = false;
+            this.queryOptions.filters[4].fieldValue = false;
             this.columnlist = this.getDefaultColumnList(); // column list for 'Request' tab
             this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
             this.isSlideOverOpen=false;
@@ -407,7 +410,7 @@ selectedRange: string = "";
         case "Transfer to Ro":
             this.executedStatus = 'Transferred to RO';
             this.index = 0;
-            this.queryOptions.filters[5].fieldValue = false;
+            this.queryOptions.filters[4].fieldValue = false;
             this.columnlist = this.getDefaultColumn(); // column list for 'Transfer to Ro' tab
             this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
             this.isSlideOverOpen=false;
@@ -416,7 +419,7 @@ selectedRange: string = "";
         case "Approved":
             this.executedStatus = 'Approved';
             this.index = 0;
-            this.queryOptions.filters[5].fieldValue = false;
+            this.queryOptions.filters[4].fieldValue = false;
             this.columnlist = this.getApprovedColumnList(); //column list for 'Approved' tab
             this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
             this.isSlideOverOpen=false;
@@ -424,7 +427,7 @@ selectedRange: string = "";
         case "Rejected":
             this.executedStatus = 'Rejected';
             this.index = 0;
-            this.queryOptions.filters[5].fieldValue = false;
+            this.queryOptions.filters[4].fieldValue = false;
             this.columnlist = this.getRejectedColumnList(); //column list for 'Rejected' tab
             this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
             this.isSlideOverOpen = false;
@@ -432,7 +435,7 @@ selectedRange: string = "";
         case "Auto Approved":
             this.executedStatus = 'Approved';
             this.index = 0;
-            this.queryOptions.filters[5].fieldValue = true;
+            this.queryOptions.filters[4].fieldValue = true;
             this.columnlist = this.getDefaultColumn(); // column list for 'Auto Approved' tab
             this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
             this.isSlideOverOpen=false;
