@@ -271,7 +271,6 @@ export class UserManagementAdminComponent {
             3000
           );
         }
-
       },
       (error: any) => {
         this.loading = false;
@@ -324,7 +323,6 @@ export class UserManagementAdminComponent {
             3000
           );
         }
-
       },
       (error: any) => {
         this.loading = false;
@@ -449,7 +447,7 @@ export class UserManagementAdminComponent {
 
   // Forms
   initDFOFrom() {
-    const adminId = this.authservice.getAdminId()
+    const adminId = this.authservice.getAdminId();
     // date with time : 2024-02-20 17:37:40
     const currentDate = this.commonService.getCurrentDateTime(1);
 
@@ -496,7 +494,7 @@ export class UserManagementAdminComponent {
 
   // Function to assign values to the dfoForm FormGroup
   assignValuesToDfoForm(obj: any) {
-    const adminId = this.authservice.getAdminId()
+    const adminId = this.authservice.getAdminId();
     // date with time : 2024-02-20 17:37:40
     const currentDate = this.commonService.getCurrentDateTime(1);
 
@@ -521,7 +519,6 @@ export class UserManagementAdminComponent {
     });
     this.setupValidators();
     this.cdr.detectChanges();
-
   }
 
   // Function to map input data to the post method
@@ -616,7 +613,6 @@ export class UserManagementAdminComponent {
     // Check if the active admin list is empty
 
     if (activeAdmins.length === 0) {
-
       this.divisionalList = division_list;
       return; // Return full division list
     }
@@ -651,15 +647,13 @@ export class UserManagementAdminComponent {
       if (this.dfoForm.valid) {
         const payload = this.mapDataToPostFormat(this.dfoForm.value);
         this.addDFO(payload);
-        return
+        return;
       }
     }
     if (this.dfoForm.valid) {
       const id = this.dfoForm.value.adminId;
 
-      
-
-      const resultJson = { ...this.dfoForm.value};
+      const resultJson = { ...this.dfoForm.value };
 
       this.editDFO(resultJson, id);
     }
@@ -707,6 +701,5 @@ export class UserManagementAdminComponent {
     this.detailService.UserDetails(data, type, null);
     this.router.navigate(["/layout/userdetails"]);
   }
-  onStatusToggleChange(event: Event) {
-  }
+  onStatusToggleChange(event: Event) {}
 }

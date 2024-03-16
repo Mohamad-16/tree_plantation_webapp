@@ -190,9 +190,8 @@ export class HmFileUpload implements ControlValueAccessor, OnChanges {
 
   uploadById() {
     let fileInput = document.getElementById(this.fileUploadUniqueName);
-    if (fileInput)
+    if (fileInput){
       fileInput.click();
-    else{
     }
   }
 

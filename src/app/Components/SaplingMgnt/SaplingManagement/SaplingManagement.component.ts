@@ -203,7 +203,6 @@ selectedRange: string = "";
     this.queryOptions.division=this.selectedDivision;
     this.queryOptions.ranges=this.selectedRange;
     this.queryOptions.searchBy=this.searchBy;
- 
     this.loading = true;
     const response = await this.apiService.filtercircledivisionrange(this.queryOptions);
     this.loading = false;
@@ -215,7 +214,6 @@ selectedRange: string = "";
       this.total = 0;
       this.total =  response.total;
 
-    
     }
   }
 
@@ -279,12 +277,18 @@ selectedRange: string = "";
 
 
   openDetailedView(event: any) {
+<<<<<<< HEAD
  
+=======
+>>>>>>> working
 
     const saplingId = event?.saplingRequestId; // Using optional chaining in case event is undefined
     if (saplingId) {
       this.saplingService.setSaplingId(saplingId);
+<<<<<<< HEAD
    
+=======
+>>>>>>> working
 
       this.router.navigate(["/layout/saplingDetail"]);
     } else {
@@ -644,10 +648,18 @@ getRejectedColumnList() {
 
 
   pageOnChange(event: any) {
+<<<<<<< HEAD
    
     this.limit = event.listPerPage;
     this.index = (event.activePage - 1) * 10;
     
+=======
+
+
+    this.limit = event.listPerPage;
+    this.index = (event.activePage - 1) * 10;
+    // this.autoApproved = true || false;
+>>>>>>> working
 
 
 

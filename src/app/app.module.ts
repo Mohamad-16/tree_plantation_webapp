@@ -28,47 +28,41 @@ import { HmLoader } from './shared/HmLoader/HmLoader';
 import { DynamicMaxWidthDirective } from './Directives/dynamic-max-width.directive';
 
 
-
-
-
-
+ 
 @NgModule({
-    providers: [
-        DatePipe // Provide DatePipe here
-      ],
-    declarations: [
-        AppComponent,
-        LayoutComponent,
-        DashboardComponent,
-        ProfileComponent,
-        NurseryManagementComponent,
-        UserManagementUserComponent,
-        UserManagementROComponent,
-        UserManagementAdminComponent,
-        SchemesComponent,
-        SaplingManagementComponent,
-        LoginComponent,
-        SchemesDetailComponent,
-        NurseryDetailComponent,
-        AdvanceRequestComponent,
-        UserdetailsComponent,
-        HmLoader,
-        SaplingDetailComponent,
-        AdvanceSaplingDetailComponent,
-        DynamicMaxWidthDirective,
-    ],
-    schemas: [CUSTOM_ELEMENTS_SCHEMA],
-    bootstrap: [AppComponent],
-    imports: [
-        AppRoutingModule,
-        BrowserModule,
-        CommonModule,
-        FormsModule,
-        ReactiveFormsModule,
-        SharedModule,
-        BrowserAnimationsModule,
-        HttpClientModule
-
-    ]
+  providers: [DatePipe],
+  declarations: [
+    AppComponent,
+    LayoutComponent,
+    DashboardComponent,
+    ProfileComponent,
+    NurseryManagementComponent,
+    UserManagementUserComponent,
+    UserManagementROComponent,
+    UserManagementAdminComponent,
+    SchemesComponent,
+    SaplingManagementComponent,
+    LoginComponent,
+    SchemesDetailComponent,
+    NurseryDetailComponent,
+    AdvanceRequestComponent,
+    UserdetailsComponent,
+    HmLoader,
+    SaplingDetailComponent,
+    AdvanceSaplingDetailComponent,
+    DynamicMaxWidthDirective,
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  bootstrap: [AppComponent],
+  imports: [
+    AppRoutingModule,
+    BrowserModule,
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    SharedModule,
+    BrowserAnimationsModule,
+    HttpClientModule,
+  ],
 })
-export class AppModule { }
+export class AppModule {}

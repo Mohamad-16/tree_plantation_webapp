@@ -155,7 +155,6 @@ export class SaplingDetailComponent {
   getImageUrl(image: string): string {
 
     const baseUrl = environment.imageApiUrl;
-     // Assuming this is the base URL for your images
     return `${baseUrl}/ ${image}`;
   }
 

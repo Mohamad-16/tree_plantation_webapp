@@ -109,18 +109,18 @@ export class TimeFormatService {
     return formattedDate;
   }
 
+ 
+
   formatDate2(inputDate: string): string {
     const dateParts = inputDate.split("-");
     const year = parseInt(dateParts[2]);
-    const month = parseInt(dateParts[1]) - 1; // Months are zero-indexed in JavaScript Date object
+    const month = parseInt(dateParts[1]) - 1;  
     const day = parseInt(dateParts[0]);
     const formattedDate = new Date(year, month, day);
-
-    // Check if formattedDate is a valid date
     if (formattedDate && !isNaN(formattedDate.getTime())) {
-      return this.datePipe.transform(formattedDate, "yyyy-MM-dd") || ""; // If null, return an empty string
+      return this.datePipe.transform(formattedDate, "yyyy-MM-dd") || ""; 
     } else {
-      return ""; // Return an empty string if the date is invalid
+      return "";  
     }
   }
 }
