@@ -124,7 +124,7 @@ export class AuthService {
   }
 
   isAuthenticated(): boolean {
-    const encryptedResponse = localStorage.getItem("user");
+    const encryptedResponse = localStorage.getItem("token");
     if (encryptedResponse) {
       const bytes = CryptoJS.AES.decrypt(encryptedResponse, this.encryptionKey);
       const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
