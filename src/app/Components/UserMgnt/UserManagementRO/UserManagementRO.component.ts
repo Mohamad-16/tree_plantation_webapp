@@ -213,7 +213,10 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
             key: admin.workLocationDistrict,
             value: admin.workLocationDistrict
           }];                  
-          this.getRangeData(admin.workLocationDistrict);
+          if(admin.workLocationDistrict){
+            this.getRangeData(admin.workLocationDistrict);
+
+          }
         }
       },
       (error) => {
