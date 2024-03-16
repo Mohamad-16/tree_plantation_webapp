@@ -679,8 +679,10 @@ export class UserManagementAdminComponent {
     this.limit = event.listPerPage;
     this.getDFOTableData(this.limit, this.index, this.search_by, null, null);
   }
-
+ 
   onMultiIconClink(event: any) {
+    console.log(event);
+
     this.initDFOFrom();
     this.divisionalList = [];
 
@@ -690,8 +692,10 @@ export class UserManagementAdminComponent {
     if (event.type == "edit") {
       this.getDFODetails(dfoId);
     } else if (event.type == "delete") {
-      this.onDeleteDFO(dfoId);
-      this.isSlideOverVisible = false;
+      if (event.conformation["isConfirmed"] == true) {
+        this.onDeleteDFO(dfoId);
+        this.isSlideOverVisible = false;
+      }
     }
   }
 

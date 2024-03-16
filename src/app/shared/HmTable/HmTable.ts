@@ -15,6 +15,7 @@ import { HmIcon } from "@app/shared/HmIcon/HmIcon";
 import { HmCheckbox } from "@app/shared/HmCheckbox/HmCheckbox";
 import { HmImage } from "@app/shared/HmImage/HmImage";
 import { HmMoreMenu } from "../HmMoreMenu/HmMoreMenu";
+import { CustomPop } from "../CustomPop/CustomPop";
 
 @Component({
   selector: 'HmTable',
@@ -30,7 +31,7 @@ import { HmMoreMenu } from "../HmMoreMenu/HmMoreMenu";
     HmIcon,
     HmCheckbox,
     HmImage,
-    HmMoreMenu
+    HmMoreMenu,CustomPop
   ]
 })
 export class HmTable implements OnInit, OnChanges {
@@ -211,6 +212,16 @@ data: any;
     };
     this.iconMultiActionClick.emit(response);
   }
+
+  deleteIconEvent(data: any, type: string,popupConformation : any) {
+    const response = {
+      data: data,
+      type: type,
+      conformation : popupConformation
+    };
+    this.iconMultiActionClick.emit(response);
+  }
+
   cellEventAction(data: any, type: string, event: Event) {
     event.stopPropagation();
     const response = {

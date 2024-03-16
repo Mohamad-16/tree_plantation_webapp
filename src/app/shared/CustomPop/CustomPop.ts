@@ -10,12 +10,13 @@ import { HmButton } from '@app/shared/HmButton/HmButton';
 import { HmLabel } from '../HmLabel/HmLabel';
 import { HmTextarea } from '../HmTextarea/HmTextarea';
 import { FormBuilder, FormGroup, ValidationErrors, Validators } from '@angular/forms';
+import { HmIcon } from '../HmIcon/HmIcon';
 
 @Component({
   selector: 'CustomPop',
   templateUrl: './CustomPop.html',
   standalone: true,
-  imports: [CommonModule, HmButton, HmLabel, HmTextarea],
+  imports: [CommonModule, HmButton, HmLabel, HmTextarea,HmIcon],
 })
 export class CustomPop implements OnInit {
   showPopup: boolean = false;
@@ -49,6 +50,7 @@ export class CustomPop implements OnInit {
   @Input() fontWeight: string = '';
   @Input() textSize: string = '';
 
+  @Input() isIcon : boolean = true
 
   @Output() onPopOverEvent: EventEmitter<any> = new EventEmitter(); // for emit the output event
   @Output() onPopConfirm: EventEmitter<{ isConfirmed: boolean, reason?: string }> = new EventEmitter();
@@ -78,59 +80,53 @@ export class CustomPop implements OnInit {
   /**
    * Toggles popover
    */
+
   togglePopover(event: any) {
+    event.stopPropagation();
     this.onPopOverEvent.emit(event);
-    this.remarksForm.reset()
+    this.remarksForm.reset();
     this.showPopup = !this.showPopup;
-
-
-
-    if (this.showPopup) {
-      document.body.style.setProperty('overflow', 'hidden');
-      this.modal.nativeElement?.classList.add(
-        'ease-out',
-        'duration-300',
-        'opacity-0',
-        'translate-y-4',
-        'sm:translate-y-0',
-        'sm:scale-95'
-      );
-      setTimeout(() => {
-        this.modal.nativeElement?.classList.remove(
-          'opacity-0',
-          'translate-y-4',
-          'sm:scale-95'
-        );
-        this.modal.nativeElement?.classList.add(
-          'opacity-100',
-          'translate-y-0',
-          'sm:scale-100'
-        );
-      }, 0);
-    } else {
-      document.body.style.setProperty('overflow', 'auto');
-      this.modal.nativeElement?.classList.add(
-        'ease-in',
-        'duration-200',
-        'opacity-100',
-        'translate-y-0',
-        'sm:scale-100'
-      );
-      this.modal.nativeElement?.classList.remove(
-        'opacity-100',
-        'translate-y-0',
-        'sm:scale-100'
-      );
-      this.modal.nativeElement?.classList.add(
-        'opacity-0',
-        'translate-y-4',
-        'sm:translate-y-0',
-        'sm:scale-95'
-      );
-    }
+  
+    // if (this.showPopup) {
+    //   // document.body.style.overflow = 'hidden';
+    //   // // this.modal.nativeElement?.classList.remove(
+    //   // //   'ease-in',
+    //   // //   'duration-200',
+    //   // //   'opacity-0',
+    //   // //   'translate-y-4',
+    //   // //   'sm:scale-95'
+    //   // // );
+    //   // this.modal.nativeElement?.classList.add(
+    //   //   'ease-out',
+    //   //   'duration-300',
+    //   //   'opacity-100',
+    //   //   'translate-y-0',
+    //   //   'sm:scale-100'
+    //   // );
+    // } 
+    // else {
+    //   // document.body.style.overflow = 'auto';
+    //   // this.modal.nativeElement?.classList.remove(
+    //   //   'ease-out',
+    //   //   'duration-300',
+    //   //   'opacity-100',
+    //   //   'translate-y-0',
+    //   //   'sm:scale-100'
+    //   // );
+    //   // this.modal.nativeElement?.classList.add(
+    //   //   'ease-in',
+    //   //   'duration-200',
+    //   //   'opacity-0',
+    //   //   'translate-y-4',
+    //   //   'sm:scale-95'
+    //   // );
+    // }
   }
+  
+ 
 
   onPopoverButtonClick(event: any) {
+    event.stopPropagation()
 
     this.remarksForm.markAllAsTouched();
     if (this.remarksForm.valid) {
@@ -141,6 +137,7 @@ export class CustomPop implements OnInit {
     }
   }
   onPopoverCancelButtonClick(event: any) {
+    event.stopPropagation()
     this.remarksForm.markAllAsTouched();
     const isConfirmed = false;
     this.onPopConfirm.emit({ isConfirmed: isConfirmed, reason: this.remarksForm.value.reason });
