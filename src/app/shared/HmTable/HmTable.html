@@ -187,9 +187,25 @@
                                 <HmIcon color="myColor" (click)="cellEventIcon(data, 'edit', $event)"
                                   icon="i-[hm--edit05]" size="base" class="mr-2">
                                 </HmIcon>
-                                <HmIcon color="myColor" (click)="cellEventIcon(data, 'delete', $event)"
+                                <CustomPop
+                                 
+                                title="Delete"
+                                subText="Are you sure you want to Delete this item ?"
+                                remarkPlaceHolder="Reason for Delete (Optional)"
+                                [butonText]="'Delete'"
+                                [buttonSize]="'xxxl'"
+                                [buttonVariant]="'success'"
+                                [isRound]="true"
+                                [popoverWidthClass]="'w-[693px]'"
+                                [height]="'300px'"
+                                (onPopConfirm)="deleteIconEvent(data, 'delete',$event) "
+                                class="flex items-center"
+                              >
+                      
+                              </CustomPop>
+                                <!-- <HmIcon color="myColor" (click)="cellEventIcon(data, 'delete', $event)"
                                   icon="i-[hm--trash01]" size="base" class="mr-2">
-                                </HmIcon>
+                                </HmIcon> -->
                               </div>
                             </ng-template>
                             <ng-template [ngIf]="table.type == 'Action'">

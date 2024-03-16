@@ -1,13 +1,18 @@
-<div class="relative">
+<div class="relative ">
+  
+  <HmIcon *ngIf="isIcon" color="myColor" (click)="togglePopover($event) ;$event.stopImmediatePropagation();"
+    icon="i-[hm--trash01]" size="base" class="mr-2justify-center items-center">
+  </HmIcon>
 
   <HmButton [text]="text" [variant]="variant" [size]="Size" class="flex-row shrink-0 justify-center items-center "
     [iconLeading]="icon" (onClick)="togglePopover($event)">
 
   </HmButton>
-  <div #modal class="fixed inset-0 overflow-y-auto flex justify-center items-center"
+
+  <div #modal class="fixed inset-0 overflow-y-auto flex justify-center items-center z-50"
     [ngClass]="{ 'hidden': !showPopup, 'block': showPopup }">
     <div class="absolute inset-0 bg-gray-500 opacity-75" [ngClass]="{ 'hidden': !showPopup, 'block': showPopup }"
-      (click)="showPopup = false"></div>
+      (click)="onPopoverCancelButtonClick($event)"></div>
     <div class="inline-block bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all"
       [class.sm:p-6]="!isRound" [class.sm:p-4]="isRound" [ngClass]="popoverWidthClass">
 
@@ -15,14 +20,16 @@
 
         <div class="flex flex-col w-full gap-3 ">
           <div class="flex flex-col w-full gap-1">
-            <HmLabel [text]="title" [fontSize]="'xl'" fontWeight="500" ></HmLabel>
-            <HmLabel [text]="subText" [fontSize]="'sm'" textColor="text-gray-900"  ></HmLabel>
 
+            <HmLabel [text]="title" [fontSize]="'xl'" fontWeight="500"></HmLabel>
+            <HmLabel [text]="subText" [fontSize]="'sm'" textColor="text-gray-900"></HmLabel>
 
-          </div>  
+          </div>
           <div class="w-full" *ngIf="required">
 
-          <HmTextarea (onTextChange)="reasonChange($event)" [isRequired]="controlHasErrors('reason')" [requiredMsg]="getErrorMessageForControl('reason')" formControlName="reason" label="Remarks" [placeHolder]="remarkPlaceHolder"></HmTextarea>
+            <HmTextarea (onTextChange)="reasonChange($event)" [isRequired]="controlHasErrors('reason')"
+              [requiredMsg]="getErrorMessageForControl('reason')" formControlName="reason" label="Remarks"
+              [placeHolder]="remarkPlaceHolder"></HmTextarea>
 
           </div>
 
@@ -36,27 +43,13 @@
           <HmButton [text]="butonText" [size]="buttonSize" [variant]="buttonVariant"
             class="flex-row shrink-0 justify-center items-center " (onClick)="onPopoverButtonClick($event)">
           </HmButton>
+
         </div>
 
 
       </div>
 
-      <!-- <div class="px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
-        <h3 class="text-lg leading-6 font-medium text-gray-900">Custom Title</h3>
-        <textarea [disabled]=""
-          class="mt-2 block w-full border-gray-300 rounded-md shadow-sm focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
-          placeholder="Enter your text here..." rows="3"></textarea>
-      </div>
-      
-      <div class="px-4 py-3 sm:px-6 sm:flex sm:flex-row justify-between">
-        
-        <HmButton [text]="'Cancel'" [size]="buttonSize" [variant]="'secondary2'"  
-          class="flex-row shrink-0 justify-center items-center " (onClick)="togglePopover($event)">
-        </HmButton>
-        <HmButton [text]="butonText" [size]="buttonSize" [variant]="buttonVariant"  
-        class="flex-row shrink-0 justify-center items-center " (onClick)="togglePopover($event)">
-      </HmButton>
-      </div> -->
+
 
     </div>
   </div>
