@@ -46,4 +46,16 @@ export class DetailService {
       return;
     }
   }
+
+  getItem(type: string): any[] {
+    let decryptedData: any[] = [];
+    const encryptedData = localStorage.getItem('details-' +type);
+    if (encryptedData) {
+      const bytes = CryptoJS.AES.decrypt(encryptedData, 'details-' + type);
+      const decryptedString = bytes.toString(CryptoJS.enc.Utf8);
+      decryptedData = JSON.parse(decryptedString);
+    }
+    return decryptedData;
+  }
+  
 }

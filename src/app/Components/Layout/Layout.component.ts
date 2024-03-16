@@ -263,6 +263,7 @@ export class LayoutComponent implements OnInit {
   ];
 
   menuOnclick(event: any) {
+    
     this.router.navigate([event.routerLink]);
   }
 
