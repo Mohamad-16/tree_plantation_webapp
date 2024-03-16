@@ -20,16 +20,6 @@ import { AuthService } from "./Services/Common/auth.service";
   providedIn: "root",
 })
 export class ApiService {
-  deleteUser(
-    id: any,
-    dltData: { is_deleted: boolean; updated_by: number; updated_on: string }
-  ) {
-    throw new Error("Method not implemented.");
-  }
-  resetPassword(payload: { email: any; newPassword: any }) {
-    throw new Error("Method not implemented.");
-  }
-
   private token: string = "";
   private apiUrl = "https://tsserver.hakunamatatatech.io/";
   constructor(private http: HttpClient, private authservice: AuthService) {

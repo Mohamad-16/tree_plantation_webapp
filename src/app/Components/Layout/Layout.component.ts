@@ -273,6 +273,7 @@ export class LayoutComponent implements OnInit {
     if (event.label === "Logout") {
       sessionStorage.removeItem("activeMenu");
       this.authService.removeUserData();
+      this.authService.removeToken()
       this.router.navigate([event.date]);
     }
   }

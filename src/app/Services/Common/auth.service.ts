@@ -14,8 +14,7 @@ export class AuthService {
   dataUpdated$ = this.dataUpdatedSource.asObservable();
 
   isLoggedIn: boolean = false;
-  adminId:string='';
-
+  adminId: string = "";
 
   constructor() {}
 
@@ -23,9 +22,8 @@ export class AuthService {
     const adminsDetail = {
       adminID: data["adminId"],
       roleId: data["roleId"],
-      workLocationDistrict : data["workLocationDistrict"],
+      workLocationDistrict: data["workLocationDistrict"],
     };
-
 
     const encryptedAdminDetail = CryptoJS.AES.encrypt(
       JSON.stringify(adminsDetail),
@@ -37,9 +35,15 @@ export class AuthService {
     this.isLoggedIn = true;
   }
 
-  storeToken(token: string) {
+  storeToken(adminToken: string) {
+    const existingToken = this.getAdminToken();
+
+    if (existingToken) {
+      this.removeToken();
+    }
+
     const encryptedToken = CryptoJS.AES.encrypt(
-      JSON.stringify(token),
+      JSON.stringify(adminToken),
       this.encryptionKey
     ).toString();
 
@@ -98,7 +102,6 @@ export class AuthService {
     return roleId !== 3; // Assuming role id 3 represents the "superadmin" role
   }
 
-
   getAdminToken(): any {
     const encryptedToken = localStorage.getItem("token");
 
@@ -110,14 +113,13 @@ export class AuthService {
     }
     return null;
   }
-
-  removeUserData() {
-    localStorage.removeItem("adminsDetail");
+  removeToken() {
+    localStorage.removeItem("token");
     this.isLoggedIn = false;
   }
 
-  removeToken() {
-    localStorage.removeItem("token");
+  removeUserData() {
+    localStorage.removeItem("adminsDetail");
     this.isLoggedIn = false;
   }
 
