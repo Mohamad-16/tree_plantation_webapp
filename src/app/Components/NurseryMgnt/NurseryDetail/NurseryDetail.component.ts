@@ -134,7 +134,7 @@ export class NurseryDetailComponent implements OnInit {
     return data.map((item) => ({
       saplingId: parseInt(item.saplingId),
       saplingName: item.saplingName || "",
-      totalQuantity: item.saplingQuantity || 0,
+      totalQuantity: item.totalQuantity || 0,
       nurserySaplingId: parseInt(item.schemeSaplingId),
     }));
   }
