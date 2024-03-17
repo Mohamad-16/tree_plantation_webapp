@@ -20,6 +20,7 @@ export class SaplingManagementComponent implements OnInit {
   limit: number = 10;
   index: number = 0;
   searchValue = "";
+  adminId: number = 0;
   selectedCircle: string = "";
 selectedDivision: string = "";
 selectedRange: string = "";
@@ -163,17 +164,22 @@ selectedRange: string = "";
   constructor(public apiService: ApiService, private saplingService: SaplingServiceService, private authService: AuthService, private router: Router, private cdr: ChangeDetectorRef, private masterDataService: MasterDataApiService,private adminService: DfoService) {
 
   }
-  async ngOnInit(): Promise<void> {
+   ngOnInit() {
     const roleId = this.authService.getAdminRoleID()
-    if (this.roleId != 3) {
 
+    this.adminId = this.authService.getAdminId();
+
+
+    if (roleId != 3) {
       this.divisionFilter = this.authService.getWorkLocationDistrict();
+      this.setRangeList(this.divisionFilter)
        this.getAdminDetails();
       this.hiddenDivisionFilter = false
       this.hiddenRangeFilter = false
     }
     // Assign query parameters based on user role
     this.assignQueryParam(roleId);
+    this.onSelecCircleFilter(event);
     this.getCircleList();
     // Modify district filter if exists
     const districtFilter = this.queryOptions.filters.find(filter => filter.fieldName === "district");
@@ -199,17 +205,17 @@ selectedRange: string = "";
     this.queryOptions.limit = this.limit;
     this.queryOptions.index = this.index;
     this.queryOptions.filters[0].fieldValue = executedStatus;
-    if(roleId!==3){
+    if(roleId === 3){
     this.queryOptions.circle = this.selectedCircle;
     this.queryOptions.division=this.selectedDivision;
-    this.queryOptions.ranges=this.selectedRange;
+    this.queryOptions.ranges=this.selectedRanges;
     }
     else{
-    this.queryOptions.circle = this.selectedCircle;
+    this.queryOptions.circle = this.circleFilter;
     this.queryOptions.division=this.authService.getWorkLocationDistrict();
-    this.queryOptions.ranges=this.selectedRange;
+    this.queryOptions.ranges=this.selectedRanges;
     }
-    console.log("cdr",this.selectedCircle,this.selectedDivision,this.selectedRange);
+
 
     this.queryOptions.searchBy=this.searchBy;
     this.loading = true;
@@ -225,14 +231,17 @@ selectedRange: string = "";
     }
   }
   onSelecCircleFilter(event1: any) {
+    this.selectedCircle = event1.value;
     this.setDivisionList(event1.valuekey);
     this.filterDivisionList=""
     this.filterRangeList=""
     this.hiddenDivisionFilter= false
-    console.log("circle");
+
 
   }
   onSelectDivisionFilter(event2: any) {
+
+    this.selectedDivision = event2.value;
     this.setRangeList(event2.valuekey);
     this.hiddenRangeFilter = false
   }
@@ -242,17 +251,21 @@ selectedRange: string = "";
         key: item.circle,
         value: item.circle,
       }));
+      this.selectedCircle=data.value
       this.circleList = circleList;
       this.filterCircleList = circleList;
-      this.filterDivisionList=[]
-       this.filterRangeList=[]
       this.cdr.detectChanges();
     });
   }
-  onSelectRangeFilter(event: any) {}
+
+  onSelectRangeFilter(event: any) {
+    this.selectedRanges = event.value;
+  }
+
   circleList: any;
   divisionalList: any;
   rangeList: any;
+  selectedRanges:any;
   filterCircleList: any;
   filterRangeList: any;
   filterDivisionList: any;
@@ -263,7 +276,7 @@ selectedRange: string = "";
   hiddenDivisionFilter: boolean = true;
   hiddenRangeFilter: boolean = true;
   initFilterForm() {
-    if (this.roleId != 3) {
+    if (this.roleId !== 3) {
       this.rangeFilter = "";
       return;
     }
@@ -273,6 +286,7 @@ selectedRange: string = "";
   }
 
   setRangeList(division: string) {
+
     this.masterDataService
       .getRangeListByDivision(division)
       .subscribe((data2: any) => {
@@ -282,8 +296,10 @@ selectedRange: string = "";
         }));
         this.rangeList = rangeList;
         this.filterRangeList = rangeList;
+        this.selectedRange= rangeList.value;
       });
   }
+
   setDivisionList(circle: string) {
     this.masterDataService
       .getDivisionListByCircle(circle)
@@ -293,17 +309,14 @@ selectedRange: string = "";
           value: item.division,
         }));
         this.divisionalList = divisionalList;
-        this.filterDivisionList = this.divisionalList;
+       this.filterDivisionList = this.divisionalList;
       });
-      // this.filterDivisionList=[]
-      // this.filterRangeList=[]
+
   }
 
   onCircleSelect(event: any) {
 
     this.setDivisionList(event.valuekey);
-    this.filterDivisionList=[]
-    this.filterRangeList=[]
   }
 
 
@@ -381,8 +394,6 @@ selectedRange: string = "";
   tableOnSearch(event: any) {
 
     this.searchBy = event.target.value
-
-    // this.autoApproved= event.target.value
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
   }
 
@@ -397,10 +408,10 @@ selectedRange: string = "";
       console.error("saplingId not found in event:", event);
     }
   }
-  adminId: number = 0;
+
   circle: any;
   workLocationDistrict: string = "";
-
+  circleFilters:string="";
   getAdminDetails() {
     this.adminService.getDFODetails(this.adminId).subscribe((data: any) => {
       this.circle = data.adminsDetail.workLocationCircle;
