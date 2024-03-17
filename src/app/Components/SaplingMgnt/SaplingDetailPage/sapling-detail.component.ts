@@ -205,7 +205,7 @@ export class SaplingDetailComponent {
     return data.map((item) => ({
       saplingId: parseInt(item.saplingId),
       saplingName: item.saplingName || "",
-      quantity: item.saplingQuantity || 0,
+      quantity: item.requestQuantity || 0,
       SaplingId: parseInt(item.SaplingId),
     }));
   }

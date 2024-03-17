@@ -448,27 +448,32 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     //delete senario
 
     if (event.type === "delete") {
-      const id = Number(event.data.nurseryId);
-      this.nurseryService.nurseryDelete(id).subscribe(
-        (response: any) => {
-          if (!response.error) {
-            this.loading = false;
-            const messageType = "successNew"; // Example message type
-            const position = "topCenter"; // Example position
-            const message = "Delete nursery successfully."; // Dynamic message
-            this.alertService.show(messageType, position, message, 3000);
-          } else {
-            const messageType = "dangerNew"; // Example message type
-            const position = "topCenter"; // Example position
-            const message = "Failed to delete nursery. Try again."; // Dynamic message
-            this.alertService.show(messageType, position, message, 5000);
+
+      if (event.conformation["isConfirmed"] == true) {
+        const id = Number(event.data.nurseryId);
+        this.nurseryService.nurseryDelete(id).subscribe(
+          (response: any) => {
+            if (!response.error) {
+              this.loading = false;
+              const messageType = "successNew"; // Example message type
+              const position = "topCenter"; // Example position
+              const message = "Delete nursery successfully."; // Dynamic message
+              this.alertService.show(messageType, position, message, 3000);
+            } else {
+              const messageType = "dangerNew"; // Example message type
+              const position = "topCenter"; // Example position
+              const message = "Failed to delete nursery. Try again."; // Dynamic message
+              this.alertService.show(messageType, position, message, 5000);
+            }
+            this.getNurseryList();
+          },
+          (error: any) => {
+            console.error(error, "error");
           }
-          this.getNurseryList();
-        },
-        (error: any) => {
-          console.error(error, "error");
-        }
-      );
+        );
+      }
+      
+     
     }
   }
 

@@ -198,6 +198,7 @@
                                 [isRound]="true"
                                 [popoverWidthClass]="'w-[693px]'"
                                 [height]="'300px'"
+                                [isIcon]="true"
                                 (onPopConfirm)="deleteIconEvent(data, 'delete',$event) "
                                 class="flex items-center"
                               >
@@ -210,9 +211,27 @@
                             </ng-template>
                             <ng-template [ngIf]="table.type == 'Action'">
                               <div class="flex items-center">
-                                <HmIcon color="text-gray-600" (click)="cellEventAction(data, 'delete', $event)" icon="i-[hm--trash01]"
+                                <!-- <HmIcon color="text-gray-600" (click)="cellEventAction(data, 'delete',$event)" icon="i-[hm--trash01]"
                                   size="base" class="mr-2">
-                                </HmIcon>
+                                </HmIcon> -->
+
+                                <CustomPop
+                                 
+                                title="Delete"
+                                subText="Are you sure you want to Delete this item ?"
+                                remarkPlaceHolder="Reason for Delete (Optional)"
+                                [butonText]="'Delete'"
+                                [buttonSize]="'xxxl'"
+                                [buttonVariant]="'success'"
+                                [isRound]="true"
+                                [popoverWidthClass]="'w-[693px]'"
+                                [height]="'300px'"
+                                [isIcon]="true"
+                                (onPopConfirm)="cellEventAction(data, 'delete',$event)"
+                                class="flex items-center"
+                              >
+                      
+                              </CustomPop>
                               </div>
                             </ng-template>
 
