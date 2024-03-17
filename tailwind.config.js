@@ -4,6 +4,9 @@ module.exports = {
   content: ["./src/**/*.{html,ts}"],
   theme: {
     extend: {
+      screens: {
+        "lg-custom": "1400px",
+      },
       fontFamily: {
         inter: ["Inter", "sans-serif"],
       },
