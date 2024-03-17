@@ -108,6 +108,9 @@ export class LayoutComponent implements OnInit {
         this.profileImage = "assets/ProfileImage.jpg";
       };
       img.src = photoUrl;
+
+      console.log("profile image", this.profileImage,imagePath);
+      
     });
   }
 

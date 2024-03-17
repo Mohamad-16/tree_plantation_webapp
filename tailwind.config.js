@@ -5,7 +5,7 @@ module.exports = {
   theme: {
     extend: {
       screens: {
-        "lg-custom": "1400px",
+        "lg-custom": "1200px",
       },
       fontFamily: {
         inter: ["Inter", "sans-serif"],
