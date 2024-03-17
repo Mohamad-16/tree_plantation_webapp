@@ -66,10 +66,12 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
   areaList: any[] = [];
   circleList: any[] = [];
   rangeList: any[] = [];
+  defaultCircle:string = "";
+  defaultDivision:string = "";
   roleList: any = [
     {
       roleId: 2,
-      roleName: "RO",
+      roleName: "Range officer",
     },
   ];
   constructor(
@@ -185,14 +187,18 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
   // ngOnInit
 
   ngOnInit() {
-    this.getROList(10, 0, null,'','');
-    this.InicialsetValue();
-    this.initROFrom();
-    this.checkRole();
+    this.executeSequentially();
   }
 
-  // add RO area function
-
+  async executeSequentially() {
+    try {
+      this.InicialsetValue();
+      this.initROFrom();
+      this.checkRole();
+    } catch (error) {
+      console.error('Error occurred during execution:', error);
+    }
+  }
 
   //set values in the circle & division
   InicialsetValue() {
@@ -215,12 +221,16 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
           }];                  
           if(admin.workLocationDistrict){
             this.getRangeData(admin.workLocationDistrict);
-
           }
+          this.defaultCircle = admin.workLocationCircle || "";
+          this.defaultDivision = admin.workLocationDistrict || "";
+          this.getROList(10, 0, null, this.defaultCircle, this.defaultDivision);
+          resolve();
         }
       },
       (error) => {
         console.error(error, 'details page error');
+        reject(error);
       }
     );
   }
@@ -270,12 +280,11 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
 
   //details page function
 
-  async detailsPageLoad(event: any) {
+  detailsPageLoad(event: any) {
     const type = "User RO page Details";
     const data = Number(event.admin_id);
-    // await this.areaListPayload(data);   // details page pending
-    this.detailService.UserDetails(data, type, this.ListOfArea);
-    this.router.navigate(["/layout/userdetails"]);
+      this.detailService.UserDetails(data, type, this.ListOfArea);
+      this.router.navigate(["/layout/userdetails"]);
   }
 
   // Forms
@@ -435,7 +444,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
     try {
       const response = await this.apiService.deleteRO(payload, id);
       this.isSlideOverVisible = false;
-      this.getROList(10, 0, null,'','');
+      this.getROList(10, 0, null,this.defaultCircle,this.defaultDivision);
     } catch (error) {
       console.error("Error deleting DFO", error);
     }
@@ -460,7 +469,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
 
   // user mgnt RO Table view
 
-  async getROList(limit: number, index: number, search_by: string | null, circle: string, division: string) {
+  async getROList(limit: number, index: number, search_by: string | null, circle: string, division: string) {    
     this.dataList = [];
     try {
       this.loading = true;
@@ -617,7 +626,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
   }
   tableOnSearch(event: any) {
     this.search_by = event.target.value;
-    this.getROList(this.limit, this.index, this.search_by,"","");
+    this.getROList(this.limit, this.index, this.search_by,this.defaultCircle,this.defaultDivision);
   }
 
   editIconClick(event: any) {
@@ -645,13 +654,13 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
   onPageChange(event: any) {
     this.index = (event.activePage - 1) * event.listPerPage;
     this.limit = event.listPerPage;
-    this.getROList(this.limit, this.index, null,"","");
+    this.getROList(this.limit, this.index, null,this.defaultCircle,this.defaultDivision);
   }
 
   onPerpagechange(event: any) {
     this.index = 0;
     this.limit = event.listPerPage;
-    this.getROList(this.limit, this.index, null,"","");
+    this.getROList(this.limit, this.index, null,this.defaultCircle,this.defaultDivision);
   }
 
   // delete function
@@ -736,7 +745,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
               const message = "New RO added successfully";
               this.alertService.show(messageType, position, message, 3000);
     
-              this.getROList(10, 0, null, "", "");
+              this.getROList(10, 0, null, this.defaultCircle,this.defaultDivision);
             }
             else{
               const messageType = "dangerNew";
@@ -783,7 +792,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
           const position = "topCenter";
           const message = "Update RO details successfully";
           this.alertService.show(messageType, position, message, 3000);
-          this.getROList(10, 0, null,"","");
+          this.getROList(10, 0, null,this.defaultCircle,this.defaultDivision);
         }else {
           // Update error alert box
           const messageType = "dangerNew";
@@ -805,3 +814,11 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
     this.roleHide = false;
   }
 }
+function resolve() {
+  // throw new Error("Function not implemented.");
+}
+
+function reject(error: any) {
+  // throw new Error("Function not implemented.");
+}
+
