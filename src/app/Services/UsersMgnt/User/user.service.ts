@@ -12,7 +12,7 @@ export class UserService {
   token:any;
   constructor(private http: HttpClient, private authservice: AuthService) {
     // this.token = this.authservice.getUserData()?.token;
-    this.token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbklkIjoiMzMiLCJpYXQiOjE3MTAyMjc3MDd9.j2SrMFtPLftiRfDaNUJYz3KdEaRIPQPexMo894owzN0"
+    this.token = this.authservice.getAdminToken();
   }
 
   getUserDetils(id: number): Observable<any> {
