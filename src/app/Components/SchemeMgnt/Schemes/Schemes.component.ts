@@ -46,13 +46,11 @@ export class SchemesComponent implements OnInit, OnDestroy {
   onSelectRangeFilter(event: any) {}
   onSelectDivisionFilter(event: any) {
     this.setRangeList(event.valuekey);
-    this.hiddenRangeFilter = false
-
+    this.hiddenRangeFilter = false;
   }
   onSelecCircleFilter(event: any) {
     this.setDivisionList(event.valuekey);
-    this.hiddenDivisionFilter= false
-
+    this.hiddenDivisionFilter = false;
   }
   circle: any;
 
@@ -328,11 +326,10 @@ export class SchemesComponent implements OnInit, OnDestroy {
     this.workLocationDistrict = this.authService.getWorkLocationDistrict();
 
     if (this.roleId != 3) {
-
       this.divisionFilter = this.authService.getWorkLocationDistrict();
       this.getAdminDetails();
-      this.hiddenDivisionFilter = false
-      this.hiddenRangeFilter = false
+      this.hiddenDivisionFilter = false;
+      this.hiddenRangeFilter = false;
     }
 
     this.assignQueryParam(this.roleId);
@@ -638,14 +635,15 @@ export class SchemesComponent implements OnInit, OnDestroy {
         "",
         [
           Validators.required,
-          this.validatorService.notBeforeCurrentTimeValidator(),
+          this.validatorService.startTimeValidator(this.getSchemeStartDateValue)
         ],
       ],
+      
       schemeEndTime: [
         "",
         [
           Validators.required,
-          this.validatorService.notBeforeOrEqualToCurrentTimeValidator(),
+          this.validatorService.notBeforeOrEqualToCurrentTimeValidator(this.getSchemeStartTimeValue),
         ],
       ], // Corrected typo here
       profileImage: [""],
@@ -661,6 +659,8 @@ export class SchemesComponent implements OnInit, OnDestroy {
     });
     this.cdr.detectChanges();
   }
+  getSchemeStartDateValue = () => this.schemesForm?.get("schemeStartDate")?.value;
+  getSchemeStartTimeValue = () => this.schemesForm?.get("schemeStartTime")?.value;
 
   initImageForm() {
     this.imageForm = this.fb.group({
@@ -1000,7 +1000,6 @@ export class SchemesComponent implements OnInit, OnDestroy {
   addSchemesOnClick(data: any) {
     this.schemesForm.markAllAsTouched();
 
-  
     if (
       this.schemesForm.valid &&
       this.schemesSaplingDataList.length >= 1 &&

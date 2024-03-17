@@ -83,7 +83,6 @@ export class ValidateService {
 
   saplingNameExistsValidator(saplingNameNotFound: boolean) {
     return (control: AbstractControl): ValidationErrors | null => {
-
       const saplingName = control.value;
       if (saplingName) {
         if (saplingNameNotFound) {
@@ -172,45 +171,85 @@ export class ValidateService {
 
   notDayBeforeValidator(): ValidatorFn {
     return (control: AbstractControl): { [key: string]: any } | null => {
-      
       const enteredDate = new Date(control.value);
       const yesterday = new Date();
-      yesterday.setDate(yesterday.getDate() - 1);  
+      yesterday.setDate(yesterday.getDate() - 1);
       if (enteredDate <= yesterday) {
-        return { 'notDayBefore': true };
+        return { notDayBefore: true };
       }
       return null;
     };
   }
-  notBeforeCurrentTimeValidator(): ValidatorFn {
-    return (control: AbstractControl): ValidationErrors | null => {
-      const currentTime = moment();
-      const selectedTime = moment(control.value, "hh:mm A");
+  startTimeValidator(getStartDateValue: () => string | null): ValidatorFn {
+    return (control: AbstractControl): { [key: string]: any } | null => {
+      const currentDate = new Date();
+      console.log("Current Date:", currentDate);
 
-      if (selectedTime.isBefore(currentTime)) {
-        return { notBeforeCurrentTime: true };
+      // Get the scheme start date string
+      const schemeStartDateString = getStartDateValue();
+      console.log("Scheme Start Date String:", schemeStartDateString);
+
+      // If scheme start date string is null or empty, return null (no validation)
+      if (!schemeStartDateString) {
+        return null;
       }
 
-      return null;
+      // Parse the scheme start date string in the format "yyyy-mm-dd"
+      const [year, month, day] = schemeStartDateString.split("-").map(Number);
+      const schemeStartDate = new Date(year, month - 1, day);
+      console.log("Scheme Start Date:", schemeStartDate);
+
+      const currentTime =
+        currentDate.getHours() * 60 + currentDate.getMinutes();
+      console.log("Current Time (in minutes):", currentTime);
+
+      const startTime = control.value;
+      console.log("Start Time:", startTime);
+
+      const startTimeHours = parseInt(startTime.substring(0, 2));
+      console.log("Start Time Hours:", startTimeHours);
+
+      const startTimeMinutes = parseInt(startTime.substring(3, 5));
+      console.log("Start Time Minutes:", startTimeMinutes);
+
+      const startTimeTotalMinutes = startTimeHours * 60 + startTimeMinutes;
+      console.log("Start Time Total Minutes:", startTimeTotalMinutes);
+
+      // Check if the date portion of schemeStartDate is equal to the current date
+      const isCurrentDate =
+        schemeStartDate.getFullYear() === currentDate.getFullYear() &&
+        schemeStartDate.getMonth() === currentDate.getMonth() &&
+        schemeStartDate.getDate() === currentDate.getDate();
+
+      if (isCurrentDate) {
+        // If it's the current date, check if the start time is before the current time
+        if (startTimeTotalMinutes < currentTime) {
+          return { notBeforeCurrentTime: true };
+        }
+      }
+
+      return null; // Validation passed
     };
   }
 
-  notBeforeOrEqualToCurrentTimeValidator(): ValidatorFn {
+  notBeforeOrEqualToCurrentTimeValidator(getStartTimeValue: () => string | null): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
-      const currentTime = moment();
-      const selectedTime = moment(control.value, "hh:mm A");
+      const startTimeString = getStartTimeValue();
+      if (!startTimeString) return null; // Return null if start time is not available
+
+      const startTime = moment(startTimeString, "hh:mm A");
+      const endTime = moment(control.value, "hh:mm A");
 
       if (
-        selectedTime.isBefore(currentTime) ||
-        selectedTime.isSame(currentTime, "minute")
+        endTime.isBefore(startTime) ||
+        endTime.isSame(startTime, "minute")
       ) {
-        return { notBeforeOrEqualToCurrentTime: true };
+        return { notBeforeOrEqualToStartTime: true };
       }
 
       return null;
     };
   }
-
   nosaplingvalidator(): ValidatorFn {
     return (control: AbstractControl): { [key: string]: any } | null => {
       const expectedValue = {
@@ -280,8 +319,8 @@ export class ValidateService {
     if (errors["uppercase"]) {
       return `Value must be at least one uppercase character`;
     }
-    if (errors["notBeforeOrEqualToCurrentTime"]) {
-      return ` End time cannot be before or equal to the current time.`;
+    if (errors["notBeforeOrEqualToStartTime"]) {
+      return ` End time cannot be before or equal to the start time.`;
     }
     if (errors["notBeforeCurrentTime"]) {
       return `Start time cannot be before the current time`;

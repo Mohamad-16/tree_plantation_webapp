@@ -104,15 +104,22 @@ export class AuthService {
 
   getAdminToken(): any {
     const encryptedToken = localStorage.getItem("token");
-
+  
     if (encryptedToken) {
       const bytes = CryptoJS.AES.decrypt(encryptedToken, this.encryptionKey);
-      const decryptedToken = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
-
-      return decryptedToken;
+      const decryptedToken = bytes.toString(CryptoJS.enc.Utf8);
+  
+      try {
+        const parsedToken = JSON.parse(decryptedToken);
+        return parsedToken;
+      } catch (error) {
+        console.error("Error parsing decrypted token:", error);
+        return null;
+      }
     }
     return null;
   }
+  
   removeToken() {
     localStorage.removeItem("token");
     this.isLoggedIn = false;
