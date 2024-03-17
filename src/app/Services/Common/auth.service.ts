@@ -69,6 +69,7 @@ export class AuthService {
 
   getWorkLocationDistrict(): any {
     const encryptedAdminDetail = localStorage.getItem("adminsDetail");
+    console.log("admindetail",encryptedAdminDetail);
 
     if (encryptedAdminDetail) {
       const bytes = CryptoJS.AES.decrypt(
@@ -76,7 +77,7 @@ export class AuthService {
         this.encryptionKey
       );
       const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
-
+      console.log("filterdivision",decryptedData.workLocationDistrict);
       return decryptedData.workLocationDistrict;
     }
     return null;
@@ -84,15 +85,16 @@ export class AuthService {
 
   getAdminRoleID(): any {
     const encryptedAdminDetail = localStorage.getItem("adminsDetail");
-
     if (encryptedAdminDetail) {
       const bytes = CryptoJS.AES.decrypt(
         encryptedAdminDetail,
         this.encryptionKey
       );
       const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
-
+      console.log("roleId",decryptedData.roleId);
       return decryptedData.roleId;
+
+
     }
     return null;
   }

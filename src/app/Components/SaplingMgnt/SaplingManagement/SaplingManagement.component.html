@@ -71,28 +71,25 @@
           </div>
         </div>
 
-        <div class="bg-white pl-[12px] pr-[12px] transform transition-all py-7 sm:max-w-lg sm:w-full">
 
-          <!-- Content of your Slide Over -->
-          <!--  dropdowns for Circle, Division, Range, and Nursery -->
-          <HmDropdown #circleDropdown label="Circle" placeHolder="Select Circle" class="w-full py-3 text-gray-500"
-          listDisplayKey="value" listValueKey="key" [dataList]="this.dataListcircle"
-          (onSelect)="onCircleSelect($event)">
-</HmDropdown>
+      <div class="bg-white pl-[12px] pr-[12px] transform transition-all py-7 sm:max-w-lg sm:w-full">
+
+        <HmDropdown label="Circle" placeHolder="Select Circle" class="w-full py-3 text-gray-500" [value]="circleFilter"
+          [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="filterCircleList"
+          (onSelect)="onSelecCircleFilter($event)" ></HmDropdown>
+        <div class="py-1"></div>
+        <HmDropdown label="Division" placeHolder="Select Division" class="w-full py-3 text-gray-500"
+          [value]="divisionFilter" [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="filterDivisionList"  [hidden]="hiddenDivisionFilter"
+          (onSelect)="onSelectDivisionFilter($event)" ></HmDropdown>
 
         <div class="py-1"></div>
-        <HmDropdown label="Division" placeHolder="Select Circle for Division" class="w-full py-3 text-gray-500"
-          listDisplayKey="value" listValueKey="key" [dataList]="this.dataLists"
-          (onSelect)="onCircleSelectrange($event)"></HmDropdown>
-          <div class="py-1"></div>
+        <HmDropdown label="Range" placeHolder="Select Range" class="w-full py-3 text-gray-500"
+          [value]="rangeFilter" [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="filterRangeList"  [hidden]="hiddenRangeFilter"
+          (onSelect)="onSelectRangeFilter($event)">
+        </HmDropdown>
+        <div class="py-1"></div>
 
-
-          <HmDropdown label="Range" placeHolder="Select Division for Range" class="w-full py-3 text-gray-500"
-          listDisplayKey="value" listValueKey="key" [dataList]="this.dataListrange"
-          (onSelect)="onrange($event)"></HmDropdown>
-          <div class="py-1"></div>
-
-        </div>
+      </div>
         <!-- Cancel and Submit Buttons -->
         <div class="flex flex-col w-full min-h-full justify-end items-center self-stretch py-8 pt-[198px]">
           <div class="flex-grow"></div>
@@ -103,7 +100,6 @@
         </div>
       </div>
     </HmSlideOver>
-
 
 
     <div *ngIf="this.selectedRowIds.length!=0"
