@@ -22,9 +22,7 @@ export class AdvanceSaplingDetailComponent implements OnInit {
    headerFontSize: string = "sm";
    headerFontWeight: string = "600";
    headerTextColor: string = "text-[#475467]";
-
    // field style
-
    labelHeaderColor: string = "text-[#475467]";
    labelHeaderFontSize: string = "sm";
    labelHeaderFontWeight: string = "500";
@@ -32,13 +30,10 @@ export class AdvanceSaplingDetailComponent implements OnInit {
    labelTextFontSize: string = "sm";
    labelTextFontWeight: string = "600";
    labeGap: string = "gap-[5px]";
-
-
-
  // header text
- headerText: string = "Nuresery";
- badgeVarient: string = "noIssue";
- bageValue: string = "text";
+   headerText: string = "Nuresery";
+   badgeVarient: string = "noIssue";
+   bageValue: string = "text";
 
   saplingDataList: saplingList[] = []
   saplingDetailForm!: FormGroup;
@@ -242,9 +237,6 @@ export class AdvanceSaplingDetailComponent implements OnInit {
       ranges : saplingData.ranges || '',
 
     });
-
-
-
     this.saplingDetailForm.patchValue(saplingData);
     this.setBadgeValue(saplingData.executedStatus)
     this.cdr.detectChanges();
@@ -258,7 +250,6 @@ export class AdvanceSaplingDetailComponent implements OnInit {
       });
       this.saplingDetailForm.setControl('advSaplingList', this.fb.array(advSaplingList));
     }
-
     const newdata = this.saplingDetailForm?.value.advSaplingList;
     if(newdata && Array.isArray(newdata)){
       newdata.forEach((data:any)=>{

@@ -560,12 +560,15 @@
                 ></LabelText>
               </div>
             </div>
-            <div
+
+            <div *ngIf="saplingDetailForm.get('planting_images')?.value && saplingDetailForm.get('planting_images')?.value.length > 0">
+ <div
               class="gap-[20px] flex flex-col lt-sm:h-fit justify-start items-start self-stretch w-[100%]"
             >
               <div
                 class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit justify-start items-center self-stretch"
               >
+
                 <HmLabel
                   text="SAPLING PLANTED DETAILS"
                   [fontSize]="headerFontSize"
@@ -576,6 +579,7 @@
               <div
                 class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
               >
+
                 <LabelText
                   [gap]="labeGap"
                   class="w-[50%]"
@@ -619,12 +623,8 @@
                 <div *ngFor="let image of saplingDetailForm.get('planting_images')?.value">
                   <img [src]="getImageUrl(image)" />
               </div>
-
-
-
-
-
               </div>
+            </div>
             </div>
           </ng-container>
         </div>

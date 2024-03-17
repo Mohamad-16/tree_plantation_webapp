@@ -6,6 +6,8 @@ import { AuthService } from "@app/Services/Common/auth.service";
 import { QueryParam, QueryParam3 } from "@app/Interface/QueryParams/query-param";
 import { Column } from "@app/Interface/QueryParams/filter";
 import { MasterDataApiService } from "@app/Services/Common/MasterDataApi/master-data-api.service";
+import { getLocaleMonthNames } from "@angular/common";
+import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
 
 @Component({
   selector: "sapling-management-component, SaplingManagementComponent",
@@ -18,10 +20,13 @@ export class SaplingManagementComponent implements OnInit {
   limit: number = 10;
   index: number = 0;
   searchValue = "";
+  circle: any;
+  workLocationDistrict: string = "";
+  circleFilters:string="";
+  adminId: number = 0;
   selectedCircle: string = "";
-selectedDivision: string = "";
-selectedRange: string = "";
-
+  selectedDivision: string = "";
+  selectedRange: string = "";
   public saplingDetails = [];
   formDisabled: boolean = false;
   formEditable: boolean = false;
@@ -43,6 +48,7 @@ selectedRange: string = "";
   pageList = [10, 25, 50, 75, 100];
   excutedName = ''
   text: string = '';
+
   assignQueryParam(roleId: number) {
     switch (roleId) {
       case 3:
@@ -64,12 +70,6 @@ selectedRange: string = "";
               "operator": "=",
               "fieldValue": "Pending"
             },
-            // {
-            //   "tableName": "users",
-            //   "fieldName": "fullName",
-            //   "operator": "Ilike",
-            //   "fieldValue": ""
-            // },
             {
               "tableName": "saplingRequests",
               "fieldName": "currentBooking",
@@ -120,18 +120,6 @@ selectedRange: string = "";
               "operator": "=",
               "fieldValue": "Pending"
             },
-            // {
-            //   "tableName": "users",
-            //   "fieldName": "fullName",
-            //   "operator": "Ilike",
-            //   "fieldValue": ""
-            // },
-            {
-              "tableName": "users",
-              "fieldName": "district",
-              "operator": "=",
-              "fieldValue": ""
-            },
             {
               "tableName": "saplingRequests",
               "fieldName": "currentBooking",
@@ -168,14 +156,24 @@ selectedRange: string = "";
   }
 
 
-  constructor(public apiService: ApiService, private saplingService: SaplingServiceService, private authService: AuthService, private router: Router, private cdr: ChangeDetectorRef, private masterDataService: MasterDataApiService) {
-
+  constructor(public apiService: ApiService, private saplingService: SaplingServiceService, private authService: AuthService, private router: Router, private cdr: ChangeDetectorRef, private masterDataService: MasterDataApiService,private adminService: DfoService) {
   }
-  async ngOnInit(): Promise<void> {
+
+
+   ngOnInit() {
     const roleId = this.authService.getAdminRoleID()
+    this.adminId = this.authService.getAdminId();
+    if (roleId != 3) {
+      this.divisionFilter = this.authService.getWorkLocationDistrict();
+      this.setRangeList(this.divisionFilter)
+       this.getAdminDetails();
+      this.hiddenDivisionFilter = false
+      this.hiddenRangeFilter = false
+    }
     // Assign query parameters based on user role
     this.assignQueryParam(roleId);
-    await this.getCircleList();
+    this.onSelecCircleFilter(event);
+    this.getCircleList();
     // Modify district filter if exists
     const districtFilter = this.queryOptions.filters.find(filter => filter.fieldName === "district");
     if (districtFilter) {
@@ -187,7 +185,6 @@ selectedRange: string = "";
   }
 
 
-
   FilterIcon(event: any) {
     if (!this.isSlideOverOpen) {
       this.cdr.detectChanges();
@@ -195,13 +192,22 @@ selectedRange: string = "";
     }
   }
 
+
   async loadTableData(limit: number, index: number, executedStatus: string, searchBy: string) {
+    const roleId = this.authService.getAdminRoleID()
     this.queryOptions.limit = this.limit;
     this.queryOptions.index = this.index;
     this.queryOptions.filters[0].fieldValue = executedStatus;
+    if(roleId === 3){
     this.queryOptions.circle = this.selectedCircle;
     this.queryOptions.division=this.selectedDivision;
-    this.queryOptions.ranges=this.selectedRange;
+    this.queryOptions.ranges=this.selectedRanges;
+    }
+    else{
+    this.queryOptions.circle = this.circleFilter;
+    this.queryOptions.division=this.authService.getWorkLocationDistrict();
+    this.queryOptions.ranges=this.selectedRanges;
+    }
     this.queryOptions.searchBy=this.searchBy;
     this.loading = true;
     const response = await this.apiService.filtercircledivisionrange(this.queryOptions);
@@ -213,72 +219,183 @@ selectedRange: string = "";
       });
       this.total = 0;
       this.total =  response.total;
-
-
     }
   }
 
-  async onCircleSelect(data:any) {
 
-    try {
-      // Call your API to fetch divisions related to the selected circle
-      const response = await this.apiService.getfilterdivision(data.value);
-
-      this.selectedCircle = data.value;
-
-      // Update the division list based on the selected circle
-      this.dataLists = response.divisionList.map((division: any) => {
-        return { value: division.division, key: division.division };
-      });
-    } catch (error) {
-      console.error("Error fetching divisions:", error);
-      // Handle error
-    }
+  onSelecCircleFilter(event1: any) {
+    this.selectedCircle = event1.value;
+    this.setDivisionList(event1.valuekey);
+    this.filterDivisionList=""
+    this.filterRangeList=""
+    this.hiddenDivisionFilter= false
   }
-  async onCircleSelectrange(data:any) {
 
-    try {
-      // Call your API to fetch divisions related to the selected circle
-      const response = await this.apiService.getfilterrange(data.value);
 
-      this.selectedDivision=data.value;
-      // Update the division list based on the selected circle
-      this.dataListrange = response.rangeList.map((range: any) => {
-        return { value: range.range, key: range.range };
-
-      });
-      this.selectedDivision = data.value;
-    } catch (error) {
-      console.error("Error fetching divisions:", error);
-      // Handle error
-    }
+  onSelectDivisionFilter(event2: any) {
+    this.selectedDivision = event2.value;
+    this.setRangeList(event2.valuekey);
+    this.hiddenRangeFilter = false
   }
 
 
   getCircleList() {
     this.masterDataService.getCircleList().subscribe((data: any) => {
-      this.dataListcircle = data.circleList.map((item: any) => ({
+      const circleList = data.circleList.map((item: any) => ({
         key: item.circle,
         value: item.circle,
       }));
+      this.selectedCircle=data.value
+      this.circleList = circleList;
+      this.filterCircleList = circleList;
       this.cdr.detectChanges();
     });
   }
-  async onrange(data: any){
-    this.selectedRange = data.value;
+
+
+  onSelectRangeFilter(event: any) {
+    this.selectedRanges = event.value;
   }
 
+
+  circleList: any;
+  divisionalList: any;
+  rangeList: any;
+  selectedRanges:any;
+  filterCircleList: any;
+  filterRangeList: any;
+  filterDivisionList: any;
+  circleFilter: string = "";
+  divisionFilter: string = "";
+  rangeFilter: string = "";
+  roleId: number = 0;
+  hiddenDivisionFilter: boolean = true;
+  hiddenRangeFilter: boolean = true;
+
+
+  initFilterForm() {
+    if (this.roleId !== 3) {
+      this.rangeFilter = "";
+      return;
+    }
+    this.circleFilter = "";
+    this.divisionFilter = "";
+    this.rangeFilter = "";
+  }
+
+
+  setRangeList(division: string) {
+    this.masterDataService
+      .getRangeListByDivision(division)
+      .subscribe((data2: any) => {
+        const rangeList = data2.rangeList.map((item: any) => ({
+          key: item.range,
+          value: item.range,
+        }));
+        this.rangeList = rangeList;
+        this.filterRangeList = rangeList;
+        this.selectedRange= rangeList.value;
+      });
+  }
+
+
+  setDivisionList(circle: string) {
+    this.masterDataService
+      .getDivisionListByCircle(circle)
+      .subscribe((data1: any) => {
+        const divisionalList = data1.divisionList.map((item: any) => ({
+          key: item.division,
+          value: item.division,
+        }));
+        this.divisionalList = divisionalList;
+       this.filterDivisionList = this.divisionalList;
+      });
+  }
+
+
+  onCircleSelect(event: any) {
+    this.setDivisionList(event.valuekey);
+  }
+
+
+
+//   async onCircleSelect(data: any) {
+//     // Clear the arrays
+//     this.dataLists = [{key:'select the range',value:'select the circle for division'}];
+//     this.dataListrange = [{key:'select the range',value:'select the division for range'}];
+//     // Fetch division data
+//     await this.getdivision(data);
+
+//     // Set the placeholder based on the state of dataLists
+//   }
+
+
+
+//   async getdivision(data:any){
+//   try {
+//     // Call your API to fetch divisions related to the selected circle
+
+//     const response = await this.apiService.getfilterdivision(data.value);
+
+//     this.selectedCircle = data.value;
+//     console.log("selectedd",this.selectedCircle);
+
+//     // Update the division list based on the selected circle
+//     this.dataLists = response.divisionList.map((division: any) => {
+//       return { value: division.division, key: division.division };
+//     });
+//   } catch (error) {
+//     console.error("Error fetching divisions:", error);
+//     // Handle error
+//   }
+// }
+
+
+// async getrange(data:any){
+//   try {
+//     // Call your API to fetch divisions related to the selected circle
+//     const response = await this.apiService.getfilterrange(data.value);
+//     this.selectedDivision=data.value;
+//     console.log("selran",this.selectedDivision);
+//     // Update the division list based on the selected circle
+//     this.dataListrange = response.rangeList.map((range: any) => {
+//       return { value: range.range, key: range.range };
+//     });
+//   } catch (error) {
+//     console.error("Error fetching divisions:", error);
+//     // Handle error
+//   }
+// }
+
+
+//   async onCircleSelectrange(data:any) {
+//    await this.getrange(data);
+//   }
+
+
+//   getCircleList() {
+//     this.masterDataService.getCircleList().subscribe((data: any) => {
+//       this.dataListcircle = data.circleList.map((item: any) => ({
+//         key: item.circle,
+//         value: item.circle,
+//       }));
+//       this.cdr.detectChanges();
+//     });
+//   }
+
+
+//   async onrange(data: any){
+//     this.selectedRange = data.value;
+//   }
+
+
   tableOnSearch(event: any) {
-
     this.searchBy = event.target.value
-
-    // this.autoApproved= event.target.value
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
   }
 
 
   openDetailedView(event: any) {
-
     const saplingId = event?.saplingRequestId; // Using optional chaining in case event is undefined
     if (saplingId) {
       this.saplingService.setSaplingId(saplingId);
@@ -287,6 +404,16 @@ selectedRange: string = "";
     } else {
       console.error("saplingId not found in event:", event);
     }
+  }
+
+
+  getAdminDetails() {
+    this.adminService.getDFODetails(this.adminId).subscribe((data: any) => {
+      this.circle = data.adminsDetail.workLocationCircle;
+      this.circleFilter = data.adminsDetail.workLocationCircle;
+      this.setDivisionList(this.circle);
+      this.setRangeList(this.workLocationDistrict);
+    });
   }
 
 
@@ -376,10 +503,8 @@ selectedRange: string = "";
             this.columnlist = this.getDefaultColumnList(); // column list for 'Request' tab
             this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
             this.isSlideOverOpen=false;
-
             break;
             case "DFO Request":
-
             this.executedStatus = 'Pending';
             this.index = 0;
             this.queryOptions.filters[4].fieldValue = false;
@@ -467,6 +592,7 @@ getDefaultColumnList(): Column[] {
     },
   ];
 
+
   // Add checkbox column only if the user is not a superadmin
   if (!isAdmin) {
     columns.unshift({
@@ -476,7 +602,6 @@ getDefaultColumnList(): Column[] {
       isSorting: true,
     });
   }
-
   return columns;
 }
 
@@ -523,9 +648,8 @@ getDefaultColumn():Column[]  {
       },
 
     ];
-
-
 }
+
 
 // Function to get column list for 'Approved' tab
 getApprovedColumnList():Column[] {
@@ -574,7 +698,6 @@ getApprovedColumnList():Column[] {
       type: "text",
       isSorting: false,
     },
-
   ];
 }
 
@@ -639,22 +762,14 @@ getRejectedColumnList() {
   }
 
 
-
   pageOnChange(event: any) {
-
-
     this.limit = event.listPerPage;
     this.index = (event.activePage - 1) * 10;
-    // this.autoApproved = true || false;
-
-
-
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
   }
 
 
   approveOnClick(event: any) {
-
     if (event.isConfirmed) {
       const payload = {
         saplingRequestIds: this.selectedRowIds
@@ -684,16 +799,6 @@ getRejectedColumnList() {
     this.executedStatus = "Pending";
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
   }
-  // getErrorMessageForControl(controlName: string): string {
-  //   return this.validService.getErrorMessageForControl(
-  //     controlName,
-  //     this.schemesForm
-  //   );
-  // }
-
-  // datalist: any[]=[{"key":1,"value":2},
-  //                   {            }
-  //                 ]
 
 
   tranferToROClick(event: any) {
