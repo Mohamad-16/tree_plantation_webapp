@@ -29,7 +29,7 @@ export class HmImage implements ControlValueAccessor, OnInit {
   @Input() objectFit: string = ''; // Object Fit type => contain | cover | fill |  none | scaleDown
   @Input() roundingCorners: string = ''; // Border Radius corner => tl | tr | br | bl | full
   @Input() roundingSide: string = ''; // Border Radius side => top | right | bottom | left | full
-  @Input() width: string = ''; // Width of the Image
+  @Input() width: string = '100%'; // Width of the Image
   @Input() height: string = ''; // Height of the Image
   @Input() showClearIcon:boolean = false
   @Output() onClick: EventEmitter<any> = new EventEmitter();

@@ -112,11 +112,8 @@ export class TimeFormatService {
  
 
   formatDate2(inputDate: string): string {
-    const dateParts = inputDate.split("-");
-    const year = parseInt(dateParts[2]);
-    const month = parseInt(dateParts[1]) - 1;  
-    const day = parseInt(dateParts[0]);
-    const formattedDate = new Date(year, month, day);
+    const [year, month, day] = inputDate.split("-").map(Number);
+    const formattedDate = new Date(year, month - 1, day);
     if (formattedDate && !isNaN(formattedDate.getTime())) {
       return this.datePipe.transform(formattedDate, "yyyy-MM-dd") || ""; 
     } else {

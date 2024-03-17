@@ -50,7 +50,7 @@ export class CustomPop implements OnInit {
   @Input() fontWeight: string = '';
   @Input() textSize: string = '';
 
-  @Input() isIcon : boolean = true
+  @Input() isIcon : boolean = false
 
   @Output() onPopOverEvent: EventEmitter<any> = new EventEmitter(); // for emit the output event
   @Output() onPopConfirm: EventEmitter<{ isConfirmed: boolean, reason?: string }> = new EventEmitter();
