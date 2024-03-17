@@ -20,12 +20,13 @@ export class SaplingManagementComponent implements OnInit {
   limit: number = 10;
   index: number = 0;
   searchValue = "";
+  circle: any;
+  workLocationDistrict: string = "";
+  circleFilters:string="";
   adminId: number = 0;
   selectedCircle: string = "";
-selectedDivision: string = "";
-selectedRange: string = "";
-
-
+  selectedDivision: string = "";
+  selectedRange: string = "";
   public saplingDetails = [];
   formDisabled: boolean = false;
   formEditable: boolean = false;
@@ -69,12 +70,6 @@ selectedRange: string = "";
               "operator": "=",
               "fieldValue": "Pending"
             },
-            // {
-            //   "tableName": "users",
-            //   "fieldName": "fullName",
-            //   "operator": "Ilike",
-            //   "fieldValue": ""
-            // },
             {
               "tableName": "saplingRequests",
               "fieldName": "currentBooking",
@@ -162,14 +157,12 @@ selectedRange: string = "";
 
 
   constructor(public apiService: ApiService, private saplingService: SaplingServiceService, private authService: AuthService, private router: Router, private cdr: ChangeDetectorRef, private masterDataService: MasterDataApiService,private adminService: DfoService) {
-
   }
+
+
    ngOnInit() {
     const roleId = this.authService.getAdminRoleID()
-
     this.adminId = this.authService.getAdminId();
-
-
     if (roleId != 3) {
       this.divisionFilter = this.authService.getWorkLocationDistrict();
       this.setRangeList(this.divisionFilter)
@@ -192,13 +185,13 @@ selectedRange: string = "";
   }
 
 
-
   FilterIcon(event: any) {
     if (!this.isSlideOverOpen) {
       this.cdr.detectChanges();
       this.isSlideOverOpen = true;
     }
   }
+
 
   async loadTableData(limit: number, index: number, executedStatus: string, searchBy: string) {
     const roleId = this.authService.getAdminRoleID()
@@ -215,8 +208,6 @@ selectedRange: string = "";
     this.queryOptions.division=this.authService.getWorkLocationDistrict();
     this.queryOptions.ranges=this.selectedRanges;
     }
-
-
     this.queryOptions.searchBy=this.searchBy;
     this.loading = true;
     const response = await this.apiService.filtercircledivisionrange(this.queryOptions);
@@ -230,21 +221,24 @@ selectedRange: string = "";
       this.total =  response.total;
     }
   }
+
+
   onSelecCircleFilter(event1: any) {
     this.selectedCircle = event1.value;
     this.setDivisionList(event1.valuekey);
     this.filterDivisionList=""
     this.filterRangeList=""
     this.hiddenDivisionFilter= false
-
-
   }
-  onSelectDivisionFilter(event2: any) {
 
+
+  onSelectDivisionFilter(event2: any) {
     this.selectedDivision = event2.value;
     this.setRangeList(event2.valuekey);
     this.hiddenRangeFilter = false
   }
+
+
   getCircleList() {
     this.masterDataService.getCircleList().subscribe((data: any) => {
       const circleList = data.circleList.map((item: any) => ({
@@ -258,9 +252,11 @@ selectedRange: string = "";
     });
   }
 
+
   onSelectRangeFilter(event: any) {
     this.selectedRanges = event.value;
   }
+
 
   circleList: any;
   divisionalList: any;
@@ -275,6 +271,8 @@ selectedRange: string = "";
   roleId: number = 0;
   hiddenDivisionFilter: boolean = true;
   hiddenRangeFilter: boolean = true;
+
+
   initFilterForm() {
     if (this.roleId !== 3) {
       this.rangeFilter = "";
@@ -285,8 +283,8 @@ selectedRange: string = "";
     this.rangeFilter = "";
   }
 
-  setRangeList(division: string) {
 
+  setRangeList(division: string) {
     this.masterDataService
       .getRangeListByDivision(division)
       .subscribe((data2: any) => {
@@ -300,6 +298,7 @@ selectedRange: string = "";
       });
   }
 
+
   setDivisionList(circle: string) {
     this.masterDataService
       .getDivisionListByCircle(circle)
@@ -311,11 +310,10 @@ selectedRange: string = "";
         this.divisionalList = divisionalList;
        this.filterDivisionList = this.divisionalList;
       });
-
   }
 
-  onCircleSelect(event: any) {
 
+  onCircleSelect(event: any) {
     this.setDivisionList(event.valuekey);
   }
 
@@ -392,7 +390,6 @@ selectedRange: string = "";
 
 
   tableOnSearch(event: any) {
-
     this.searchBy = event.target.value
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
   }
@@ -409,9 +406,7 @@ selectedRange: string = "";
     }
   }
 
-  circle: any;
-  workLocationDistrict: string = "";
-  circleFilters:string="";
+
   getAdminDetails() {
     this.adminService.getDFODetails(this.adminId).subscribe((data: any) => {
       this.circle = data.adminsDetail.workLocationCircle;
@@ -420,6 +415,8 @@ selectedRange: string = "";
       this.setRangeList(this.workLocationDistrict);
     });
   }
+
+
   // Edit and Delete button click event function
   iconClickView(event: any) {
     if (event.type === 'edit') {
@@ -595,6 +592,7 @@ getDefaultColumnList(): Column[] {
     },
   ];
 
+
   // Add checkbox column only if the user is not a superadmin
   if (!isAdmin) {
     columns.unshift({
@@ -604,7 +602,6 @@ getDefaultColumnList(): Column[] {
       isSorting: true,
     });
   }
-
   return columns;
 }
 
@@ -651,9 +648,8 @@ getDefaultColumn():Column[]  {
       },
 
     ];
-
-
 }
+
 
 // Function to get column list for 'Approved' tab
 getApprovedColumnList():Column[] {
@@ -702,7 +698,6 @@ getApprovedColumnList():Column[] {
       type: "text",
       isSorting: false,
     },
-
   ];
 }
 
@@ -767,22 +762,14 @@ getRejectedColumnList() {
   }
 
 
-
   pageOnChange(event: any) {
-
-
     this.limit = event.listPerPage;
     this.index = (event.activePage - 1) * 10;
-    // this.autoApproved = true || false;
-
-
-
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy);
   }
 
 
   approveOnClick(event: any) {
-
     if (event.isConfirmed) {
       const payload = {
         saplingRequestIds: this.selectedRowIds
@@ -812,16 +799,6 @@ getRejectedColumnList() {
     this.executedStatus = "Pending";
     this.loadTableData(this.limit, this.index, this.executedStatus, this.searchBy)
   }
-  // getErrorMessageForControl(controlName: string): string {
-  //   return this.validService.getErrorMessageForControl(
-  //     controlName,
-  //     this.schemesForm
-  //   );
-  // }
-
-  // datalist: any[]=[{"key":1,"value":2},
-  //                   {            }
-  //                 ]
 
 
   tranferToROClick(event: any) {

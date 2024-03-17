@@ -3,8 +3,9 @@ import { ApiService } from "@app/api.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { SaplingServiceService } from "@app/Services/SaplingRequest/sapling-service.service";
 import { AuthService } from "@app/Services/Common/auth.service";
-import { QueryParam } from "@app/Interface/QueryParams/query-param";
+import { QueryParam3 } from "@app/Interface/QueryParams/query-param";
 import { Column } from "@app/Interface/QueryParams/filter";
+import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
 
 @Component({
   selector: "app-advance-request",
@@ -18,18 +19,24 @@ export class AdvanceRequestComponent implements OnInit {
   pageList = [10, 25, 50, 75, 100];
   total: number = 20;
   limit: number = 10;
+  circle: any;
+  adminId: number = 0;
   index: number = 0;
   executedStatus: string = "Pending";
   searchBy: string = "";
-  queryOptions!: QueryParam;
+  queryOptions!: QueryParam3;
   selectedItem: any;
-
+  divisionFilter: string = "";
   assignQueryParam(roleId: number) {
     switch (roleId) {
       case 3:
         this.queryOptions = {
           index: 0,
           limit: 100,
+          division:"",
+          circle:"",
+          searchBy:"",
+          ranges:"",
           orderByTable: "saplingRequests",
           orderByField: "saplingRequestId",
           sort: "DESC",
@@ -40,12 +47,6 @@ export class AdvanceRequestComponent implements OnInit {
               fieldName: "executedStatus",
               operator: "=",
               fieldValue: "Pending",
-            },
-            {
-              tableName: "users",
-              fieldName: "fullName",
-              operator: "Ilike",
-              fieldValue: "",
             },
             {
               tableName: "saplingRequests",
@@ -73,6 +74,10 @@ export class AdvanceRequestComponent implements OnInit {
         this.queryOptions = {
           index: 0,
           limit: 100,
+          division:"",
+          circle:"",
+          searchBy:"",
+          ranges:"",
           orderByTable: "saplingRequests",
           orderByField: "saplingRequestId",
           sort: "DESC",
@@ -84,12 +89,7 @@ export class AdvanceRequestComponent implements OnInit {
               operator: "=",
               fieldValue: "Pending",
             },
-            {
-              tableName: "users",
-              fieldName: "fullName",
-              operator: "Ilike",
-              fieldValue: "",
-            },
+
             {
               tableName: "users",
               fieldName: "district",
@@ -143,19 +143,26 @@ export class AdvanceRequestComponent implements OnInit {
     },
   ];
 
+
   constructor(
     public apiService: ApiService,
     private authService: AuthService,
     private route: ActivatedRoute,
     private router: Router,
     private cdr: ChangeDetectorRef,
+    private adminService: DfoService,
     private saplingService: SaplingServiceService
   ) {}
+
+
   ngOnInit(): void {
     const roleId = this.authService.getAdminRoleID();
-    const adminId = this.authService.getAdminId();
+    this.adminId = this.authService.getAdminId();
     const workLocationDistrict = this.authService.getWorkLocationDistrict();
-
+   if(roleId!=3){
+   this.divisionFilter = this.authService.getWorkLocationDistrict();
+   this.getAdminDetails();
+   }
     this.assignQueryParam(roleId);
     const districtFilter = this.queryOptions.filters.find(
       (filter) => filter.fieldName === "district"
@@ -173,17 +180,30 @@ export class AdvanceRequestComponent implements OnInit {
     );
   }
 
+
+  getAdminDetails() {
+    this.adminService.getDFODetails(this.adminId).subscribe((data: any) => {
+      this.circle = data.adminsDetail.workLocationCircle;
+    });
+  }
+
+
   async loadTableData(
     limit: number,
     index: number,
     executedStatus: string,
     searchBy: string
   ) {
+    const roleId = this.authService.getAdminRoleID()
     this.queryOptions.limit = limit;
     this.queryOptions.index = index;
     this.queryOptions.filters[0].fieldValue = executedStatus;
-    this.queryOptions.filters[1].fieldValue = searchBy;
+    this.queryOptions.searchBy = searchBy;
     this.loading = true;
+    if(roleId!=3){
+      this.queryOptions.circle = this.circle;
+      this.queryOptions.division=this.authService.getWorkLocationDistrict();
+    }
     const response = await this.apiService.getadvanceRequest(this.queryOptions);
     if (response) {
       this.loading = false;
@@ -196,6 +216,7 @@ export class AdvanceRequestComponent implements OnInit {
     }
   }
 
+
   iconClickView(event: any) {
     if (event.type === "edit") {
       // console.log('event edit',event);
@@ -203,6 +224,7 @@ export class AdvanceRequestComponent implements OnInit {
       // console.log('event delete',event);
     }
   }
+
 
   openDetailedView(event: any) {
     const saplingId = event?.saplingRequestId; // Using optional chaining in case event is undefined
@@ -215,6 +237,7 @@ export class AdvanceRequestComponent implements OnInit {
       console.error("saplingId not found in event:", event);
     }
   }
+
 
   tabChange(event: any) {
     switch (event.name) {
@@ -237,7 +260,6 @@ export class AdvanceRequestComponent implements OnInit {
           this.executedStatus,
           this.searchBy
         );
-
         break;
       case "Rejected":
         this.executedStatus = "Rejected";
@@ -254,6 +276,7 @@ export class AdvanceRequestComponent implements OnInit {
         break;
     }
   }
+
 
   getDefaultColumnList(): Column[] {
     return [
@@ -283,6 +306,7 @@ export class AdvanceRequestComponent implements OnInit {
       },
     ];
   }
+
 
   getApprovedColumnList(): Column[] {
     return [
@@ -319,6 +343,7 @@ export class AdvanceRequestComponent implements OnInit {
     ];
   }
 
+
   getRejectedColumnList() {
     return [
       {
@@ -353,6 +378,7 @@ export class AdvanceRequestComponent implements OnInit {
       },
     ];
   }
+  
   showDetailView(item: any) {
     this.selectedItem = item;
   }
