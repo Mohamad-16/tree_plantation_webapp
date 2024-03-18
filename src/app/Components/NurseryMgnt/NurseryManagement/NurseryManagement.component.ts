@@ -53,6 +53,8 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   divisionList: CircleItem[] = [];
   rangeList: CircleItem[] = [];
   rangeOfficerList: any[]=[];
+  defaultDivision:string="";
+  defaultCircle:string="";
 
   constructor(
     private http: HttpClient,
@@ -151,37 +153,14 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     }
   ];
 
-  // Payload
-  getNurseryPayload: QueryParam = {
-    index: this.getIndex,
-    limit: this.limit,
-    orderByTable: "nurseries",
-    orderByField: "nurseryId",
-    sort: "desc",
-    aggregator: "or",
-    filters: [
-      {
-        tableName: "nurseries",
-        fieldName: "nurseryName",
-        operator: "Ilike",
-        fieldValue: this.searchValue ? this.searchValue : "",
-      },
-      {
-        tableName: "nurseries",
-        fieldName: "owner",
-        operator: "Ilike",
-        fieldValue: this.searchValue ? this.searchValue : "",
-      },
-    ],
-  };
 
   // ngOnInit Function call
 
-  ngOnInit(): void {
+  async ngOnInit() {
     this.adminID = this.authservice.getAdminId()
     this.InicialForm();
     this.checkRole();
-    this.InicialsetValue();
+    await this.InicialsetValue();
     this.getNurseryList();
   }
 
@@ -214,30 +193,39 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
     //set values in the circle & division
     InicialsetValue() {
-      this.circleList = [];
-      this.divisionList = [];
-      this.rangeList = [];
-      this.adminID = this.authservice.getAdminId();
-      this.userService.UserRODFODetils(this.adminID).subscribe(
-        (response: any) => {          
-          this.adminData.push(response.adminsDetail);
-          if (Array.isArray(this.adminData)) {
-            const admin = this.adminData[0];
-            this.circleList = [{
-              key: admin.workLocationCircle,
-              value: admin.workLocationCircle
-            }];
-            this.divisionList = [{
-              key: admin.workLocationDistrict,
-              value: admin.workLocationDistrict
-            }];                  
-            this.getRangeData(admin.workLocationDistrict);
-          }          
-        },
-        (error) => {
-          console.error(error, 'details page error');
-        }
-      );
+      return new Promise<void>((resolve, reject) => {
+        this.circleList = [];
+        this.divisionList = [];
+        this.rangeList = [];
+        this.adminID = this.authservice.getAdminId();
+        this.userService.UserRODFODetils(this.adminID).subscribe(
+          (response: any) => {          
+            this.adminData.push(response.adminsDetail);
+            if (Array.isArray(this.adminData)) {
+              const admin = this.adminData[0];
+              this.circleList = [{
+                key: admin.workLocationCircle,
+                value: admin.workLocationCircle
+              }];
+              this.divisionList = [{
+                key: admin.workLocationDistrict,
+                value: admin.workLocationDistrict
+              }];                  
+              this.getRangeData(admin.workLocationDistrict);
+              this.defaultCircle = admin.workLocationCircle;
+              this.defaultDivision = admin.workLocationDistrict;              
+              resolve();
+            }      
+            else{
+              reject();
+            }    
+          },
+          (error) => {
+            reject();
+            console.error(error, 'details page error');
+          }
+        );
+      });
     }
     
     getRangeData(division:any){
@@ -301,9 +289,20 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   // Get Nursery List Function
 
   async getNurseryList() {
+    const payload = {
+      index: this.getIndex,
+      limit: this.limit,
+      orderByTable: "nurseries",
+      orderByField: "nurseryId",
+      sort: "desc",
+      searchBy :this.searchValue ? this.searchValue : "",
+      circle: this.defaultCircle ? this.defaultCircle : "",
+      division: this.defaultDivision ? this.defaultDivision : "",
+      ranges: "",
+    };    
     this.dataList = [];
     this.loading = true;
-    this.nurseryService.getNurseryList(this.getNurseryPayload).subscribe(
+    this.nurseryService.getNurseryList(payload).subscribe(
       (totalData: any) => {
         this.dataList = totalData.nurseriesList;
         this.total = totalData.total;

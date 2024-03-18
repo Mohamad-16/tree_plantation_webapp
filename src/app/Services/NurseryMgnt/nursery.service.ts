@@ -30,7 +30,7 @@ export class NurseryService {
       Authorization: `Bearer ${this.token}`,
     });
 
-    return this.http.post<any>(this.apiUrl + "nurseries/list", body, {
+    return this.http.post<any>(this.apiUrl + "webAdmin/nurseryList", body, {
       headers: headers,
     });
   }
