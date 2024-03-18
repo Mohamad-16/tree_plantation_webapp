@@ -222,11 +222,11 @@ data: any;
     this.iconMultiActionClick.emit(response);
   }
 
-  cellEventAction(data: any, type: string, event: Event) {
-    event.stopPropagation();
+  cellEventAction(data: any, type: string,popupConformation : any) {
     const response = {
       data: data,
       type: type,
+      conformation : popupConformation
     };
     this.iconActionClick.emit(response);
   }

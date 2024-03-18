@@ -18,7 +18,7 @@ import { HmIcon } from '@app/shared/HmIcon/HmIcon';
   ],
   imports: [CommonModule, HmIcon]
 })
-export class HmButton implements OnInit {
+export class  HmButton implements OnInit {
 
   @Input() isButton: boolean = true
 

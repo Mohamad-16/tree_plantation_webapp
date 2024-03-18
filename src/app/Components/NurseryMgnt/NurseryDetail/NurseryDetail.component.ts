@@ -161,7 +161,7 @@ export class NurseryDetailComponent implements OnInit {
       state: ["Tamil Nadu,"],
       addressLine1: [""],
       area: [""],
-      workLocationPincode: [""],
+      circle: [""],
       latitudeLongtitude: [],
 
       isActive: [true],
@@ -193,7 +193,7 @@ export class NurseryDetailComponent implements OnInit {
       addressLine1: nurseryData.addressLine1 || "",
       area: nurseryData.area || "",
       state: "Tamil Nadu",
-      workLocationPincode: nurseryData.workLocationPincode || "",
+      circle: nurseryData.circle || "",
       latitudeLongtitude: latLong,
       isActive: nurseryData.isActive || false,
       district: nurseryData.district || "",

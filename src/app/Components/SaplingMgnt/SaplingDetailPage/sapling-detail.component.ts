@@ -18,16 +18,12 @@ import { environment } from "environments/environment";
   styleUrls: ["./sapling-detail.component.css"],
 })
 export class SaplingDetailComponent {
-  executedStatus: string = "Pending";
 
   // title style
-
   headerFontSize: string = "sm";
   headerFontWeight: string = "600";
   headerTextColor: string = "text-[#475467]";
-
   // field style
-
   labelHeaderColor: string = "text-[#475467]";
   labelHeaderFontSize: string = "sm";
   labelHeaderFontWeight: string = "500";
@@ -35,12 +31,11 @@ export class SaplingDetailComponent {
   labelTextFontSize: string = "sm";
   labelTextFontWeight: string = "600";
   labeGap: string = "gap-[5px]";
-
   // header text
   headerText: string = "Nuresery";
   badgeVarient: string = "noIssue";
   bageValue: string = "text";
-
+  executedStatus: string = "Pending";
   saplingDataList: saplingList[] = [];
   saplingDetailForm!: FormGroup;
 
@@ -153,7 +148,6 @@ export class SaplingDetailComponent {
   }
 
   getImageUrl(image: string): string {
-
     const baseUrl = environment.imageApiUrl;
     return `${baseUrl}/ ${image}`;
   }
@@ -205,7 +199,7 @@ export class SaplingDetailComponent {
     return data.map((item) => ({
       saplingId: parseInt(item.saplingId),
       saplingName: item.saplingName || "",
-      quantity: item.saplingQuantity || 0,
+      quantity: item.requestQuantity || 0,
       SaplingId: parseInt(item.SaplingId),
     }));
   }
@@ -357,7 +351,7 @@ export class SaplingDetailComponent {
   cancelOnClick(event: any) {
     this.router.navigate(["layout/saplingmanagement"]);
   }
-  
+
 
   breadCrumbData(event: any) {
     this.router.navigate([event.href]);
