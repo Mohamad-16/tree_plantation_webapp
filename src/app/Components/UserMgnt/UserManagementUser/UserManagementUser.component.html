@@ -133,7 +133,7 @@
 
         <HmLoader *ngIf="loading" [isLoading]="loading"></HmLoader>
         
-        <HmPagination  *ngIf="total>0" 
+        <HmPagination  *ngIf="totalCount>0" 
           [total]="totalCount"
           [pageList]="pageList"
             class="flex-row shrink-0 justify-between items-center self-stretch"
@@ -141,7 +141,7 @@
             rightText="Next"
             paginationVariant="primary"
             variant="secondary"
-            (onPageEvent)="pageOnChange($event)"
+            (onPageEvent)="pageOnChange($event)" (onPageChange)="onPerpagechange($event)"
             
           ></HmPagination>
       </div>

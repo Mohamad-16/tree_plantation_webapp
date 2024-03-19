@@ -11,6 +11,7 @@ import { ApiService } from "@app/api.service";
 import { Subscription } from "rxjs";
 import { DetailService } from "@app/Services/UsersMgnt/Common/detail.service";
 import { AuthService } from "@app/Services/Common/auth.service";
+import { UserService } from "@app/Services/UsersMgnt/User/user.service";
 
 interface User {
   id: any;
@@ -43,9 +44,11 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
   totalCount: number = 0;
   search_user_type_id: number | undefined;
   search_by: any;
+  division:string="";
+  circle:string="";
   getIndex: number = 0;
   pageNo: number = 0;
-  pageSize: number = 10;
+  limit: number = 10;
   filter: boolean = false;
   loading: boolean = false;
   private subscription: Subscription = new Subscription();
@@ -54,7 +57,8 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
     private http: HttpClient,
     public apiService: ApiService,
     public detailService: DetailService,
-    private authservice: AuthService
+    private authservice: AuthService,
+    private userService: UserService
   ) {}
 
   ngOnInit(): void {
@@ -83,60 +87,64 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
     } catch (error) {
       // console.error('Error activeIndividualsCount:', error);
     }
-    await this.getUserData();
+    await this.roleBaseSetValue();
   }
 
   async getUserData() {
-    try {
       const userData = {
-        index: this.getIndex,
-        limit: 10,
-        orderByTable: "users",
-        orderByField: "userId",
-        sort: "DESC",
-        aggregator: "and",
-        filters: [
-          {
-            tableName: "users",
-            fieldName: "is_deleted",
-            operator: "=",
-            fieldValue: false,
-          },
-        ],
-      };
-      if (this.filter && this.search_by) {
-        const newdata = {
-          tableName: "users",
-          fieldName: "fullName",
-          operator: "like",
-          fieldValue: this.search_by,
-        };
-        userData.filters.push(newdata);
-      }
+        "searchBy":this.search_by,
+        "circle": this.circle,
+        "division": this.division,
+        "ranges": "",
+        "index": this.getIndex,
+        "limit": this.limit,
+        "orderByTable": "users",
+        "orderByField": "userId",
+        "sort": "DESC",
+        "aggregator": "and",
+        "filters": [
+            // {
+            //     "tableName": "users",
+            //     "fieldName": "userTypeId", // 1 -> ind 2-> ngo 3-> farmer 
+            //     "operator": "=",
+            //     "fieldValue": 1
+            // },
+            {
+                "tableName": "users",
+                "fieldName": "is_deleted",
+                "operator": "=",
+                "fieldValue": false
+            }
+        ]
+    }
+      
       this.getUsers = [];
       this.loading = true;
-      const totalDtata = await this.apiService.getUsersList(userData);
-      this.totalCount = totalDtata.total;
-      this.loading = false;
-      let userValue = totalDtata.usersList;
-      userValue.forEach((data: any) => {
-        const newObj: User = {
-          id: data.userId,
-          name: data.fullName,
-          area: data.area,
-          mobileNo: data.mobileNumber,
-          email: data.emailId,
-          type: data.userType,
-          is_active: data.isActive,
-          district: data.district,
-          pincode: data.pincode,
-          state: data.state ? data.state : "Tamil Nadu",
-        };
-        this.getUsers.push(newObj);
-      });
-    } catch (error) {
-      console.error("Error fetching tatal user data:", error);
-    }
+      this.userService.getUsersList(userData).subscribe(
+        response=>{
+          this.totalCount = response.total;
+          this.loading = false;
+          let userValue = response.usersList;
+          userValue.forEach((data: any) => {
+            const newObj: User = {
+              id: data.userId,
+              name: data.fullName,
+              area: data.area,
+              mobileNo: data.mobileNumber,
+              email: data.emailId,
+              type: data.userType,
+              is_active: data.isActive,
+              district: data.district,
+              pincode: data.pincode,
+              state: data.state ? data.state : "Tamil Nadu",
+            };
+            this.getUsers.push(newObj);
+          });
+        },
+        error=>{
+          console.error(error)
+        }
+      )
   }
 
   async actionDelete(event: any) {
@@ -185,6 +193,33 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
     }
   }
 
+  async roleBaseSetValue(){
+    let roleID = this.authservice.getAdminRoleID();
+    if(roleID != 3){
+      this.circle = "";
+      this.division = "";
+      const adminID = this.authservice.getAdminId();
+      this.userService.UserRODFODetils(adminID).subscribe(
+        async response=>{
+          const data = response.adminsDetail;
+          this.circle = data.workLocationCircle;
+          this.division = data.workLocationDistrict;
+          await this.getUserData();
+        },
+        async error=>{
+          console.error(error);
+          this.circle = "";
+          this.division = "";
+          await this.getUserData();
+        }
+      )
+    }else{
+      this.circle = "";
+      this.division = "";
+      await this.getUserData();
+    }
+  }
+
   detailsPageLoad(event: any) {
     const data = event.id;
     const type = "User page Details";
@@ -202,7 +237,14 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
   deleteIconClick(event: any) {}
   async pageOnChange(event: any) {
     this.getIndex = (event.activePage - 1) * event.listPerPage;
+    this.limit = event.listPerPage;
     await this.getData();
+  }
+
+  onPerpagechange(event: any) {
+    this.getIndex = 0;
+    this.limit = event.listPerPage;
+    this.getData();
   }
 
   tablist = [
@@ -263,7 +305,6 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
   isSelectOrMultiSelect: boolean = false;
 
   pageList = [10, 25, 50, 75, 100];
-  total = 10;
 
   tabChange(event: any) {
     this.onSelectTabs.emit(event);

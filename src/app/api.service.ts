@@ -110,21 +110,6 @@ export class ApiService {
     }
   }
 
-  async getUsersList(body: any): Promise<any> {
-    
-
-    try {
-      const response = await this.http
-        .post<any>(this.apiUrl + "users/list", body)
-        .toPromise();
-
-      // You can modify the response here if needed
-      return response;
-    } catch (error) {
-      throw error; // Rethrow the error to be handled by the calling code
-    }
-  }
-
   // delete api user management in user
 
   async updateUser(id: number, body: any): Promise<any> {
