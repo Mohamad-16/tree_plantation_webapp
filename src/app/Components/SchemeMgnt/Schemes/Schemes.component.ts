@@ -43,30 +43,56 @@ import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SchemesComponent implements OnInit, OnDestroy {
-  onSelectRangeFilter(event: any) {}
+  onSelectRangeFilter(event: any) {
+    this.rangeFilter = event.valuekey;
+  }
   onSelectDivisionFilter(event: any) {
+    this.rangeFilter = "";
+    this.divisionFilter = event.valuekey;
     this.setRangeList(event.valuekey);
-    this.hiddenRangeFilter = false;
   }
   onSelecCircleFilter(event: any) {
-    this.setDivisionList(event.valuekey);
-    this.hiddenDivisionFilter = false;
-  }
-  circle: any;
+    this.divisionFilter = "";
+    this.rangeFilter = "";
 
-  onSubmit() {}
+    this.circleFilter = event.valuekey;
+    this.setDivisionList(event.valuekey);
+  }
+  onSubmit() {
+    this.isFilterEdit = true;
+    this.isSlideOverOpen = false;
+    this.getSchemeTableData();
+  }
+  closeSlide(event: any) {
+    this.isFilterEdit = false;
+    this.isSlideOverOpen = false;
+    this.resetQueryParams(this.roleId);
+    this.getSchemeTableData();
+  }
+
+  filterIcon(event: any) {
+    this.isSlideOverOpen = true;
+  
+    this.circleFilter = this.circleFilter;
+    this.divisionFilter = this.divisionFilter;
+    this.rangeFilter = this.rangeFilter;
+    this.cdr.detectChanges()
+    
+    if (this.roleId != 3) {
+      this.setDivisionList(this.circleFilter);
+    }
+
+    if (!this.isFilterEdit && this.roleId == 3) {
+      // this.resetQueryParams(this.roleId)
+      this.getCircleList();
+    }
+  }
   // loader
   loading: boolean = false;
   roleHide: boolean = false;
   isSlideOverOpen: boolean = false;
   // table data
   columnList = [
-    // {
-    //   type: "checkbox",
-    //   columnName: "Checkbox",
-    //   dataField: "checkbox",
-    //   isSorting: true,
-    // },
     {
       columnName: "Name",
       dataField: "schemeName",
@@ -173,38 +199,68 @@ export class SchemesComponent implements OnInit, OnDestroy {
   // role base view change
   adminId: number = 0;
   roleId: number = 0;
-  workLocationDistrict: string = "";
 
   // paginationlist
   limit: number = 10;
   index: number = 0;
   searchBy: string = "";
+  circleFilter: string = "";
+  divisionFilter: string = "";
+  rangeFilter: string = "";
 
   // fliter params
   filterCircleList: any;
   filterRangeList: any;
   filterDivisionList: any;
 
-  circleFilter: string = "";
-  divisionFilter: string = "";
-  rangeFilter: string = "";
+  isFilterEdit: boolean = false;
 
-  hiddenDivisionFilter: boolean = true;
-  hiddenRangeFilter: boolean = true;
+ 
 
-  initFilterForm() {
-    if (this.roleId != 3) {
-      this.rangeFilter = "";
-      return;
+  resetQueryParams(roleId: number) {
+
+    switch (roleId) {
+      case 3:
+        this.limit = 10;
+        this.index = 0;
+        this.searchBy = "";
+        this.circleFilter = "";
+        this.divisionFilter = "";
+        this.rangeFilter = "";
+        break;
+      case 1:
+        this.limit = 10;
+        this.index = 0;
+        this.searchBy = "";
+        this.rangeFilter = "";
+        break;
+      default:
+        break;
     }
-    this.circleFilter = "";
-    this.divisionFilter = "";
-    this.rangeFilter = "";
   }
 
   private schemeTableListSubscription: Subscription | undefined;
 
-  queryOptionsSchemes!: QueryParam;
+  queryOptionsSchemes: QueryParam = {
+    searchBy: this.searchBy,
+    circle: this.circleFilter,
+    division: this.divisionFilter,
+    ranges: this.rangeFilter,
+    index: this.index,
+    limit: this.limit,
+    orderByTable: "schemes",
+    orderByField: "scheme_id",
+    sort: "desc",
+    aggregator: "and",
+    filters: [
+      {
+        tableName: "schemes",
+        fieldName: "isDeleted",
+        operator: "=",
+        fieldValue: false,
+      },
+    ],
+  };
 
   queryOptionsSaplings: QueryParam = {
     index: 0,
@@ -240,69 +296,6 @@ export class SchemesComponent implements OnInit, OnDestroy {
     ],
   };
 
-  assignQueryParam(roleId: number) {
-    switch (roleId) {
-      case 3:
-        this.queryOptionsSchemes = {
-          index: 0,
-          limit: 10,
-          orderByTable: "schemes",
-          orderByField: "scheme_id",
-          sort: "desc",
-          aggregator: "and",
-          filters: [
-            {
-              tableName: "schemes",
-              fieldName: "schemeName",
-              operator: "Ilike",
-              fieldValue: "", // search by - "" ( empty string)
-            },
-            {
-              tableName: "schemes",
-              fieldName: "is_deleted",
-              operator: "=",
-              fieldValue: false,
-            },
-          ],
-        };
-        break;
-
-      case 1:
-        this.queryOptionsSchemes = {
-          index: 0,
-          limit: 10,
-          orderByTable: "schemes",
-          orderByField: "scheme_id",
-          sort: "desc",
-          aggregator: "and",
-          filters: [
-            {
-              tableName: "schemes",
-              fieldName: "schemeName",
-              operator: "like",
-              fieldValue: "", // search by - "" ( empty string)
-            },
-            {
-              tableName: "schemes",
-              fieldName: "district",
-              operator: "Ilike",
-              fieldValue: "", // DFO - working Location District
-            },
-            {
-              tableName: "schemes",
-              fieldName: "is_deleted",
-              operator: "=",
-              fieldValue: false,
-            },
-          ],
-        };
-        break;
-
-      default:
-        break;
-    }
-  }
-
   constructor(
     private route: Router,
     public apiService: ApiService,
@@ -319,29 +312,17 @@ export class SchemesComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
+    // set the query param values
+
     this.roleId = this.authService.getAdminRoleID();
-
     this.adminId = this.authService.getAdminId();
-
-    this.workLocationDistrict = this.authService.getWorkLocationDistrict();
 
     if (this.roleId != 3) {
       this.divisionFilter = this.authService.getWorkLocationDistrict();
       this.getAdminDetails();
-      this.hiddenDivisionFilter = false;
-      this.hiddenRangeFilter = false;
     }
 
-    this.assignQueryParam(this.roleId);
-    const districtFilter = this.queryOptionsSchemes.filters.find(
-      (filter) => filter.fieldName === "district"
-    );
-
-    if (districtFilter) {
-      districtFilter.fieldValue = this.workLocationDistrict;
-    }
-
-    this.getSchemeTableData(this.limit, this.index, this.searchBy);
+    this.getSchemeTableData();
     this.initSchmesForm();
 
     this.checkRole();
@@ -351,17 +332,19 @@ export class SchemesComponent implements OnInit, OnDestroy {
 
   getAdminDetails() {
     this.adminService.getDFODetails(this.adminId).subscribe((data: any) => {
-      this.circle = data.adminsDetail.workLocationCircle;
       this.circleFilter = data.adminsDetail.workLocationCircle;
-      this.setDivisionList(this.circle);
-      this.setRangeList(this.workLocationDistrict);
+      this.setDivisionList(this.circleFilter);
+      this.setRangeList(this.divisionFilter);
     });
   }
 
-  getSchemeTableData(limit: number, index: number, searchBy: string) {
-    this.queryOptionsSchemes.limit = limit;
-    this.queryOptionsSchemes.index = index;
-    this.queryOptionsSchemes.filters[0].fieldValue = searchBy;
+  getSchemeTableData() {
+    this.queryOptionsSchemes.limit = this.limit;
+    this.queryOptionsSchemes.index = this.index;
+    this.queryOptionsSchemes.circle = this.circleFilter;
+    this.queryOptionsSchemes.division = this.divisionFilter;
+    this.queryOptionsSchemes.ranges = this.rangeFilter;
+    this.queryOptionsSchemes.searchBy = this.searchBy;
 
     this.loading = true;
 
@@ -384,16 +367,6 @@ export class SchemesComponent implements OnInit, OnDestroy {
           console.error("Error fetching schemes table list:", error);
         }
       );
-  }
-
-  filterIcon(event: any) {
-    if (!this.isSlideOverOpen) {
-      this.isSlideOverOpen = true;
-      this.getCircleList();
-      if (this.roleId != 3) {
-        this.setDivisionList(this.circle);
-      }
-    }
   }
 
   // check & change role by ID
@@ -424,8 +397,9 @@ export class SchemesComponent implements OnInit, OnDestroy {
         key: item.circle,
         value: item.circle,
       }));
-      this.circleList = circleList;
       this.filterCircleList = circleList;
+      this.circleFilter = this.circleFilter
+      
       this.cdr.detectChanges();
     });
   }
@@ -450,7 +424,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
           this.limit = 10;
           this.index = 0;
           this.searchBy = "";
-          this.getSchemeTableData(this.limit, this.index, this.searchBy);
+          this.getSchemeTableData();
 
           this.initSchmesForm();
         } else if (response && response["error"] === true) {
@@ -494,7 +468,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
           this.limit = 10;
           this.index = 0;
           this.searchBy = "";
-          this.getSchemeTableData(this.limit, this.index, this.searchBy);
+          this.getSchemeTableData();
           this.initSchmesForm();
         } else if (response && response["error"] === true) {
           this.alertService.show(
@@ -623,9 +597,9 @@ export class SchemesComponent implements OnInit, OnDestroy {
       ],
       addressLine1: ["" || null, Validators.maxLength(350)],
 
-      circle: [this.circle, Validators.required],
+      circle: [this.circleFilter, Validators.required],
       area: ["", Validators.required],
-      district: [this.workLocationDistrict, Validators.required],
+      district: [this.divisionFilter, Validators.required],
       schemeStartDate: [
         "",
         [Validators.required, this.validatorService.notDayBeforeValidator()],
@@ -635,22 +609,26 @@ export class SchemesComponent implements OnInit, OnDestroy {
         "",
         [
           Validators.required,
-          this.validatorService.startTimeValidator(this.getSchemeStartDateValue)
+          this.validatorService.startTimeValidator(
+            this.getSchemeStartDateValue
+          ),
         ],
       ],
-      
+
       schemeEndTime: [
         "",
         [
           Validators.required,
-          this.validatorService.notBeforeOrEqualToCurrentTimeValidator(this.getSchemeStartTimeValue),
+          this.validatorService.notBeforeOrEqualToCurrentTimeValidator(
+            this.getSchemeStartTimeValue
+          ),
         ],
       ], // Corrected typo here
       profileImage: [""],
       organizerName: ["" || null],
       organizerMobileNumber: [
         "" || null,
-        [Validators.required, this.validService.indianMobileValidator()],
+        [Validators.required, , this.validService.indianMobileValidator()],
       ],
       isActive: [true],
       createdBy: [this.adminId],
@@ -659,8 +637,10 @@ export class SchemesComponent implements OnInit, OnDestroy {
     });
     this.cdr.detectChanges();
   }
-  getSchemeStartDateValue = () => this.schemesForm?.get("schemeStartDate")?.value;
-  getSchemeStartTimeValue = () => this.schemesForm?.get("schemeStartTime")?.value;
+  getSchemeStartDateValue = () =>
+    this.schemesForm?.get("schemeStartDate")?.value;
+  getSchemeStartTimeValue = () =>
+    this.schemesForm?.get("schemeStartTime")?.value;
 
   initImageForm() {
     this.imageForm = this.fb.group({
@@ -893,7 +873,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
     this.limit = 10;
     this.index = 0;
     this.searchBy = event.target.value;
-    this.getSchemeTableData(this.limit, this.index, this.searchBy);
+    this.getSchemeTableData();
   }
 
   multiIconButtonClick(event: any) {
@@ -1084,13 +1064,13 @@ export class SchemesComponent implements OnInit, OnDestroy {
   pageOnChange(event: any) {
     this.limit = event.listPerPage;
     this.index = (event.activePage - 1) * 10;
-    this.getSchemeTableData(this.limit, this.index, this.searchBy);
+    this.getSchemeTableData();
   }
 
   onPerpagechange(event: any) {
     this.index = 0;
     this.limit = event.listPerPage;
-    this.getSchemeTableData(this.limit, this.index, this.searchBy);
+    this.getSchemeTableData();
   }
 
   multiIconClick(event: any) {
@@ -1114,7 +1094,9 @@ export class SchemesComponent implements OnInit, OnDestroy {
       this.querySchemeSaplingList.filters[0].fieldValue = schemeId;
       this.getSchemeSablingList(this.querySchemeSaplingList);
     } else if (event.type == "delete") {
-      this.isEditScenario = true;
+      
+      if(event.conformation.isConfirmed == true){
+        this.isEditScenario = true;
 
       const queryDeleteParams = {
         updated_by: this.adminId,
@@ -1131,7 +1113,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
             this.limit = 10;
             this.index = 0;
             this.searchBy = "";
-            this.getSchemeTableData(this.limit, this.index, this.searchBy);
+            this.getSchemeTableData();
 
             this.alertService.show(
               "successNew",
@@ -1148,6 +1130,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
             );
           }
         });
+      }
     }
   }
 
@@ -1160,8 +1143,14 @@ export class SchemesComponent implements OnInit, OnDestroy {
 
   // In auto completed component sapling name notfound
   nodataFound(event: any) {
+
     this.isNoSaplingNameFound = event.notFound;
-    this.saplingListForm.controls["saplingName"].setValue("");
+    if (event["notFound"] == true) {
+      this.saplingListForm.controls["saplingName"].setValue("");
+      this.saplingListForm.controls["saplingName"].markAsTouched();
+      return;
+    }
+    this.saplingListForm.controls["saplingName"].setValue(event["fieldValue"]);
     this.saplingListForm.controls["saplingName"].markAsTouched();
   }
 
@@ -1238,10 +1227,6 @@ export class SchemesComponent implements OnInit, OnDestroy {
     if (addButton) {
       addButton.disabled = !this.isValid();
     }
-  }
-
-  closeSlide(event: any) {
-    this.isSlideOverOpen = false;
   }
 
   closeSlides() {

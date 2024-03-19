@@ -1,12 +1,16 @@
 import { filter } from "./filter";
 
 export interface QueryParam {
+    searchBy?: string;
+    circle?: string;
+    division?: string;
+    roleId? : number;
+    ranges?: string;
     index?: number;
     limit?: number;
     orderByTable?: string;
     orderByField?: string;
     sort?: 'asc' | 'desc' | 'DESC';
-
     aggregator: 'and' | 'or';
     filters: filter[];
 }

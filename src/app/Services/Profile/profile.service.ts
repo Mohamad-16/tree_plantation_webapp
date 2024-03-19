@@ -10,67 +10,26 @@ import { changePassword } from "@app/Interface/Common/changePassword";
   providedIn: "root",
 })
 export class ProfileService {
-  private readonly encryptionKey = environment.securityKey;
   private readonly apiUrl = environment.baseApiUrl;
 
-  private token: string = "";
-
-
-  constructor(private http: HttpClient, private authservice: AuthService) {
-    this.initToken();
-  }
-
-  initToken(): void {
-    this.token = this.authservice.getAdminToken()
-  }
-
-  
+  constructor(private http: HttpClient) {}
 
   getDFODetails(id: number): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    return this.http.get<any>(this.apiUrl + `admins/${id}`, {
-      headers: headers,
-    });
+    return this.http.get<any>(this.apiUrl + `admins/${id}`);
   }
 
   updateDFO(payload: addDFO, id: number): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    return this.http.put<any>(this.apiUrl + `webAdmin/editDFO/${id}`, payload, {
-      headers: headers,
-    });
+    return this.http.put<any>(this.apiUrl + `webAdmin/editDFO/${id}`, payload);
   }
 
   updateSuperAdmin(payload: addDFO, id: number): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    return this.http.put<any>(this.apiUrl + `admins/${id}`, payload, {
-      headers: headers,
-    });
+    return this.http.put<any>(this.apiUrl + `admins/${id}`, payload);
   }
 
   changePassword(payload: changePassword, id: number): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
     return this.http.put<any>(
       this.apiUrl + `webAdmin/changePassword/${id}`,
-      payload,
-      {
-        headers: headers,
-      }
+      payload
     );
   }
 }

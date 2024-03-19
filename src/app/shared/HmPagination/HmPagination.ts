@@ -52,7 +52,7 @@ export class HmPagination implements OnInit,OnChanges {
 
 
   pageNumber=1
-  activePerPage!: number;
+  @Input() activePerPage!: number;
   @Input() total:number=0;
   @Input() pageList:Array<any>=[];
   @Output() onPageChange = new EventEmitter();

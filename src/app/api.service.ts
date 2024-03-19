@@ -20,17 +20,13 @@ import { AuthService } from "./Services/Common/auth.service";
   providedIn: "root",
 })
 export class ApiService {
-  private token: string = "";
   private apiUrl = "https://tsserver.hakunamatatatech.io/";
-  
+
   constructor(private http: HttpClient, private authservice: AuthService) {
-    this.initToken();
+ 
   }
 
-  initToken(): void {
-    this.token = this.authservice.getAdminToken()
-}
-
+ 
   private currentTitleSubject = new BehaviorSubject<string>("");
   currentTitle$: Observable<string> = this.currentTitleSubject.asObservable();
 
@@ -54,16 +50,11 @@ export class ApiService {
   }
 
   async updateSuperAdmin(payload: any, id: number): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .put<any>(this.apiUrl + `admins/${id}`, payload, {
-          headers: headers,
-        })
+        .put<any>(this.apiUrl + `admins/${id}`, payload)
         .toPromise();
 
       return response;
@@ -73,16 +64,11 @@ export class ApiService {
   }
 
   async getUpcomingschemes(): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .get<any>(this.apiUrl + "webAdmin/monthSchemeList?district", {
-          headers: headers,
-        })
+        .get<any>(this.apiUrl + "webAdmin/monthSchemeList?district")
         .toPromise();
 
       // You can modify the response here if needed
@@ -93,16 +79,11 @@ export class ApiService {
   }
 
   async getSaplingRequest(): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .get<any>(this.apiUrl + "webAdmin/monthRequestList?district", {
-          headers: headers,
-        })
+        .get<any>(this.apiUrl + "webAdmin/monthRequestList?district")
         .toPromise();
 
       // You can modify the response here if needed
@@ -113,16 +94,11 @@ export class ApiService {
   }
 
   async getTotalUsers(body: any): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .post<any>(this.apiUrl + "users/list", body, {
-          headers: headers,
-        })
+        .post<any>(this.apiUrl + "users/list", body)
         .toPromise();
 
       // You can modify the response here if needed
@@ -133,16 +109,11 @@ export class ApiService {
   }
 
   async getTotalSchemes(body: any): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .post<any>(this.apiUrl + "schemes/list", body, {
-          headers: headers,
-        })
+        .post<any>(this.apiUrl + "schemes/list", body)
         .toPromise();
 
       // You can modify the response here if needed
@@ -153,16 +124,11 @@ export class ApiService {
   }
 
   async getSaplingPlanted(body: any): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .post<any>(this.apiUrl + "plantings/list", body, {
-          headers: headers,
-        })
+        .post<any>(this.apiUrl + "plantings/list", body)
         .toPromise();
 
       // You can modify the response here if needed
@@ -175,16 +141,11 @@ export class ApiService {
   // user management user api
 
   async getActiveFarmer(): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .get<any>(this.apiUrl + "webAdmin/activeUserCount?userTypeId=3", {
-          headers: headers,
-        })
+        .get<any>(this.apiUrl + "webAdmin/activeUserCount?userTypeId=3")
         .toPromise();
 
       // You can modify the response here if needed
@@ -195,16 +156,11 @@ export class ApiService {
   }
 
   async getActiveNGO(): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .get<any>(this.apiUrl + "webAdmin/activeUserCount?userTypeId=2", {
-          headers: headers,
-        })
+        .get<any>(this.apiUrl + "webAdmin/activeUserCount?userTypeId=2")
         .toPromise();
 
       // You can modify the response here if needed
@@ -215,16 +171,11 @@ export class ApiService {
   }
 
   async getActiveInd(): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .get<any>(this.apiUrl + "webAdmin/activeUserCount?userTypeId=1", {
-          headers: headers,
-        })
+        .get<any>(this.apiUrl + "webAdmin/activeUserCount?userTypeId=1")
         .toPromise();
 
       // You can modify the response here if needed
@@ -235,16 +186,11 @@ export class ApiService {
   }
 
   async getUsersList(body: any): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .post<any>(this.apiUrl + "users/list", body, {
-          headers: headers,
-        })
+        .post<any>(this.apiUrl + "users/list", body)
         .toPromise();
 
       // You can modify the response here if needed
@@ -257,19 +203,12 @@ export class ApiService {
   // delete api user management in user
 
   async updateUser(id: number, body: any): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     const url = `${this.apiUrl}users/${id}`;
 
     try {
-      const response = await this.http
-        .put<any>(url, body, {
-          headers: headers,
-        })
-        .toPromise();
+      const response = await this.http.put<any>(url, body).toPromise();
 
       // You can modify the response here if needed
       return response;
@@ -285,10 +224,7 @@ export class ApiService {
     index: number,
     search_by: any | null | undefined
   ): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
@@ -296,10 +232,7 @@ export class ApiService {
           this.apiUrl +
             `webAdmin/listAdmin?roleTypeId=1&index=${index}&limit=${limit}&searchBy=${
               search_by ? search_by : ""
-            }`,
-          {
-            headers: headers,
-          }
+            }` 
         )
         .toPromise();
       return response;
@@ -309,16 +242,11 @@ export class ApiService {
   }
 
   async isMailIdExistOrNot(payload: QueryParam): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .post<any>(this.apiUrl + `admins/list`, payload, {
-          headers: headers,
-        })
+        .post<any>(this.apiUrl + `admins/list`, payload)
         .toPromise();
       return response;
     } catch (error) {
@@ -327,16 +255,11 @@ export class ApiService {
   }
 
   async getRODetails(id: number): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .get<any>(this.apiUrl + `admins/${id}`, {
-          headers: headers,
-        })
+        .get<any>(this.apiUrl + `admins/${id}`)
         .toPromise();
       // console.log("DFO response",response);
 
@@ -347,16 +270,11 @@ export class ApiService {
   }
 
   async editDFO(payload: addDFO, id: number): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .put<any>(this.apiUrl + `webAdmin/editDFO/${id}`, payload, {
-          headers: headers,
-        })
+        .put<any>(this.apiUrl + `webAdmin/editDFO/${id}`, payload)
         .toPromise();
       return response;
     } catch (error) {
@@ -365,16 +283,11 @@ export class ApiService {
   }
 
   async deleteDFO(id: number): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .delete<any>(this.apiUrl + `webAdmin/deleteAdmin/${id}`, {
-          headers: headers,
-        })
+        .delete<any>(this.apiUrl + `webAdmin/deleteAdmin/${id}`)
         .toPromise();
       return response;
     } catch (error) {
@@ -383,15 +296,12 @@ export class ApiService {
   }
   // Change password
   async changePassword(payload: any, id: number): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
         .put<any>(this.apiUrl + `webAdmin/changePassword/${id}`, {
-          headers: headers,
+        
           body: payload,
         })
         .toPromise();
@@ -401,16 +311,11 @@ export class ApiService {
     }
   }
   async getSablingListDetail(payload: QueryParam): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .post<any>(this.apiUrl + `saplingRequestDetails/list`, payload, {
-          headers: headers,
-        })
+        .post<any>(this.apiUrl + `saplingRequestDetails/list`, payload)
         .toPromise();
       return response;
     } catch (error) {
@@ -420,16 +325,11 @@ export class ApiService {
   }
 
   async getSaplingById(value: number): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .get<any>(this.apiUrl + `saplingRequests/${value}`, {
-          headers: headers,
-        })
+        .get<any>(this.apiUrl + `saplingRequests/${value}`)
         .toPromise();
       // console.log(response,"response id scheme");
 
@@ -441,16 +341,11 @@ export class ApiService {
   }
 
   async getPincodes(pincode: string): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .get<any>(this.apiUrl + "pincodes/" + pincode, {
-          headers: headers,
-        })
+        .get<any>(this.apiUrl + "pincodes/" + pincode)
         .toPromise();
 
       // You can modify the response here if needed
@@ -461,16 +356,11 @@ export class ApiService {
   }
 
   async getNurseryById(value: number): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .get<any>(this.apiUrl + `nurseries/${value}`, {
-          headers: headers,
-        })
+        .get<any>(this.apiUrl + `nurseries/${value}`)
         .toPromise();
 
       return response;
@@ -481,16 +371,11 @@ export class ApiService {
   }
 
   async getNurserySaplingList(payload: QueryParam): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .post<any>(this.apiUrl + `nurserySaplings/list`, payload, {
-          headers: headers,
-        })
+        .post<any>(this.apiUrl + `nurserySaplings/list`, payload)
         .toPromise();
       // console.log(response,"response id scheme");
 
@@ -501,15 +386,10 @@ export class ApiService {
     }
   }
   async emailcheck(payload: QueryParam): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
     try {
       const response = await this.http
-        .post<any>(this.apiUrl + `admins/list`, payload, {
-          headers: headers,
-        })
+        .post<any>(this.apiUrl + `admins/list`, payload)
         .toPromise();
       return response;
     } catch (error) {
@@ -519,52 +399,34 @@ export class ApiService {
   }
 
   getDistricts(): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-    return this.http.get<any>(this.apiUrl + `apiserver/web/getDistricts`, {
-      headers: headers,
-    });
+    
+    return this.http.get<any>(this.apiUrl + `apiserver/web/getDistricts`  );
   }
 
   getFliterUser(value: any): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
     return this.http.get<any>(
       this.apiUrl +
-        `apiserver/web/userManagement?role_type_id=4&limit=2&offset=0&search_by=${value}`,
-      {
-        headers: headers,
-      }
+        `apiserver/web/userManagement?role_type_id=4&limit=2&offset=0&search_by=${value}`
+      
     );
   }
   getFliterRO(value: any): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
     return this.http.get<any>(
       this.apiUrl +
-        `apiserver/web/userManagement?role_type_id=2&limit=2&offset=0&search_by=${value}`,
-      {
-        headers: headers,
-      }
+        `apiserver/web/userManagement?role_type_id=2&limit=2&offset=0&search_by=${value}`
+      
     );
   }
 
   async userROareaDelete(id: any, body: any): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
         .delete<any>(this.apiUrl + `officerAreas/${id}`, {
-          headers: headers,
+          
           body: body,
         })
         .toPromise();
@@ -582,45 +444,30 @@ export class ApiService {
     search_by: any,
     search_role_type_id: number
   ): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
     return this.http.get<any>(
       this.apiUrl +
         `apiserver/web/userManagement?role_type_id=${role_type_id}&limit=${limit}&offset=${offset}&search_by=${search_by}&search_role_type_id=${
           search_role_type_id ? search_role_type_id : ""
         }`,
-      {
-        headers: headers,
-      }
+      
     );
   }
   getRole(): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
     return this.http.get<any>(
       this.apiUrl +
         'crud/public/roles?fields[roles]=role_id,role,is_active&timezone=Asia/kolkata&filters={"field":"role_id","operator":"equal","value":1}',
-      {
-        headers: headers,
-      }
+     
     );
   }
 
   async getSaplingsTableList(payload: any): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .post(this.apiUrl + `saplingRequests/list`, payload, {
-          headers: headers,
-        })
+        .post(this.apiUrl + `saplingRequests/list`, payload)
         .toPromise();
       return response;
     } catch (error) {
@@ -630,16 +477,11 @@ export class ApiService {
   }
 
   async getSablingsList(payload: QueryParam): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .post<any>(this.apiUrl + `saplings/list`, payload, {
-          headers: headers,
-        })
+        .post<any>(this.apiUrl + `saplings/list`, payload)
         .toPromise();
       return response;
     } catch (error) {
@@ -648,72 +490,13 @@ export class ApiService {
     }
   }
 
-  async multiApproval(payload: multiApproval): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http
-        .post<any>(this.apiUrl + `webAdmin/multiApproved`, payload, {
-          headers: headers,
-        })
-        .toPromise();
-      return response;
-    } catch (error) {
-      console.error("Error in get sabling list:", error);
-      throw error;
-    }
-  }
-  async multiReject(payload: multiReject): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http
-        .post<any>(this.apiUrl + `webAdmin/multiRejected`, payload, {
-          headers: headers,
-        })
-        .toPromise();
-      return response;
-    } catch (error) {
-      console.error("Error in get sabling list:", error);
-      throw error;
-    }
-  }
-  async multiTransfertoRO(payload: multiApproval): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    try {
-      const response = await this.http
-        .post<any>(this.apiUrl + `webAdmin/multiTranferToRO`, payload, {
-          headers: headers,
-        })
-        .toPromise();
-      return response;
-    } catch (error) {
-      console.error("Error in get sabling list:", error);
-      throw error;
-    }
-  }
 
   async filtercircledivisionrange(payload: QueryParam3): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .post<any>(this.apiUrl + `webAdmin/sapReqList`, payload, {
-          headers: headers,
-        })
+        .post<any>(this.apiUrl + `webAdmin/sapReqList`, payload)
         .toPromise();
       return response;
     } catch (error) {
@@ -721,25 +504,7 @@ export class ApiService {
       throw error;
     }
   }
-  // async getUserManagementRO(): Promise<any> {
-  //   const headers = new HttpHeaders({
-  //     'content-type': 'application/json',
-  //     Authorization: `Bearer ${this.token}`,
-  //   });
-
-  //   try {
-  //     const response = await this.http.get<any>(this.apiUrl + 'webAdmin/listAdmin?roleTypeId=2&index=0&limit=10&search', {
-  //       headers: headers,
-  //     }).toPromise();
-
-  //     // You can modify the response here if needed
-  //     return response;
-  //   } catch (error) {
-  //     console.log("error in this");
-
-  //     throw error; // Rethrow the error to be handled by the calling code
-  //   }
-  // }
+ 
 
   getlogin(payload1: any): Observable<any> {
     return this.http.post<any>(this.apiUrl + "webAdmin/adminlogin", payload1);
@@ -749,26 +514,21 @@ export class ApiService {
       .post<any>(this.apiUrl + "webAdmin/forgotPassword", payload1)
       .pipe(
         tap((response: any) => {
-          // console.log('API response:', response);
+         
         }),
         catchError((error) => {
           console.error("API error:", error);
-          throw error; // Rethrow the error to propagate it to the caller
+          throw error; 
         })
       );
   }
 
   async getPincodeDistrictAreaList(value: number): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .get<any>(this.apiUrl + `pincodes/${value}`, {
-          headers: headers,
-        })
+        .get<any>(this.apiUrl + `pincodes/${value}`)
         .toPromise();
       return response;
     } catch (error) {
@@ -778,15 +538,11 @@ export class ApiService {
   }
 
   async deleteRO(payload: any, id: number): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
         .delete<any>(this.apiUrl + `webAdmin/deleteAdmin/${id}`, {
-          headers: headers,
           body: payload,
         })
         .toPromise();
@@ -804,64 +560,28 @@ export class ApiService {
     search_by: any | null | undefined,
     search_role_type_id: number | undefined
   ): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
     return this.http.get<any>(
-      this.apiUrl + `webAdmin/listAdmin?roleTypeId=2&index=0&limit=10&searchBy`,
-      {
-        headers: headers,
-      }
+      this.apiUrl + `webAdmin/listAdmin?roleTypeId=2&index=0&limit=10&searchBy`
+   
     );
   }
 
-  // getUserManagementRO(): Observable<any> {
-  //   const headers = new HttpHeaders({
-  //     "content-type": "application/json",
-  //     Authorization: `Bearer ${this.token}`,
-  //   });
-  //   return this.http.get<any>(this.apiUrl + "getUserManagementRO", {
-  //     headers: headers,
-  //   });
-  // }
-
-  // getlogin(payload1: any): Observable<any> {
-  //   return this.http.post<any>(this.apiUrl + 'webAdmin/adminlogin', payload1);
-  // }
+ 
 
   getRoDetails(area: string, pincode: string): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     return this.http.get(
       this.apiUrl +
-        `crud/public/officer_areas?fields[officer_areas]=officer_area_id,pincode,area,district&timezone=Asia/kolkata&fields[admins]=user_name&filters={"aggregator": "and","conditions": [{"field": "officer_areas.pincode","operator": "equal","value": 626001},{"field": "officer_areas.area","operator": "equal","value":${area} },{"field": "admins.is_active","operator": "equal","value":true },{"field": "admins.is_deleted","operator": "equal","value":false}]}`,
-      {
-        headers: headers,
-      }
+        `crud/public/officer_areas?fields[officer_areas]=officer_area_id,pincode,area,district&timezone=Asia/kolkata&fields[admins]=user_name&filters={"aggregator": "and","conditions": [{"field": "officer_areas.pincode","operator": "equal","value": 626001},{"field": "officer_areas.area","operator": "equal","value":${area} },{"field": "admins.is_active","operator": "equal","value":true },{"field": "admins.is_deleted","operator": "equal","value":false}]}`
     );
   }
 
-  addAdmin(payload: any) {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-    return this.http.post(this.apiUrl + `apiserver/web/addAdmin`, {
-      headers: headers,
-    });
-  }
+ 
   addSaplings(payload: any) {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-    return this.http.post(this.apiUrl + `saplings/list`, payload, {
-      headers: headers,
-    });
+    
+    return this.http.post(this.apiUrl + `saplings/list`, payload);
   }
 
   // PUT request
@@ -912,16 +632,11 @@ export class ApiService {
 
   // advance request
   async getadvanceRequest(payload1: QueryParam): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .post<any>(this.apiUrl + `saplingRequests/list`, payload1, {
-          headers: headers,
-        })
+        .post<any>(this.apiUrl + `saplingRequests/list`, payload1)
         .toPromise();
 
       return response;
@@ -932,17 +647,15 @@ export class ApiService {
     }
   }
   async getfilterdivision(circle: string): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
- 
-      const response = await this.http.get<any>(`${this.apiUrl}webAdmin/divisionListByCircle?circle=${circle}`, {
-        headers: headers,
-      }).toPromise();
-    
+      const response = await this.http
+        .get<any>(
+          `${this.apiUrl}webAdmin/divisionListByCircle?circle=${circle}`
+        )
+        .toPromise();
+
       // You can modify the response here if needed
       return response;
     } catch (error) {
@@ -951,16 +664,11 @@ export class ApiService {
   }
 
   async getfiltercircle(): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
-        .get<any>(this.apiUrl + "webAdmin/divisionList", {
-          headers: headers,
-        })
+        .get<any>(this.apiUrl + "webAdmin/divisionList")
         .toPromise();
 
       // You can modify the response here if needed
@@ -971,18 +679,12 @@ export class ApiService {
   }
 
   async getfilterrange(division: string): Promise<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
+    
 
     try {
       const response = await this.http
         .get<any>(
-          this.apiUrl + `user/rangeListByDivision?division=${division}`,
-          {
-            headers: headers,
-          }
+          this.apiUrl + `user/rangeListByDivision?division=${division}`
         )
         .toPromise();
 

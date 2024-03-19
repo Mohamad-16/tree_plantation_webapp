@@ -87,6 +87,7 @@ export class DashboardComponent implements OnInit {
         ]
       }  //  get data at total 
       const schemeTotal = await this.apiService.getTotalSchemes(totalScheme);
+      
       this.totalSchemes = schemeTotal.total;
     } catch (error) {
       console.error('Error total schemes list:', error);

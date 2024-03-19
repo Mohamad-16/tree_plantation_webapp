@@ -8,27 +8,11 @@ import { Observable } from "rxjs";
   providedIn: "root",
 })
 export class LayoutService {
-  private readonly encryptionKey = environment.securityKey;
   private readonly apiUrl = environment.baseApiUrl;
 
-  private token: string = "";
-
-  constructor(private http: HttpClient, private authservice: AuthService) {
-    this.initToken();
-  }
-
-  initToken(): void {
-    this.token = this.authservice.getAdminToken();
-  }
+  constructor(private http: HttpClient) {}
 
   getUserDetails(id: number): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    return this.http.get<any>(this.apiUrl + `admins/${id}`, {
-      headers: headers,
-    });
+    return this.http.get<any>(this.apiUrl + `admins/${id}`);
   }
 }

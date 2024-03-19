@@ -60,6 +60,7 @@ export class HmAutocomplete implements OnInit, OnChanges, ControlValueAccessor {
   @Input() displayKeyName: any; // input data
   @Input() placeHolder: any; // label data
   @Input() selectedValue: string = "";
+  @Input() autoComplete: string = "off";
   @Output() onSelectedItem: EventEmitter<any> = new EventEmitter();
   @Output() onKeyup: EventEmitter<any> = new EventEmitter();
   @Output() onClearInput: EventEmitter<any> = new EventEmitter();
@@ -226,6 +227,10 @@ export class HmAutocomplete implements OnInit, OnChanges, ControlValueAccessor {
   setSelectedItem(item: any): void {
     this.selectedItem = item?.[this.displayKeyName];
     this.onSelectedItem.emit(item);
+    this.noDataFound.emit({
+      fieldValue:this.selectedItem ,
+      notFound: false,
+    });
     this.showItems = false;
   }
 

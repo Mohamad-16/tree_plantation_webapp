@@ -35,7 +35,7 @@
         class="flex-row shrink-0 justify-start items-start self-stretch"></HmTable>
 
       <!-- Pagination for the table data -->
-      <HmPagination class="flex-row shrink-0 justify-between items-center self-stretch" [total]="total"
+      <HmPagination  *ngIf="total>0"  class="flex-row shrink-0 justify-between items-center self-stretch" [total]="total"
         [pageList]="pageList" leftText="Previous" rightText="Next" paginationVariant="primary" variant="secondary"
         (onPageEvent)="onPageChange($event)" (onPageChange)="onPerpagechange($event)"></HmPagination>
 
@@ -104,9 +104,9 @@
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
-                    <HmInputBox label=" Mobile Number" inputType="number" inputType="number" maxLength="10"
+                    <HmInputBox label=" Mobile Number" inputType="number" inputType="number"  [restrictFirstNumber]="true" [maxLength]="10"
                       minLength="10" [requiredMsg]="getErrorMessage('mobileNumber')"
-                      [isRequired]="controlHasErrors('mobileNumber')" [maxLength]="10" placeHolder="+91 - 98765 43210"
+                      [isRequired]="controlHasErrors('mobileNumber')"   placeHolder="+91 - 98765 43210"
                       formControlName="mobileNumber"
                       class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
                     </HmInputBox>

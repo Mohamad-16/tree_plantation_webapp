@@ -1,52 +1,24 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { AuthService } from '@app/Services/Common/auth.service';
-import { environment } from 'environments/environment';
-import { Observable } from 'rxjs/internal/Observable';
+import { HttpClient, HttpHeaders } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { AuthService } from "@app/Services/Common/auth.service";
+import { environment } from "environments/environment";
+import { Observable } from "rxjs/internal/Observable";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class UserService {
   apiUrl = environment.baseApiUrl;
-  token:any;
-  constructor(private http: HttpClient, private authservice: AuthService) {
-    // this.token = this.authservice.getUserData()?.token;
-    this.token = this.authservice.getAdminToken();
-  }
+  constructor(private http: HttpClient) {}
 
   getUserDetils(id: number): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    return this.http.get<any>(this.apiUrl + `users/${id}`, {
-      headers: headers,
-    });
-
+    return this.http.get<any>(this.apiUrl + `users/${id}`);
   }
 
   UserRODFODetils(id: number): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    return this.http.get<any>(this.apiUrl + `admins/${id}`, {
-      headers: headers,
-    });
-
+    return this.http.get<any>(this.apiUrl + `admins/${id}`);
   }
   UserRODFODetilsfitler(id: number): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    return this.http.get<any>(this.apiUrl + `admins/${id}`, {
-      headers: headers,
-    });
-
+    return this.http.get<any>(this.apiUrl + `admins/${id}`);
   }
 }

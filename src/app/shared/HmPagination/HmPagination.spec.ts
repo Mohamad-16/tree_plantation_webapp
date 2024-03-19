@@ -4,7 +4,7 @@ import { HmPagination } from './HmPagination';
 
 describe('HmPagination', () => {
   let component: HmPagination;
-  let fixture: ComponentFixture<HmPagination>;
+  let fixture: ComponentFixture<HmPagination  *ngIf="total>0" >;
 
   beforeEach(() => {
     TestBed.configureTestingModule({

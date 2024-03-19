@@ -6,7 +6,7 @@
   </ng-container>
   <div class="relative mt-1 min-w-[160px]" #dropdown>
     <span #inputSearch (click)="assignSelectedItems()">
-      <HmInputBox #inputBox (input)="onInputChanges($event)" [(ngModel)]="value" [isRequired]="isRequired"
+      <HmInputBox #inputBox (input)="onInputChanges($event)" [(ngModel)]="value" [isRequired]="isRequired"    [autoComplete]="autoComplete"
         (ngModelChange)="onInputChanges($event)" (onFocus)="onClickEvent($event)" (onKeyup)="onKeyupEvent($event);"
         [placeHolder]="placeHolder" [value]="selectedItem" [disable]="disable"></HmInputBox>
     </span>

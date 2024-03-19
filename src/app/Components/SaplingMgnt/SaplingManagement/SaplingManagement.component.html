@@ -1,53 +1,29 @@
 <div class="shrink-0 justify-start items-start w-[100%] relative min-h-[800px]">
   <div
-    class="gap-[32px] flex flex-col w-full min-h-[747px] lt-sm:h-fit shrink-0 justify-start items-center pl-[24px] pr-[24px] pt-[32px] pb-[32px] bg-gray-25 bg-[#fcfdfdff]"
-  >
+    class="gap-[32px] flex flex-col w-full min-h-[747px] lt-sm:h-fit shrink-0 justify-start items-center pl-[24px] pr-[24px] pt-[32px] pb-[32px] bg-gray-25 bg-[#fcfdfdff]">
     <div
-      class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch"
-    >
-      <HmTab
-        [tabList]="tabList"
-        tabVariant="Underline"
-        class="flex-col shrink-0 justify-start items-start self-stretch"
-        varient="normal"
-        (onSelectTabs)="tabChange($event)"
-      ></HmTab>
+      class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch">
+      <HmTab [tabList]="tabList" tabVariant="Underline" class="flex-col shrink-0 justify-start items-start self-stretch"
+        varient="normal" (onSelectTabs)="tabChange($event)"></HmTab>
     </div>
-    <div
-      class="gap-[25px] flex flex-col w-[100%] lt-sm:h-fit shrink-0 justify-center items-start self-stretch"
-    >
+    <div class="gap-[25px] flex flex-col w-[100%] lt-sm:h-fit shrink-0 justify-center items-start self-stretch">
       <div
-        class="flex flex-col w-[100%] shrink-0 rounded-[12px] justify-start items-start self-stretch basis-0 bg-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]"
-      >
+        class="flex flex-col w-[100%] shrink-0 rounded-[12px] justify-start items-start self-stretch basis-0 bg-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]">
         <div
-          class="gap-[20px] flex flex-col w-[100%] min-h-[63px] rounded-[12px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch bg-white bg-[#ffffffff]"
-        >
+          class="gap-[20px] flex flex-col w-[100%] min-h-[63px] rounded-[12px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch bg-white bg-[#ffffffff]">
           <div
-            class="gap-[16px] flex flex-row w-[100%] min-h-[42px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[12px]"
-          >
-            <div
-              class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0"
-            >
+            class="gap-[16px] flex flex-row w-[100%] min-h-[42px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[12px]">
+            <div class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0">
               <div class="flex flex-row w-full justify-between items-center">
-                <span class="text-gray-900 text-lg font-semibold"
-                  >All Saplings
+                <span class="text-gray-900 text-lg font-semibold">All Saplings
                 </span>
                 <div class="flex flex-row items-center">
-                  <HmInputBox
-                    placeHolder="Search by EventName,NurseryName,RequesterName"
-                    class="flex-shrink-0 w-72 justify-start items-start"
-                    leadingIcon="i-[hm--searchlg]"
-                    (onKeyup)="tableOnSearch($event)"
-                  ></HmInputBox>
+                  <HmInputBox placeHolder="Search by EventName,NurseryName,RequesterName"
+                    class="flex-shrink-0 w-72 justify-start items-start" leadingIcon="i-[hm--searchlg]"
+                    (onKeyup)="tableOnSearch($event)"></HmInputBox>
                   <div class="ml-2">
-                    <HmButton
-                      class="flex-shrink-0 justify-start items-start"
-                      variant="secondary3"
-                      text="Filter"
-                      (onClick)="FilterIcon($event)"
-                      iconLeading="i-[hm--filterfunnel01]"
-                      size="xs"
-                    ></HmButton>
+                    <HmButton class="flex-shrink-0 justify-start items-start" variant="secondary3" text="Filter"
+                      (onClick)="filterIcon($event)" iconLeading="i-[hm--filterfunnel01]" size="xs"></HmButton>
                   </div>
                 </div>
               </div>
@@ -55,220 +31,103 @@
           </div>
         </div>
 
-        <HmTable
-          [columnList]="columnlist"
-          [dataList]="dataList"
-          [selectedRowIds]="selectedRowIds"
-          class="flex-row shrink-0 justify-start items-start self-stretch"
-          (onActionRowClick)="openDetailedView($event)"
-          (iconMultiActionClick)="iconClickView($event)"
-          idColumnName="saplingRequestId"
-          (onHeadOrRowCheckboxChange)="
+        <HmTable [columnList]="columnlist" [dataList]="dataList" [selectedRowIds]="selectedRowIds"
+          class="flex-row shrink-0 justify-start items-start self-stretch" (onActionRowClick)="openDetailedView($event)"
+          (iconMultiActionClick)="iconClickView($event)" idColumnName="saplingRequestId" (onHeadOrRowCheckboxChange)="
             handleRowCheckboxChange($event.data, $event.isChecked)
-          "
-        ></HmTable>
+          "></HmTable>
         <HmLoader *ngIf="loading" [isLoading]="loading"></HmLoader>
-        <HmPagination
-          [total]="total"
-          [pageList]="pageList"
-          class="flex-row shrink-0 justify-between items-center self-stretch"
-          leftText="Previous"
-          rightText="Next"
-          paginationVariant="primary"
-          variant="secondary"
-          (onPageEvent)="pageOnChange($event)"
-        ></HmPagination>
+        <HmPagination  *ngIf="total>0"    [total]="total" [pageList]="pageList"[activePerPage]='limit'
+          class="flex-row shrink-0 justify-between items-center self-stretch" leftText="Previous" rightText="Next"(onPageChange)="onPerpagechange($event)"
+          paginationVariant="primary" variant="secondary" (onPageEvent)="pageOnChange($event)"></HmPagination>
       </div>
     </div>
   </div>
 
-  <HmSlideOver
-    *ngIf="isSlideOverOpen"
-    [slideOverWidth]="'25%'"
-    (closeSlide)="closeSlide($event)"
-  >
-    <div
-      class="flex flex-col w-full min-h-full justify-start items-start bg-base-white bg-[#ffffffff]"
-    >
+  <HmSlideOver *ngIf="isSlideOverOpen" [slideOverWidth]="'25%'" [overflow]="''" (closeSlide)="closeSlideOver()">
+    <div class="flex flex-col w-full min-h-full justify-start items-start bg-base-white bg-[#ffffffff]">
       <div
-        class="flex flex-row w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start pl-[12px] pr-[12px] pt-[24px] pb-[12px] bg-success-25 bg-[#e2fbed]"
-      >
+        class="flex flex-row w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start pl-[12px] pr-[12px] pt-[24px] pb-[12px] bg-success-25 bg-[#e2fbed]">
         <span
-          class="flex w-[70%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start text-base-black text-lg text-left font-semibold font-Inter text-[20px] leading-[24.204544067382812px]"
-        >
+          class="flex w-[70%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start text-base-black text-lg text-left font-semibold font-Inter text-[20px] leading-[24.204544067382812px]">
           Filter
         </span>
-        <div
-          class="flex w-[30%] min-h-[24px] lt-sm:h-fit shrink-0 justify-end items-start"
-        >
-          <HmButton
-            (click)="closeSlides(); $event.preventDefault()"
-            variant="transparent"
-            class="flex"
-            [isRoundButton]="false"
-            size="xs"
-            iconTrailing="i-[hm--xclose]"
-          >
+        <div class="flex w-[30%] min-h-[24px] lt-sm:h-fit shrink-0 justify-end items-start">
+          <HmButton (click)="closeSlideOver(); $event.preventDefault()" variant="transparent" class="flex"
+            [isRoundButton]="false" size="xs" iconTrailing="i-[hm--xclose]">
           </HmButton>
         </div>
       </div>
 
-      <div
-        class="bg-white pl-[12px] pr-[12px] transform transition-all py-7 sm:max-w-lg sm:w-full"
-      >
-        <HmDropdown
-          label="Circle"
-          placeHolder="Select Circle"
-          class="w-full py-3 text-gray-500"
-          [value]="circleFilter"
-          [listDisplayKey]="'value'"
-          [listValueKey]="'key'"
-          [dataList]="filterCircleList"
-          (onSelect)="onSelecCircleFilter($event)"
-        ></HmDropdown>
+      <div class="bg-white pl-[12px] pr-[12px] transform transition-all py-7 sm:max-w-lg sm:w-full">
+        <HmDropdown label="Circle" placeHolder="Select Circle" class="w-full py-3 text-gray-500" [value]="circleFilter"
+          [listDisplayKey]="'value'" [listValueKey]="'key'"[disable]="roleId !== 3" [dataList]="filterCircleList" 
+          (onSelect)="onSelecCircleFilter($event)"></HmDropdown>
         <div class="py-1"></div>
-        <HmDropdown
-          label="Division"
-          placeHolder="Select Division"
-          class="w-full py-3 text-gray-500"
-          [value]="divisionFilter"
-          [listDisplayKey]="'value'"
-          [listValueKey]="'key'"
-          [dataList]="filterDivisionList"
-          [hidden]="hiddenDivisionFilter"
-          (onSelect)="onSelectDivisionFilter($event)"
-        ></HmDropdown>
+        <HmDropdown label="Division" placeHolder="Select Division"[disable]="roleId !== 3" class="w-full py-3 text-gray-500"
+          [value]="divisionFilter" [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="filterDivisionList"
+          (onSelect)="onSelectDivisionFilter($event)"></HmDropdown>
 
         <div class="py-1"></div>
-        <HmDropdown
-          label="Range"
-          placeHolder="Select Range"
-          class="w-full py-3 text-gray-500"
-          [value]="rangeFilter"
-          [listDisplayKey]="'value'"
-          [listValueKey]="'key'"
-          [dataList]="filterRangeList"
-          [hidden]="hiddenRangeFilter"
-          (onSelect)="onSelectRangeFilter($event)"
-        >
+        <HmDropdown label="Range" placeHolder="Select Range" class="w-full py-3 text-gray-500" [value]="rangeFilter"
+          [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="filterRangeList"
+          (onSelect)="onSelectRangeFilter($event)">
         </HmDropdown>
         <div class="py-1"></div>
       </div>
       <!-- Cancel and Submit Buttons -->
-      <div
-        class="flex flex-col w-full min-h-full justify-end items-center self-stretch py-8 pt-[198px]"
-      >
+      <div class="flex flex-col w-full min-h-full justify-end items-center self-stretch py-8 pt-[198px]">
         <div class="flex-grow"></div>
         <div
-          class="gap-[40px] flex flex-row w-full min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center"
-        >
-          <HmButton
-            text="Cancel"
-            size="sm"
-            variant="link_lightgray"
-            textSize="sm"
-            class="flex-row shrink-0 justify-center items-center"
-            (onClick)="closeSlide($event)"
-          ></HmButton>
-          <HmButton
-            text="Submit"
-            size="xl"
-            variant="success"
-            textSize="sm"
-            class="flex-row shrink-0 justify-center items-center text-white"
-            (onClick)="onSubmit()"
-          ></HmButton>
+          class="gap-[40px] flex flex-row w-full min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center absolute bottom-[12px] right-[12px]">
+          <HmButton text="Clear" size="sm" variant="primary" textSize="sm"
+            class="flex-row shrink-0 justify-center items-center" (onClick)="clearFilter($event)"></HmButton>
+          <HmButton text="Cancel" size="sm" variant="link_lightgray" textSize="sm"
+            class="flex-row shrink-0 justify-center items-center" (onClick)="closeSlideOver()"></HmButton>
+          <HmButton text="Submit" size="xl" variant="success" textSize="sm"
+            class="flex-row shrink-0 justify-center items-center text-white" (onClick)="onSubmit()"></HmButton>
         </div>
       </div>
     </div>
   </HmSlideOver>
 
-  <div
-    *ngIf="this.selectedRowIds.length != 0"
-    class="gap-[20px] flex flex-row w-[100%] min-h-[80px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch pl-[24px] pr-[24px] pt-[20px] bg-white bg-[#ffffffff] shadow-[0px_4px_8px_-2px_#10182819]"
-  >
-    <div
-      class="gap-[6px] flex flex-col min-w-[100px] min-h-[40px] lt-sm:h-fit shrink-0 justify-center items-start"
-    >
+  <div *ngIf="this.selectedRowIds.length != 0"
+    class="gap-[20px] flex flex-row w-[100%] min-h-[80px] lt-sm:h-fit shrink-0 justify-center items-center self-stretch pl-[24px] pr-[24px] pt-[20px] bg-white bg-[#ffffffff] shadow-[0px_4px_8px_-2px_#10182819]">
+    <div class="gap-[6px] flex flex-col min-w-[100px] min-h-[40px] lt-sm:h-fit shrink-0 justify-center items-start">
       <span
-        class="min-w-[100px] min-h-[15px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-xs text-right font-normal font-inter text-[12px] leading-[14.522727012634277px]"
-      >
+        class="min-w-[100px] min-h-[15px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-xs text-right font-normal font-inter text-[12px] leading-[14.522727012634277px]">
         Custom Selection
       </span>
       <span
-        class="min-w-[44px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-md text-right font-bold font-inter text-[16px] leading-[19.363636016845703px]"
-      >
+        class="min-w-[44px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-md text-right font-bold font-inter text-[16px] leading-[19.363636016845703px]">
         {{ this.selectedRowIds.length }}/{{ this.dataList.length }}
       </span>
     </div>
     <div
-      class="gap-[24px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-end items-start grow basis-0"
-    >
-      <HmButton
-        text="Cancel"
-        size="md"
-        variant="transparent"
-        class="flex-row shrink-0 justify-center items-center"
-        (onClick)="cancelOnClick($event)"
-      >
+      class="gap-[24px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-end items-start grow basis-0">
+      <HmButton text="Cancel" size="md" variant="transparent" class="flex-row shrink-0 justify-center items-center"
+        (onClick)="cancelOnClick($event)">
       </HmButton>
 
-      <CustomPop
-        [text]="'Reject'"
-        [variant]="'error'"
-        [transform]="'normal'"
-        [Size]="'lg'"
-        title="Reject"
-        subText="Are you sure you want to Reject this items ?"
-        [required]="true"
-        remarkPlaceHolder="Reason for Reject (compulsory)"
-        [butonText]="'Reject'"
-        [buttonSize]="'xxxl'"
-        [buttonVariant]="'success'"
-        [isRound]="true"
-        [popoverWidthClass]="'w-[693px]'"
-        [height]="'300px'"
-        (onPopConfirm)="rejectOnClick($event)"
-        class="flex-row shrink-0 justify-center items-center"
-      >
+      <CustomPop [text]="'Reject'" [variant]="'error'" [transform]="'normal'" [Size]="'lg'" title="Reject"
+        subText="Are you sure you want to Reject this items ?" [required]="true"
+        remarkPlaceHolder="Reason for Reject (compulsory)" [butonText]="'Reject'" [buttonSize]="'xxxl'"
+        [buttonVariant]="'success'" [isRound]="true" [popoverWidthClass]="'w-[693px]'" [height]="'300px'"
+        (onPopConfirm)="rejectOnClick($event)" class="flex-row shrink-0 justify-center items-center">
       </CustomPop>
 
-      <CustomPop
-        [text]="'Tranfer to RO'"
-        [variant]="'transfertoro'"
-        [transform]="'normal'"
-        [Size]="'lg'"
-        title="Tranfer to RO"
-        subText="Are you sure you want to transfer this items to RO ?"
-        remarkPlaceHolder="Reason for Tranfer to RO (Optional)"
-        [butonText]="'Tranfer'"
-        [buttonSize]="'xxxl'"
-        [buttonVariant]="'success'"
-        [isRound]="true"
-        [popoverWidthClass]="'w-[693px]'"
-        [height]="'300px'"
-        (onPopConfirm)="tranferToROClick($event)"
-        class="flex-row shrink-0 justify-center items-center"
-      >
+      <CustomPop [text]="'Tranfer to RO'" [variant]="'transfertoro'" [transform]="'normal'" [Size]="'lg'"
+        title="Tranfer to RO" subText="Are you sure you want to transfer this items to RO ?"
+        remarkPlaceHolder="Reason for Tranfer to RO (Optional)" [butonText]="'Tranfer'" [buttonSize]="'xxxl'"
+        [buttonVariant]="'success'" [isRound]="true" [popoverWidthClass]="'w-[693px]'" [height]="'300px'"
+        (onPopConfirm)="tranferToROClick($event)" class="flex-row shrink-0 justify-center items-center">
       </CustomPop>
 
-      <CustomPop
-        [text]="'Approve'"
-        [variant]="'success_plain'"
-        [transform]="'normal'"
-        [Size]="'lg'"
-        title="Approve"
-        subText="Are you sure you want to approve this items ?"
-        remarkPlaceHolder="Reason for approve (Optional)"
-        [butonText]="'Approved'"
-        [buttonSize]="'xxxl'"
-        [buttonVariant]="'success'"
-        [isRound]="true"
-        [popoverWidthClass]="'w-[693px]'"
-        [height]="'300px'"
-        (onPopConfirm)="approveOnClick($event)"
-        class="flex-row shrink-0 justify-center items-center"
-      >
+      <CustomPop [text]="'Approve'" [variant]="'success_plain'" [transform]="'normal'" [Size]="'lg'" title="Approve"
+        subText="Are you sure you want to approve this items ?" remarkPlaceHolder="Reason for approve (Optional)"
+        [butonText]="'Approved'" [buttonSize]="'xxxl'" [buttonVariant]="'success'" [isRound]="true"
+        [popoverWidthClass]="'w-[693px]'" [height]="'300px'" (onPopConfirm)="approveOnClick($event)"
+        class="flex-row shrink-0 justify-center items-center">
       </CustomPop>
     </div>
   </div>

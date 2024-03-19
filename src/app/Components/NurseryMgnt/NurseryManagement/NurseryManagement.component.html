@@ -71,7 +71,7 @@
 
       <!-- Pagination -->
 
-      <HmPagination
+      <HmPagination  *ngIf="total>0" 
         [total]="total"
         [pageList]="pageList"
         pad_bottom="2px"
@@ -181,7 +181,7 @@
                    name="mobileNumber"
                    inputType="number"
                    formControlName="mobileNumber"
-                   [maxLength]="10"
+                   [restrictFirstNumber]="true" [maxLength]="10"
                    [requiredMsg]="getErrorMessageForControl('mobileNumber')"
                    [isRequired]="controlHasErrors('mobileNumber')"
                    class="flex-col shrink-0 md:w-[50%] w-full justify-start items-start"

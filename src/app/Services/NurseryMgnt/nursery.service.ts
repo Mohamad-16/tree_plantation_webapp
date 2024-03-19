@@ -12,64 +12,34 @@ import { AuthService } from "../Common/auth.service";
 export class NurseryService {
   private readonly encryptionKey = environment.securityKey;
   apiUrl = environment.baseApiUrl;
-  private token: string = "";
 
-  constructor(private http: HttpClient, private authservice: AuthService) {
-    this.initToken();
-  }
-
-  initToken(): void {
-    this.token = this.authservice.getAdminToken()
-  }
+  constructor(private http: HttpClient) {}
 
   // Get nursery List
 
   getNurseryList(body: any): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    return this.http.post<any>(this.apiUrl + "nurseries/list", body, {
-      headers: headers,
-    });
+    return this.http.post<any>(this.apiUrl + "nurseries/list", body);
   }
 
   // Add nursery data
 
   addNursery(body: any): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    return this.http
-      .post<any>(this.apiUrl + "webAdmin/nurseryAdd", body, {
-        headers: headers,
+    return this.http.post<any>(this.apiUrl + "webAdmin/nurseryAdd", body).pipe(
+      catchError((error) => {
+        throw error;
       })
-      .pipe(
-        catchError((error) => {
-          throw error; // Rethrow the error to be handled by the calling code
-        })
-      );
+    );
   }
 
   // add sapling data in nursery mgnt
 
   getNurserySaplingList(payload: QueryParam): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
     return this.http
-      .post<any>(this.apiUrl + `nurserySaplings/list`, payload, {
-        headers: headers,
-      })
+      .post<any>(this.apiUrl + `nurserySaplings/list`, payload)
       .pipe(
         catchError((error) => {
           console.error("Error get scheme by id:", error);
-          return throwError(error); // Rethrow the error to be handled by the calling code
+          return throwError(error);
         })
       );
   }
@@ -77,32 +47,18 @@ export class NurseryService {
   // update nursery mgnt data
 
   nurseryUpdate(id: any, body: any): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    return this.http
-      .put<any>(this.apiUrl + `nurseries/${id}`, body, { headers: headers })
-      .pipe(
-        catchError((error) => {
-          throw error; // Rethrow the error to be handled by the calling code
-        })
-      );
+    return this.http.put<any>(this.apiUrl + `nurseries/${id}`, body).pipe(
+      catchError((error) => {
+        throw error; // Rethrow the error to be handled by the calling code
+      })
+    );
   }
 
   // delete nursery mgnt data
 
   nurseryDelete(id: number): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
     return this.http
-      .delete<any>(this.apiUrl + "webAdmin/deleteNursery/" + id, {
-        headers: headers,
-      })
+      .delete<any>(this.apiUrl + "webAdmin/deleteNursery/" + id)
       .pipe(
         catchError((error) => {
           throw error; // Rethrow the error to be handled by the calling code

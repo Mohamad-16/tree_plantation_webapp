@@ -82,7 +82,7 @@
           <LabelText [gap]="'gap-[5px]'" class="w-96" [labelHeaderText]="'Last Name'"  textHeaderColor="text-[#667085]"
             headerFontWeight="" formControlName="lastName" textColor="text-[#101828]" fontWeight="600"></LabelText>
 
-          <LabelText [gap]="'gap-[5px]'" class="w-96" [labelHeaderText]="'Mobile Number'"
+          <LabelText [gap]="'gap-[5px]'" class="w-96" [labelHeaderText]="'Mobile Number'" 
              textHeaderColor="text-[#667085]" headerFontWeight="" formControlName="mobileNumber" textColor=""
             fontWeight=""></LabelText>
           <LabelText [gap]="'gap-[5px]'" class="w-96" [labelHeaderText]="'Email Id'"  textHeaderColor="text-[#667085]"
@@ -110,7 +110,7 @@
             class="flex-col shrink-0 w-96 justify-start items-start">
           </HmInputBox>
 
-          <HmInputBox label=" Mobile Number" formControlName="mobileNumber" placeHolder="+91 - 98765 43210"
+          <HmInputBox label=" Mobile Number" formControlName="mobileNumber" placeHolder="+91 - 98765 43210"  [restrictFirstNumber]="true" [maxLength]="10"
             [isRequired]="profileControlHasErrors('mobileNumber')"
             [requiredMsg]="getErrorMessageForProfileControl('mobileNumber')"
             class="flex-col shrink-0 w-96 justify-start items-start"></HmInputBox>

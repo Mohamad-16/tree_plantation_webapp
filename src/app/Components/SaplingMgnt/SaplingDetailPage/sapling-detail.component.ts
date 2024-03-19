@@ -241,11 +241,25 @@ export class SaplingDetailComponent {
       ? this.timeFormat.formatDate(saplingData.collectedDate)
       : "";
     const baseUrl = environment.imageApiUrl;
+
+
+
+
+
+
     const profileImageUrl = saplingData.photo
       ? baseUrl + saplingData.photo
       : "assets/forest1.png"; // Concatenate with baseUrl if necessary
+
+
       const waterFacilitys= saplingData.waterFacility ? 'Yes' : 'No';
       const fencings = saplingData.fencing ? 'Yes' : 'No';
+
+
+
+
+
+
     // Assign values to form controls
     this.saplingDetailForm.setValue({
       saplingRequestId: saplingData.saplingRequestId || "",
@@ -315,7 +329,8 @@ export class SaplingDetailComponent {
       division: saplingData.division || '',
       circle : saplingData.circle || '',
       ranges : saplingData.ranges || '',
-      planting_images :saplingData.planting_images
+      planting_images :    ['assets/forest1.png',"assets/forest1.png","assets/forest1.png"]
+
     });
 
     this.setBadgeValue(saplingData.executedStatus);

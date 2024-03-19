@@ -681,7 +681,6 @@ export class UserManagementAdminComponent {
   }
  
   onMultiIconClink(event: any) {
-    console.log(event);
 
     this.initDFOFrom();
     this.divisionalList = [];

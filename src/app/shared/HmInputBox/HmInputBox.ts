@@ -54,9 +54,10 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
   @Input() isRequired: boolean = false;
   @Input() requiredMsg: any = "";
   @Input() minLength!: any;
-  @Input() maxLength!: any;
+  @Input() maxLength!: any  ;
   @Input() restrictNumberInput: boolean = false;
-  @Input() autoComplete: string = "on";
+  @Input() restrictFirstNumber: boolean= false
+  @Input() autoComplete: string = "off";
   @Input() disable: boolean = false;
   @Output() onKeyup = new EventEmitter();
   @Output() onKeychange = new EventEmitter();
@@ -109,8 +110,10 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
     this.onInputvalueChange.emit(convertedValue as string | Object);
   }
 
+ 
+
   onKeyDown(event: KeyboardEvent) {
-    if (this.restrictNumberInput) {
+    if (this.restrictNumberInput || this.restrictFirstNumber) {
       // Allow backspace, delete, and arrow keys
       if (
         event.key === 'Backspace' ||
@@ -120,14 +123,37 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
       ) {
         return;
       }
-
-      // Allow input if it's not a number
-      const isNumeric = /^[0-9]$/.test(event.key);
-      if (isNumeric) {
+  
+      // Get the current input value and the new character being entered
+      const inputElement = event.target as HTMLInputElement;
+      const currentValue = inputElement.value;
+      const newValue = currentValue + event.key;
+  
+      // Check if the newValue is a valid number
+      const isValidNumber = /^[0-9]$/.test(event.key);
+  
+      // Check the conditions to restrict the input
+      const isFirstDigitInRange = /^[0-5]$/.test(newValue[0]);
+      const isSecondDigitInRange = isFirstDigitInRange && /^[0-9]$/.test(newValue[1]);
+  
+      // Prevent input if maximum length is reached
+      if (newValue.length > this.maxLength) {
+        event.preventDefault();
+        return;
+      }
+  
+      // If the conditions are not met, prevent the default action (input)
+      if (this.restrictNumberInput && isValidNumber) {
+        event.preventDefault();
+      }
+  
+      if (this.restrictFirstNumber && isFirstDigitInRange) {
         event.preventDefault();
       }
     }
   }
+  
+  
   
 
   onKeyupChange(events: any) {

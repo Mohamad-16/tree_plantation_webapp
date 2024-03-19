@@ -67,7 +67,7 @@
             "
           ></HmTable>
           <HmLoader *ngIf="loading" [isLoading]="loading"></HmLoader>
-          <HmPagination
+          <HmPagination  *ngIf="total>0" 
             [total]="total"
             [pageList]="pageList"
             class="flex-row shrink-0 justify-between items-center self-stretch"

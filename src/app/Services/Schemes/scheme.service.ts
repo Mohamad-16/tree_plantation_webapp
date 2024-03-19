@@ -16,14 +16,7 @@ export class SchemeService {
   private readonly encryptionKey = environment.securityKey;
   private readonly apiUrl = environment.baseApiUrl;
 
-  private token: string = "";
-  constructor(private http: HttpClient, private authservice: AuthService) {
-    this.initToken();
-  }
-
-  initToken(): void {
-    this.token = this.authservice.getAdminToken()
-  }
+  constructor(private http: HttpClient) {}
 
   storeSchemeId(schemeId: number) {
     const existingSchemeId = this.getSchemeId();
@@ -56,101 +49,47 @@ export class SchemeService {
   // schemes api
 
   createScheme(payload: any): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    return this.http.post<any>(this.apiUrl + `webAdmin/schemeAdd`, payload, {
-      headers: headers,
-    });
+    return this.http.post<any>(this.apiUrl + `webAdmin/schemeAdd`, payload);
   }
 
   updateScheme(payload: any, id: number): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
     return this.http.put<any>(
       this.apiUrl + `webAdmin/schemeEdit/${id}`,
-      payload,
-      { headers: headers }
+      payload
     );
   }
 
   getSchemeById(value: number): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    return this.http.get<any>(this.apiUrl + `schemes/${value}`, {
-      headers: headers,
-    });
+    return this.http.get<any>(this.apiUrl + `schemes/${value}`);
   }
 
   getSchemesSablingList(payload: any): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    return this.http.post<any>(this.apiUrl + `schemeSaplings/list`, payload, {
-      headers: headers,
-    });
+    return this.http.post<any>(this.apiUrl + `schemeSaplings/list`, payload);
   }
 
   deleteSchemes(payload: any, id: number): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    return this.http.put<any>(this.apiUrl + `schemes/${id}`, payload, {
-      headers: headers,
-    });
+    return this.http.put<any>(this.apiUrl + `schemes/${id}`, payload);
   }
 
   deleteSchemesSapling(id: number): Observable<any> {
-    const headers = new HttpHeaders({
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-  
-    return this.http.delete<any>(this.apiUrl + `schemeSaplings/${id}`, {
-      headers: headers,
-    });
+    return this.http.delete<any>(this.apiUrl + `schemeSaplings/${id}`);
   }
-  
-  getSablingsList(payload: QueryParam): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
 
-    return this.http
-      .post<any>(this.apiUrl + "saplings/list", payload, { headers: headers })
-      .pipe(
-        catchError((error) => {
-          console.error("Error in get sapling list:", error);
-          return throwError(error);
-        })
-      );
+  getSablingsList(payload: QueryParam): Observable<any> {
+    return this.http.post<any>(this.apiUrl + "saplings/list", payload).pipe(
+      catchError((error) => {
+        console.error("Error in get sapling list:", error);
+        return throwError(error);
+      })
+    );
   }
 
   getSchemesTableList(payload: QueryParam): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-    return this.http
-      .post<any>(this.apiUrl + `schemes/list`, payload, { headers: headers })
-      .pipe(
-        catchError((error) => {
-          console.error("Error in get schemes list:", error);
-          return throwError(error);
-        })
-      );
+    return this.http.post<any>(this.apiUrl + `webAdmin/schemesList`, payload).pipe(
+      catchError((error) => {
+        console.error("Error in get schemes list:", error);
+        return throwError(error);
+      })
+    );
   }
 }
