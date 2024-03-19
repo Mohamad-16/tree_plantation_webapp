@@ -480,7 +480,7 @@
       </form>
     </div>
   </HmSlideOver>
-  <HmSlideOver *ngIf="isSlideOverOpen" [slideOverWidth]="'25%'" (closeSlide)="closeSlide($event)">
+  <HmSlideOver *ngIf="isSlideOverOpen" [slideOverWidth]="slideOverWidth" overflow="" (closeSlide)="closeSlide()">
     <div class="flex flex-col w-full min-h-full justify-start items-start bg-base-white bg-[#ffffffff]">
       <div class="flex flex-row w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start pl-[12px] pr-[12px] pt-[24px] pb-[12px] bg-success-25 bg-[#e2fbed]">
         <span class="flex w-[70%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start text-base-black text-lg text-left font-semibold font-Inter text-[20px] leading-[24.204544067382812px]">
@@ -492,26 +492,27 @@
           </HmButton>
         </div>
       </div>
-
-      <div class="bg-white pl-[12px] pr-[12px] transform transition-all py-7 sm:max-w-lg sm:w-full">
-        <!-- Content of your Slide Over -->
-        <!--  dropdowns for Circle, Division, Range, and Nursery -->
-        <HmDropdown label="Circle" placeHolder="Select Circle" class="w-full py-3 text-gray-500"></HmDropdown>
-        <div class="py-1"></div>
-        <HmDropdown label="Division" placeHolder="Select Circle for Division" class="w-full py-3 text-gray-500"></HmDropdown>
-        <div class="py-1"></div>
-        <HmDropdown label="Range" placeHolder="Select Division for Range" class="w-full py-3 text-gray-500"></HmDropdown>
-        <div class="py-1"></div>
-        <HmDropdown label="Nursery" placeHolder="Select Range for Nursery" class="w-full py-3 text-gray-500"></HmDropdown>
-      </div>
-      <!-- Cancel and Submit Buttons -->
-      <div class="flex flex-col w-full min-h-full justify-end items-center self-stretch pt-[182px]">
-        <div class="flex-grow"></div>
-        <div class="gap-[40px] flex flex-row w-full min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center">
-          <HmButton text="Cancel" size="sm" variant="link_lightgray" textSize="sm" class="flex-row shrink-0 justify-center items-center" (onClick)="closeSlide($event)"></HmButton>
-          <HmButton text="Submit" size="xl" variant="success" textSize="sm" class="flex-row shrink-0 justify-center items-center text-white" (onClick)="onSubmit()"></HmButton>
+      <form [formGroup]="filterForm" class="w-[100%]">
+        <div class="bg-white pl-[12px] pr-[12px] transform transition-all py-7 sm:max-w-lg sm:w-full">
+          <!-- Content of your Slide Over -->
+          <!--  dropdowns for Circle, Division, Range, and Nursery -->
+          <HmDropdown label="Circle" placeHolder="Select Circle" formControlName="circleFilter" class="w-full py-3 text-gray-500" [dataList]="filterCircleList" name="circle" listValueKey="key" listDisplayKey="value" (onSelect)="circleFilter($event)" ></HmDropdown>
+          <div class="py-1"></div>
+          <HmDropdown label="Division" placeHolder="Select Circle for Division" formControlName="divisionFilter" class="w-full py-3 text-gray-500"  [dataList]="filterDivisionList" name="division" listValueKey="key" listDisplayKey="value" (onSelect)="divisionFilter($event)"></HmDropdown>
+          <div class="py-1"></div>
+          <HmDropdown label="Range" placeHolder="Select Division for Range" class="w-full py-3 text-gray-500" formControlName="rangeFilter" [dataList]="filterRangeList" name="range" listValueKey="key" listDisplayKey="value" (onSelect)="rangeFilter($event)"></HmDropdown>
+          <!-- <div class="py-1"></div>
+          <HmDropdown label="Nursery" placeHolder="Select Range for Nursery" class="w-full py-3 text-gray-500"></HmDropdown> -->
         </div>
-      </div>
+        <!-- Cancel and Submit Buttons -->
+        <div class="flex flex-col w-full min-h-full justify-end items-center self-stretch">
+          <div class="gap-[40px] flex flex-row w-full min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center absolute bottom-[15px] right-[15px]">
+            <HmButton text="Clear" size="sm" variant="transfertoro" textSize="sm" class="flex-row shrink-0 justify-center items-center" (onClick)="clearSlide()"></HmButton>
+            <HmButton text="Cancel" size="sm" variant="link_lightgray" textSize="sm" class="flex-row shrink-0 justify-center items-center" (onClick)="closeSlide()"></HmButton>
+            <HmButton text="Submit" size="xl" variant="success" textSize="sm" class="flex-row shrink-0 justify-center items-center text-white" (onClick)="onFilterSubmit()"></HmButton>
+          </div>
+        </div>
+      </form>
     </div>
   </HmSlideOver>
 </div>
