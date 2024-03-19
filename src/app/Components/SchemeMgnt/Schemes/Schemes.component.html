@@ -6,7 +6,7 @@
     <div
       class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch">
 
-      <HmInputBox [autoComplete]="'off'" placeHolder="Search for Scheme Name, Owner" leadingIcon="i-[hm--searchlg]" 
+      <HmInputBox [autoComplete]="'off'" placeHolder="Search for Scheme Name, Owner" leadingIcon="i-[hm--searchlg]"
         class="flex-col shrink-0 w-80 justify-start items-start" (onKeyup)="tableOnSearch($event)"></HmInputBox>
       <div class="gap-[12px] flex flex-row min-w-[154px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center">
         <!-- Your component template -->
@@ -47,7 +47,7 @@
           [columnList]="columnList" [dataList]="dataList" idColumnName="scheme_id" minHeight="400px"
           class="flex-row shrink-0 justify-start items-start self-stretch"></HmTable>
 
-        <HmPagination  *ngIf="total>0"  [total]="total" [pageList]="pageList"
+        <HmPagination *ngIf="total>0" [total]="total" [pageList]="pageList"
           class="flex-row shrink-0 justify-between items-center self-stretch" leftText="Previous" rightText="Next"
           paginationVariant="primary" variant="secondary" (onPageEvent)="pageOnChange($event)"
           (onPageChange)="onPerpagechange($event)"></HmPagination>
@@ -119,8 +119,9 @@
                   <form action="" [formGroup]="imageForm">
                     <div
                       class="gap-[16px] flex flex-col w-[100%] min-h-[120px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
-                      <HmImage radius="none" objectFit="cover" height="120px" class="min-w-[500px]" [showClearIcon]="true"
-                        (onClearClick)="clearIconClick($event)" formControlName="image"></HmImage>
+                      <HmImage radius="none" objectFit="cover" height="120px" class="min-w-[500px]"
+                        [showClearIcon]="true" (onClearClick)="clearIconClick($event)" formControlName="image">
+                      </HmImage>
 
                     </div>
                   </form>
@@ -130,7 +131,7 @@
                 <!-- Scheme name input -->
                 <div
                   class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-                  <HmInputBox label="Scheme Name" placeHolder="Enter the Scheme Name" 
+                  <HmInputBox label="Scheme Name" placeHolder="Enter the Scheme Name"
                     [requiredMsg]="getErrorMessageForControl('schemeName')"
                     [isRequired]="controlHasErrors('schemeName')" formControlName="schemeName"
                     [isRequired]="controlHasErrors('schemeName')"
@@ -168,7 +169,7 @@
                   class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 content-center flex-wrap justify-start items-start self-stretch">
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
-                    <HmDatePickerN label="Start Date" formControlName="schemeStartDate" format="datePicker" 
+                    <HmDatePickerN label="Start Date" formControlName="schemeStartDate" format="datePicker"
                       type="datePicker" [requiredMsg]="getErrorMessageForControl('schemeStartDate')"
                       [isRequired]="controlHasErrors('schemeStartDate')"
                       class="flex-col strink-0 justify-start items-start flex-grow-1 w-full">
@@ -291,8 +292,8 @@
                 </div>
                 <div
                   class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
-                  <HmInputBox label="Contact Number" placeHolder="Enter the Contact Number" inputType="number"   [restrictFirstNumber]="true" [maxLength]="10"
-                    formControlName="organizerMobileNumber"
+                  <HmInputBox label="Contact Number" placeHolder="Enter the Contact Number" inputType="number"
+                    [restrictFirstNumber]="true" [maxLength]="10" formControlName="organizerMobileNumber"
                     [requiredMsg]="getErrorMessageForControl('organizerMobileNumber')"
                     [isRequired]="controlHasErrors('organizerMobileNumber')"
                     class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
@@ -415,7 +416,7 @@
           Filter
         </span>
         <div class="flex w-[30%] min-h-[24px] lt-sm:h-fit shrink-0 justify-end items-start">
-          <HmButton (click)="closeSlides(); $event.preventDefault()" variant="transparent" class="flex"
+          <HmButton (click)="closeSlideOver(); $event.preventDefault()" variant="transparent" class="flex"
             [isRoundButton]="false" size="xs" iconTrailing="i-[hm--xclose]">
           </HmButton>
         </div>
@@ -428,12 +429,12 @@
           (onSelect)="onSelecCircleFilter($event)" [disable]="roleId !== 3"></HmDropdown>
         <div class="py-1"></div>
         <HmDropdown label="Division" placeHolder="Select Division" class="w-full py-3 text-gray-500"
-          [value]="divisionFilter" [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="filterDivisionList"   
+          [value]="divisionFilter" [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="filterDivisionList"
           (onSelect)="onSelectDivisionFilter($event)" [disable]="roleId !== 3">
         </HmDropdown>
         <div class="py-1"></div>
-        <HmDropdown label="Range" placeHolder="Select Range" class="w-full py-3 text-gray-500"
-          [value]="rangeFilter" [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="filterRangeList"  
+        <HmDropdown label="Range" placeHolder="Select Range" class="w-full py-3 text-gray-500" [value]="rangeFilter"
+          [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="filterRangeList"
           (onSelect)="onSelectRangeFilter($event)">
         </HmDropdown>
         <div class="py-1"></div>
@@ -444,8 +445,15 @@
         <div class="flex-grow"></div>
         <div
           class="gap-[40px] flex flex-row w-full min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center  absolute bottom-[12px] right-[12px]">
-          <HmButton text="Cancel" size="sm" variant="link_lightgray" textSize="sm"
+          <!-- <HmButton text="Cancel" size="sm" variant="link_lightgray" textSize="sm"
             class="flex-row shrink-0 justify-center items-center" (onClick)="closeSlide($event)"></HmButton>
+          <HmButton text="Submit" size="xl" variant="success" textSize="sm"
+            class="flex-row shrink-0 justify-center items-center text-white" (onClick)="onSubmit()"></HmButton> -->
+
+          <HmButton text="Clear" size="sm" variant="transfertoro" textSize="sm"
+            class="flex-row shrink-0 justify-center items-center" (onClick)="closeSlide($event)"></HmButton>
+          <HmButton text="Cancel" size="sm" variant="link_lightgray" textSize="sm"
+            class="flex-row shrink-0 justify-center items-center" (onClick)="closeSlideOver()"></HmButton>
           <HmButton text="Submit" size="xl" variant="success" textSize="sm"
             class="flex-row shrink-0 justify-center items-center text-white" (onClick)="onSubmit()"></HmButton>
         </div>

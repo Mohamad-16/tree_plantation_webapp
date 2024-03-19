@@ -1,4 +1,9 @@
-import { ChangeDetectorRef, Component, OnInit } from "@angular/core";
+import {
+  ChangeDetectorRef,
+  Component,
+  HostListener,
+  OnInit,
+} from "@angular/core";
 import { ApiService } from "@app/api.service";
 import { Router } from "@angular/router";
 import { SaplingServiceService } from "@app/Services/SaplingRequest/sapling-service.service";
@@ -72,16 +77,26 @@ export class SaplingManagementComponent implements OnInit {
   index: number = 0;
   searchBy: string = "";
   tabRoleId: number = 0;
-  workLocationDistrict: string = "";
   circleFilter: string = "";
   divisionFilter: string = "";
   rangeFilter: string = "";
   executedStatus: string = "Pending";
-  autoApprove: boolean = false
+  autoApprove: boolean = false;
 
-  isFilterEdit: boolean = false
+  // temp variable
+  circleFilter1: string = "";
+  divisionFilter1: string = "";
+  rangeFilter1: string = "";
+
+  isFilterEdit: boolean = false;
 
   loading: boolean = false;
+
+  // filter division list
+  filterCircleList: any;
+  filterDivisionList: any;
+  filterRangeList: any;
+  slideOverWidth: any = "25%";
 
   queryOptions: QueryParam = {
     searchBy: this.searchBy,
@@ -128,13 +143,6 @@ export class SaplingManagementComponent implements OnInit {
       },
     ],
   };
-
-  selectedRanges: any;
-
-  // filter division list
-  filterCircleList: any;
-  filterDivisionList: any;
-  filterRangeList: any;
 
   constructor(
     private saplingService: SaplingServiceService,
@@ -349,19 +357,14 @@ export class SaplingManagementComponent implements OnInit {
     this.adminId = this.authService.getAdminId();
     this.roleId = this.authService.getAdminRoleID();
 
-   
     this.loadTableData();
 
     // this.getCircleList();
- 
   }
-
- 
 
   filterIcon(event: any) {
     this.getCircleList();
     if (this.roleId != 3) {
-      
       this.getAdminDetails();
     }
 
@@ -369,8 +372,7 @@ export class SaplingManagementComponent implements OnInit {
     this.circleFilter = this.circleFilter;
     this.divisionFilter = this.divisionFilter;
     this.rangeFilter = this.rangeFilter;
-    this.cdr.detectChanges()
-     
+    this.cdr.detectChanges();
 
     if (!this.isFilterEdit && this.roleId == 3) {
       this.getCircleList();
@@ -412,20 +414,26 @@ export class SaplingManagementComponent implements OnInit {
   }
 
   onSelecCircleFilter(circle: any) {
-    
     this.circleFilter = circle.valuekey;
-    this.divisionFilter = ''
-    this.rangeFilter = ''
+    this.divisionFilter = "";
+    this.rangeFilter = "";
     this.setDivisionList(circle.valuekey);
-
-    console.log("circle select", circle.valuekey, this.circleFilter,this.queryOptions);
-
   }
 
   onSelectDivisionFilter(division: any) {
-    this.divisionFilter = division.valuekey
-    this.rangeFilter = ''
+    this.divisionFilter = division.valuekey;
+    this.rangeFilter = "";
     this.setRangeList(division.valuekey);
+  }
+
+  onSelectRangeFilter(event: any) {
+    this.rangeFilter = event.valuekey;
+  }
+
+  onSubmit() {
+    this.isFilterEdit = true;
+    this.isSlideOverOpen = false;
+    this.loadTableData();
   }
 
   getCircleList() {
@@ -437,10 +445,6 @@ export class SaplingManagementComponent implements OnInit {
       this.filterCircleList = circleList;
       this.cdr.detectChanges();
     });
-  }
-
-  onSelectRangeFilter(event: any) {
-    this.rangeFilter = event.valuekey
   }
 
   setRangeList(division: string) {
@@ -466,10 +470,8 @@ export class SaplingManagementComponent implements OnInit {
         this.filterDivisionList = divisionalList;
       });
   }
-
-  onCircleSelect(event: any) {
-    this.setDivisionList(event.valuekey);
-  }
+  
+ 
 
   tableOnSearch(event: any) {
     this.searchBy = event.target.value;
@@ -489,7 +491,7 @@ export class SaplingManagementComponent implements OnInit {
 
   getAdminDetails() {
     this.adminService.getDFODetails(this.adminId).subscribe((data: any) => {
-      this.divisionFilter = data.adminsDetail.workLocationDistrict
+      this.divisionFilter = data.adminsDetail.workLocationDistrict;
       this.circleFilter = data.adminsDetail.workLocationCircle;
       this.setDivisionList(this.circleFilter);
       this.setRangeList(this.divisionFilter);
@@ -507,21 +509,34 @@ export class SaplingManagementComponent implements OnInit {
     this.isFilterEdit = false;
     this.isSlideOverOpen = false;
     this.resetQueryParams(this.roleId);
-    this.loadTableData()
+    this.loadTableData();
   }
   closeSlideOver() {
     this.isSlideOverOpen = false;
+    if (!this.isFilterEdit) {
+      this.resetQueryParams(this.roleId);
+    }
   }
 
-  
-  onSubmit() {
-    this.isFilterEdit = true;
-    this.isSlideOverOpen = false;
-    this.loadTableData();
+  @HostListener("window:resize", ["$event"])
+  onResize(event: any) {
+    this.adjustSlideOverWidth(window.innerWidth);
   }
+
+  adjustSlideOverWidth(windowWidth: number) {
+    if (windowWidth >= 1200) {
+      this.slideOverWidth = "25%";
+    } else if (windowWidth >= 992) {
+      this.slideOverWidth = "35%";
+    } else if (windowWidth >= 768) {
+      this.slideOverWidth = "45%";
+    } else {
+      this.slideOverWidth = "50%";
+    }
+  }
+
 
   resetQueryParams(roleId: number) {
-
     switch (roleId) {
       case 3:
         this.limit = 10;
@@ -551,13 +566,13 @@ export class SaplingManagementComponent implements OnInit {
         this.tabRoleId = 2;
         this.autoApprove = false;
         this.searchBy = "";
-        this.circleFilter=""
-        this.divisionFilter =""
-        this.rangeFilter=''
+        this.circleFilter = "";
+        this.divisionFilter = "";
+        this.rangeFilter = "";
         this.columnlist = this.getDefaultColumnList(); // column list for 'Request' tab
         this.loadTableData();
         this.isSlideOverOpen = false;
-        this.cdr.detectChanges()
+        this.cdr.detectChanges();
 
         break;
       case "DFO Request":
@@ -567,13 +582,13 @@ export class SaplingManagementComponent implements OnInit {
         this.tabRoleId = 1;
         this.autoApprove = false;
         this.searchBy = "";
-        this.circleFilter=""
-        this.divisionFilter =""
-        this.rangeFilter=''
+        this.circleFilter = "";
+        this.divisionFilter = "";
+        this.rangeFilter = "";
         this.columnlist = this.getDefaultColumnList(); // column list for 'Request' tab
         this.loadTableData();
         this.isSlideOverOpen = false;
-        this.cdr.detectChanges()
+        this.cdr.detectChanges();
 
         break;
       case "Transfer to Ro":
@@ -583,13 +598,13 @@ export class SaplingManagementComponent implements OnInit {
         this.tabRoleId = 0;
         this.autoApprove = false;
         this.searchBy = "";
-        this.circleFilter=""
-        this.divisionFilter =""
-        this.rangeFilter=''
+        this.circleFilter = "";
+        this.divisionFilter = "";
+        this.rangeFilter = "";
         this.columnlist = this.getDefaultColumn(); // column list for 'Transfer to Ro' tab
         this.loadTableData();
         this.isSlideOverOpen = false;
-        this.cdr.detectChanges()
+        this.cdr.detectChanges();
 
         break;
       case "Approved":
@@ -599,13 +614,13 @@ export class SaplingManagementComponent implements OnInit {
         this.tabRoleId = 0;
         this.autoApprove = false;
         this.searchBy = "";
-        this.circleFilter=""
-        this.divisionFilter =""
-        this.rangeFilter=''
+        this.circleFilter = "";
+        this.divisionFilter = "";
+        this.rangeFilter = "";
         this.columnlist = this.getApprovedColumnList(); //column list for 'Approved' tab
         this.loadTableData();
         this.isSlideOverOpen = false;
-        this.cdr.detectChanges()
+        this.cdr.detectChanges();
 
         break;
       case "Rejected":
@@ -615,13 +630,13 @@ export class SaplingManagementComponent implements OnInit {
         this.tabRoleId = 0;
         this.autoApprove = false;
         this.searchBy = "";
-        this.circleFilter=""
-        this.divisionFilter =""
-        this.rangeFilter=''
+        this.circleFilter = "";
+        this.divisionFilter = "";
+        this.rangeFilter = "";
         this.columnlist = this.getRejectedColumnList(); //column list for 'Rejected' tab
         this.loadTableData();
         this.isSlideOverOpen = false;
-        this.cdr.detectChanges()
+        this.cdr.detectChanges();
 
         break;
       case "Auto Approved":
@@ -632,13 +647,13 @@ export class SaplingManagementComponent implements OnInit {
         this.tabRoleId = 0;
         this.autoApprove = true;
         this.searchBy = "";
-        this.circleFilter=""
-        this.divisionFilter =""
-        this.rangeFilter=''
+        this.circleFilter = "";
+        this.divisionFilter = "";
+        this.rangeFilter = "";
         this.columnlist = this.getDefaultColumn(); // column list for 'Auto Approved' tab
         this.loadTableData();
         this.isSlideOverOpen = false;
-        this.cdr.detectChanges()
+        this.cdr.detectChanges();
         break;
       default:
         break;
@@ -772,7 +787,7 @@ export class SaplingManagementComponent implements OnInit {
     this.index = 0;
     this.searchBy = "";
     this.executedStatus = "Pending";
-    this.autoApprove = false
+    this.autoApprove = false;
     this.loadTableData();
   }
 }

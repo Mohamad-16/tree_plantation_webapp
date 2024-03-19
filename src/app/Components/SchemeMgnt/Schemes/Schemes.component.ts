@@ -70,6 +70,14 @@ export class SchemesComponent implements OnInit, OnDestroy {
     this.getSchemeTableData();
   }
 
+  closeSlideOver() {
+    this.isSlideOverOpen = false;
+    if (!this.isFilterEdit) {
+      this.resetQueryParams(this.roleId);
+    }
+  }
+
+
   filterIcon(event: any) {
     this.isSlideOverOpen = true;
   
