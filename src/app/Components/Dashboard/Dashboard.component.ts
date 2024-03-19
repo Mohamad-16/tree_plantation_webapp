@@ -1,6 +1,8 @@
 import { Component, OnInit } from "@angular/core";
 import { QueryParam } from "@app/Interface/QueryParams/query-param";
-import { ApiService } from "@app/api.service";
+import { AuthService } from "@app/Services/Common/auth.service";
+import { DashboardService } from "@app/Services/Dashboard/dashboard.service";
+import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
 
 @Component({
   selector: "dashboard-component, DashboardComponent",
@@ -12,19 +14,39 @@ export class DashboardComponent implements OnInit {
   totalSchemes:any;
   saplingsPlating:any;
   districtData:string ="";
-  schemeDistrict:string ="";
   loading: boolean = false;
 
-  constructor(public apiService: ApiService){}
+  constructor(public dashboardService: DashboardService, private authService: AuthService, private adminService: DfoService){}
   
-  ngOnInit() {
-    this.getList();
-    this.getScheme();
-    this.getSapling();
-    this.districtData = "Virudhunagar";
-    this.schemeDistrict = "VIRUDHUNAGAR";
-  }
+  async ngOnInit() {
+    try {
+        await this.setDefault();
+        await this.getList();
+        await this.getScheme();
+        await this.getSapling();
+    } catch (error) {
+        console.error('Error in ngOnInit:', error);
+    }
+}
 
+setDefault() {
+  return new Promise<void>((resolve, reject) => {
+      this.districtData = "";
+      const roleID = this.authService.getAdminRoleID();
+      const adminID = this.authService.getAdminId();
+      if (roleID != 3) {
+          this.adminService.getDFODetails(adminID).subscribe((data: any) => {
+              this.districtData = data.adminsDetail.workLocationDistrict;
+              resolve(); // Resolve when the district data is set
+          }, error => {
+              console.error('Error in setDefault:', error);
+              reject(error); // Reject if there's an error
+          });
+      } else {
+          resolve(); // Resolve immediately if roleID is 3
+      }
+  });
+}
 
   async getList(){
     
@@ -54,8 +76,17 @@ export class DashboardComponent implements OnInit {
             }
         ]
       } 
-      const totalDtata = await this.apiService.getTotalUsers(totalUserData);
-      this.totalUsers = totalDtata.total;
+      this.dashboardService.getTotalUsers(totalUserData).subscribe(
+        response => {
+          // Handle successful response here
+          this.totalUsers = response.total;
+        },
+        error => {
+          // Handle error here
+          console.error(error);
+          
+        }
+      );
     } catch (error) {
       console.error('Error fetching tatal user data:', error);
     }
@@ -70,7 +101,7 @@ export class DashboardComponent implements OnInit {
                 "tableName": "schemes",
                 "fieldName": "district",
                 "operator": "like",
-                "fieldValue": this.schemeDistrict     // if super admin -> fieldValue ="" , if dfo -> pass dfo district 
+                "fieldValue": this.districtData     // if super admin -> fieldValue ="" , if dfo -> pass dfo district 
             },
             {
                 "tableName": "schemes",
@@ -86,9 +117,17 @@ export class DashboardComponent implements OnInit {
             }      
         ]
       }  //  get data at total 
-      const schemeTotal = await this.apiService.getTotalSchemes(totalScheme);
-      
-      this.totalSchemes = schemeTotal.total;
+      this.dashboardService.getTotalSchemes(totalScheme).subscribe(
+        response => {
+          // Handle successful response here
+          this.totalSchemes = response.total;
+        },
+        error => {
+          // Handle error here
+          console.error(error);
+          
+        }
+      )
     } catch (error) {
       console.error('Error total schemes list:', error);
     }
@@ -98,8 +137,17 @@ export class DashboardComponent implements OnInit {
         "index": 0,
         "limit": 1000
       } 
-      const saplingCount = await this.apiService.getSaplingPlanted(saplingData);
-      this.saplingsPlating = saplingCount.total;
+      this.dashboardService.getSaplingPlanted(saplingData).subscribe(
+        response => {
+          // Handle successful response here
+          this.saplingsPlating = response.total;
+        },
+        error => {
+          // Handle error here
+          console.error(error);
+          
+        }
+      )
     } catch (error) {
       console.error('Error fetching sapling planting list:', error);
     }
@@ -109,7 +157,17 @@ export class DashboardComponent implements OnInit {
   async getScheme(){
     try {
       this.loading = true;
-      this.dashBoardDetails = await this.apiService.getUpcomingschemes();
+      this.dashboardService.getUpcomingschemes(this.districtData).subscribe(
+        response => {
+          // Handle successful response here
+          this.dashBoardDetails = response;
+        },
+        error => {
+          // Handle error here
+          console.error(error);
+          
+        }
+      )
       this.loading = false;
     } catch (error) {
       console.error('Error fetching dashboard data:', error);
@@ -119,10 +177,22 @@ export class DashboardComponent implements OnInit {
   async getSapling(){
     try {
       this.loading = true;
-      this.schemesList = await this.apiService.getSaplingRequest();
+      this.dashboardService.getSaplingRequest(this.districtData).subscribe(
+        response => {
+          // Handle successful response here
+          this.schemesList = response;          
+        },
+        error => {
+          // Handle error here
+          console.error(error);
+          
+        }
+      )
       this.loading = false;
     } catch (error) {
       console.error('Error fetching schemes list:', error);
     }
   }
 }
+
+

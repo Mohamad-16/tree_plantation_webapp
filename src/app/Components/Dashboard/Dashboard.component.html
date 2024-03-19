@@ -78,7 +78,7 @@
               class="min-w-[143px] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-lg text-left font-semibold font-inter text-[18px] leading-[21.784090042114258px]">
               Upcoming Schemes
             </span>
-            <HmBadge text="{{dashBoardDetails?.schemeMonthListCount}} Schemes" size="sm" icon="false" variant="primary"
+            <HmBadge text="{{dashBoardDetails && dashBoardDetails.total}} Schemes" size="sm" icon="false" variant="primary"
               class="flex-row shrink-0 justify-center items-center"></HmBadge>
           </div>
           <span
@@ -160,7 +160,7 @@
               class="min-w-[126px] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-lg text-left font-semibold font-inter text-[18px] leading-[21.784090042114258px]">
               Saplings Request
             </span>
-            <HmBadge text="{{dashBoardDetails?.saplingRequsetCount}} Request" size="sm" icon="false" variant="secondary"
+            <HmBadge text="{{schemesList && schemesList.total}} Request" size="sm" icon="false" variant="secondary"
               class="flex-row shrink-0 justify-start items-center"></HmBadge>
           </div>
           <span

@@ -18,7 +18,9 @@ export class NurseryService {
   // Get nursery List
 
   getNurseryList(body: any): Observable<any> {
-    return this.http.post<any>(this.apiUrl + "nurseries/list", body);
+   
+
+    return this.http.post<any>(this.apiUrl + "webAdmin/nurseryList", body);
   }
 
   // Add nursery data
