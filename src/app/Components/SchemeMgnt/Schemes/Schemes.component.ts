@@ -43,57 +43,7 @@ import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SchemesComponent implements OnInit, OnDestroy {
-  onSelectRangeFilter(event: any) {
-    this.rangeFilter = event.valuekey;
-  }
-  onSelectDivisionFilter(event: any) {
-    this.rangeFilter = "";
-    this.divisionFilter = event.valuekey;
-    this.setRangeList(event.valuekey);
-  }
-  onSelecCircleFilter(event: any) {
-    this.divisionFilter = "";
-    this.rangeFilter = "";
-
-    this.circleFilter = event.valuekey;
-    this.setDivisionList(event.valuekey);
-  }
-  onSubmit() {
-    this.isFilterEdit = true;
-    this.isSlideOverOpen = false;
-    this.getSchemeTableData();
-  }
-  closeSlide(event: any) {
-    this.isFilterEdit = false;
-    this.isSlideOverOpen = false;
-    this.resetQueryParams(this.roleId);
-    this.getSchemeTableData();
-  }
-
-  closeSlideOver() {
-    this.isSlideOverOpen = false;
-    if (!this.isFilterEdit) {
-      this.resetQueryParams(this.roleId);
-    }
-  }
-
-  filterIcon(event: any) {
-    this.isSlideOverOpen = true;
-
-    this.circleFilter = this.circleFilter;
-    this.divisionFilter = this.divisionFilter;
-    this.rangeFilter = this.rangeFilter;
-    this.cdr.detectChanges();
-
-    if (this.roleId != 3) {
-      this.setDivisionList(this.circleFilter);
-    }
-
-    if (!this.isFilterEdit && this.roleId == 3) {
-      // this.resetQueryParams(this.roleId)
-      this.getCircleList();
-    }
-  }
+  
   // loader
   loading: boolean = false;
   roleHide: boolean = false;
@@ -1241,5 +1191,57 @@ export class SchemesComponent implements OnInit, OnDestroy {
 
   closeSlides() {
     this.isSlideOverOpen = false;
+  }
+
+  onSelectRangeFilter(event: any) {
+    this.rangeFilter = event.valuekey;
+  }
+  onSelectDivisionFilter(event: any) {
+    this.rangeFilter = "";
+    this.divisionFilter = event.valuekey;
+    this.setRangeList(event.valuekey);
+  }
+  onSelecCircleFilter(event: any) {
+    this.divisionFilter = "";
+    this.rangeFilter = "";
+
+    this.circleFilter = event.valuekey;
+    this.setDivisionList(event.valuekey);
+  }
+  onSubmit() {
+    this.isFilterEdit = true;
+    this.isSlideOverOpen = false;
+    this.getSchemeTableData();
+  }
+  closeSlide(event: any) {
+    this.isFilterEdit = false;
+    this.isSlideOverOpen = false;
+    this.resetQueryParams(this.roleId);
+    this.getSchemeTableData();
+  }
+
+  closeSlideOver() {
+    this.isSlideOverOpen = false;
+    if (!this.isFilterEdit) {
+      this.resetQueryParams(this.roleId);
+    }
+  }
+
+  filterIcon(event: any) {
+    this.isSlideOverOpen = true;
+
+    this.circleFilter = this.circleFilter;
+    this.divisionFilter = this.divisionFilter;
+    this.rangeFilter = this.rangeFilter;
+    this.cdr.detectChanges();
+
+    if (this.roleId != 3) {
+      this.setDivisionList(this.circleFilter);
+    }
+
+    if (!this.isFilterEdit && this.roleId == 3) {
+      // this.resetQueryParams(this.roleId)
+      this.getCircleList();
+    }
   }
 }
