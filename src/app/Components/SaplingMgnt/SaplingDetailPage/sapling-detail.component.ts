@@ -259,6 +259,12 @@ export class SaplingDetailComponent {
         // filePath: baseUrl + saplingData.attachment,
       },
     ];
+    const file1 = [
+      {
+        fileName: "Attachment 1",
+        filePath: saplingData.attachment,
+      },
+    ];
     // Assign values to form controls
     this.saplingDetailForm.setValue({
       saplingRequestId: saplingData?.saplingRequestId || "",
@@ -274,14 +280,9 @@ export class SaplingDetailComponent {
       fencings: fencings || null,
       requestedLatitude: saplingData?.requestedLatitude || null,
       requestedLongitude: saplingData?.requestedLongitude || null,
-      // attachment: saplingData?.attachment
-      //   ? {
-      //       fileName: "Attachment 1",
-      //       filePath: baseUrl + 'uploads/75e6780a-d80a-4e3c-be9b-f5451aed0b00.png',
-      //       // filePath: baseUrl + saplingData.attachment,
-      //     }
-      //   : null,
-      attachment: file,
+
+      attachment: saplingData?.attachment ? file1 : null,
+    
 
       nurseryId: saplingData?.nurseryId || "",
       requestedOn: requestedOn || "",
