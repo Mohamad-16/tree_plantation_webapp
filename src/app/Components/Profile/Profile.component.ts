@@ -330,7 +330,7 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
       delete editPayload.role;
       if (this.roleId == 3) {
         this.editSuperAdmin(editPayload, this.adminId);
-      } else {
+      } else if(this.roleId == 1) {
         this.editDFO(editPayload, this.adminId);
       }
     }

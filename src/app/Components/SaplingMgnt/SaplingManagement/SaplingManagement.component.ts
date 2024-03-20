@@ -366,7 +366,6 @@ export class SaplingManagementComponent implements OnInit {
         this.loadTableData();
       });
     }
-    this.loadTableData();
 
     // this.getCircleList();
     const tab = this.saplingService.getTabName();
@@ -374,11 +373,18 @@ export class SaplingManagementComponent implements OnInit {
       this.tabList.forEach((tabItem) => {
         if (tabItem.name === tab) {
           tabItem.current = true;
+
         } else {
           tabItem.current = false;
         }
       });
+      this.tabChange({name:tab})
     }
+    else{
+      this.loadTableData();
+
+    }
+    
   }
 
   filterIcon(event: any) {
