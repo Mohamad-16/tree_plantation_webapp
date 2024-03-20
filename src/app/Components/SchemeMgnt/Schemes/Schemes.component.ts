@@ -77,15 +77,14 @@ export class SchemesComponent implements OnInit, OnDestroy {
     }
   }
 
-
   filterIcon(event: any) {
     this.isSlideOverOpen = true;
-  
+
     this.circleFilter = this.circleFilter;
     this.divisionFilter = this.divisionFilter;
     this.rangeFilter = this.rangeFilter;
-    this.cdr.detectChanges()
-    
+    this.cdr.detectChanges();
+
     if (this.roleId != 3) {
       this.setDivisionList(this.circleFilter);
     }
@@ -183,7 +182,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
       isSorting: false,
     },
     {
-      type: "multiActionIcon",
+      type: "multiActionIconNew",
       columnName: "Action",
       dataField: "multiIcon",
       isSorting: true,
@@ -223,10 +222,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
 
   isFilterEdit: boolean = false;
 
- 
-
   resetQueryParams(roleId: number) {
-
     switch (roleId) {
       case 3:
         this.limit = 10;
@@ -406,8 +402,8 @@ export class SchemesComponent implements OnInit, OnDestroy {
         value: item.circle,
       }));
       this.filterCircleList = circleList;
-      this.circleFilter = this.circleFilter
-      
+      this.circleFilter = this.circleFilter;
+
       this.cdr.detectChanges();
     });
   }
@@ -896,49 +892,49 @@ export class SchemesComponent implements OnInit, OnDestroy {
         item.schemeSaplingId !== schemeSaplingId
     );
 
-    if (event.type === "delete") {
-      if (schemeSaplingId !== 0) {
-        this.schemesService
-          .deleteSchemesSapling(schemeSaplingId)
-          .pipe(
-            catchError((error) => {
-              console.error("Error deleting scheme:", error);
-              return throwError(error);
-            })
-          )
-          .subscribe(
-            (response: any) => {
-              if (response && response["error"] === false) {
+    if (this.saplingEditList.length === 0) {
+      if (event.type === "delete") {
+        if (schemeSaplingId !== 0) {
+          this.schemesService
+            .deleteSchemesSapling(schemeSaplingId)
+            .pipe(
+              catchError((error) => {
+                console.error("Error deleting scheme:", error);
+                return throwError(error);
+              })
+            )
+            .subscribe(
+              (response: any) => {
+                if (response && response["error"] === false) {
+                  this.alertService.show(
+                    "successNew",
+                    "topCenter",
+                    "Scheme deleted successfully",
+                    3000
+                  );
+
+                  this.querySchemeSaplingList.filters[0].fieldValue =
+                    this.schemesForm.value.schemeId;
+                  this.getSchemeSablingList(this.querySchemeSaplingList);
+                }
+              },
+              (error) => {
+                console.error("Error deleting scheme:", error);
                 this.alertService.show(
-                  "successNew",
+                  "dangerNew",
                   "topCenter",
-                  "Scheme deleted successfully",
+                  "Failed to delete scheme sapling. Try again.",
                   3000
                 );
-
-                this.querySchemeSaplingList.filters[0].fieldValue =
-                  this.schemesForm.value.schemeId;
-                this.getSchemeSablingList(this.querySchemeSaplingList);
               }
-            },
-            (error) => {
-              console.error("Error deleting scheme:", error);
-              this.alertService.show(
-                "dangerNew",
-                "topCenter",
-                "Failed to delete scheme sapling. Try again.",
-                3000
-              );
-            }
-          );
-      } else {
-        this.schemesSaplingDataList = updatedList;
-        this.getSaplingDropDownList();
+            );
+        } else {
+          this.schemesSaplingDataList = updatedList;
+          this.getSaplingDropDownList();
 
-        this.cdr.detectChanges();
-      }
-    } else if (event.type === "edit") {
-      if (this.saplingEditList.length === 0) {
+          this.cdr.detectChanges();
+        }
+      } else if (event.type === "edit") {
         this.initSaplingListForm();
 
         this.saplingEditList = {
@@ -969,14 +965,22 @@ export class SchemesComponent implements OnInit, OnDestroy {
         this.setValuesToNoSaplingform();
         // this.checkNosaplingError();
         this.cdr.detectChanges();
-      } else {
-        this.alertService.show(
-          "warningNew",
-          "topCenter",
-          "At a time one sapling can be edit.",
-          3000
-        );
+        // } else {
+        //   this.alertService.show(
+        //     "warningNew",
+        //     "topCenter",
+        //     "At a time one sapling can be edit.",
+        //     3000
+        //   );
+        // }
       }
+    } else {
+      this.alertService.show(
+        "warningNew",
+        "topCenter",
+        "At a time one sapling can be edit.",
+        3000
+      );
     }
   }
 
@@ -1102,42 +1106,41 @@ export class SchemesComponent implements OnInit, OnDestroy {
       this.querySchemeSaplingList.filters[0].fieldValue = schemeId;
       this.getSchemeSablingList(this.querySchemeSaplingList);
     } else if (event.type == "delete") {
-      
-      if(event.conformation.isConfirmed == true){
+      if (event.conformation.isConfirmed == true) {
         this.isEditScenario = true;
 
-      const queryDeleteParams = {
-        updated_by: this.adminId,
-        updated_on: this.commonService.getCurrentDateTime(1),
-        is_deleted: true,
-      };
-      this.loading = true;
+        const queryDeleteParams = {
+          updated_by: this.adminId,
+          updated_on: this.commonService.getCurrentDateTime(1),
+          is_deleted: true,
+        };
+        this.loading = true;
 
-      this.schemesService
-        .deleteSchemes(queryDeleteParams, schemeId)
-        .subscribe((response: any) => {
-          this.loading = false;
-          if (response && response["error"] === false) {
-            this.limit = 10;
-            this.index = 0;
-            this.searchBy = "";
-            this.getSchemeTableData();
+        this.schemesService
+          .deleteSchemes(queryDeleteParams, schemeId)
+          .subscribe((response: any) => {
+            this.loading = false;
+            if (response && response["error"] === false) {
+              this.limit = 10;
+              this.index = 0;
+              this.searchBy = "";
+              this.getSchemeTableData();
 
-            this.alertService.show(
-              "successNew",
-              "topCenter",
-              "Scheme deleted successfully",
-              3000
-            );
-          } else if (response && response["error"] === true) {
-            this.alertService.show(
-              "dangerNew",
-              "topCenter",
-              "Failed to delete scheme. Try again.",
-              3000
-            );
-          }
-        });
+              this.alertService.show(
+                "successNew",
+                "topCenter",
+                "Scheme deleted successfully",
+                3000
+              );
+            } else if (response && response["error"] === true) {
+              this.alertService.show(
+                "dangerNew",
+                "topCenter",
+                "Failed to delete scheme. Try again.",
+                3000
+              );
+            }
+          });
       }
     }
   }
@@ -1151,7 +1154,6 @@ export class SchemesComponent implements OnInit, OnDestroy {
 
   // In auto completed component sapling name notfound
   nodataFound(event: any) {
-
     this.isNoSaplingNameFound = event.notFound;
     if (event["notFound"] == true) {
       this.saplingListForm.controls["saplingName"].setValue("");

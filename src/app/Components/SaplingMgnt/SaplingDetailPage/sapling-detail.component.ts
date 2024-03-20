@@ -91,7 +91,7 @@ export class SaplingDetailComponent {
       fencings: [""],
       requestedLatitude: [],
       requestedLongitude: [],
-      attachment: [""],
+      attachment: [],
       nurseryId: [""],
       requestedOn: [],
       assignedTo: [""],
@@ -252,7 +252,13 @@ export class SaplingDetailComponent {
 
     const waterFacilitys = saplingData.waterFacility ? "Yes" : "No";
     const fencings = saplingData.fencing ? "Yes" : "No";
-
+    const file = [
+      {
+        fileName: "Attachment 1",
+        filePath: "uploads/75e6780a-d80a-4e3c-be9b-f5451aed0b00.png",
+        // filePath: baseUrl + saplingData.attachment,
+      },
+    ];
     // Assign values to form controls
     this.saplingDetailForm.setValue({
       saplingRequestId: saplingData?.saplingRequestId || "",
@@ -268,12 +274,15 @@ export class SaplingDetailComponent {
       fencings: fencings || null,
       requestedLatitude: saplingData?.requestedLatitude || null,
       requestedLongitude: saplingData?.requestedLongitude || null,
-      attachment: saplingData?.attachment
-        ? {
-            fileName: "Attachment 1",
-            filePath: baseUrl + saplingData.attachment,
-          }
-        : null,
+      // attachment: saplingData?.attachment
+      //   ? {
+      //       fileName: "Attachment 1",
+      //       filePath: baseUrl + 'uploads/75e6780a-d80a-4e3c-be9b-f5451aed0b00.png',
+      //       // filePath: baseUrl + saplingData.attachment,
+      //     }
+      //   : null,
+      attachment: file,
+
       nurseryId: saplingData?.nurseryId || "",
       requestedOn: requestedOn || "",
       assignedTo: saplingData?.assignedTo || "",
@@ -340,7 +349,6 @@ export class SaplingDetailComponent {
         saplingData?.adminsLastName || ""
       }`,
     });
-
     this.setBadgeValue(saplingData.executedStatus);
     this.cdr.detectChanges();
   }
