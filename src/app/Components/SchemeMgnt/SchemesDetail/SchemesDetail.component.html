@@ -42,50 +42,50 @@
             </div>
 
 
-            <div
-              class="gap-[15px] flex flex-col w-[100%] min-h-[19px] lt-sm:h-fit justify-start items-center self-stretch">
-              <div class="w-[100%]">
-                <HmLabel text="Schemes Image" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
-                  [textColor]="headerTextColor"></HmLabel>
-                <HmImage radius="none" mxauto="" objectFit="cover" height="120px" class="min-w-[300px]"
-                  formControlName="profileImage"></HmImage>
-              </div>
-
               <div
-                class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap justify-start items-start self-stretch">
+                class="gap-[15px] flex flex-col w-[100%] min-h-[19px] lt-sm:h-fit justify-start items-center self-stretch">
+                <div class="w-[100%]">
+                  <HmLabel text="Schemes Image" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+                    [textColor]="headerTextColor"></HmLabel>
+                  <HmImage radius="none" mxauto="" objectFit="cover" height="120px" class="min-w-[300px]"
+                    formControlName="profileImage"></HmImage>
+                </div>
 
-                <LabelText [gap]="labeGap" class="w-[100%]" [labelHeaderText]="'Scheme Name'"
-                  [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                  [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize" formControlName="schemeName">
-                </LabelText>
-
-
-        
                 <div
                   class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap justify-start items-start self-stretch">
 
-                  <LabelText [gap]="labeGap" class="w-[198px]" [labelHeaderText]="'Scheme Start Date'"
+                  <LabelText [gap]="labeGap" class="w-[100%]" [labelHeaderText]="'Scheme Name'"
                     [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                    [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor"
-                    [fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="schemeStartDate">
+                    [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
+                    [fontSize]="labelTextFontSize" formControlName="schemeName">
                   </LabelText>
 
-                  <LabelText [gap]="labeGap" class="w-[198px]" [labelHeaderText]="'Scheme Start Time'"
-                    [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                    [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor"
-                    [fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="schemeStartTime">
-                  </LabelText>
 
-                  <LabelText [gap]="labeGap" class="w-[198px]" [labelHeaderText]="'Scheme End Time'"
-                    [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
-                    [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor"
-                    [fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="schemeEndTime">
-                  </LabelText>
+          
+                  <div
+                    class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap justify-start items-start self-stretch">
+
+                    <LabelText [gap]="labeGap" class="w-[198px]" [labelHeaderText]="'Scheme Start Date'"
+                      [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
+                      [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor"
+                      [fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="schemeStartDate">
+                    </LabelText>
+
+                    <LabelText [gap]="labeGap" class="w-[198px]" [labelHeaderText]="'Scheme Start Time'"
+                      [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
+                      [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor"
+                      [fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="schemeStartTime">
+                    </LabelText>
+
+                    <LabelText [gap]="labeGap" class="w-[198px]" [labelHeaderText]="'Scheme End Time'"
+                      [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
+                      [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor"
+                      [fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize" formControlName="schemeEndTime">
+                    </LabelText>
+                  </div>
                 </div>
-              </div>
 
-            </div>
+              </div>
 
           </div>
 

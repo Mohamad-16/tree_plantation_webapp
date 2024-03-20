@@ -37,14 +37,16 @@
             handleRowCheckboxChange($event.data, $event.isChecked)
           "></HmTable>
         <HmLoader *ngIf="loading" [isLoading]="loading"></HmLoader>
-        <HmPagination  *ngIf="total>0"    [total]="total" [pageList]="pageList"[activePerPage]='limit'
-          class="flex-row shrink-0 justify-between items-center self-stretch" leftText="Previous" rightText="Next"(onPageChange)="onPerpagechange($event)"
-          paginationVariant="primary" variant="secondary" (onPageEvent)="pageOnChange($event)"></HmPagination>
+        <HmPagination *ngIf="total>0" [total]="total" [pageList]="pageList" [activePerPage]='limit'
+          class="flex-row shrink-0 justify-between items-center self-stretch" leftText="Previous" rightText="Next"
+          (onPageChange)="onPerpagechange($event)" paginationVariant="primary" variant="secondary"
+          (onPageEvent)="pageOnChange($event)"></HmPagination>
       </div>
     </div>
   </div>
 
-  <HmSlideOver *ngIf="isSlideOverOpen" [slideOverWidth]="slideOverWidth" [overflow]="''" (closeSlide)="closeSlideOver()">
+  <HmSlideOver *ngIf="isSlideOverOpen" [slideOverWidth]="slideOverWidth" [overflow]="''"
+    (closeSlide)="closeSlideOver()">
     <div class="flex flex-col w-full min-h-full justify-start items-start bg-base-white bg-[#ffffffff]">
       <div
         class="flex flex-row w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start pl-[12px] pr-[12px] pt-[24px] pb-[12px] bg-success-25 bg-[#e2fbed]">
@@ -61,12 +63,12 @@
 
       <div class="bg-white pl-[12px] pr-[12px] transform transition-all py-7 sm:max-w-lg sm:w-full">
         <HmDropdown label="Circle" placeHolder="Select Circle" class="w-full py-3 text-gray-500" [value]="circleFilter"
-          [listDisplayKey]="'value'" [listValueKey]="'key'"[disable]="roleId !== 3" [dataList]="filterCircleList" 
+          [listDisplayKey]="'value'" [listValueKey]="'key'" [disable]="roleId !== 3" [dataList]="filterCircleList"
           (onSelect)="onSelecCircleFilter($event)"></HmDropdown>
         <div class="py-1"></div>
-        <HmDropdown label="Division" placeHolder="Select Division"[disable]="roleId !== 3" class="w-full py-3 text-gray-500"
-          [value]="divisionFilter" [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="filterDivisionList"
-          (onSelect)="onSelectDivisionFilter($event)"></HmDropdown>
+        <HmDropdown label="Division" placeHolder="Select Division" [disable]="roleId !== 3"
+          class="w-full py-3 text-gray-500" [value]="divisionFilter" [listDisplayKey]="'value'" [listValueKey]="'key'"
+          [dataList]="filterDivisionList" (onSelect)="onSelectDivisionFilter($event)"></HmDropdown>
 
         <div class="py-1"></div>
         <HmDropdown label="Range" placeHolder="Select Range" class="w-full py-3 text-gray-500" [value]="rangeFilter"

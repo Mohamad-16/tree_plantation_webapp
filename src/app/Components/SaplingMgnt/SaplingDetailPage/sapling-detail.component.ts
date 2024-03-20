@@ -11,6 +11,8 @@ import { ValidateService } from "@app/Services/Common/validate.service";
 import { ApiService } from "@app/api.service";
 import { TimeFormatService } from "@app/Services/Common/time-formate.service";
 import { environment } from "environments/environment";
+import { fileUploadDownload } from "@app/Interface/Common/fileUploadDownload";
+import { FileDownloaderService } from "@app/Services/Common/file-downloader.service";
 
 @Component({
   selector: "app-sapling-detail",
@@ -18,7 +20,6 @@ import { environment } from "environments/environment";
   styleUrls: ["./sapling-detail.component.css"],
 })
 export class SaplingDetailComponent {
-
   // title style
   headerFontSize: string = "sm";
   headerFontWeight: string = "600";
@@ -65,7 +66,8 @@ export class SaplingDetailComponent {
     private validService: ValidateService,
     private authservice: AuthService,
     private timeFormat: TimeFormatService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private fileDownloader: FileDownloaderService
   ) {}
 
   ngOnInit(): void {
@@ -102,7 +104,7 @@ export class SaplingDetailComponent {
       saplingTotalCount: [],
       autoApproved: [],
       plantingDate: [],
-      noOfLikes: [],
+      noOfLikes: [0],
       landType: [""],
       advSaplingList: [""],
       rejectedResaon: [""],
@@ -137,13 +139,16 @@ export class SaplingDetailComponent {
       longtitude: [],
       owner: [""],
       userType: [""],
-      first_name: [''],
-      role:[''],
-      last_name:[''],
-      circle:[''],
-      division:[''],
-      ranges:[''],
-      planting_images:[['']]
+      first_name: [""],
+      role: [""],
+      last_name: [""],
+      circle: [""],
+      division: [""],
+      ranges: [""],
+      planting_images: [[""]],
+      departmentId: [""],
+      roFullName: [""],
+      approvedName: [""],
     });
   }
 
@@ -151,7 +156,6 @@ export class SaplingDetailComponent {
     const baseUrl = environment.imageApiUrl;
     return `${baseUrl}/ ${image}`;
   }
-
 
   breadCrumbList = [
     {
@@ -242,100 +246,103 @@ export class SaplingDetailComponent {
       : "";
     const baseUrl = environment.imageApiUrl;
 
-
-
-
-
-
     const profileImageUrl = saplingData.photo
       ? baseUrl + saplingData.photo
       : "assets/forest1.png"; // Concatenate with baseUrl if necessary
 
-
-      const waterFacilitys= saplingData.waterFacility ? 'Yes' : 'No';
-      const fencings = saplingData.fencing ? 'Yes' : 'No';
-
-
-
-
-
+    const waterFacilitys = saplingData.waterFacility ? "Yes" : "No";
+    const fencings = saplingData.fencing ? "Yes" : "No";
 
     // Assign values to form controls
     this.saplingDetailForm.setValue({
-      saplingRequestId: saplingData.saplingRequestId || "",
-      userId: saplingData.userId || "",
-      eventName: saplingData.eventName || "",
-      eventStartDate: eventStartDate,
-      eventEndDate: eventEndDate,
-      eventStartTime: eventStartTimeValue,
-      eventEndTime: eventEndTimeValue,
-      location: saplingData.location || "",
-      landAvailablity: saplingData.landAvailablity || null,
-      waterFacilitys: waterFacilitys ,
-      fencings: fencings,
-      requestedLatitude: saplingData.requestedLatitude || null,
-      requestedLongitude: saplingData.requestedLongitude || null,
-      attachment: saplingData.attachment || null,
-      nurseryId: saplingData.nurseryId || "",
-      requestedOn: requestedOn,
-      assignedTo: saplingData.assignedTo || "",
-      executedStatus: saplingData.executedStatus || "",
-      approvedBy: saplingData.approvedBy || "",
-      approvedOn: approvedOn,
-      collectedDate: collecteddate,
-      currentBooking: saplingData.currentBooking || false,
-      description: saplingData.description || "",
-      saplingTotalCount: saplingData.saplingTotalCount || 0,
-      autoApproved: saplingData.autoApproved || false,
-      plantingDate: plantingDate,
-      noOfLikes: saplingData.noOfLikes || 0,
-      landType: saplingData.landType || "",
-      advSaplingList: saplingData.advSaplingList || null,
-      rejectedResaon: saplingData.rejectedResaon || null,
-      userTypeId: saplingData.userTypeId || "",
-      fullName: saplingData.fullName || "",
-      lastName: saplingData.lastName || null,
-      gender: saplingData.gender || "",
-      dateOfBirth: saplingData.dateOfBirth || null,
-      emailId: saplingData.emailId || "",
-      mobileNumber: saplingData.mobileNumber || "",
-      addressLine1: saplingData.addressLine1 || "",
-      addressLine2: saplingData.addressLine2 || "",
-      area: saplingData.area || "",
-      pincode: saplingData.pincode || "",
-      defaultLanguageCode: saplingData.defaultLanguageCode || null,
-      longitude: saplingData.longitude || null,
-      photo: profileImageUrl,
-      isActive: saplingData.isActive || false,
-      verifiedBy: saplingData.verifiedBy || null,
-      isDeleted: saplingData.isDeleted || false,
-      updatedBy: saplingData.updatedBy || null,
-      updatedOn: saplingData.updatedOn || null,
-      createdOn: saplingData.createdOn || null,
-      verifiedOn: saplingData.verifiedOn || null,
-      district: saplingData.district || "",
-      nurseryName: saplingData.nurseryName || "",
-      nurseryNameTamil: saplingData.nurseryNameTamil || "",
-      rangeOfficerId: saplingData.rangeOfficerId || "",
-      city: saplingData.city || "",
-      workLocationPincode: saplingData.workLocationPincode || "",
-      latitude: saplingData.latitude || null,
-      longtitude: saplingData.longtitude || null,
-      owner: saplingData.owner || "",
-      userType: saplingData.userType || "",
-      first_name: saplingData.first_name || '',
-      last_name: saplingData.last_name || '',
-      role: saplingData.role || '',
-      division: saplingData.division || '',
-      circle : saplingData.circle || '',
-      ranges : saplingData.ranges || '',
-      planting_images :    ['assets/forest1.png',"assets/forest1.png","assets/forest1.png"]
-
+      saplingRequestId: saplingData?.saplingRequestId || "",
+      userId: saplingData?.userId || "",
+      eventName: saplingData?.eventName || "",
+      eventStartDate: eventStartDate || "",
+      eventEndDate: eventEndDate || "",
+      eventStartTime: eventStartTimeValue || "",
+      eventEndTime: eventEndTimeValue || "",
+      location: saplingData?.location || "",
+      landAvailablity: saplingData?.landAvailablity || null,
+      waterFacilitys: waterFacilitys || null,
+      fencings: fencings || null,
+      requestedLatitude: saplingData?.requestedLatitude || null,
+      requestedLongitude: saplingData?.requestedLongitude || null,
+      attachment: saplingData?.attachment
+        ? {
+            fileName: "Attachment 1",
+            filePath: baseUrl + saplingData.attachment,
+          }
+        : null,
+      nurseryId: saplingData?.nurseryId || "",
+      requestedOn: requestedOn || "",
+      assignedTo: saplingData?.assignedTo || "",
+      executedStatus: saplingData?.executedStatus || "",
+      approvedBy: saplingData?.approvedBy || "",
+      approvedOn: approvedOn || "",
+      collectedDate: collecteddate || "",
+      currentBooking: saplingData?.currentBooking || false,
+      description: saplingData?.description || "",
+      saplingTotalCount: saplingData?.saplingTotalCount || 0,
+      autoApproved: saplingData?.autoApproved || false,
+      plantingDate: plantingDate || "",
+      noOfLikes: saplingData?.noOfLikes || 0,
+      landType: saplingData?.landType || "",
+      advSaplingList: saplingData?.advSaplingList || null,
+      rejectedResaon: saplingData?.rejectedResaon || null,
+      userTypeId: saplingData?.userTypeId || "",
+      fullName: saplingData?.fullName || "",
+      lastName: saplingData?.lastName || null,
+      gender: saplingData?.gender || "",
+      dateOfBirth: saplingData?.dateOfBirth || null,
+      emailId: saplingData?.emailId || "",
+      mobileNumber: saplingData?.mobileNumber || "",
+      addressLine1: saplingData?.addressLine1 || "",
+      addressLine2: saplingData?.addressLine2 || "",
+      area: saplingData?.area || "",
+      pincode: saplingData?.pincode || "",
+      defaultLanguageCode: saplingData?.defaultLanguageCode || null,
+      longitude: saplingData?.longitude || null,
+      photo: profileImageUrl || "",
+      isActive: saplingData?.isActive || false,
+      verifiedBy: saplingData?.verifiedBy || null,
+      isDeleted: saplingData?.isDeleted || false,
+      updatedBy: saplingData?.updatedBy || null,
+      updatedOn: saplingData?.updatedOn || null,
+      createdOn: saplingData?.createdOn || null,
+      verifiedOn: saplingData?.verifiedOn || null,
+      district: saplingData?.district || "",
+      nurseryName: saplingData?.nurseryName || "",
+      nurseryNameTamil: saplingData?.nurseryNameTamil || "",
+      rangeOfficerId: saplingData?.rangeOfficerId || "",
+      city: saplingData?.city || "",
+      workLocationPincode: saplingData?.workLocationPincode || "",
+      latitude: saplingData?.latitude || null,
+      longtitude: saplingData?.longtitude || null,
+      owner: saplingData?.owner || "",
+      userType: saplingData?.userType || "",
+      first_name: saplingData?.first_name || "",
+      last_name: saplingData?.last_name || "",
+      role: saplingData?.role || "",
+      division: saplingData?.division || "",
+      circle: saplingData?.circle || "",
+      ranges: saplingData?.ranges || "",
+      planting_images: [
+        "assets/forest1.png",
+        "assets/forest1.png",
+        "assets/forest1.png",
+      ],
+      departmentId: saplingData?.departmentId || "",
+      roFullName: `${saplingData?.first_name || ""} ${
+        saplingData?.last_name || ""
+      }`,
+      approvedName: `${saplingData?.adminsFirstName || ""} ${
+        saplingData?.adminsLastName || ""
+      }`,
     });
 
     this.setBadgeValue(saplingData.executedStatus);
     this.cdr.detectChanges();
-
   }
 
   setBadgeValue(executedStatus: string) {
@@ -365,10 +372,28 @@ export class SaplingDetailComponent {
 
   cancelOnClick(event: any) {
     this.router.navigate(["layout/saplingmanagement"]);
+    this.saplingService.removeSaplingId();
   }
-
-
   breadCrumbData(event: any) {
     this.router.navigate([event.href]);
+    if (event && event.name === "All Saplings") {
+      this.saplingService.removeSaplingId();
+    }
+  }
+
+  onFilePathClicked(file: fileUploadDownload): void {
+    const baseUrl = environment.imageApiUrl;
+    const fileUrl = baseUrl + file.filePath;
+    const filename = this.getFilenameFromUrl(fileUrl);
+
+    this.fileDownloader.downloadFile(fileUrl).subscribe((blob) => {
+      const link = document.createElement("a");
+      link.href = window.URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+    });
+  }
+  getFilenameFromUrl(url: string): string {
+    return url.substring(url.lastIndexOf("/") + 1);
   }
 }

@@ -14,17 +14,36 @@ import {
 })
 export class SaplingServiceService {
   private readonly saplingIdKey = "saplingId";
+  private readonly tabNameKey = "Name";
+  private tabDetails: boolean = false;
   private readonly apiUrl = environment.baseApiUrl;
   constructor(private http: HttpClient) {}
 
   setSaplingId(saplingId: any): void {
     localStorage.setItem(this.saplingIdKey, JSON.stringify(saplingId));
   }
+  setTabName(name: string): void {
+    sessionStorage.setItem(this.tabNameKey, JSON.stringify(name));
+  }
+
+  getTabName(): any {
+    const tabName = sessionStorage.getItem(this.tabNameKey);
+    return tabName ? JSON.parse(tabName) : null;
+  }
 
   getSaplingId(): any {
     const saplingId = localStorage.getItem(this.saplingIdKey);
     return saplingId ? JSON.parse(saplingId) : null;
   }
+
+  removeSaplingId(): void {
+    localStorage.removeItem(this.saplingIdKey);
+    this.tabDetails = true
+  }
+  getTabDetails(){
+   return this.tabDetails
+  }
+  
 
   getSaplingRequestTableData(payload: QueryParam): Observable<any> {
     return this.http
@@ -37,33 +56,36 @@ export class SaplingServiceService {
       );
   }
 
- 
-  
   multiApproval(payload: multiApproval): Observable<any> {
-    return this.http.post<any>(this.apiUrl + 'webAdmin/multiApproved', payload).pipe(
-      catchError(error => {
-        console.error('Error in multiApproval:', error);
-        return throwError(error);
-      })
-    );
+    return this.http
+      .post<any>(this.apiUrl + "webAdmin/multiApproved", payload)
+      .pipe(
+        catchError((error) => {
+          console.error("Error in multiApproval:", error);
+          return throwError(error);
+        })
+      );
   }
-  
+
   multiReject(payload: multiReject): Observable<any> {
-    return this.http.post<any>(this.apiUrl + 'webAdmin/multiRejected', payload).pipe(
-      catchError(error => {
-        console.error('Error in multiReject:', error);
-        return throwError(error);
-      })
-    );
+    return this.http
+      .post<any>(this.apiUrl + "webAdmin/multiRejected", payload)
+      .pipe(
+        catchError((error) => {
+          console.error("Error in multiReject:", error);
+          return throwError(error);
+        })
+      );
   }
-  
+
   multiTransfertoRO(payload: multiApproval): Observable<any> {
-    return this.http.post<any>(this.apiUrl + 'webAdmin/multiTransferToRO', payload).pipe(
-      catchError(error => {
-        console.error('Error in multiTransfertoRO:', error);
-        return throwError(error);
-      })
-    );
+    return this.http
+      .post<any>(this.apiUrl + "webAdmin/multiTransferToRO", payload)
+      .pipe(
+        catchError((error) => {
+          console.error("Error in multiTransfertoRO:", error);
+          return throwError(error);
+        })
+      );
   }
-  
 }

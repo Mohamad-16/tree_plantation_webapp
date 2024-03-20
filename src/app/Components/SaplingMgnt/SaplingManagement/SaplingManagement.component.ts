@@ -27,6 +27,8 @@ export class SaplingManagementComponent implements OnInit {
   adminId: number = 0;
   roleId: number = 0;
 
+  tabName: string = "RO Request";
+
   // table data
   //List of tabs
   tabList = [
@@ -357,9 +359,26 @@ export class SaplingManagementComponent implements OnInit {
     this.adminId = this.authService.getAdminId();
     this.roleId = this.authService.getAdminRoleID();
 
+    if (this.roleId != 3) {
+      this.adminService.getDFODetails(this.adminId).subscribe((data: any) => {
+        this.divisionFilter = data.adminsDetail.workLocationDistrict;
+        this.circleFilter = data.adminsDetail.workLocationCircle;
+        this.loadTableData();
+      });
+    }
     this.loadTableData();
 
     // this.getCircleList();
+    const tab = this.saplingService.getTabName();
+    if (tab && this.saplingService.getTabDetails()) {
+      this.tabList.forEach((tabItem) => {
+        if (tabItem.name === tab) {
+          tabItem.current = true;
+        } else {
+          tabItem.current = false;
+        }
+      });
+    }
   }
 
   filterIcon(event: any) {
@@ -470,8 +489,6 @@ export class SaplingManagementComponent implements OnInit {
         this.filterDivisionList = divisionalList;
       });
   }
-  
- 
 
   tableOnSearch(event: any) {
     this.searchBy = event.target.value;
@@ -482,6 +499,8 @@ export class SaplingManagementComponent implements OnInit {
     const saplingId = event?.saplingRequestId; // Using optional chaining in case event is undefined
     if (saplingId) {
       this.saplingService.setSaplingId(saplingId);
+      this.saplingService.setTabName(this.tabName);
+      // this.saplingService.setSaplingId({id :saplingId,tabName:event.name});
 
       this.router.navigate(["/layout/saplingDetail"]);
     } else {
@@ -535,7 +554,6 @@ export class SaplingManagementComponent implements OnInit {
     }
   }
 
-
   resetQueryParams(roleId: number) {
     switch (roleId) {
       case 3:
@@ -558,6 +576,9 @@ export class SaplingManagementComponent implements OnInit {
   }
 
   tabChange(event: any) {
+    this.tabName = event.name;
+    console.log(event.name, "name");
+
     switch (event.name) {
       case "RO Request":
         this.executedStatus = "Pending";
@@ -566,9 +587,11 @@ export class SaplingManagementComponent implements OnInit {
         this.tabRoleId = 2;
         this.autoApprove = false;
         this.searchBy = "";
-        this.circleFilter = "";
-        this.divisionFilter = "";
-        this.rangeFilter = "";
+        if (this.roleId == 3) {
+          this.circleFilter = "";
+          this.divisionFilter = "";
+          this.rangeFilter = "";
+        }
         this.columnlist = this.getDefaultColumnList(); // column list for 'Request' tab
         this.loadTableData();
         this.isSlideOverOpen = false;
@@ -582,9 +605,11 @@ export class SaplingManagementComponent implements OnInit {
         this.tabRoleId = 1;
         this.autoApprove = false;
         this.searchBy = "";
-        this.circleFilter = "";
-        this.divisionFilter = "";
-        this.rangeFilter = "";
+        if (this.roleId == 3) {
+          this.circleFilter = "";
+          this.divisionFilter = "";
+          this.rangeFilter = "";
+        }
         this.columnlist = this.getDefaultColumnList(); // column list for 'Request' tab
         this.loadTableData();
         this.isSlideOverOpen = false;
@@ -598,9 +623,11 @@ export class SaplingManagementComponent implements OnInit {
         this.tabRoleId = 0;
         this.autoApprove = false;
         this.searchBy = "";
-        this.circleFilter = "";
-        this.divisionFilter = "";
-        this.rangeFilter = "";
+        if (this.roleId == 3) {
+          this.circleFilter = "";
+          this.divisionFilter = "";
+          this.rangeFilter = "";
+        }
         this.columnlist = this.getDefaultColumn(); // column list for 'Transfer to Ro' tab
         this.loadTableData();
         this.isSlideOverOpen = false;
@@ -614,9 +641,11 @@ export class SaplingManagementComponent implements OnInit {
         this.tabRoleId = 0;
         this.autoApprove = false;
         this.searchBy = "";
-        this.circleFilter = "";
-        this.divisionFilter = "";
-        this.rangeFilter = "";
+        if (this.roleId == 3) {
+          this.circleFilter = "";
+          this.divisionFilter = "";
+          this.rangeFilter = "";
+        }
         this.columnlist = this.getApprovedColumnList(); //column list for 'Approved' tab
         this.loadTableData();
         this.isSlideOverOpen = false;
@@ -630,9 +659,11 @@ export class SaplingManagementComponent implements OnInit {
         this.tabRoleId = 0;
         this.autoApprove = false;
         this.searchBy = "";
-        this.circleFilter = "";
-        this.divisionFilter = "";
-        this.rangeFilter = "";
+        if (this.roleId == 3) {
+          this.circleFilter = "";
+          this.divisionFilter = "";
+          this.rangeFilter = "";
+        }
         this.columnlist = this.getRejectedColumnList(); //column list for 'Rejected' tab
         this.loadTableData();
         this.isSlideOverOpen = false;
@@ -647,9 +678,11 @@ export class SaplingManagementComponent implements OnInit {
         this.tabRoleId = 0;
         this.autoApprove = true;
         this.searchBy = "";
-        this.circleFilter = "";
-        this.divisionFilter = "";
-        this.rangeFilter = "";
+        if (this.roleId == 3) {
+          this.circleFilter = "";
+          this.divisionFilter = "";
+          this.rangeFilter = "";
+        }
         this.columnlist = this.getDefaultColumn(); // column list for 'Auto Approved' tab
         this.loadTableData();
         this.isSlideOverOpen = false;
