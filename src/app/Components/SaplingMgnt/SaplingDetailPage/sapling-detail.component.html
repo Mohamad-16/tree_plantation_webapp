@@ -318,8 +318,8 @@
 
                 <div class="flex flex-row gap-[20px]">
                   <div *ngFor="let image of saplingDetailForm.get('planting_images')?.value">
-                    <!-- <HmImage [radius]="'md'"   [objectFit]="'cover'" width="74px" height="74px" [src]="getImageUrl(image)" ></HmImage> -->
-                    <HmImage [radius]="'md'" [objectFit]="'cover'" width="74px" height="74px" [src]="image"></HmImage>
+                    <HmImage [radius]="'md'"   [objectFit]="'cover'" width="74px" height="74px" [src]="getImageUrl(image.filePath)" ></HmImage>
+                    <!-- <HmImage [radius]="'md'" [objectFit]="'cover'" width="74px" height="74px" [src]="image"></HmImage> -->
 
                   </div>
                 </div>
