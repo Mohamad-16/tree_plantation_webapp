@@ -150,7 +150,7 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
   this.profileForm.setValue({
     adminId: profileData.adminId,
     roleId: this.roleId,
-    role: profileData.roleId == 2 ? "DFO" : "Super Admin",
+    role: profileData.roleId == 1 ? "DFO" : "Super Admin",
     firstName: profileData.firstName,
     lastName: profileData.lastName || "",
     mobileNumber: profileData.mobileNumber,
