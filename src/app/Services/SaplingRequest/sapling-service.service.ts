@@ -40,6 +40,10 @@ export class SaplingServiceService {
     localStorage.removeItem(this.saplingIdKey);
     this.tabDetails = true
   }
+  removeTabName(): void {
+    sessionStorage.removeItem(this.tabNameKey);
+    this.tabDetails = true
+  }
   getTabDetails(){
    return this.tabDetails
   }

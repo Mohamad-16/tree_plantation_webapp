@@ -13,6 +13,7 @@ import { AuthService } from "@app/Services/Common/auth.service";
 import { AlertService } from "@app/Services/Common/alert.service";
 import { environment } from "environments/environment";
 import { LayoutService } from "@app/Services/Layout/layout.service";
+import { SaplingServiceService } from "@app/Services/SaplingRequest/sapling-service.service";
 
 @Component({
   selector: "layout-component, LayoutComponent",
@@ -42,7 +43,8 @@ export class LayoutComponent implements OnInit {
     public authService: AuthService,
     private layoutService: LayoutService,
     private cdr: ChangeDetectorRef,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private saplingService : SaplingServiceService
   ) {
     this.check();
   }
@@ -267,6 +269,7 @@ export class LayoutComponent implements OnInit {
   menuOnclick(event: any) {
     
     this.router.navigate([event.routerLink]);
+    this.saplingService.removeTabName()
   }
 
   getMenuData(event: any) {

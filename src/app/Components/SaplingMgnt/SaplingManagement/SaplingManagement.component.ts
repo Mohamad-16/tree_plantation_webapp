@@ -156,6 +156,43 @@ export class SaplingManagementComponent implements OnInit {
     private alertService: AlertService
   ) {}
 
+
+  ngOnInit() {
+    this.tabRoleId = 2;
+    this.executedStatus = "Pending";
+    this.columnlist = this.getDefaultColumnList();
+    this.adminId = this.authService.getAdminId();
+    this.roleId = this.authService.getAdminRoleID();
+
+    if (this.roleId != 3) {
+      this.adminService.getDFODetails(this.adminId).subscribe((data: any) => {
+        this.divisionFilter = data.adminsDetail.workLocationDistrict;
+        this.circleFilter = data.adminsDetail.workLocationCircle;
+        this.loadTableData();
+      });
+    }
+
+    // this.getCircleList();
+    const tab = this.saplingService.getTabName();
+    if (tab!=null && this.saplingService.getTabDetails()) {
+      this.tabList.forEach((tabItem) => {
+        if (tabItem.name === tab) {
+          tabItem.current = true;
+
+        } else {
+          tabItem.current = false;
+        }
+      });
+      this.tabChange({name:tab})
+    }
+    else{
+      this.loadTableData();
+      
+
+    }
+    
+  }
+
   // Function to get default column list
   getDefaultColumnList(): Column[] {
     const isDFO = this.authService.isAdmin();
@@ -350,41 +387,6 @@ export class SaplingManagementComponent implements OnInit {
         isSorting: false,
       },
     ];
-  }
-
-  ngOnInit() {
-    this.tabRoleId = 2;
-    this.executedStatus = "Pending";
-    this.columnlist = this.getDefaultColumnList();
-    this.adminId = this.authService.getAdminId();
-    this.roleId = this.authService.getAdminRoleID();
-
-    if (this.roleId != 3) {
-      this.adminService.getDFODetails(this.adminId).subscribe((data: any) => {
-        this.divisionFilter = data.adminsDetail.workLocationDistrict;
-        this.circleFilter = data.adminsDetail.workLocationCircle;
-        this.loadTableData();
-      });
-    }
-
-    // this.getCircleList();
-    const tab = this.saplingService.getTabName();
-    if (tab && this.saplingService.getTabDetails()) {
-      this.tabList.forEach((tabItem) => {
-        if (tabItem.name === tab) {
-          tabItem.current = true;
-
-        } else {
-          tabItem.current = false;
-        }
-      });
-      this.tabChange({name:tab})
-    }
-    else{
-      this.loadTableData();
-
-    }
-    
   }
 
   filterIcon(event: any) {
