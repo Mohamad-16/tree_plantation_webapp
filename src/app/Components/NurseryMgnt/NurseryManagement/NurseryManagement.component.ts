@@ -387,6 +387,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   // Add nursery Event
 
   AddNurseryClick(event: any) {
+    this.nurserySaplingDataList = [];
     this.isSlideOverVisible = !this.isSlideOverVisible;
     let payload: QueryParam = {
       index: 0,
@@ -504,8 +505,9 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
             this.nurserySaplingDataList = [];
             const newdata = response.nurserySaplingsList;
             if (newdata && Array.isArray(newdata)) {
-              newdata.forEach((data: any) => {
+              newdata.forEach((data: any) => {                
                 const obj = {
+                  saplingId: Number(data.saplingId),
                   saplingName: data.saplingName,
                   totalQuantity: data.totalQuantity,
                 };
@@ -556,6 +558,10 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       
      
     }
+  }
+
+  IsActiveChange(event:any){
+    this.nurseryForm.get('isActive')?.setValue(event);
   }
 
   // pagination function
@@ -683,6 +689,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
             const message = "New nursery added successfully."; // Dynamic message
             this.alertService.show(messageType, position, message, 3000);
           } else {
+            this.loading = false;
             const messageType = "dangerNew"; // Example message type
             const position = "topCenter"; // Example position
             const message = "Failed to add nursery. Try again."; // Dynamic message
@@ -826,12 +833,13 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
         (response: any) => {
           if (!response.error) {
             this.loading = false;
-            this.nurseryForm.reset();
             const messageType = "successNew"; // Example message type
             const position = "topCenter"; // Example position
             const message = "Update nursery successfully."; // Dynamic message
             this.alertService.show(messageType, position, message, 3000);
+            this.nurseryForm.reset();
           } else {
+            this.loading = false;
             const messageType = "dangerNew"; // Example message type
             const position = "topCenter"; // Example position
             const message = "Failed to update nursery. Try again."; // Dynamic message

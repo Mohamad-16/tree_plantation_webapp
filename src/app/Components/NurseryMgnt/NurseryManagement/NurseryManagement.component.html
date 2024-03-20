@@ -272,27 +272,31 @@
                 ></HmButton>
               </div>
 
-              <ng-template
-                [ngIf]="
-                  nurserySaplingDataList && nurserySaplingDataList.length == 0
-                "
-              >
-                <p class="text-sm p-2 text-red-500 w-full">
-                  {{ "Minimun you need to add one sapling to scheme" }}
-                </p>
-              </ng-template>
-
+              
               <!-- sapling table -->
-
+              
               <HmTable
-                [columnList]="saplingList"
-                [dataList]="nurserySaplingDataList"
-                idColumnName=""
-                minHeight="100px"
-                (iconMultiActionClick)="deleteButtonClick($event)"
-                class="flex-row flex-wrap shrink-0 justify-start items-start h-400 self-stretch .table-1920 w-[100%]"
+              [columnList]="saplingList"
+              [dataList]="nurserySaplingDataList"
+              idColumnName=""
+              minHeight="100px"
+              (iconMultiActionClick)="deleteButtonClick($event)"
+              class="flex-row flex-wrap shrink-0 justify-start items-start h-400 self-stretch .table-1920 w-[100%]"
               >
-              </HmTable>
+            </HmTable>
+
+            <!-- error message -->
+
+            <ng-template
+              [ngIf]="
+                nurserySaplingDataList && nurserySaplingDataList.length == 0
+              "
+            >
+              <p class="text-sm p-2 text-red-500 w-full font-inter">
+                {{ "Minimun you need to add one sapling to scheme" }}
+              </p>
+            </ng-template>
+            
             </div>
           </div>
 
@@ -385,7 +389,7 @@
 
               
             </div>
-            <div *ngIf="checklatLng" class="font-medium text-red-500 flex justify-end w-[100%]">Please enter Latitude & Longtitude value</div>
+            <div *ngIf="checklatLng" class="text-sm font-inter text-red-500 flex justify-end w-[100%]">Please enter Latitude & Longtitude value</div>
             <div
               class="gap-[24px] flex md:flex-row flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
@@ -414,7 +418,7 @@
             <div
               class="gap-[24px] flex flex-row w-[100%] min-h-[61px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
               <HmDropdown label="Range Officer" placeHolder="Select the Range Officer"
-                class="flex-col shrink-0 justify-start items-start" formControlName="rangeOfficer"
+                class="md:w-[50%] w-full flex-col shrink-0 justify-start items-start" formControlName="rangeOfficer"
                 [isRequired]="controlHasErrors('rangeOfficer')"
                 [requiredMsg]="getErrorMessageForControl('rangeOfficer')" name="rangeOfficer" listValueKey="key" listDisplayKey="value"
                 [dataList]="rangeOfficerList"></HmDropdown>
@@ -444,6 +448,7 @@
                 variant="secondary"
                 [isChecked]="nurseryForm.get('isActive')?.value"
                 formControlName="isActive"
+                (onToggleChange)="IsActiveChange($event)"
               >
               </HmToggle>
             </div>
