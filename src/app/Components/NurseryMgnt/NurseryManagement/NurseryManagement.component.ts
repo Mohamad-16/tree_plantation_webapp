@@ -432,8 +432,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   // Edit and Delete button
 
   editDeleteClick(event: any) {
-    // edit senario
-
+    // edit senario    
     if (event.type === "edit") {
       this.editSenario = true;
       this.isSlideOverVisible = true;
@@ -482,7 +481,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       if (rangeOfficerID) {
         rangeOfficerID.setValue(this.rangeOfficerList?.[0]?.key);
       }
-
+           
       const payload: QueryParam = {
         index: 0,
         limit: 10,
@@ -585,6 +584,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   }
 
   mapDataEditFormat(event: any) {
+    const latlong = event.latitude + ', ' + event.longtitude;
     this.nurseryForm.get("nurseryName")?.setValue(event.nurseryName);
     this.nurseryForm.get("owner")?.setValue(event.owner);
     this.nurseryForm.get("mobileNumber")?.setValue(event.mobileNumber);
@@ -598,6 +598,8 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     this.nurseryForm.get("addressLine1")?.setValue(event.addressLine1);
     this.nurseryForm.get('range')?.setValue(event.area);
     this.nurseryForm.get('division')?.setValue(event.workLocationDistrict);
+    this.nurseryForm.get('isActive')?.setValue(event.isActive)
+    this.nurseryForm.get('latLng')?.setValue(latlong ? latlong : "")
     return;
   }
 
@@ -654,7 +656,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
               key: Number(data.adminId),
               value: `${data.firstName} ${data.lastName}`,
             };
-          });          
+          });    
         },
         (error) => {
           console.error(error,'error');
@@ -713,9 +715,9 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   // Function to map input data to the post method
 
   mapDataToPostFormat(inputData: any): any {
-    // const latLngParts = inputData.latLng.split(',');
-    // const latitude = parseFloat(latLngParts[0].trim());
-    // const longitude = parseFloat(latLngParts[1].trim());
+    const latLngParts = inputData.latLng.split(',');
+    const latitude = parseFloat(latLngParts[0].trim());
+    const longitude = parseFloat(latLngParts[1].trim());
     return {
       nurseryName: inputData.nurseryName || "",
       owner: inputData.owner || "",
@@ -729,8 +731,8 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       // latitude: latitude,
       // longtitude: longitude,
       geo: { 
-        "lat": null,
-        "long": null 
+        "lat": latitude,
+        "long": longitude 
       }, 
       isActive: inputData.isActive,
       saplingDetails: this.nurserySaplingDataList,

@@ -49,7 +49,7 @@ export class NurseryService {
   // update nursery mgnt data
 
   nurseryUpdate(id: any, body: any): Observable<any> {
-    return this.http.put<any>(this.apiUrl + `nurseries/${id}`, body).pipe(
+    return this.http.put<any>(this.apiUrl + `webAdmin/nurseryEdit/${id}`, body).pipe(
       catchError((error) => {
         throw error; // Rethrow the error to be handled by the calling code
       })
