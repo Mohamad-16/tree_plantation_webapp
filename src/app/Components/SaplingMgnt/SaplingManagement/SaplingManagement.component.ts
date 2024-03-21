@@ -585,8 +585,6 @@ export class SaplingManagementComponent implements OnInit {
 
   tabChange(event: any) {
     this.tabName = event.name;
-    console.log(event.name, "name");
-
     switch (event.name) {
       case "RO Request":
         this.executedStatus = "Pending";

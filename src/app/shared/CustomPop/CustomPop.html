@@ -4,10 +4,12 @@
     icon="i-[hm--trash01]" size="base" class="mr-2justify-center items-center">
   </HmIcon>
 
-  <HmButton *ngIf="!isIcon" [text]="text" [variant]="variant" [size]="Size" class="flex-row shrink-0 justify-center items-center "
+  <HmButton *ngIf="!isIcon && !logOut" [text]="text" [variant]="variant" [size]="Size" class="flex-row shrink-0 justify-center items-center "
     [iconLeading]="icon" (onClick)="togglePopover($event)">
 
   </HmButton>
+    <span *ngIf="logOut" (click)="togglePopover($event)">
+    </span>
 
   <div #modal class="fixed inset-0 overflow-y-auto flex justify-center items-center z-50"
     [ngClass]="{ 'hidden': !showPopup, 'block': showPopup }">

@@ -29,21 +29,51 @@
                     </div>
                 </div>
                 <li *ngFor="let menu of list; let i=index" class="py-2 flex cursor-pointer rounded"
-                    [ngClass]="[(i + 1) % 3 === 0 ? 'border-b-2 border-b-gray-100' : '',variants[menuVariants] ? variants[menuVariants] : 'primary' ,sizes[menuSizes] ? sizes[menuSizes] : 'md']">
-                    <div class="inline-flex items-center px-1 pt-1 text-sm font-normal flex w-full"
-                        (click)="menuOnClick(menu)">
-                        <ng-container *ngIf="menu.icon" >
-                            <HmIcon size="base" [icon]="menu.icon" class="text-hmc-300 w-5 h-5">
-                            </HmIcon>
-                        </ng-container>
-                        
-
-                        <span class="pl-4 flex justify-start dark:hover:text-darkhmc-100">{{ menu.label }}</span>
-                        <span class="flex justify-end ml-auto pl-8 text-gray-600 dark:text-darkhmc-300">{{ menu.content
-                            }}</span>
-                    </div>
-                </li>
+                    [ngClass]="[(i + 1) % 3 === 0 ? 'border-b-2 border-b-gray-100' : '', variants[menuVariants] ? variants[menuVariants] : 'primary', sizes[menuSizes] ? sizes[menuSizes] : 'md']">
+                
+                    <ng-container *ngIf="menu.label === 'Logout'; then logoutTemplate else normalTemplate">
+                    </ng-container>
+                
+                    <ng-template #normalTemplate>
+                        <div class="items-center px-1 pt-1 text-sm font-normal flex w-full" (click)="menuOnClick(menu)">
+                            <ng-container *ngIf="menu.icon">
+                                <HmIcon size="base" [icon]="menu.icon" class="text-hmc-300 w-5 h-5"></HmIcon>
+                            </ng-container>
+                            <span class="pl-4 flex justify-start dark:hover:text-darkhmc-100">{{ menu.label }}</span>
+                            <span class="flex justify-end ml-auto pl-8 text-gray-600 dark:text-darkhmc-300">{{ menu.content }}</span>
+                        </div>
+                    </ng-template>
+                
+                    <ng-template #logoutTemplate>
+                        <div class="items-center px-1 pt-1 text-sm font-normal flex w-full" (click)="menulogOut(menu)">
+                            <ng-container *ngIf="menu.icon">
+                                <HmIcon size="base" [icon]="menu.icon" class="text-hmc-300 w-5 h-5"></HmIcon>
+                            </ng-container>
+                            <span class="pl-4 flex justify-start dark:hover:text-darkhmc-100">{{ menu.label }}</span>
+                            <span class="flex justify-end ml-auto pl-8 text-gray-600 dark:text-darkhmc-300">{{ menu.content }}</span>
+                        </div>
+                    </ng-template>
+                </li>            
             </ul>
         </div>
     </div>
 </div>
+<span *ngIf="logout">
+    <CustomPop
+    title="Logout"
+    subText="Are you sure you want to log out ?"
+    remarkPlaceHolder="Reason for Delete (Optional)"
+    [butonText]="'Logout'"
+    [buttonSize]="'xxxl'"
+    [buttonVariant]="'success'"
+    [isRound]="true"
+    [popoverWidthClass]="'w-[693px]'"
+    [height]="'300px'"
+    [isIcon]="false"
+    [logOut]="logout"
+    [showonPopup]="logout"
+    (onPopConfirm)="menulogOut($event)"
+    class="flex items-center">
+    
+    </CustomPop>
+</span>

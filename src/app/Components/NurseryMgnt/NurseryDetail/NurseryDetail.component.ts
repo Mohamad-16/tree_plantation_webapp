@@ -97,7 +97,7 @@ export class NurseryDetailComponent implements OnInit {
         const response = await this.apiService.getNurseryById(nurseryId);
         this.assignValuesToNurseryDetails(response.nurseriesDetail);
       } else {
-        console.log("Nursery ID is null");
+        console.error("Nursery ID is null");
       }
     } catch (error) {
       // Handle error here
@@ -118,7 +118,7 @@ export class NurseryDetailComponent implements OnInit {
           this.mapToNurserySaplingsTableList(response.nurserySaplingsList)
         );
       } else {
-        console.log("Nursery ID is null");
+        console.error("Nursery ID is null");
       }
     } catch (error) {
       console.error("Error fetching nursery sapling list:", error);

@@ -171,8 +171,6 @@ export class ApiService {
       const response = await this.http
         .get<any>(this.apiUrl + `admins/${id}`)
         .toPromise();
-      // console.log("DFO response",response);
-
       return response;
     } catch (error) {
       throw error;

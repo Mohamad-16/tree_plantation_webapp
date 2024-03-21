@@ -18,15 +18,16 @@ import { HmIcon } from '@app/shared/HmIcon/HmIcon';
 import { HmAvatar } from '@app/shared/HmAvatar/HmAvatar';
 import { HmLabel } from '@app/shared/HmLabel/HmLabel';
 import { HmButton } from '../HmButton/HmButton';
-
+import { CustomPop } from '../CustomPop/CustomPop';
 @Component({
   selector: 'HmMoreMenu',
   standalone: true,
-  imports: [CommonModule, HmIcon, HmAvatar, HmLabel, HmButton],
+  imports: [CommonModule, HmIcon, HmAvatar, HmLabel, HmButton, CustomPop],
   templateUrl: './HmMoreMenu.html',
 })
 export class HmMoreMenu implements OnInit {
   isOpen: boolean = false;
+  logout:boolean = false;
   @Input() sourceImageAvatar: any = {}
   @Input() menuPosition: string = '' // It contains menu position
   @Input() menuSizes: string = '' // It contains menu sizes
@@ -105,6 +106,24 @@ export class HmMoreMenu implements OnInit {
     this.isOpen = !this.isOpen;
   }
 
+  menulogOut(menu:any){
+    this.logout = false;
+    if(menu.date){
+      this.logout = true;
+      return;
+    }
+    if(menu.isConfirmed){      
+      this.isOpen = !this.isOpen;
+      const menuData = {
+        "date": "/login",
+        "label": "Logout",
+        "icon": "i-[hm--logout01]"
+      }
+      this.onSelect.emit(menuData)
+      return;
+    } 
+    this.logout = false;
+  }
 
   menuOnClick(menu: any) {
     this.isOpen = !this.isOpen;

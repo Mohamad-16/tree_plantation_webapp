@@ -26,7 +26,7 @@ export class CustomPop implements OnInit {
   @Input() variant: string = 'primary';// props for variant color and hover styles
   @Input() transform: string = 'normal'; //props for transformcase capitalize | uppercase | lowercase | normal
   @Input() Size: string = 'lg'; //props for font size xs | sm | base | lg | xl | xxl | xxxl | xxxxl
-
+  @Input() logOut: boolean = false;
   @Input() icon: string = ''// props for button icon
 
   // pop over style
@@ -42,9 +42,9 @@ export class CustomPop implements OnInit {
   @Input() buttonSize: string = 'lg';
   @Input() buttonVariant: string = 'primary';
   @Input() buttonIconLeading: string = '';
-
+  @Input() menuData:any;
   @Input() remarkPlaceHolder: string = '';
-
+  @Input() showonPopup:boolean = false;
   @Input() required: boolean = false
 
   @Input() fontWeight: string = '';
@@ -61,6 +61,7 @@ export class CustomPop implements OnInit {
 
   ngOnInit(): void {
     this.initForm()
+    this.showPopup = this.showonPopup;
   }
 
   initForm() {

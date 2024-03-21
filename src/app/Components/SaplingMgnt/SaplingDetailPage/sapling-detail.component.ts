@@ -266,7 +266,7 @@ export class SaplingDetailComponent {
       },
     ];
 
-    const fileList = saplingData?.planting_images.map(
+    const fileList = saplingData?.planting_images?.map(
       (file: any, index: number) => {
         return {
           fileName: `Attachment ${index + 1}`,
@@ -274,8 +274,6 @@ export class SaplingDetailComponent {
         };
       }
     );
-
-    console.log("filelist",fileList);
     
     // Assign values to form controls
     this.saplingDetailForm.setValue({
@@ -349,7 +347,7 @@ export class SaplingDetailComponent {
       division: saplingData?.division || "",
       circle: saplingData?.circle || "",
       ranges: saplingData?.ranges || "",
-      planting_images: fileList,
+      planting_images: fileList ? fileList : '-',
       departmentId: saplingData?.departmentId || "",
       roFullName: `${saplingData?.first_name || ""} ${
         saplingData?.last_name || ""
