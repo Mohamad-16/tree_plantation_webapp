@@ -38,6 +38,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   dataList: any[] = [];
   editID: any;
   getIndex: number = 0;
+  rangeofficerID: number = 0;
   editSenario: boolean = false;
   searchValue = "";
   loading: boolean = false;
@@ -432,12 +433,13 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   // Edit and Delete button
 
   editDeleteClick(event: any) {
+    this.rangeofficerID = 0;
     // edit senario    
     if (event.type === "edit") {
       this.editSenario = true;
       this.isSlideOverVisible = true;
       this.mapDataEditFormat(event.data);
-
+      
       this.circleList = [
         {
           key: event.data.district,
@@ -459,6 +461,8 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
         },
       ];
 
+      this.rangeofficerID = event.data.rangeOfficerId;
+
       this.editID = Number(event.data.nurseryId);
 
       const circle = this.nurseryForm.get("circle");
@@ -476,11 +480,6 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
         range.setValue(this.rangeList?.[0]?.key);
       }
       this.getRangeOfficer();
-
-      const rangeOfficerID = this.nurseryForm.get("rangeOfficer");
-      if (rangeOfficerID) {
-        rangeOfficerID.setValue(this.rangeOfficerList?.[0]?.key);
-      }
            
       const payload: QueryParam = {
         index: 0,
@@ -647,16 +646,31 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       ]
     };
 
-
+    this.rangeOfficerList = [];
       this.roService.getFieldOfficer(payload).subscribe(
         (response) => {
           const rangeofficedata = response.officerAreasList;
-          this.rangeOfficerList = rangeofficedata.map((data: any) => {
-            return {
-              key: Number(data.adminId),
-              value: `${data.firstName} ${data.lastName}`,
-            };
-          });    
+          if (this.editSenario) {
+            const selectedOfficer = rangeofficedata.find((data: any) => this.rangeofficerID === data.adminId);
+              if (selectedOfficer) {
+                  this.nurseryForm.get("rangeOfficer")?.setValue(`${selectedOfficer.firstName} ${selectedOfficer.lastName}`);
+              }
+          
+              this.rangeOfficerList = rangeofficedata.map((data: any) => {
+                  return {
+                      key: Number(data.adminId),
+                      value: `${data.firstName} ${data.lastName}`,
+                  };
+              });
+          } else {
+              this.rangeOfficerList = rangeofficedata.map((data: any) => {
+                  return {
+                      key: Number(data.adminId),
+                      value: `${data.firstName} ${data.lastName}`,
+                  };
+              });
+          }     
+          
         },
         (error) => {
           console.error(error,'error');
