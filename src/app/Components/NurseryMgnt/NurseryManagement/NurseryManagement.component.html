@@ -389,7 +389,7 @@
 
               
             </div>
-            <div *ngIf="checklatLng" class="text-sm font-inter text-red-500 flex justify-end w-[100%]">Please enter Latitude & Longtitude value</div>
+            <div *ngIf="checklatLng && !controlHasErrors('latLng')" class="text-sm font-inter text-red-500 flex justify-end w-[100%]">Please enter Latitude & Longtitude value</div>
             <div
               class="gap-[24px] flex md:flex-row flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
@@ -421,6 +421,7 @@
                 class="md:w-[50%] w-full flex-col shrink-0 justify-start items-start" formControlName="rangeOfficer"
                 [isRequired]="controlHasErrors('rangeOfficer')"
                 [requiredMsg]="getErrorMessageForControl('rangeOfficer')" name="rangeOfficer" listValueKey="key" listDisplayKey="value"
+                (onSelect)="rangeOfficerChange($event)"
                 [dataList]="rangeOfficerList"></HmDropdown>
             </div>
           </div>

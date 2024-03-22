@@ -715,6 +715,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       department: inputData.department || "",
       work_location_district: inputData.workLocationDistrict,
       work_location_address: inputData.workLocationAddress || "",
+      work_location_circle: inputData.workLocationCircle,
       areas: this.ListOfArea || [],
       isActive: inputData.isActive,
     };
@@ -773,7 +774,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       }
       this.ListOfArea.push(area);
       
-      const payload = this.mapupdateFormat(this.roForm.value);
+      const payload = this.mapDataToPostFormat(this.roForm.value);
       this.editRO(payload, id);
     }
   }

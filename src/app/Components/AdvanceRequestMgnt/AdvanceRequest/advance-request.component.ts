@@ -89,13 +89,6 @@ export class AdvanceRequestComponent implements OnInit {
               operator: "=",
               fieldValue: "Pending",
             },
-
-            {
-              tableName: "users",
-              fieldName: "district",
-              operator: "=",
-              fieldValue: "",
-            },
             {
               tableName: "saplingRequests",
               fieldName: "currentBooking",

@@ -87,35 +87,16 @@ export class HmDropdown implements OnInit, ControlValueAccessor {
     const selectedItem = this.dataList.find(
       (item) => item[this.listDisplayKey] === selectedValue
     );
-
-    if (selectedItem) {
-        const selectedListValueKey = selectedItem[this.listValueKey];
-        this.onChange(selectedListValueKey);
-        this.value = selectedValue;
-        this.onSelect.emit({
-          value: selectedValue,
-          valuekey: selectedListValueKey,
-          displaykey: selectedItem[this.listDisplayKey],
-        });
-    } else {
-        console.error("Selected item not found:", selectedValue);
-    }
-
+    const selectedListValueKey = selectedItem
+      ? selectedItem[this.listValueKey]
+      : null;
+    this.onChange(selectedListValueKey);
+    this.value = selectedValue;
+    this.onSelect.emit({
+      value: selectedValue,
+      valuekey: selectedListValueKey,
+      displaykey: selectedItem[this.listDisplayKey],
+    });
     this.cdr.detectChanges();
   }
-
-
-  getItemValue(item: any): any {
-      return item && item[this.listValueKey] ? item[this.listValueKey] : null;
-  }
-
-  getItemDisplay(item: any): string {
-      return item && item[this.listDisplayKey] ? item[this.listDisplayKey] : '';
-  }
-
-  getItemCurrent(item: any): boolean {
-      return item && item.current ? item.current : false;
-  }
-
-
 }

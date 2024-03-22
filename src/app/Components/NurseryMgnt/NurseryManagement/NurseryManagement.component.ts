@@ -432,18 +432,17 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
   // Edit and Delete button
 
-  editDeleteClick(event: any) {
+  editDeleteClick(event: any) {    
     this.rangeofficerID = 0;
-    // edit senario    
+    // edit senario        
     if (event.type === "edit") {
       this.editSenario = true;
       this.isSlideOverVisible = true;
-      this.mapDataEditFormat(event.data);
-      
+
       this.circleList = [
         {
-          key: event.data.district,
-          value: event.data.district,
+          key: event.data.circle,
+          value: event.data.circle,
         },
       ];
 
@@ -454,14 +453,20 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
         },
       ];
 
-      this.rangeList = [
+      const rangelist = [
         {
           key: event.data.area,
           value: event.data.area,
         },
       ];
 
-      this.rangeofficerID = event.data.rangeOfficerId;
+      if(event.data.latitude && event.data.longtitude){
+        this.checklatLng = false;
+      }else{
+        this.checklatLng = true;
+      }
+
+      this.rangeofficerID = event.data.rangeOfficerId;      
 
       this.editID = Number(event.data.nurseryId);
 
@@ -477,9 +482,10 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
       const range = this.nurseryForm.get("range");
       if (range) {
-        range.setValue(this.rangeList?.[0]?.key);
+        range.setValue(rangelist?.[0]?.key);
       }
       this.getRangeOfficer();
+      this.mapDataEditFormat(event.data);
            
       const payload: QueryParam = {
         index: 0,
@@ -582,7 +588,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     this.getNurseryList(this.getIndex,this.limit,this.searchValue,circle,division,range);
   }
 
-  mapDataEditFormat(event: any) {
+  mapDataEditFormat(event: any) {    
     const latlong = event.latitude + ', ' + event.longtitude;
     this.nurseryForm.get("nurseryName")?.setValue(event.nurseryName);
     this.nurseryForm.get("owner")?.setValue(event.owner);
@@ -596,7 +602,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       );
     this.nurseryForm.get("addressLine1")?.setValue(event.addressLine1);
     this.nurseryForm.get('range')?.setValue(event.area);
-    this.nurseryForm.get('division')?.setValue(event.workLocationDistrict);
+    // this.nurseryForm.get('rangeOfficer')?.setValue(event.);
     this.nurseryForm.get('isActive')?.setValue(event.isActive)
     this.nurseryForm.get('latLng')?.setValue(latlong ? latlong : "")
     return;
@@ -651,26 +657,35 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
         (response) => {
           const rangeofficedata = response.officerAreasList;
           if (this.editSenario) {
-            const selectedOfficer = rangeofficedata.find((data: any) => this.rangeofficerID === data.adminId);
-              if (selectedOfficer) {
-                  this.nurseryForm.get("rangeOfficer")?.setValue(`${selectedOfficer.firstName} ${selectedOfficer.lastName}`);
-              }
-          
-              this.rangeOfficerList = rangeofficedata.map((data: any) => {
+              const selectedOfficer = rangeofficedata.find((data: any) => this.rangeofficerID === data.adminId);
+              const rangeofficer = `${selectedOfficer?.firstName} ${selectedOfficer?.lastName}`;             
+              const rangelist = rangeofficedata.map((data: any) => {
                   return {
                       key: Number(data.adminId),
                       value: `${data.firstName} ${data.lastName}`,
                   };
               });
+              
+              this.rangeOfficerList = rangelist;
+              const index = this.rangeOfficerList.findIndex((data: any) => data.value === rangeofficer);              
+              const data = index >= 0 ? index : 0;
+              const rangeofflist = [
+                {
+                  key: this.rangeOfficerList?.[data]?.key,
+                  value: this.rangeOfficerList?.[data]?.value,
+                },
+              ];
+              this.nurseryForm.get("rangeOfficer")?.setValue(rangeofflist?.[0]?.value);              
           } else {
-              this.rangeOfficerList = rangeofficedata.map((data: any) => {
+              const rangelist = rangeofficedata.map((data: any) => {
                   return {
                       key: Number(data.adminId),
                       value: `${data.firstName} ${data.lastName}`,
                   };
               });
-          }     
-          
+              this.rangeOfficerList = rangelist;
+              
+            }     
         },
         (error) => {
           console.error(error,'error');
@@ -690,10 +705,10 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     this.nurserySaplingDataList = [];
     this.nurserySaplingDataList = newArray.flat();
     this.nurseryForm.get('circle')?.setValue(this.circleList[0].value);          
-    this.nurseryForm.get('division')?.setValue(this.divisionList[0].value);
+    this.nurseryForm.get('division')?.setValue(this.divisionList[0].value);    
     if (this.nurseryForm.valid) {
       
-      let payload = this.mapDataToPostFormat(this.nurseryForm.value);
+      let payload = this.mapDataToPostFormat(this.nurseryForm.value);      
       this.loading = true;
       this.nurseryService.addNursery(payload).subscribe(
         (response: any) => {
@@ -750,7 +765,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       }, 
       isActive: inputData.isActive,
       saplingDetails: this.nurserySaplingDataList,
-      rangeOfficerId: this.rangeOfficerList[0].key
+      rangeOfficerId: inputData.rangeOfficer
     };
   }
 
@@ -800,6 +815,9 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
   circleChange(event: any) {}
   divisionChange(event: any) {}
+  rangeOfficerChange(event:any){
+    this.nurseryForm.get('rangeOfficer')?.setValue(event.valuekey);
+  }
   rangeChange(event: any) {
     this.nurseryForm.get('division')?.setValue(this.divisionList[0].value);
     this.nurseryForm.get('range')?.setValue(event.value);
@@ -843,7 +861,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   async updateData() {
     this.submitted = true;    
     if (this.nurseryForm.valid) {
-      let payload = this.mapDataToPostFormat(this.nurseryForm.value);      
+      let payload = this.mapDataToPostFormat(this.nurseryForm.value);            
       this.loading = true;
       this.nurseryService.nurseryUpdate(this.editID, payload).subscribe(
         (response: any) => {
