@@ -13,6 +13,10 @@ import { TimeFormatService } from "@app/Services/Common/time-formate.service";
 import { environment } from "environments/environment";
 import { fileUploadDownload } from "@app/Interface/Common/fileUploadDownload";
 import { FileDownloaderService } from "@app/Services/Common/file-downloader.service";
+import { AlertService } from "@app/Services/Common/alert.service";
+import { RoService } from "@app/Services/UsersMgnt/RangeOfficer/ro.service";
+import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
+import { of } from "rxjs";
 
 @Component({
   selector: "app-sapling-detail",
@@ -39,6 +43,9 @@ export class SaplingDetailComponent {
   executedStatus: string = "Pending";
   saplingDataList: saplingList[] = [];
   saplingDetailForm!: FormGroup;
+  loading:boolean = false;
+  selectedRowIds:any;
+  isDfoRole:boolean=false;
 
   querySaplingList: QueryParam = {
     index: 0,
@@ -63,17 +70,19 @@ export class SaplingDetailComponent {
     private router: Router,
     private fb: FormBuilder,
     private commonService: CommonService,
-    private validService: ValidateService,
+    private dfoService: DfoService,
     private authservice: AuthService,
     private timeFormat: TimeFormatService,
     private cdr: ChangeDetectorRef,
-    private fileDownloader: FileDownloaderService
+    private fileDownloader: FileDownloaderService,
+    private alertService: AlertService
   ) {}
 
   ngOnInit(): void {
     this.initSaplingForm();
     this.getSaplingsDetailById();
     this.getSablingsListDetail();
+    this.checkRole();    
   }
 
   initSaplingForm() {
@@ -152,6 +161,16 @@ export class SaplingDetailComponent {
     });
   }
 
+  checkRole(){
+    let roleID = this.authservice.getAdminRoleID();
+    const tab = this.saplingService.getTabName();
+    if(roleID != 3 && tab === "DFO Request"){
+      this.isDfoRole = true;
+    }else{
+      this.isDfoRole = false;
+    }
+  }
+
   getImageUrl(image: string): string {
     const baseUrl = environment.imageApiUrl;
     return `${baseUrl}${image}`;
@@ -213,12 +232,15 @@ export class SaplingDetailComponent {
     this.cdr.detectChanges();
   }
 
-  assignValuesToSaplingDetails(saplingData: any) {
+ async assignValuesToSaplingDetails(saplingData: any) {
+    this.selectedRowIds = [];
     if (!saplingData) {
       console.error("Error: saplingData is undefined.");
       return;
     }
-
+    const saplindId = saplingData.saplingRequestId;
+    this.selectedRowIds.push(Number(saplindId));
+    
     const eventStartDate = saplingData.eventStartDate
       ? this.timeFormat.formatDate(saplingData.eventStartDate)
       : "";
@@ -274,7 +296,7 @@ export class SaplingDetailComponent {
         };
       }
     );
-    
+    const rangeofficername = await this.getRangeOfficer(Number(saplingData.rangeOfficerId));
     // Assign values to form controls
     this.saplingDetailForm.setValue({
       saplingRequestId: saplingData?.saplingRequestId || "",
@@ -349,15 +371,27 @@ export class SaplingDetailComponent {
       ranges: saplingData?.ranges || "",
       planting_images: fileList ? fileList : '-',
       departmentId: saplingData?.departmentId || "",
-      roFullName: `${saplingData?.first_name || ""} ${
-        saplingData?.last_name || ""
-      }`,
+      roFullName: await rangeofficername,
       approvedName: `${saplingData?.adminsFirstName || ""} ${
         saplingData?.adminsLastName || ""
       }`,
     });
     this.setBadgeValue(saplingData.executedStatus);
     this.cdr.detectChanges();
+  }
+
+  getRangeOfficer(payload: any): Promise<string> { // Change return type to Promise<string>
+    return new Promise((resolve, reject) => {
+      this.dfoService.getDFODetails(payload).subscribe(
+        (response: any) => {
+          const name = `${response.adminsDetail.firstName} ${response.adminsDetail.lastName}`;
+          resolve(name); // Resolve the promise with the name
+        },
+        (error: any) => {
+          reject(error); // Reject the promise with the error
+        }
+      );
+    });
   }
 
   setBadgeValue(executedStatus: string) {
@@ -410,5 +444,95 @@ export class SaplingDetailComponent {
   }
   getFilenameFromUrl(url: string): string {
     return url.substring(url.lastIndexOf("/") + 1);
+  }
+
+  approveOnClick(event: any) {
+    if (event.isConfirmed) {
+      const payload = {
+        saplingRequestIds: this.selectedRowIds,
+      };
+      this.loading = true;
+      this.saplingService.multiApproval(payload).subscribe((response: any) => {
+        this.loading = false;
+        if (response[0].error === false) {
+          this.alertService.show(
+            "successNew",
+            "topCenter",
+            "Request Approved Successfully",
+            3000
+          );
+          this.cancelOnClick(response);
+        } else {
+          this.alertService.show(
+            "dangerNew",
+            "topCenter",
+            "Failed to Approve Request. Try again.",
+            3000
+          );
+        }
+      });
+    }
+    this.selectedRowIds = [];
+  }
+
+  rejectOnClick(event: any) {
+    if (event.isConfirmed) {
+      const payload = {
+        saplingRequestIds: this.selectedRowIds,
+        rejectedResaon: event.reason,
+      };
+      this.loading = true;
+      this.saplingService.multiReject(payload).subscribe((response: any) => {
+        this.loading = false;       
+        if (response[0].error === false) {         
+          this.alertService.show(
+            "successNew",
+            "topCenter",
+            "Request Rejected Successfully",
+            3000
+          );
+          this.cancelOnClick(response);
+        } else {         
+          this.alertService.show(
+            "dangerNew",
+            "topCenter",
+            "Failed to Reject Request. Try again.",
+            3000
+          );
+        }        
+      });
+    }
+    this.selectedRowIds = [];
+  }
+
+  tranferToROClick(event: any) {
+    if (event.isConfirmed) {
+      const payload = {
+        saplingRequestIds: this.selectedRowIds,
+      };
+      this.loading = true;
+      this.saplingService
+        .multiTransfertoRO(payload)
+        .subscribe((response: any) => {
+          this.loading = false;
+          if (response[0].error === false) {
+            this.alertService.show(
+              "successNew",
+              "topCenter",
+              "Request Transfered Successfully",
+              3000
+            );
+            this.cancelOnClick(response);
+          } else {
+            this.alertService.show(
+              "dangerNew",
+              "topCenter",
+              "Failed to Transfer Request. Try again.",
+              3000
+            );
+          }
+        });
+      }
+      this.selectedRowIds = [];
   }
 }

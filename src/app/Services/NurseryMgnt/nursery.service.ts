@@ -95,4 +95,14 @@ export class NurseryService {
   removeNurseryId() {
     localStorage.removeItem("nurseryId");
   }
+
+  getSablingsList(payload: QueryParam): Observable<any> {
+    return this.http.post<any>(this.apiUrl + `saplings/list`, payload)
+      .pipe(
+        catchError(error => {
+          console.error('Error in getSablingsList:', error);
+          return throwError(error);
+        })
+      );
+  }
 }
