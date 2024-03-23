@@ -49,6 +49,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   quantity: number | null = null;
   submitted: boolean = false;
   checklatLng:boolean = true;
+  existingSapling:boolean = false;
   limit = 10;
   pageList = [10, 25, 50, 75, 100];
   total = 0;
@@ -96,7 +97,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       isSorting: false,
     },
     {
-      type: "multiActionIcon",
+      type: "multiActionEdit",
       columnName: "Action",
       dataField: "multiIcon",
       isSorting: true,
@@ -159,6 +160,22 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     }
   ];
 
+  saplingPayload : QueryParam = {
+    index: 0,
+    limit: 100,
+    orderByTable: "saplings",
+    orderByField: "saplingId",
+    sort: "asc",
+    aggregator: "and",
+    filters: [
+      {
+        tableName: "saplings",
+        fieldName: "isActive",
+        operator: "=",
+        fieldValue: true,
+      },
+    ],
+  };
 
   // ngOnInit Function call
 
@@ -390,23 +407,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   AddNurseryClick(event: any) {
     this.nurserySaplingDataList = [];
     this.isSlideOverVisible = !this.isSlideOverVisible;
-    let payload: QueryParam = {
-      index: 0,
-      limit: 100,
-      orderByTable: "saplings",
-      orderByField: "saplingId",
-      sort: "asc",
-      aggregator: "and",
-      filters: [
-        {
-          tableName: "saplings",
-          fieldName: "isActive",
-          operator: "=",
-          fieldValue: true,
-        },
-      ],
-    };
-    this.getSaplingList(payload);
+    this.getSaplingList(this.saplingPayload);
   }
 
   // Search Event
@@ -432,7 +433,8 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
   // Edit and Delete button
 
-  editDeleteClick(event: any) {    
+  editDeleteClick(event: any) {   
+    this.getSaplingList(this.saplingPayload);
     this.rangeofficerID = 0;
     // edit senario        
     if (event.type === "edit") {
@@ -825,6 +827,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   }
 
   closeSlideover(event: any) {
+
     this.isSlideOverVisible = false;
   }
 
@@ -832,6 +835,8 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
   cancelOnClick(event: any) {
     this.nurseryForm.reset();
+    this.selectedSapling = null;
+    this.quantity = null;
     this.submitted = false;
     this.editSenario = false;
     this.isSlideOverVisible = false;
@@ -919,20 +924,25 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   // Quantity change function
 
   quantityChange(event: any) {
+    
     // Check if the event is a KeyboardEvent
     if (!(event instanceof KeyboardEvent)) {
-      // Parse the event value to an integer and update the quantity
-      this.quantity = parseInt(event);
+        const quantityValue = parseInt(event);
 
-      // Update button state when quantity changes
-      // this.updateAddButtonState();
+      // Check if the parsed value is a valid number and greater than or equal to 0
+      if (!isNaN(quantityValue) && quantityValue >= 0) {
+        this.quantity = quantityValue;
+      } else {
+        console.error('Please enter a valid positive number');
+      }
+
     }
-  }
+}
 
   // add Sapling function
 
   addSapling($event: any) {
-    if (this.selectedSapling && this.quantity !== null && this.quantity > 0) {
+    if (this.selectedSapling && this.quantity !== null && this.quantity >= 0) {
       // Add your logic to add the sapling and quantity to the list
       const newSapling = {
         saplingId: Number(this.selectedSapling.saplingId),
@@ -952,15 +962,20 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
   isValid(): boolean {
     return (
-      !!this.selectedSapling && this.quantity !== null && this.quantity > 0
+      !!this.selectedSapling && this.quantity !== null && this.quantity >= 0
     );
   }
 
   isExisting(): boolean {
+    this.existingSapling = false;
     // Check if the selected sapling is already present in the scheme sapling list
     const existingSapling = this.nurserySaplingDataList.find(
       (item: any) => item.saplingId === this.selectedSapling?.saplingId
     );
+    if(existingSapling){
+      this.existingSapling = true;
+    }
+    
     // Return true if the sapling already exists, otherwise return false
     return !!existingSapling;
   }
@@ -968,7 +983,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   // sapling delete function
 
   async deleteButtonClick(event: any) {
-    const { saplingId, saplingName, totalQuantity, schemeSaplingId } =
+    const { saplingId, saplingName, totalQuantity } =
       event.data;
 
     // Filter out the item that matches the provided saplingId, saplingName, and quantity
@@ -977,28 +992,9 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
         item.saplingId !== saplingId || item.totalQuantity !== totalQuantity
     );
 
-    if (event.type === "delete") {
-      const adminID = this.authservice.getAdminId()
-      const currentDate = this.commonService.getCurrentDateTime(1);
-
-      const deletePayload = {
-        is_deleted: true, // true only
-        updated_by: adminID, // admin id
-        updated_on: currentDate, // time stamp format
-      };
-      if (schemeSaplingId != 0) {
-        // const response = await this.apiService.deleteSchemes(deletePayload, schemeSaplingId)
-        // if (response && response['error'] == false) {
-        //   this.nurserySaplingDataList = updatedList;
-        //   // this.cdr.detectChanges()
-        //   return
-        // }
-      }
-      this.nurserySaplingDataList = updatedList;
-      // this.cdr.detectChanges()
-    } else if (event.type === "edit") {
-      this.nurserySaplingDataList = updatedList;
-      // this.cdr.detectChanges()
+  if (event && event.data) {
+    
+      this.nurserySaplingDataList = updatedList;   
 
       this.selectedSapling = {
         saplingId: saplingId,

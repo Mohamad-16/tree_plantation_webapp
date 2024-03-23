@@ -182,6 +182,16 @@
                                 </HmIcon>
                               </div>
                             </ng-template>
+
+                            <ng-template [ngIf]="table.type == 'multiActionEdit'">
+                              <div class="flex items-center">
+                                <HmIcon color="myColor" (click)="cellEventEdit(data,$event)"
+                                  icon="i-[hm--edit05]" size="base" class="mr-2">
+                                </HmIcon>
+                              </div>
+                            </ng-template>
+
+
                             <ng-template [ngIf]="table.type == 'multiActionIcon'">
                               <div class="flex items-center">
                                 <HmIcon color="myColor" (click)="cellEventIcon(data, 'edit', $event)"

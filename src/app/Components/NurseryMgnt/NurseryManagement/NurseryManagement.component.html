@@ -280,7 +280,7 @@
               [dataList]="nurserySaplingDataList"
               idColumnName=""
               minHeight="100px"
-              (iconMultiActionClick)="deleteButtonClick($event)"
+              (onEditClick)="deleteButtonClick($event)"
               class="flex-row flex-wrap shrink-0 justify-start items-start h-400 self-stretch .table-1920 w-[100%]"
               >
             </HmTable>
@@ -289,11 +289,19 @@
 
             <ng-template
               [ngIf]="
-                nurserySaplingDataList && nurserySaplingDataList.length == 0
+                nurserySaplingDataList && nurserySaplingDataList.length == 0 && !existingSapling
               "
             >
               <p class="text-sm p-2 text-red-500 w-full font-inter">
-                {{ "Minimun you need to add one sapling to scheme" }}
+                {{ "Minimun you need to add one sapling to Nursery" }}
+              </p>
+            </ng-template>
+
+            <ng-template
+              [ngIf]="existingSapling"
+            >
+              <p class="text-sm p-2 text-red-500 w-full font-inter">
+                {{ "Already in the sapling list" }}
               </p>
             </ng-template>
             

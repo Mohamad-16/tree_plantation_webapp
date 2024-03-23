@@ -64,9 +64,9 @@
                         <div
                             class="gap-[0px] flex flex-row w-[100%] h-auto lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch mb-4">
                 
-                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Pincode'" [labelText]='userDetailsData.pincode' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"> </LabelText>
-                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userDetailsData.area' [labelHeaderText]="'Area'" textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>                
-                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'District'" [labelText]='userDetailsData.district' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"  ></LabelText>                
+                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Circle'" [labelText]='userDetailsData.circle' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"> </LabelText>
+                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userDetailsData.division' [labelHeaderText]="'Division'" textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>                
+                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Range'" [labelText]='userDetailsData.area' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"  ></LabelText>                
                         </div>
     
                     </div>
@@ -181,7 +181,7 @@
     
                     </div>
                     
-                    <div *ngIf="userRoareas.length > 0" class="gap-[1px] flex flex-col w-[100%] h-auto lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+                    <div class="gap-[1px] flex flex-col w-[100%] h-auto lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
               
                         <div
                             class="gap-[8px] mt-5 flex flex-row w-[100%] h-auto lt-sm:h-fit shrink-0 justify-start items-center self-stretch mb-5">
@@ -190,19 +190,19 @@
                             </span>                        
                         </div>  
     
-                            <div *ngFor="let data of userRoareas, let i = index"
+                            <div
                             class="gap-[0px] flex flex-row w-[100%] h-auto lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch mb-4">
                             
                                 <div
                                     class="gap-[8px] flex flex-row w-[100%] h-auto lt-sm:h-fit shrink-0 justify-start items-center self-stretch mb-3">
                                     <span class="w-[100%] h-auto text-gray-600 text-[16px] lt-sm:h-fit shrink-0 justify-start items-start text-left leading-[20px]">
-                                    LOCATION {{ i + 1 }}
+                                    LOCATION 
                                     </span>                        
                                 </div>
                     
-                                <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Pincode'" [labelText]='data.pincode' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"> </LabelText>
-                                <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='data.area' [labelHeaderText]="'Area'" textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>                
-                                <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'District'" [labelText]='data.district' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"  ></LabelText>                
+                                <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Circle'" [labelText]='userROdetailsData.workLocationCircle' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"> </LabelText>
+                                <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userROdetailsData.workLocationDistrict' [labelHeaderText]="'Division'" textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>                
+                                <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Range'" [labelText]='userROdetailsData.workLocationDistrict' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"  ></LabelText>                
                             </div>
             
                     </div>
@@ -296,7 +296,10 @@
     
                         <div
                             class="gap-[0px] flex flex-row w-[100%] h-auto lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
-                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelHeaderText]="'District'"
+                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelHeaderText]="'Circle'"
+                                [labelText]='userDFOdetailsData ? (userDFOdetailsData.workLocationCircle) : "-"' textHeaderColor="text-[#475467]"
+                                headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>
+                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelHeaderText]="'division'"
                                 [labelText]='userDFOdetailsData ? (userDFOdetailsData.workLocationDistrict) : "-"' textHeaderColor="text-[#475467]"
                                 headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>
                         </div>

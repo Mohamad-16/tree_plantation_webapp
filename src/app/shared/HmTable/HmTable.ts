@@ -107,6 +107,7 @@ data: any;
 
 
   @Output() onActionClick: EventEmitter<any> = new EventEmitter();
+  @Output() onEditClick: EventEmitter<any> = new EventEmitter();
   @Output() onActionRowClick: EventEmitter<any> = new EventEmitter();
   @Output() iconMultiActionClick: EventEmitter<any> = new EventEmitter();
   @Output() onAdvanceSearchEmit: EventEmitter<any> = new EventEmitter();
@@ -202,6 +203,15 @@ data: any;
       addEdit: addEdit,
     };
     this.onActionClick.emit(response);
+  }
+
+  cellEventEdit(event: any, addEdit: any) {
+
+    const response = {
+      data: event,
+      addEdit: addEdit,
+    };
+    this.onEditClick.emit(response);
   }
 
   cellEventIcon(data: any, type: string, event: Event) {
