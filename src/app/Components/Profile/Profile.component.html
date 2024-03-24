@@ -99,24 +99,25 @@
 
           
 
-          <HmInputBox label="First Name" formControlName="firstName" placeHolder="Stephen" [restrictNumberInput]="true"
+          <HmInputBox label="First Name" formControlName="firstName" placeHolder="Enter First Name" [restrictNumberInput]="true"
             [isRequired]="profileControlHasErrors('firstName')"
             [requiredMsg]="getErrorMessageForProfileControl('firstName')"
             class="flex-col shrink-0 w-96 justify-start items-start">
           </HmInputBox>
 
 
-          <HmInputBox label="Last Name" formControlName="lastName" placeHolder="Raj" [restrictNumberInput]="true"
+          <HmInputBox label="Last Name" formControlName="lastName"
+          placeHolder="Enter Last Name" [restrictNumberInput]="true"
             class="flex-col shrink-0 w-96 justify-start items-start">
           </HmInputBox>
 
-          <HmInputBox label=" Mobile Number" formControlName="mobileNumber" placeHolder="+91 - 98765 43210"  [restrictFirstNumber]="true" [maxLength]="10"
+          <HmInputBox label=" Mobile Number" formControlName="mobileNumber" placeHolder="Enter Mobile Number"  [restrictFirstNumber]="true" [maxLength]="10"
             [isRequired]="profileControlHasErrors('mobileNumber')"
             [requiredMsg]="getErrorMessageForProfileControl('mobileNumber')"
             class="flex-col shrink-0 w-96 justify-start items-start"></HmInputBox>
 
-          <HmInputBox label="Email ID" formControlName="emailId" placeHolder="Oliviarhye@gmail.com"
-            [isRequired]="profileControlHasErrors('emailId')"
+          <HmInputBox label="Email ID" formControlName="emailId" placeHolder="Enter E-mail Id"
+            [isRequired]="profileControlHasErrors('emailId')" [disable]="true"
             [requiredMsg]="getErrorMessageForProfileControl('emailId')"
             class="flex-col shrink-0 w-96 justify-start items-start"></HmInputBox>
 
@@ -204,17 +205,18 @@
 
         <div *ngIf="isEditSenario"
           class="gap-[24px] flex flex-row w-[100%] min-h-[56px]  lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
-          <HmInputBox label="Organization" [disable]="true" placeHolder="TN-Forest Department"
+          <HmInputBox label="Organization" [disable]="true" placeHolder="Enter Department"
             formControlName="department" [isRequired]="profileControlHasErrors('department')"
             [requiredMsg]="getErrorMessageForProfileControl('department')"
             class="flex-col shrink-0 w-96 justify-start items-start"></HmInputBox>
-          <HmInputBox label="User ID" [disable]="true" placeHolder="TNF-023" formControlName="departmentId"
+          <HmInputBox label="User ID" [disable]="true" placeHolder="Enter Department ID" formControlName="departmentId"
             [isRequired]="profileControlHasErrors('departmentId')"
             [requiredMsg]="getErrorMessageForProfileControl('departmentId')"
             class="flex-col shrink-0 w-96 justify-start items-start">
           </HmInputBox>
-          <HmDropdown label="Role" [disable]="true" placeHolder="Super Admin" formControlName="roleId"
-            [dataList]="roleList" formControlName="roleId" class="flex-col shrink-0 w-96 justify-start items-start">
+          <HmDropdown label="Role" placeHolder="select the Role" formControlName="roleId" [disable]="true"
+            [dataList]="roleList" class="flex-col shrink-0 w-96 justify-start items-start"  listDisplayKey="role"
+            listValueKey="roleId">
           </HmDropdown>
         </div>
 

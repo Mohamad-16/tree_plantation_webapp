@@ -4,6 +4,7 @@ import * as moment from "moment";
 
 import {
   AbstractControl,
+  AsyncValidatorFn,
   FormControl,
   FormGroup,
   ValidationErrors,
@@ -131,7 +132,7 @@ export class ValidateService {
       const containsSpecialChar = specialCharRegex.test(password);
       const containsNumber = numberRegex.test(password);
 
-      const hasMinLength = password.length >= minLength;
+      const hasMinLength = password && password.length >= minLength;
 
       if (!password) {
         return { required: true };
@@ -267,6 +268,15 @@ export class ValidateService {
     };
   }
 
+  noWhitespaceValidator(): AsyncValidatorFn {
+    return (control: AbstractControl): Promise<{ [key: string]: any } | null> => {
+      return new Promise(resolve => {
+        const isWhitespace = (control.value || '').trim().length === 0;
+        resolve(isWhitespace ? { 'whitespace': true } : null);
+      });
+    };
+  }
+  
   getErrorMessageForControl(controlName: string, form: any): string {
     const control = form.get(controlName) as FormControl;
     if (!control || !control.errors) {
@@ -275,7 +285,7 @@ export class ValidateService {
 
     const errors: ValidationErrors = control.errors;
 
-    if (errors["required"]) {
+    if (errors["required"] && (control.touched && control.dirty)) {
       return "This field is required.";
     }
 
@@ -332,6 +342,9 @@ export class ValidateService {
     }
     if (errors["uncompletedadd"]) {
       return "Complete the add action.";
+    }
+    if (errors["whitespace"] && (control.touched && control.dirty)) {
+      return "No empty space allowed in the input field.";
     }
     return "";
   }

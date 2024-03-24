@@ -55,7 +55,7 @@ export class ProfileComponent implements OnInit {
       role: "Super Admin",
     },
     {
-      roleId: 2,
+      roleId: 1,
       role: "DFO",
     },
   ];
@@ -84,7 +84,10 @@ export class ProfileComponent implements OnInit {
 
   initAdminDetails() {
     this.adminId = this.authservice.getAdminId()
-    this.roleId = this.authservice.getAdminRoleID()
+    this.roleId = this.authservice.getAdminRoleID();
+    if (this.roleId === 3 || this.roleId === 2) {
+      this.roleList = this.roleList.filter(data => data.roleId === this.roleId);
+    }    
   }
 
   fillProfileForm() {
@@ -104,7 +107,7 @@ export class ProfileComponent implements OnInit {
       roleId: [this.roleId, Validators.required],
       photo: ['assets/ProfileImage.jpg'],
       adminId: [null],
-      firstName: ["", Validators.required],
+      firstName: ["", Validators.compose([Validators.required]), this.validatorService.noWhitespaceValidator()],
       lastName: [""],
       mobileNumber: [
         "",
@@ -198,7 +201,7 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
   profileControlHasErrors(controlName: string): boolean {
    
     const control = this.profileForm.get(controlName);
-    return !!control && control.invalid && (control.touched || control.dirty);
+    return !!control && control.invalid && (control.touched && control.dirty);
   }
 
   // Function to get error message for a specific control
@@ -231,6 +234,11 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
 
   cancelOnClick(event: any) {
     this.isEditSenario = false;
+    this.fillProfileForm();
+    this.isChangepwdClick = false;
+    this.setPassword();
+    this.profileForm.reset();
+    this.passwordForm.reset();
     this.fillProfileForm();
     this.isChangepwdClick = false;
     this.setPassword();
@@ -362,10 +370,11 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
                   "Password updated successfully",
                   3000
                 );
-                this.isEditSenario = false;
+                // this.isEditSenario = false;
                 this.fillProfileForm();
                 this.isChangepwdClick = false;
                 this.setPassword();
+                this.passwordForm.reset();
               } else if (response && response["error"] === true) {
                 this.alertService.show(
                   "dangerNew",
