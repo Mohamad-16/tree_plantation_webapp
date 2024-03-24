@@ -237,38 +237,40 @@
                   [displayKeyName]="'saplingName'"
                   [placeHolder]="'Type to search...'"
                   class="lg:w-[40%] w-[30%]"
+                  [disable]="editSapling && editSenario"
                   [selectedValue]="
                     this.selectedSapling ? this.selectedSapling.saplingName : ''
                   "
                   (onSelectedItem)="saplingNameChange($event)"
                   (onClearInput)="clearSapling($event)"
                   [disable]="false"
-                >
+                  >
                 </HmAutocomplete>
+                <!-- (onKeyup)="keyupSapling($event)" -->
 
                 <!-- Quantity of sapling -->
 
                 <HmInputBox
-                  label="Quantity"
-                  placeHolder="Enter the quantity"
-                  inputType="number"
-                  [value]="quantity"
-                  class="flex-col shrink-0 lg:w-[40%] w-[30%] justify-end items-start"
-                  (onInputvalueChange)="quantityChange($event)"
-                >
-                </HmInputBox>
-
+                label="Quantity"
+                placeHolder="Enter the quantity"
+                inputType="number"
+                [value]="quantity"
+                class="flex-col shrink-0 lg:w-[40%] w-[30%] justify-end items-start"
+                (onInputvalueChange)="quantityChange($event)"
+              ></HmInputBox>
+              
+                
                 <!-- add -->
 
                 <HmButton
-                  text="Add"
+                  [text]="editSapling ? 'Update' : 'Create'"
                   size="md"
                   variant="success"
                   textSize="md"
                   class="flex-row shrink-0 justify-center items-end lg:w-[20%] w-[30%]"
                   iconLeading="i-[hm--plus]"
                   (onClick)="addSapling($event)"
-                  [disable]="!isValid() || isExisting()"
+                  [disable]="!isValid()"
                 ></HmButton>
               </div>
 
@@ -289,7 +291,7 @@
 
             <ng-template
               [ngIf]="
-                nurserySaplingDataList && nurserySaplingDataList.length == 0 && !existingSapling
+                nurserySaplingDataList && nurserySaplingDataList.length == 0 && !isInputValid
               "
             >
               <p class="text-sm p-2 text-red-500 w-full font-inter">
@@ -297,11 +299,9 @@
               </p>
             </ng-template>
 
-            <ng-template
-              [ngIf]="existingSapling"
-            >
+            <ng-template [ngIf]="isInputValid">
               <p class="text-sm p-2 text-red-500 w-full font-inter">
-                {{ "Already in the sapling list" }}
+                  {{ "Please enter a valid positive number" }}
               </p>
             </ng-template>
             
