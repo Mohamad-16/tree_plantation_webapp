@@ -92,4 +92,16 @@ export class SaplingServiceService {
         })
       );
   }
+
+  singleApproved(id: number): Observable<any> {
+    return this.http.put<any>(this.apiUrl + `webAdmin/saplingRequestApproved/${id}`,null);
+  }
+
+  singleRejected(id: number, body:any): Observable<any> {
+    return this.http.put<any>(this.apiUrl + `webAdmin/saplingRequestRejected/${id}`, body);
+  }
+
+  singleTransfertoRO(id: number, payload:any): Observable<any> {
+    return this.http.put<any>(this.apiUrl + `webAdmin/saplingRequesTransferred/${id}`,payload);
+  }
 }

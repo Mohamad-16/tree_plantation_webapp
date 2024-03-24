@@ -233,13 +233,13 @@ export class SaplingDetailComponent {
   }
 
  async assignValuesToSaplingDetails(saplingData: any) {
-    this.selectedRowIds = [];
+    this.selectedRowIds = 0;
     if (!saplingData) {
       console.error("Error: saplingData is undefined.");
       return;
     }
     const saplindId = saplingData.saplingRequestId;
-    this.selectedRowIds.push(Number(saplindId));
+    this.selectedRowIds = Number(saplindId);    
     
     const eventStartDate = saplingData.eventStartDate
       ? this.timeFormat.formatDate(saplingData.eventStartDate)
@@ -448,13 +448,10 @@ export class SaplingDetailComponent {
 
   approveOnClick(event: any) {
     if (event.isConfirmed) {
-      const payload = {
-        saplingRequestIds: this.selectedRowIds,
-      };
       this.loading = true;
-      this.saplingService.multiApproval(payload).subscribe((response: any) => {
+      this.saplingService.singleApproved(this.selectedRowIds).subscribe((response: any) => {
         this.loading = false;
-        if (response[0].error === false) {
+        if (response.error === false) {
           this.alertService.show(
             "successNew",
             "topCenter",
@@ -472,19 +469,18 @@ export class SaplingDetailComponent {
         }
       });
     }
-    this.selectedRowIds = [];
+    this.selectedRowIds = 0;
   }
 
   rejectOnClick(event: any) {
     if (event.isConfirmed) {
       const payload = {
-        saplingRequestIds: this.selectedRowIds,
         rejectedResaon: event.reason,
       };
       this.loading = true;
-      this.saplingService.multiReject(payload).subscribe((response: any) => {
+      this.saplingService.singleRejected(this.selectedRowIds, payload).subscribe((response: any) => {
         this.loading = false;       
-        if (response[0].error === false) {         
+        if (response.error === false) {         
           this.alertService.show(
             "successNew",
             "topCenter",
@@ -502,20 +498,21 @@ export class SaplingDetailComponent {
         }        
       });
     }
-    this.selectedRowIds = [];
+    this.selectedRowIds = 0;
   }
 
   tranferToROClick(event: any) {
     if (event.isConfirmed) {
       const payload = {
-        saplingRequestIds: this.selectedRowIds,
+        "executed_status": "Transferred to RO",
+        "assigned_to": "" // sapling requst -> rangeOfficerId
       };
       this.loading = true;
       this.saplingService
-        .multiTransfertoRO(payload)
+        .singleTransfertoRO(this.selectedRowIds, payload)
         .subscribe((response: any) => {
           this.loading = false;
-          if (response[0].error === false) {
+          if (response.error === false) {
             this.alertService.show(
               "successNew",
               "topCenter",
@@ -533,6 +530,6 @@ export class SaplingDetailComponent {
           }
         });
       }
-      this.selectedRowIds = [];
+      this.selectedRowIds = 0;
   }
 }
