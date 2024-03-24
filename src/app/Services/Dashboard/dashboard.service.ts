@@ -57,13 +57,13 @@ export class DashboardService {
       );
   }
 
-  getSaplingPlanted(body: any): Observable<any> {
+  getSaplingPlanted(): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
 
-    return this.http.post<any>(this.apiUrl + "plantings/list", body, { headers })
+    return this.http.get<any>(this.apiUrl + "webAdmin/plantingCont", { headers })
       .pipe(
         catchError(error => {
           return throwError(error);

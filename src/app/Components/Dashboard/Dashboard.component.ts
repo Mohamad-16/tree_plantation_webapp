@@ -2,7 +2,9 @@ import { Component, OnInit } from "@angular/core";
 import { QueryParam } from "@app/Interface/QueryParams/query-param";
 import { AuthService } from "@app/Services/Common/auth.service";
 import { DashboardService } from "@app/Services/Dashboard/dashboard.service";
+import { SchemeService } from "@app/Services/Schemes/scheme.service";
 import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
+import { UserService } from "@app/Services/UsersMgnt/User/user.service";
 
 @Component({
   selector: "dashboard-component, DashboardComponent",
@@ -16,7 +18,12 @@ export class DashboardComponent implements OnInit {
   districtData:string ="";
   loading: boolean = false;
 
-  constructor(public dashboardService: DashboardService, private authService: AuthService, private adminService: DfoService){}
+  constructor(public dashboardService: DashboardService, 
+    private authService: AuthService, 
+    private adminService: DfoService,
+    private userService: UserService,
+    private schemeService: SchemeService
+    ){}
   
   async ngOnInit() {
     try {
@@ -51,32 +58,28 @@ setDefault() {
   async getList(){
     
     try {
-      const totalUserData: QueryParam = {
+
+      const userData = {
+        "searchBy":"",
+        "circle": "",
+        "division": "",
+        "ranges": "",
         "index": 0,
-        "limit": 1000,
+        "limit": 1,
+        "orderByTable": "users",
+        "orderByField": "userId",
+        "sort": "DESC",
         "aggregator": "and",
         "filters": [
             {
                 "tableName": "users",
-                "fieldName": "district",
-                "operator": "like",
-                "fieldValue": this.districtData
-            },
-            {
-                "tableName": "users",
-                "fieldName": "isActive",
-                "operator": "=",
-                "fieldValue": true
-            },
-            {
-                "tableName": "users",
-                "fieldName": "isDeleted",
+                "fieldName": "is_deleted",
                 "operator": "=",
                 "fieldValue": false
             }
         ]
-      } 
-      this.dashboardService.getTotalUsers(totalUserData).subscribe(
+      }
+      this.userService.getUsersList(userData).subscribe(
         response => {
           // Handle successful response here
           this.totalUsers = response.total;
@@ -93,31 +96,26 @@ setDefault() {
 
     try {
       const totalScheme: QueryParam = {
+        "searchBy": "",
+        "circle": "",
+        "division": "",
+        "ranges": "",
         "index": 0,
-        "limit": 1000,
+        "limit": 1,
+        "orderByTable": "schemes",
+        "orderByField": "scheme_id",
+        "sort": "desc",
         "aggregator": "and",
         "filters": [
-            {
-                "tableName": "schemes",
-                "fieldName": "district",
-                "operator": "like",
-                "fieldValue": this.districtData     // if super admin -> fieldValue ="" , if dfo -> pass dfo district 
-            },
-            {
-                "tableName": "schemes",
-                "fieldName": "isActive",
-                "operator": "=",
-                "fieldValue": true
-            },
             {
                 "tableName": "schemes",
                 "fieldName": "isDeleted",
                 "operator": "=",
                 "fieldValue": false
-            }      
+            }
         ]
       }  //  get data at total 
-      this.dashboardService.getTotalSchemes(totalScheme).subscribe(
+      this.schemeService.getSchemesTableList(totalScheme).subscribe(
         response => {
           // Handle successful response here
           this.totalSchemes = response.total;
@@ -131,26 +129,26 @@ setDefault() {
     } catch (error) {
       console.error('Error total schemes list:', error);
     }
-
-    try {
-      const saplingData = {
-        "index": 0,
-        "limit": 1000
-      } 
-      this.dashboardService.getSaplingPlanted(saplingData).subscribe(
-        response => {
-          // Handle successful response here
-          this.saplingsPlating = response.total;
-        },
-        error => {
-          // Handle error here
-          console.error(error);
+    this.saplingsPlating = 0;
+    // try {
+    //   const saplingData = {
+    //     "index": 0,
+    //     "limit": 1000
+    //   } 
+    //   this.dashboardService.getSaplingPlanted().subscribe(
+    //     response => {
+    //       // Handle successful response here
+    //       this.saplingsPlating = response.total;
+    //     },
+    //     error => {
+    //       // Handle error here
+    //       console.error(error);
           
-        }
-      )
-    } catch (error) {
-      console.error('Error fetching sapling planting list:', error);
-    }
+    //     }
+    //   )
+    // } catch (error) {
+    //   console.error('Error fetching sapling planting list:', error);
+    // }
 
   }
 
