@@ -201,7 +201,7 @@ export class AdvanceRequestComponent implements OnInit {
     if (response) {
       this.loading = false;
       this.dataList = response.saplingRequestsList.map((item : any)  => {
-        const approvedByAndRole = `${item["first_name"]} - ${item["role"]}`;
+        const approvedByAndRole = `${item["adminFirstName"] + " " + item["adminLastName"]} - ${item["role"]}`;
         return { ...item, approvedByAndRole };
       });
       this.total = response.total;

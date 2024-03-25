@@ -17,6 +17,7 @@ import { ValidateService } from "@app/Services/Common/validate.service";
 import { UserService } from "@app/Services/UsersMgnt/User/user.service";
 import { RoService } from "@app/Services/UsersMgnt/RangeOfficer/ro.service";
 import { MasterDataApiService } from "@app/Services/Common/MasterDataApi/master-data-api.service";
+import { environment } from "environments/environment";
 
 interface CircleItem {
   key: string;
@@ -62,7 +63,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   filterRangeList: CircleItem[] = [];
   rangeOfficerList: any[]=[];
   isInputValid:boolean = false;
-  editedRangeofficerList:any
+  tempRangeOfficer: any[]=[];
 
   constructor(
     private http: HttpClient,
@@ -76,7 +77,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     private validService: ValidateService,
     private userService: UserService,
     private roService: RoService,
-    private masterService: MasterDataApiService
+    private masterService: MasterDataApiService,
   ) {}
 
   // Sapling Table column List
@@ -86,7 +87,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       columnName: "Name",
       dataField: "saplingName",
       subStatus: "avatar",
-      subImageDataField: "imageData",
+      subImageDataField: "saplingImage",
       cellClassKey: "cellClass",
       subImagePosition: "right",
       type: "text",
@@ -407,6 +408,8 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   // Add nursery Event
 
   AddNurseryClick(event: any) {
+    this.rangeOfficerList = [];
+    this.checklatLng = true;
     this.nurserySaplingDataList = [];
     this.isSlideOverVisible = !this.isSlideOverVisible;
     this.getSaplingList(this.saplingPayload);
@@ -661,6 +664,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
         (response) => {
           const rangeofficedata = response.officerAreasList;
           if (this.editSenario) {
+            this.tempRangeOfficer = [];
               const selectedOfficer = rangeofficedata.find((data: any) => this.rangeofficerID === data.adminId);
               const rangeofficer = `${selectedOfficer?.firstName} ${selectedOfficer?.lastName}`;             
               const rangelist = rangeofficedata.map((data: any) => {
@@ -679,8 +683,11 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
                   value: this.rangeOfficerList?.[data]?.value,
                 },
               ];
-              this.editedRangeofficerList = rangeofflist?.[0];
-              this.nurseryForm.get("rangeOfficer")?.setValue(rangeofflist?.[0]?.value);               
+
+              this.tempRangeOfficer = rangeofflist;              
+              
+              this.nurseryForm.get("rangeOfficer")?.patchValue(rangeofflist?.[0]?.value);   
+                         
           } else {
               const rangelist = rangeofficedata.map((data: any) => {
                   return {
@@ -710,7 +717,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     this.nurserySaplingDataList = [];
     this.nurserySaplingDataList = newArray.flat();
     this.nurseryForm.get('circle')?.setValue(this.circleList[0].value);          
-    this.nurseryForm.get('division')?.setValue(this.divisionList[0].value);    
+    this.nurseryForm.get('division')?.setValue(this.divisionList[0].value);  
     if (this.nurseryForm.valid) {
       
       let payload = this.mapDataToPostFormat(this.nurseryForm.value);      
@@ -768,9 +775,35 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
         "lat": latitude,
         "long": longitude 
       }, 
-      isActive: inputData.isActive,
+      isActive: true,
       saplingDetails: this.nurserySaplingDataList,
       rangeOfficerId: inputData.rangeOfficer
+    };
+  }
+
+  mapDataToEditFormat(inputData: any): any {
+    const latLngParts = inputData.latLng.split(',');
+    const latitude = parseFloat(latLngParts[0].trim());
+    const longitude = parseFloat(latLngParts[1].trim());
+    return {
+      nurseryName: inputData.nurseryName || "",
+      owner: inputData.owner || "",
+      emailId: inputData.email || "",
+      mobileNumber: Number(inputData.mobileNumber),
+      addressLine1: inputData.addressLine1,
+      addressLine2: inputData.addressLine2 ? inputData.addressLine1 : "",
+      circle: inputData.circle,
+      district: inputData.division,
+      area: inputData.range,
+      // latitude: latitude,
+      // longtitude: longitude,
+      geo: { 
+        "lat": latitude,
+        "long": longitude 
+      }, 
+      isActive: inputData.isActive,
+      saplingDetails: this.nurserySaplingDataList,
+      rangeOfficerId: this.tempRangeOfficer?.[0]?.key
     };
   }
 
@@ -821,7 +854,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   circleChange(event: any) {}
   divisionChange(event: any) {}
   rangeOfficerChange(event:any){
-    this.nurseryForm.get('rangeOfficer')?.setValue(event.valuekey);
+    this.nurseryForm.get('rangeOfficer')?.patchValue(event.value);
   }
   rangeChange(event: any) {
     this.nurseryForm.get('division')?.setValue(this.divisionList[0].value);
@@ -838,10 +871,12 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
   cancelOnClick(event: any) {
     this.nurseryForm.reset();
+    this.rangeOfficerList = [];
     this.selectedSapling = null;
     this.quantity = null;
     this.submitted = false;
     this.editSenario = false;
+    this.checklatLng = true;
     this.isSlideOverVisible = false;
   }
 
@@ -853,7 +888,15 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       // Check if response is defined and contains saplinglist
       if (response) {
         this.saplingDataList = [];
-        this.saplingDataList = response.saplingsList;
+        const sapling = response.saplingsList;
+        const url = environment.imageApiUrl;
+        sapling.forEach((data:any)=>{
+          if(data.saplingImage){
+            data.saplingImage = url + data.saplingImage;
+          }
+          this.saplingDataList.push(data);
+        })
+        
       } else {
         // Handle the case when response is undefined or saplinglist is not present
         console.error("Invalid response format");
@@ -899,7 +942,20 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   async updateData() {
     this.submitted = true;    
     if (this.nurseryForm.valid) {
-      let payload = this.mapDataToPostFormat(this.nurseryForm.value);            
+      const rangeofficer = this.nurseryForm.get('rangeOfficer')?.value;
+      const index = this.rangeOfficerList.findIndex((data: any) => data.value === rangeofficer);              
+              const data = index >= 0 ? index : 0;
+              const rangeofflist = [
+                {
+                  key: this.rangeOfficerList?.[data]?.key,
+                  value: this.rangeOfficerList?.[data]?.value,
+                },
+              ];
+
+              this.tempRangeOfficer = rangeofflist;              
+
+
+      let payload = this.mapDataToEditFormat(this.nurseryForm.value);            
       this.loading = true;
       this.nurseryService.nurseryUpdate(this.editID, payload).subscribe(
         (response: any) => {

@@ -95,7 +95,7 @@
               <LabelText [gap]="labeGap" class="w-[198px]" [labelHeaderText]="'Range'"
                 [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
                 [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
-                [fontSize]="labelTextFontSize" formControlName="ranges"></LabelText>
+                [fontSize]="labelTextFontSize" formControlName="area"></LabelText>
 
               <LabelText [gap]="labeGap" class="w-[198px]" [labelHeaderText]="'Address'"
                 [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
@@ -107,7 +107,7 @@
 
           </div>
 
-          <div class="gap-[20px] flex flex-col lt-sm:h-fit justify-start items-start self-stretch w-[100%]">
+          <div class="gap-[20px] flex flex-col lt-sm:h-fit justify-start items-start self-stretch w-[100%]" *ngIf="saplingDetailForm.get('userType')?.value === 'Farmer'">
             <div
               class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit justify-start items-center self-stretch">
               <HmLabel text="LAND DETAILS" [fontSize]="headerFontSize" [fontWeight]="'700'"

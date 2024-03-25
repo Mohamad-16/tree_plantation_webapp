@@ -227,6 +227,24 @@ export class SaplingManagementComponent implements OnInit {
         isSorting: false,
       },
       {
+        columnName: "Circle",
+        dataField: "circle",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Division",
+        dataField: "division",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Range",
+        dataField: "area",
+        type: "text",
+        isSorting: false,
+      },
+      {
         columnName: "Approval Status",
         dataField: "executedStatus",
         columnIcon: "",
@@ -281,6 +299,24 @@ export class SaplingManagementComponent implements OnInit {
         isSorting: false,
       },
       {
+        columnName: "Circle",
+        dataField: "circle",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Division",
+        dataField: "division",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Range",
+        dataField: "area",
+        type: "text",
+        isSorting: false,
+      },
+      {
         columnName: "Approval Status",
         dataField: "executedStatus",
         columnIcon: "",
@@ -320,6 +356,24 @@ export class SaplingManagementComponent implements OnInit {
       {
         columnName: "Nursery Name",
         dataField: "nurseryName",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Circle",
+        dataField: "circle",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Division",
+        dataField: "division",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Range",
+        dataField: "area",
         type: "text",
         isSorting: false,
       },
@@ -369,6 +423,24 @@ export class SaplingManagementComponent implements OnInit {
       {
         columnName: "Nursery Name",
         dataField: "nurseryName",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Circle",
+        dataField: "circle",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Division",
+        dataField: "division",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Range",
+        dataField: "area",
         type: "text",
         isSorting: false,
       },

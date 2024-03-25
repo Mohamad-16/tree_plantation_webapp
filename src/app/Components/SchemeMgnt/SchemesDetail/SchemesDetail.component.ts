@@ -185,6 +185,7 @@ export class SchemesDetailComponent implements OnInit {
       district: [""],
       area: [""],
       profileImage: [""],
+      address:[""]
     });
   }
   async assignValuesToSchemeDetails(schemeData: any) {
@@ -241,6 +242,7 @@ export class SchemesDetailComponent implements OnInit {
       district: schemeData.district || "",
       area: schemeData.area || "",
       profileImage: profileImageUrl,
+      address:schemeData.addressLine1
     });
     this.setBadgeValue(schemeData.isActive);
     this.cdr.detectChanges();

@@ -18,8 +18,8 @@
                 <span class="text-gray-900 text-lg font-semibold">All Saplings
                 </span>
                 <div class="flex flex-row items-center">
-                  <HmInputBox placeHolder="Search by EventName,NurseryName,RequesterName"
-                    class="flex-shrink-0 w-72 justify-start items-start" leadingIcon="i-[hm--searchlg]"
+                  <HmInputBox placeHolder="Search by EventName, NurseryName, RequesterName"
+                    class="flex-shrink-0 w-72 justify-start items-start" leadingIcon="i-[hm--searchlg]" [value]="searchBy"
                     (onKeyup)="tableOnSearch($event)"></HmInputBox>
                   <div class="ml-2">
                     <HmButton class="flex-shrink-0 justify-start items-start" variant="secondary3" text="Filter"

@@ -43,9 +43,9 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
   roleHide: boolean = false;
   totalCount: number = 0;
   search_user_type_id: number | undefined;
-  search_by: any;
-  division:string="";
-  circle:string="";
+  search_by: string = "";
+  division: string = "";
+  circle: string = "";
   getIndex: number = 0;
   pageNo: number = 0;
   limit: number = 10;
@@ -91,41 +91,46 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
   }
 
   async getUserData() {
-      const userData = {
-        "searchBy":this.search_by,
-        "circle": this.circle,
-        "division": this.division,
-        "ranges": "",
-        "index": this.getIndex,
-        "limit": this.limit,
-        "orderByTable": "users",
-        "orderByField": "userId",
-        "sort": "DESC",
-        "aggregator": "and",
-        "filters": [
-            // {
-            //     "tableName": "users",
-            //     "fieldName": "userTypeId", // 1 -> ind 2-> ngo 3-> farmer 
-            //     "operator": "=",
-            //     "fieldValue": 1
-            // },
-            {
-                "tableName": "users",
-                "fieldName": "is_deleted",
-                "operator": "=",
-                "fieldValue": false
-            }
-        ]
-    }
-      
-      this.getUsers = [];
-      this.loading = true;
-      this.userService.getUsersList(userData).subscribe(
-        response=>{
-          this.totalCount = response.total;
-          this.loading = false;
-          let userValue = response.usersList;
-          userValue.forEach((data: any) => {
+    const userData = {
+      searchBy: this.search_by,
+      circle: this.circle,
+      division: this.division,
+      ranges: "",
+      index: this.getIndex,
+      limit: this.limit,
+      orderByTable: "users",
+      orderByField: "userId",
+      sort: "DESC",
+      aggregator: "and",
+      filters: [
+        // {
+        //     "tableName": "users",
+        //     "fieldName": "userTypeId", // 1 -> ind 2-> ngo 3-> farmer
+        //     "operator": "=",
+        //     "fieldValue": 1
+        // },
+        {
+          tableName: "users",
+          fieldName: "is_deleted",
+          operator: "=",
+          fieldValue: false,
+        },
+      ],
+    };
+
+    this.getUsers = [];
+    this.loading = true;
+    this.userService.getUsersList(userData).subscribe(
+      (response) => {
+        this.totalCount = response.total;
+        this.loading = false;
+        let userValue = response.usersList;
+        // Create a Map to store unique user IDs and their corresponding user objects
+        let userIdMap = new Map<number, User>();
+
+        userValue.forEach((data: any) => {
+          // Check if the user id is not already in the map
+          if (!userIdMap.has(data.userId)) {
             const newObj: User = {
               id: data.userId,
               name: data.fullName,
@@ -138,13 +143,18 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
               pincode: data.pincode,
               state: data.state ? data.state : "Tamil Nadu",
             };
-            this.getUsers.push(newObj);
-          });
-        },
-        error=>{
-          console.error(error)
-        }
-      )
+
+            userIdMap.set(data.userId, newObj); // Add the user object to the map with the user id as key
+          }
+        });
+
+        // Convert the map values to an array and assign it to getUsers
+        this.getUsers = Array.from(userIdMap.values());
+      },
+      (error) => {
+        console.error(error);
+      }
+    );
   }
 
   async actionDelete(event: any) {
@@ -193,27 +203,27 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
     }
   }
 
-  async roleBaseSetValue(){
+  async roleBaseSetValue() {
     let roleID = this.authservice.getAdminRoleID();
-    if(roleID != 3){
+    if (roleID != 3) {
       this.circle = "";
       this.division = "";
       const adminID = this.authservice.getAdminId();
       this.userService.UserRODFODetils(adminID).subscribe(
-        async response=>{
+        async (response) => {
           const data = response.adminsDetail;
           this.circle = data.workLocationCircle;
           this.division = data.workLocationDistrict;
           await this.getUserData();
         },
-        async error=>{
+        async (error) => {
           console.error(error);
           this.circle = "";
           this.division = "";
           await this.getUserData();
         }
-      )
-    }else{
+      );
+    } else {
       this.circle = "";
       this.division = "";
       await this.getUserData();

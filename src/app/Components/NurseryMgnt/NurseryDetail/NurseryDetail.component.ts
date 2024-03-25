@@ -177,7 +177,7 @@ export class NurseryDetailComponent implements OnInit {
     }
 
     const latLong =
-      (nurseryData.latitude || "") + " " + (nurseryData.longitude || "");
+      (nurseryData.latitude || "") + ", " + (nurseryData.longtitude || "");
     const name =
       (nurseryData.firstName || "") + " " + (nurseryData.lastName || "");
 

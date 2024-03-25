@@ -324,9 +324,9 @@
                 </div>
                 <div
                   class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
-                  <HmDropdown placeHolder="Select Circle" label="Circle" [dataList]="circleList"
+                  <HmDropdown placeHolder="Select Circle" label="Circle" [dataList]="filterCircleList"
                     [requiredMsg]="getErrorMessageForControl('circle')" [isRequired]="controlHasErrors('circle')"
-                    [disable]="true" [listDisplayKey]="'value'" [listValueKey]="'key'" [value]="''"
+                    [disable]="true" [listDisplayKey]="'value'" [listValueKey]="'key'"
                     formControlName="circle"
                     class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start self-stretch"
                     (onSelect)="onCircleSelect($event)">

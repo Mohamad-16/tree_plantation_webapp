@@ -115,6 +115,7 @@
           placeHolder="Search by User name"
           class="flex-col shrink-0 w-96 justify-start items-start"
           leadingIcon="i-[hm--searchlg]"
+          [value]="search_by"
           (onKeyup)="tableOnSearch($event)"
         ></HmInputBox>
       </div>

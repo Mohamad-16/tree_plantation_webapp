@@ -133,6 +133,7 @@
 
               <HmInputBox
                 label="Nursery Name"
+                [mandatory]="true"
                 placeHolder="Enter Nursery name"
                 name="nurseryName"
                 formControlName="nurseryName"
@@ -386,7 +387,7 @@
 
                 <HmInputBox
                 label="Latitude & Longtitude"
-                placeHolder="Enter Latitude & Longtitude"
+                placeHolder="12.961302, 80.256763"
                 class="flex-col shrink-0 md:w-[50%] w-full justify-start items-start w[40%]"
                 name="latLng"
                 formControlName="latLng"
@@ -428,7 +429,8 @@
               <HmDropdown label="Range Officer" placeHolder="Select the Range Officer"
                 class="md:w-[50%] w-full flex-col shrink-0 justify-start items-start" formControlName="rangeOfficer"
                 [isRequired]="controlHasErrors('rangeOfficer')"
-                [requiredMsg]="getErrorMessageForControl('rangeOfficer')" name="rangeOfficer" [value]="editedRangeofficerList?.value" listValueKey="key" listDisplayKey="value"
+                [requiredMsg]="getErrorMessageForControl('rangeOfficer')" name="rangeOfficer" listValueKey="key" listDisplayKey="value"
+                [value]="editSenario ? this.nurseryForm.get('rangeOfficer')?.value : ''"
                 (onSelect)="rangeOfficerChange($event)"
                 [dataList]="rangeOfficerList"></HmDropdown>
             </div>
@@ -436,7 +438,7 @@
 
           <!-- Status -->
 
-          <div
+          <div *ngIf="editSenario"
             class="gap-[12px] flex flex-col w-[100%] min-h-[92px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
           >
             <div

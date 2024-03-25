@@ -44,6 +44,7 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
 
   @Input() inputType = "text"; // text | date | number | email | password -its defines input type
   @Input() label: string = "";
+  @Input() requiredLabel: string = "";
   @Input() color: string = "text-gray-700"; // It contains a lable text
   @Input() borderColor: string = ""; // Border color
   @Input() placeHolder: string = ""; // It contains a placeholder text
@@ -52,6 +53,7 @@ export class HmInputBox implements OnInit, ControlValueAccessor {
   @Input() trailingIcon: string = ""; // It contains a icon
   @Input() value: any;
   @Input() isRequired: boolean = false;
+  @Input() mandatory: boolean = false;
   @Input() requiredMsg: any = "";
   @Input() minLength!: any;
   @Input() maxLength!: any  ;
