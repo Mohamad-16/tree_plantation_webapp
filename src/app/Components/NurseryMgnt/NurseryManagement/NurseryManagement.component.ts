@@ -62,7 +62,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   filterRangeList: CircleItem[] = [];
   rangeOfficerList: any[]=[];
   isInputValid:boolean = false;
-
+  editedRangeofficerList:any
 
   constructor(
     private http: HttpClient,
@@ -670,7 +670,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
                   };
               });
               
-              this.rangeOfficerList = rangelist;
+              this.rangeOfficerList = rangelist;              
               const index = this.rangeOfficerList.findIndex((data: any) => data.value === rangeofficer);              
               const data = index >= 0 ? index : 0;
               const rangeofflist = [
@@ -679,7 +679,8 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
                   value: this.rangeOfficerList?.[data]?.value,
                 },
               ];
-              this.nurseryForm.get("rangeOfficer")?.setValue(rangeofflist?.[0]?.value);              
+              this.editedRangeofficerList = rangeofflist?.[0];
+              this.nurseryForm.get("rangeOfficer")?.setValue(rangeofflist?.[0]?.value);               
           } else {
               const rangelist = rangeofficedata.map((data: any) => {
                   return {

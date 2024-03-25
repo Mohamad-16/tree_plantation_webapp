@@ -129,26 +129,26 @@ setDefault() {
     } catch (error) {
       console.error('Error total schemes list:', error);
     }
-    this.saplingsPlating = 0;
-    // try {
-    //   const saplingData = {
-    //     "index": 0,
-    //     "limit": 1000
-    //   } 
-    //   this.dashboardService.getSaplingPlanted().subscribe(
-    //     response => {
-    //       // Handle successful response here
-    //       this.saplingsPlating = response.total;
-    //     },
-    //     error => {
-    //       // Handle error here
-    //       console.error(error);
+    // this.saplingsPlating = 0;
+    try {
+      const saplingData = {
+        "index": 0,
+        "limit": 1000
+      } 
+      this.dashboardService.getSaplingPlanted().subscribe(
+        response => {
+          // Handle successful response here
+          this.saplingsPlating = response.total;
+        },
+        error => {
+          // Handle error here
+          console.error(error);
           
-    //     }
-    //   )
-    // } catch (error) {
-    //   console.error('Error fetching sapling planting list:', error);
-    // }
+        }
+      )
+    } catch (error) {
+      console.error('Error fetching sapling planting list:', error);
+    }
 
   }
 

@@ -534,7 +534,7 @@ export class SaplingManagementComponent implements OnInit {
 
   clearFilter(event: any) {
     this.isFilterEdit = false;
-    this.isSlideOverOpen = false;
+    // this.isSlideOverOpen = false;
     this.resetQueryParams(this.roleId);
     this.loadTableData();
   }

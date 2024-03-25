@@ -428,7 +428,7 @@
               <HmDropdown label="Range Officer" placeHolder="Select the Range Officer"
                 class="md:w-[50%] w-full flex-col shrink-0 justify-start items-start" formControlName="rangeOfficer"
                 [isRequired]="controlHasErrors('rangeOfficer')"
-                [requiredMsg]="getErrorMessageForControl('rangeOfficer')" name="rangeOfficer" listValueKey="key" listDisplayKey="value"
+                [requiredMsg]="getErrorMessageForControl('rangeOfficer')" name="rangeOfficer" [value]="editedRangeofficerList?.value" listValueKey="key" listDisplayKey="value"
                 (onSelect)="rangeOfficerChange($event)"
                 [dataList]="rangeOfficerList"></HmDropdown>
             </div>
@@ -443,10 +443,14 @@
               class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
               <span
-                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-inter text-[16px] leading-[19.363636016845703px]"
+                class="w-[5%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-inter text-[16px] leading-[19.363636016845703px]"
               >
                 Status
               </span>
+              <span class="w-[95%] relative bottom-2 left-3">
+                <HmBadge [variant]="nurseryForm.get('isActive')?.value === true ? 'success' : 'secondary'" size="sm" [text]="nurseryForm.get('isActive')?.value === true ? 'Active' : 'Inactive'"></HmBadge>
+              </span>
+
             </div>
             <div
               class="gap-[24px] flex flex-row w-[100%] min-h-[61px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
