@@ -251,13 +251,19 @@
                         (onClick)="addSapling($event)" [disable]="!isValid() || isExisting()"></HmButton>
                     </div>
                   </div>
-                  <ng-template [ngIf]="nosaplingControlHasErrors('error') ">
-                    <form action="" [formGroup]="noSaplingForm" class="w-full">
-                      <HmLabel textColor="text-red-500" fontSize="sm"
-                        [text]="getErrorMessageForsaplingTableControl('error')"></HmLabel>
-                    </form>
-                  </ng-template>
                 </form>
+                <ng-template [ngIf]="nosaplingControlHasErrors('error') && !isInputValid">
+                  <form action="" [formGroup]="noSaplingForm" class="w-full">
+                    <HmLabel textColor="text-red-500" fontSize="sm"
+                      [text]="getErrorMessageForsaplingTableControl('error')"></HmLabel>
+                  </form>
+                </ng-template>
+
+                <ng-template [ngIf]="isInputValid">
+                  <p class="text-sm p-2 text-red-500 w-full font-inter">
+                      {{ "Please enter a valid positive number" }}
+                  </p>
+                </ng-template>
                 <div
                   class="flex flex-col w-[100%] min-h-[92px] lt-sm:h-fit shrink-0 justify-start items-start  rounded-[12px]  bg-base-white bg-[#ffffffff] border-gray-200 border-[1px]  ">
                   <HmTable [columnList]="columnList2" [dataList]="schemesSaplingDataList" idColumnName=""

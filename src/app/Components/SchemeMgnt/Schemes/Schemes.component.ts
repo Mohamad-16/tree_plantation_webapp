@@ -98,7 +98,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
 
   isSlideOverVisible: boolean = false;
   isEditScenario: boolean = false;
-
+  isInputValid:boolean = false;
   // image handling
   isImageUpload: boolean = false;
   fileData: any = [];
@@ -1147,6 +1147,17 @@ export class SchemesComponent implements OnInit, OnDestroy {
   }
 
   quantityChange(event: any) {
+    if (!(event instanceof KeyboardEvent)) {
+      const quantityValue = parseInt(event);
+
+    // Check if the parsed value is a valid number and greater than or equal to 0
+    if (!isNaN(quantityValue) && quantityValue >= 0) {
+      this.isInputValid = false;
+    } else {
+      this.isInputValid = true;
+    }
+
+  }
     this.saplingQuantity = parseInt(event, 10);
     this.updateAddButtonState();
     this.setValuesToNoSaplingform();
@@ -1170,7 +1181,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
     return (
       this.saplingListForm.valid &&
       this.saplingListForm.value.saplingName != "" &&
-      this.saplingListForm.value.saplingQuantity != null
+      this.saplingListForm.value.saplingQuantity != null && !this.isInputValid
     );
   }
   isExisting(): boolean {
