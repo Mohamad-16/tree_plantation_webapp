@@ -16,7 +16,7 @@
                         {{userDetailsData.fullName}}
                             
                         <span class="relative bottom-2 left-3">
-                            <HmBadge text="{{userDetailsData?.is_active}}" size="sm" icon="false" variant="success"
+                            <HmBadge text="{{userDetailsData?.isActive === true ? 'Active' : 'Inactive' }}" size="sm" icon="false" [variant]="userDetailsData?.isActive === true ? 'success' : 'secondary'"
                                 class="flex-row shrink-0 justify-center items-center"></HmBadge>
                         </span>
     
@@ -140,7 +140,7 @@
                         {{userROdetailsData.firstName + " " + userROdetailsData.lastName }}
     
                         <span class="relative bottom-2 left-3">
-                            <HmBadge text="{{userROdetailsData?.isActive}}" size="sm" icon="false" variant="success"
+                            <HmBadge text="{{userROdetailsData?.isActive === true ? 'Active' : 'Inactive'}}" size="sm" icon="false" [variant]="userROdetailsData?.isActive === true ? 'success' : 'secondary'"
                                 class="flex-row shrink-0 justify-center items-center"></HmBadge>
                         </span>
     
@@ -241,7 +241,7 @@
                         {{userDFOdetailsData ? (userDFOdetailsData.firstName + " " + userDFOdetailsData.lastName) : '-'}}
     
                         <span class="relative bottom-2 left-3">
-                            <HmBadge text="{{userDFOdetailsData?.isActive}}" size="sm" icon="false" variant="success"
+                            <HmBadge text="{{userDFOdetailsData?.isActive === true ? 'Active' : 'Inactive'}}" size="sm" icon="false" [variant]="userDFOdetailsData?.isActive === true ? 'success' : 'secondary'"
                                 class="flex-row shrink-0 justify-center items-center"></HmBadge>
                         </span>
     

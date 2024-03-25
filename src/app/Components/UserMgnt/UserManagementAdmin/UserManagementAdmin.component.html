@@ -21,7 +21,7 @@
         class="gap-[12px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-end items-start grow basis-0">
 
         <!-- Add new DFO -->
-        <HmButton class="flex-row shrink-0 justify-center items-center text-white" text="Add Admin" size="md"
+        <HmButton class="flex-row shrink-0 justify-center items-center text-white" text="Create Admin" size="md"
           variant="success" iconLeading="i-[hm--plus]" (onClick)="addOnClick($event)"></HmButton>
 
       </div>
@@ -49,7 +49,7 @@
           class="gap-[8px] flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[32px] pr-[32px] pt-[24px] pb-[24px] bg-success-25  bg-[#e2fbed]">
           <span
             class="w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 text-base-black text-xl text-left font-semibold font-inter text-[20px] leading-[24.204544067382812px]">
-            {{ !isEditScenario ? "Add Admin" : "Edit Admin" }}
+            {{ !isEditScenario ? "Create admin" : "Update admin" }}
           </span>
           <HmButton (click)="closeSlideover($event); $event.preventDefault()" variant="transparent" class="w-20% flex"
             [isRoundButton]="false" size="xs" iconTrailing="i-[hm--xclose]">
@@ -83,7 +83,7 @@
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
-                    <HmInputBox label="First Name" inputType="text" placeHolder="Enter First Name"
+                    <HmInputBox label="First Name" inputType="text" placeHolder="Enter First Name" [mandatory]="true"
                       [requiredMsg]="getErrorMessage('firstName')" [isRequired]="controlHasErrors('firstName')"
                       formControlName="firstName" [restrictNumberInput]="true"
                       class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
@@ -99,14 +99,13 @@
                       class="flex-col shrink-0  flex-grow-1 w-full justify-start items-start">
                     </HmInputBox>
 
-
                   </div>
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
-                    <HmInputBox label=" Mobile Number" inputType="number" inputType="number"  [restrictFirstNumber]="true" [maxLength]="10"
+                    <HmInputBox label="Mobile Number" inputType="number" inputType="number" [mandatory]="true" [restrictFirstNumber]="true" [maxLength]="10"
                       minLength="10" [requiredMsg]="getErrorMessage('mobileNumber')"
-                      [isRequired]="controlHasErrors('mobileNumber')"   placeHolder="+91 - 98765 43210"
+                      [isRequired]="controlHasErrors('mobileNumber')"   placeHolder="98765 43210"
                       formControlName="mobileNumber"
                       class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
                     </HmInputBox>
@@ -115,7 +114,7 @@
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
-                    <HmInputBox label="Email ID" inputType="text" [isRequired]="controlHasErrors('emailId')"
+                    <HmInputBox label="Email ID" inputType="text" [isRequired]="controlHasErrors('emailId')" [mandatory]="true"
                       [requiredMsg]="getErrorMessage('emailId')" placeHolder="Enter Users Email Id"
                       formControlName="emailId" class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
                     </HmInputBox>
@@ -154,7 +153,7 @@
                   <div *ngIf="isEditScenario"
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
-                    <HmInputBox label="User ID" *ngIf="isEditScenario" [disable]="true" placeHolder="DFO-00001"
+                    <HmInputBox label="User ID" *ngIf="isEditScenario" [disable]="true" placeHolder="DFO-00001" [mandatory]="true"
                       formControlName="departmentId"
                       class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
                     </HmInputBox>
@@ -192,7 +191,7 @@
 
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
-                    <HmDropdown label="Circle" [dataList]="circleList" placeHolder="Select the Circle"
+                    <HmDropdown label="Circle" [dataList]="circleList" placeHolder="Select the Circle" [mandatory]="true"
                       [isRequired]="controlHasErrors('workLocationCircle' )"
                       [requiredMsg]="getErrorMessage('workLocationCircle')"
                       class="flex-col shrink-0 justify-start items-start flex-grow-1 w-full" listDisplayKey="value"
@@ -203,7 +202,7 @@
                   </div>
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
-                    <HmDropdown label="Division" [dataList]="divisionalList" placeHolder="Select the Division"
+                    <HmDropdown label="Division" [dataList]="divisionalList" placeHolder="Select the Division" [mandatory]="true"
                       [isRequired]="controlHasErrors('workLocationDistrict' )"
                       [requiredMsg]="getErrorMessage('workLocationDistrict')"
                       class="flex-col shrink-0 justify-start items-start flex-grow-1 w-full" listDisplayKey="value"
@@ -248,6 +247,9 @@
                   <span
                     class="w-[707px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-success-800 text-md text-left font-semibold font-inter text-[16px] leading-[19.363636016845703px]">
                     Status
+                    <span class="pl-2 relative bottom-1 font-inter">
+                      <HmBadge [variant]="dfoForm.get('isActive')?.value === true ? 'success' : 'secondary'" size="sm" [text]="dfoForm.get('isActive')?.value === true ? 'Active' : 'Inactive'"></HmBadge>
+                    </span>
                   </span>
                 </div>
                 <!-- Status toggle -->
@@ -269,7 +271,7 @@
             class="gap-[10px] flex flex-row w-[100%] min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center grow basis-0">
             <HmButton text="Cancel" size="sm" size="md" variant="transparent"
               class="flex-row shrink-0 justify-center items-center" (onClick)="cancelOnClick($event)"></HmButton>
-            <HmButton text="{{ isEditScenario ? 'Update' : 'Add' }}" size="sm" variant="success" textSize="sm"
+            <HmButton text="{{ isEditScenario ? 'Update' : 'Create' }}" size="sm" variant="success" textSize="sm"
               class="flex-row shrink-0 justify-center items-center" (onClick)="updateOnClick($event)"></HmButton>
           </div>
         </div>

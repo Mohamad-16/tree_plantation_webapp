@@ -61,6 +61,7 @@ export class HmAutocomplete implements OnInit, OnChanges, ControlValueAccessor {
   @Input() placeHolder: any; // label data
   @Input() selectedValue: string = "";
   @Input() autoComplete: string = "off";
+  @Input() mandatory:boolean = false;
   @Output() onSelectedItem: EventEmitter<any> = new EventEmitter();
   @Output() onKeyup: EventEmitter<any> = new EventEmitter();
   @Output() onClearInput: EventEmitter<any> = new EventEmitter();

@@ -81,7 +81,7 @@
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
                     <HmInputBox label="First Name" inputType="text" placeHolder="Enter First Name"  [restrictNumberInput]="true"
-                      [requiredMsg]="getErrorMessageForControl('firstName')"
+                      [requiredMsg]="getErrorMessageForControl('firstName')" [mandatory]="true"
                       [isRequired]="controlHasErrors('firstName')" formControlName="firstName"
                       class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
                       >
@@ -104,8 +104,8 @@
 
                     <HmInputBox label=" Mobile Number" inputType="number" inputType="number" maxLength="10"
                       minLength="10" [requiredMsg]="getErrorMessageForControl('mobileNumber')"
-                      [isRequired]="controlHasErrors('mobileNumber')" [restrictFirstNumber]="true" [maxLength]="10" placeHolder="+91 - 98765 43210"
-                      formControlName="mobileNumber"
+                      [isRequired]="controlHasErrors('mobileNumber')" [restrictFirstNumber]="true" [maxLength]="10" placeHolder="98765 43210"
+                      formControlName="mobileNumber" [mandatory]="true"
                       class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
                        >
                     </HmInputBox>
@@ -115,7 +115,7 @@
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
                     <HmInputBox label="Email ID" inputType="text" [isRequired]="controlHasErrors('emailId')"
-                      [requiredMsg]="getErrorMessageForControl('emailId')" placeHolder="Enter Users Email Id"
+                      [requiredMsg]="getErrorMessageForControl('emailId')" placeHolder="Enter Users Email Id" [mandatory]="true"
                       formControlName="emailId" class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
                       >
                     </HmInputBox>
@@ -167,11 +167,7 @@
                     <HmDropdown label="Role" [dataList]="roleList" [disable]="true" placeHolder="Select the Role"
                       formControlName="roleId" class="flex-col shrink-0 justify-start flex-grow-1 w-full items-start"
                       listDisplayKey="roleName" listValueKey="roleId"></HmDropdown>
-
-
                   </div>
-
-
                 </div>
 
               </div>
@@ -195,7 +191,7 @@
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                     <HmDropdown label="Circle" [dataList]="circleList" placeHolder="Select the Circle"
-                      [isRequired]="controlHasErrors('workLocationCircle' )" [disable]="true"
+                      [isRequired]="controlHasErrors('workLocationCircle' )" [disable]="true" [mandatory]="true"
                       [requiredMsg]="getErrorMessageForControl('workLocationCircle')"
                       class="flex-col shrink-0 justify-start items-start flex-grow-1 w-full" listDisplayKey="value"
                       listValueKey="key" formControlName="workLocationCircle" [value]="circleList.length > 0 ? circleList[0].value : ''">
@@ -208,7 +204,7 @@
                     <HmDropdown label="Division" [dataList]="divisionList" placeHolder="Select the Division"
                       [isRequired]="controlHasErrors('workLocationDistrict' )" [disable]="!transfer_range"
                       [requiredMsg]="getErrorMessageForControl('workLocationDistrict')"
-                      (onSelect)="divisionChange($event)"
+                      (onSelect)="divisionChange($event)" [mandatory]="true"
                       class="flex-col shrink-0 justify-start items-start flex-grow-1 w-full" listDisplayKey="value"
                       listValueKey="key" formControlName="workLocationDistrict" [value]="divisionList.length > 0 ? divisionList[0].value : ''">
                     </HmDropdown>
@@ -222,7 +218,7 @@
                     <HmDropdown label="Range" [dataList]="rangeList" placeHolder="Select the Range"
                       [isRequired]="controlHasErrors('areas' )"
                       [requiredMsg]="getErrorMessageForControl('areas')"
-                      (onSelect)="areaChange($event)"
+                      (onSelect)="areaChange($event)" [mandatory]="true"
                       class="flex-col shrink-0 justify-start items-start flex-grow-1 w-full" listDisplayKey="value"
                       listValueKey="key" formControlName="areas">
                     </HmDropdown>
@@ -257,6 +253,9 @@
                   <span
                     class="w-[707px] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-success-800 text-md text-left font-semibold font-inter text-[16px] leading-[19.363636016845703px]">
                     Status
+                    <span class="pl-2 relative bottom-1 font-inter">
+                      <HmBadge [variant]="roForm.get('isActive')?.value === true ? 'success' : 'secondary'" size="sm" [text]="roForm.get('isActive')?.value === true ? 'Active' : 'Inactive'"></HmBadge>
+                    </span>
                   </span>
                 </div>
                 <!-- Status toggle -->

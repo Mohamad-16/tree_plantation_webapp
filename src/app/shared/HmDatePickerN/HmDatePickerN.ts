@@ -99,6 +99,7 @@ export class HmDatePickerN implements OnInit {
   @Input() requiredMsg: any = ''
   @Input() format: string = 'datePicker'// dateTimePicker | timePicker | datePicker
   @Input() label!: any;
+  @Input() mandatory:boolean = false;
   @Input() borderColor: string = ''
   @Input() customDate: any = "";
   @Input() disable: boolean = false;

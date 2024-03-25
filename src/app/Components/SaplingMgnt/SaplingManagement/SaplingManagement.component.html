@@ -112,21 +112,21 @@
       </HmButton>
 
       <CustomPop [text]="'Reject'" [variant]="'error'" [transform]="'normal'" [Size]="'lg'" title="Reject"
-        subText="Are you sure you want to Reject this items ?" [required]="true"
+        subText="Are you sure you want to Reject this Request ?" [required]="true"
         remarkPlaceHolder="Reason for Reject (compulsory)" [butonText]="'Reject'" [buttonSize]="'xxxl'"
         [buttonVariant]="'success'" [isRound]="true" [popoverWidthClass]="'w-[693px]'" [height]="'300px'"
         (onPopConfirm)="rejectOnClick($event)" class="flex-row shrink-0 justify-center items-center">
       </CustomPop>
 
       <CustomPop [text]="'Tranfer to RO'" [variant]="'transfertoro'" [transform]="'normal'" [Size]="'lg'"
-        title="Tranfer to RO" subText="Are you sure you want to transfer this items to RO ?"
+        title="Tranfer to RO" subText="Are you sure you want to transfer this Request to RO ?"
         remarkPlaceHolder="Reason for Tranfer to RO (Optional)" [butonText]="'Tranfer'" [buttonSize]="'xxxl'"
         [buttonVariant]="'success'" [isRound]="true" [popoverWidthClass]="'w-[693px]'" [height]="'300px'"
         (onPopConfirm)="tranferToROClick($event)" class="flex-row shrink-0 justify-center items-center">
       </CustomPop>
 
       <CustomPop [text]="'Approve'" [variant]="'success_plain'" [transform]="'normal'" [Size]="'lg'" title="Approve"
-        subText="Are you sure you want to approve this items ?" remarkPlaceHolder="Reason for approve (Optional)"
+        subText="Are you sure you want to approve this Request ?" remarkPlaceHolder="Reason for approve (Optional)"
         [butonText]="'Approved'" [buttonSize]="'xxxl'" [buttonVariant]="'success'" [isRound]="true"
         [popoverWidthClass]="'w-[693px]'" [height]="'300px'" (onPopConfirm)="approveOnClick($event)"
         class="flex-row shrink-0 justify-center items-center">

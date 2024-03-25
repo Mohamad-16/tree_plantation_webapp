@@ -167,6 +167,7 @@
                   label="Owner Name"
                   placeHolder="Enter Owner name"
                   name="ownerName"
+                  [mandatory]="true"
                   formControlName="owner"
                   [requiredMsg]="getErrorMessageForControl('owner')"
                   [isRequired]="controlHasErrors('owner')"
@@ -180,6 +181,7 @@
                    label=" Mobile Number"
                    placeHolder="Enter Mobile number"
                    name="mobileNumber"
+                   [mandatory]="true"
                    inputType="number"
                    formControlName="mobileNumber"
                    [restrictFirstNumber]="true" [maxLength]="10"
@@ -199,6 +201,7 @@
                   label="Email ID"
                   placeHolder="Enter E-mail ID"
                   name="email"
+                  [mandatory]="true"
                   inputType="email"
                   formControlName="email"
                   [requiredMsg]="getErrorMessageForControl('email')"
@@ -237,6 +240,7 @@
                   [label]="'Select Sapling'"
                   [displayKeyName]="'saplingName'"
                   [placeHolder]="'Type to search...'"
+                  [mandatory]="true"
                   class="lg:w-[40%] w-[30%]"
                   [disable]="editSapling && editSenario"
                   [selectedValue]="
@@ -253,6 +257,7 @@
 
                 <HmInputBox
                 label="Quantity"
+                [mandatory]="true"
                 placeHolder="Enter the quantity"
                 inputType="number"
                 [value]="quantity"
@@ -279,14 +284,14 @@
               <!-- sapling table -->
               
               <HmTable
-              [columnList]="saplingList"
-              [dataList]="nurserySaplingDataList"
-              idColumnName=""
-              minHeight="100px"
-              (onEditClick)="deleteButtonClick($event)"
-              class="flex-row flex-wrap shrink-0 justify-start items-start h-400 self-stretch .table-1920 w-[100%]"
-              >
-            </HmTable>
+                [columnList]="saplingList"
+                [dataList]="nurserySaplingDataList"
+                idColumnName=""
+                border_radius="12px" minHeight="80px"
+                (onEditClick)="deleteButtonClick($event)"
+                class="flex-row flex-wrap shrink-0 justify-start items-start min-h-[92px] self-stretch w-[100%] rounded-[12px]  bg-base-white bg-[#ffffffff] border-gray-200 border-[1px] "
+                >
+              </HmTable>
 
             <!-- error message -->
 
@@ -334,6 +339,7 @@
                 class="flex-col shrink-0 justify-start items-start md:w-[50%] w-full"
                 formControlName="circle"
                 name="circle"
+                [mandatory]="true"
                 (ngModelChange)="circleChange($event)"
                 [requiredMsg]="getErrorMessageForControl('circle')"
                 [isRequired]="controlHasErrors('circle')"
@@ -354,6 +360,7 @@
                 formControlName="division"
                 name="division"
                 [disable]="true"
+                [mandatory]="true"
                 [requiredMsg]="getErrorMessageForControl('division')"
                 [isRequired]="controlHasErrors('division')"
                 listValueKey="key"
@@ -375,6 +382,7 @@
                 class="md:w-[50%] w-full flex-col shrink-0 justify-start items-start"
                 formControlName="range"
                 name="range"
+                [mandatory]="true"
                 [requiredMsg]="getErrorMessageForControl('range')"
                 [isRequired]="controlHasErrors('range')"
                 listValueKey="key"
@@ -390,6 +398,7 @@
                 placeHolder="12.961302, 80.256763"
                 class="flex-col shrink-0 md:w-[50%] w-full justify-start items-start w[40%]"
                 name="latLng"
+                [mandatory]="true"
                 formControlName="latLng"
                 [requiredMsg]="getErrorMessageForControl('latLng')"
                 [isRequired]="controlHasErrors('latLng')"
@@ -428,7 +437,7 @@
               class="gap-[24px] flex flex-row w-[100%] min-h-[61px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
               <HmDropdown label="Range Officer" placeHolder="Select the Range Officer"
                 class="md:w-[50%] w-full flex-col shrink-0 justify-start items-start" formControlName="rangeOfficer"
-                [isRequired]="controlHasErrors('rangeOfficer')"
+                [isRequired]="controlHasErrors('rangeOfficer')" [mandatory]="true"
                 [requiredMsg]="getErrorMessageForControl('rangeOfficer')" name="rangeOfficer" listValueKey="key" listDisplayKey="value"
                 [value]="editSenario ? this.nurseryForm.get('rangeOfficer')?.value : ''"
                 (onSelect)="rangeOfficerChange($event)"
@@ -445,12 +454,12 @@
               class="gap-[10px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
               <span
-                class="w-[5%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-inter text-[16px] leading-[19.363636016845703px]"
+                class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start text-green-800 text-md text-left font-semibold font-inter text-[16px] leading-[19.363636016845703px]"
               >
                 Status
-              </span>
-              <span class="w-[95%] relative bottom-2 left-3">
-                <HmBadge [variant]="nurseryForm.get('isActive')?.value === true ? 'success' : 'secondary'" size="sm" [text]="nurseryForm.get('isActive')?.value === true ? 'Active' : 'Inactive'"></HmBadge>
+                <span class="pl-2 relative bottom-1">
+                  <HmBadge [variant]="nurseryForm.get('isActive')?.value === true ? 'success' : 'secondary'" size="sm" [text]="nurseryForm.get('isActive')?.value === true ? 'Active' : 'Inactive'"></HmBadge>
+                </span>
               </span>
 
             </div>

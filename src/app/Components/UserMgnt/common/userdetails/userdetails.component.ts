@@ -76,9 +76,6 @@ export class UserdetailsComponent implements OnInit {
         (response) => {
           this.loading = false;
           this.userDetailsData = response.usersDetail;
-          this.userDetailsData.is_active = this.userDetailsData?.is_active
-            ? "Active"
-            : "Inactive";
           this.userDetailsData.gender =
             this.userDetailsData?.gender.trim() === "1" ? "Female" : "Male";
           this.userDetailsData.dateOfBirth = new Date(
@@ -110,10 +107,7 @@ export class UserdetailsComponent implements OnInit {
         (response) => {
           this.loading = false;
           this.userROdetailsData = response.adminsDetail;
-          this.userRoareas = this.userROdetails[0].areas;
-          this.userROdetailsData.isActive = this.userROdetailsData?.isActive
-            ? "Active"
-            : "Inactive";
+          this.userRoareas = this.userROdetails[0].areas;          
         },
         (error) => {
           console.error(error, "details page error");
@@ -135,10 +129,7 @@ export class UserdetailsComponent implements OnInit {
       this.userService.UserRODFODetils(userData[0].event).subscribe(
         (response) => {
           this.loading = false;
-          this.userDFOdetailsData = response.adminsDetail;
-          this.userDFOdetailsData.isActive = this.userDFOdetailsData?.isActive
-            ? "Active"
-            : "Inactive";
+          this.userDFOdetailsData = response.adminsDetail;          
         },
         (error) => {
           console.error(error, "details page error");

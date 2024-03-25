@@ -46,6 +46,7 @@ export class SaplingDetailComponent {
   loading:boolean = false;
   selectedRowIds:any;
   isDfoRole:boolean=false;
+  rangeOfficerID:number=0;
 
   querySaplingList: QueryParam = {
     index: 0,
@@ -234,6 +235,7 @@ export class SaplingDetailComponent {
 
  async assignValuesToSaplingDetails(saplingData: any) {
     this.selectedRowIds = 0;
+    this.rangeOfficerID = 0;
     if (!saplingData) {
       console.error("Error: saplingData is undefined.");
       return;
@@ -296,6 +298,7 @@ export class SaplingDetailComponent {
         };
       }
     );
+    this.rangeOfficerID = saplingData.rangeOfficerId;
     const rangeofficername = await this.getRangeOfficer(Number(saplingData.rangeOfficerId));
     // Assign values to form controls
     this.saplingDetailForm.setValue({
@@ -505,7 +508,7 @@ export class SaplingDetailComponent {
     if (event.isConfirmed) {
       const payload = {
         "executed_status": "Transferred to RO",
-        "assigned_to": "" // sapling requst -> rangeOfficerId
+        "assigned_to": this.rangeOfficerID // sapling requst -> rangeOfficerId
       };
       this.loading = true;
       this.saplingService
@@ -530,6 +533,7 @@ export class SaplingDetailComponent {
           }
         });
       }
+      this.rangeOfficerID = 0;
       this.selectedRowIds = 0;
   }
 }
