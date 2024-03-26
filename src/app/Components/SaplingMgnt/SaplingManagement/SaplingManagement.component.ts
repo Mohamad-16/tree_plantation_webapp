@@ -240,7 +240,7 @@ export class SaplingManagementComponent implements OnInit {
       },
       {
         columnName: "Range",
-        dataField: "area",
+        dataField: "ranges",
         type: "text",
         isSorting: false,
       },
@@ -312,7 +312,7 @@ export class SaplingManagementComponent implements OnInit {
       },
       {
         columnName: "Range",
-        dataField: "area",
+        dataField: "ranges",
         type: "text",
         isSorting: false,
       },
@@ -373,7 +373,7 @@ export class SaplingManagementComponent implements OnInit {
       },
       {
         columnName: "Range",
-        dataField: "area",
+        dataField: "ranges",
         type: "text",
         isSorting: false,
       },
@@ -440,7 +440,7 @@ export class SaplingManagementComponent implements OnInit {
       },
       {
         columnName: "Range",
-        dataField: "area",
+        dataField: "ranges",
         type: "text",
         isSorting: false,
       },

@@ -369,6 +369,8 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
   async clearSlide(){
     this.isSlideOverOpen = false;
+    this.filterForm.markAsPristine();
+    this.filterForm.markAsUntouched();
     this.filterForm.reset();
     this.filterCircleList = [];
     this.filterDivisionList = [];
@@ -716,6 +718,16 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     });
     this.nurserySaplingDataList = [];
     this.nurserySaplingDataList = newArray.flat();
+    
+    const index = this.rangeOfficerList.findIndex((data: any) => data.value === this.nurseryForm.get('rangeOfficer')?.value);              
+    const data = index >= 0 ? index : 0;
+    const rangeofflist = [
+      {
+        key: this.rangeOfficerList?.[data]?.key,
+        value: this.rangeOfficerList?.[data]?.value,
+      },
+    ];
+    this.nurseryForm.get("rangeOfficer")?.patchValue(rangeofflist?.[0]?.key);     
     this.nurseryForm.get('circle')?.setValue(this.circleList[0].value);          
     this.nurseryForm.get('division')?.setValue(this.divisionList[0].value);  
     if (this.nurseryForm.valid) {
@@ -953,8 +965,6 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
               ];
 
               this.tempRangeOfficer = rangeofflist;              
-
-
       let payload = this.mapDataToEditFormat(this.nurseryForm.value);            
       this.loading = true;
       this.nurseryService.nurseryUpdate(this.editID, payload).subscribe(
@@ -1095,7 +1105,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     this.masterService.getDivisionListByCircle(event.value).subscribe(
       (response:any)=>{
         this.loading = false;
-        const division = response.divisionList[0].division;
+        const division = response.divisionList?.[0]?.division;
         this.filterDivisionList = [
           {
             key: division,
