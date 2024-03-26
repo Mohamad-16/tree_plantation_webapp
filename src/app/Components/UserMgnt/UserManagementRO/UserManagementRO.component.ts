@@ -25,6 +25,7 @@ import { RoService } from "@app/Services/UsersMgnt/RangeOfficer/ro.service";
 import { Observable } from "rxjs/internal/Observable";
 import { MasterDataApiService } from "@app/Services/Common/MasterDataApi/master-data-api.service";
 import { UserService } from "@app/Services/UsersMgnt/User/user.service";
+import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
 
 @Component({
   selector: "user-management-ro-component, UserManagementROComponent",
@@ -79,11 +80,12 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
     private apiService: ApiService,
     private cdr: ChangeDetectorRef,
     private commonService: CommonService,
-    private validService: ValidateService,
+    private validatorService: ValidateService,
     private authservice: AuthService,
     private detailService: DetailService,
     private alertService: AlertService,
     private roService: RoService,
+    private dfoService: DfoService,
     private userService: UserService,
     private masterDataService: MasterDataApiService
   ) { }
@@ -97,7 +99,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       current: false,
     },
     {
-      name: "Range Officer",
+      name: "RO",
       routerLink: "layout/usermanagementro",
       current: true,
     }
@@ -283,8 +285,9 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
   detailsPageLoad(event: any) {
     const type = "User RO page Details";
     const data = Number(event.admin_id);
-      this.detailService.UserDetails(data, type, this.ListOfArea);
-      this.router.navigate(["/layout/userdetails"]);
+    this.ListOfArea = event.areas;
+    this.detailService.UserDetails(data, type, this.ListOfArea);
+    this.router.navigate(["/layout/userdetails"]);
   }
 
   // Forms
@@ -300,7 +303,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       lastName: [""],
       mobileNumber: [
         "",
-        [Validators.required, this.validService.indianMobileValidator()],
+        [Validators.required, this.validatorService.indianMobileValidator()],
       ],
       emailId: ["", [Validators.required, Validators.email]],
       department: ["Tamil Nadu Forest Department"],
@@ -420,6 +423,31 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
         console.error(error); // Handle error
       }
     );
+  }
+  
+  focusoutEmail(event:any){
+    this.roForm.get("emailId")?.setValue(event.target.value)
+    this.setupValidators();
+  }
+
+  getErrorMessage(controlName: string): string {
+    return this.validatorService.getErrorMessageForControl(
+      controlName,
+      this.roForm
+    );
+  }
+
+  setupValidators() {
+    // Get a reference to the email control
+    const emailControl = this.roForm.get("emailId");
+    // Set up dynamic validators based on the form value
+    emailControl?.setValidators([
+      Validators.email,
+      this.validatorService.emailExistValidator(
+        this.dfoService,
+        this.roForm.value.adminId
+      ),
+    ]);
   }
 
   // delete RO function
@@ -756,11 +784,14 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
             }
           },
           (error) => {
-            const messageType = "dangerNew";
-            const position = "topCenter";
-            const message = "Failed to add RO details. Please try again later.";
-            this.alertService.show(messageType, position, message, 3000);
-            console.error(error); // Handle error
+            this.loading = false;
+            const message = error?.error?.message;
+            this.alertService.show(
+              "dangerNew",
+              "topCenter", 
+              message ? `${message}` : "Failed to add new DFO. Try again.",
+              3000
+            );
           }
         );
         

@@ -104,10 +104,10 @@ export class UserdetailsComponent implements OnInit {
       this.userROdetails = userData;
       this.loading = true;
       this.userService.UserRODFODetils(userData[0].event).subscribe(
-        (response) => {
+        (response) => {          
           this.loading = false;
           this.userROdetailsData = response.adminsDetail;
-          this.userRoareas = this.userROdetails[0].areas;          
+          this.userRoareas = userData[0].areas;          
         },
         (error) => {
           console.error(error, "details page error");

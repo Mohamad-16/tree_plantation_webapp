@@ -276,7 +276,7 @@
                   [textColor]="labelTextColor"
                   [fontWeight]="labelTextFontWeight"
                   [fontSize]="labelTextFontSize"
-                  formControlName="first"
+                  formControlName="approvedName"
                 ></LabelText>
               </div>
               <div
@@ -292,7 +292,7 @@
                   [textColor]="labelTextColor"
                   [fontWeight]="labelTextFontWeight"
                   [fontSize]="labelTextFontSize"
-                  formControlName="approvedOn"
+                  formControlName="approvedOnn"
                 ></LabelText>
               </div>
               <div>
@@ -361,7 +361,7 @@
                   [textColor]="labelTextColor"
                   [fontWeight]="labelTextFontWeight"
                   [fontSize]="labelTextFontSize"
-                  formControlName="first_name"
+                  formControlName="approvedName"
                 ></LabelText>
               </div>
               <div
@@ -411,19 +411,18 @@
               <div
                 class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
               >
-                <LabelText
-                  [gap]="labeGap"
-                  class="w-80"
-                  labelText=""
-                  [labelHeaderText]="'Images'"
-                  [textHeaderColor]="labelHeaderColor"
-                  [headerFontWeight]="labelHeaderFontWeight"
-                  [headerFontSize]="labelHeaderFontSize"
-                  [textColor]="labelTextColor"
-                  [fontWeight]="labelTextFontWeight"
-                  [fontSize]="labelTextFontSize"
-                  formControlName="attachment"
-                ></LabelText>
+              <div  *ngIf="saplingDetailForm.get('roVisited')?.value && saplingDetailForm.get('roVisited')?.value.length > 0"
+                >
+                <HmLabel [text]="'Images'" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
+                  [textColor]="headerTextColor"></HmLabel>
+                <div class="flex flex-row gap-[20px]">
+                  <div *ngFor="let image of saplingDetailForm.get('roVisited')?.value">
+                    <HmImage [radius]="'md'"   [objectFit]="'cover'" width="74px" height="74px" [src]="getImageUrl(image.fileName)" ></HmImage>
+                    <!-- <HmImage [radius]="'md'" [objectFit]="'cover'" width="74px" height="74px" [src]="image"></HmImage> -->
+
+                  </div>
+                </div>
+              </div>
               </div>
             </div>
           </ng-container>

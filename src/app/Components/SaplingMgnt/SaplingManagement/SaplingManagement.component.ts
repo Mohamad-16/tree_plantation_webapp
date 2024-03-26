@@ -74,7 +74,7 @@ export class SaplingManagementComponent implements OnInit {
 
   // filter option
   isSlideOverOpen: boolean = false;
-
+  tempData:any[]=[];
   limit: number = 10;
   index: number = 0;
   searchBy: string = "";
@@ -462,18 +462,13 @@ export class SaplingManagementComponent implements OnInit {
   }
 
   filterIcon(event: any) {
-    this.getCircleList();
+    // this.getCircleList();
     if (this.roleId != 3) {
       this.getAdminDetails();
+      return;
     }
-
     this.isSlideOverOpen = true;
-    this.circleFilter = this.circleFilter;
-    this.divisionFilter = this.divisionFilter;
-    this.rangeFilter = this.rangeFilter;
-    this.cdr.detectChanges();
-
-    if (!this.isFilterEdit && this.roleId == 3) {
+    if (!this.isFilterEdit && this.roleId === 3) {
       this.getCircleList();
     }
   }
@@ -532,6 +527,13 @@ export class SaplingManagementComponent implements OnInit {
   onSubmit() {
     this.isFilterEdit = true;
     this.isSlideOverOpen = false;
+    this.tempData = [];
+    const data ={
+      circle: this.circleFilter,
+      division: this.divisionFilter,
+      range: this.rangeFilter
+    }
+    this.tempData.push(data);
     this.loadTableData();
   }
 
@@ -615,6 +617,20 @@ export class SaplingManagementComponent implements OnInit {
     if (!this.isFilterEdit) {
       this.resetQueryParams(this.roleId);
     }
+    if(this.tempData && this.tempData.length > 0){
+      this.checkData();
+    }else{
+      this.resetQueryParams(this.roleId);
+    }
+  }
+
+  checkData(){
+    this.getCircleList()
+    this.circleFilter = this.tempData[0].circle;
+    this.setDivisionList(this.circleFilter);
+    this.divisionFilter = this.tempData[0].division;
+    this.setRangeList(this.divisionFilter);
+    this.rangeFilter = this.tempData[0].range;
   }
 
   @HostListener("window:resize", ["$event"])

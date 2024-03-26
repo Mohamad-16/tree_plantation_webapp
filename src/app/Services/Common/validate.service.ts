@@ -64,7 +64,7 @@ export class ValidateService {
         const adminDetail = data.adminsList;
 
         control.setErrors(
-          totalAdmins > 0 && adminDetail[0].adminId != adminId
+          totalAdmins > 0 && Number(adminDetail[0].adminId) != adminId
             ? { emailExists: true }
             : null
         );

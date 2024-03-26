@@ -264,7 +264,7 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
       current: true,
     },
     {
-      name: "Range Officer",
+      name: "RO",
       routerLink: "layout/usermanagementro",
       current: false,
     },

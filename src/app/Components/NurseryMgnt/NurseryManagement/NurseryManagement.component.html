@@ -521,15 +521,15 @@
           </HmButton>
         </div>
       </div>
-      <form [formGroup]="filterForm" class="w-[100%]">
+      <!-- <form [formGroup]="filterForm" class="w-[100%]"> -->
         <div class="bg-white pl-[12px] pr-[12px] transform transition-all py-7 sm:max-w-lg sm:w-full">
           <!-- Content of your Slide Over -->
           <!--  dropdowns for Circle, Division, Range, and Nursery -->
-          <HmDropdown label="Circle" [disable]="!roleHide" placeHolder="Select Circle" formControlName="circleFilter" class="w-full py-3 text-gray-500" [dataList]="filterCircleList" name="circle" listValueKey="key" listDisplayKey="value" (onSelect)="circleFilter($event)" ></HmDropdown>
+          <HmDropdown label="Circle" [disable]="!roleHide" placeHolder="Select Circle" class="w-full py-3 text-gray-500" [dataList]="filterCircleList" name="circle" listValueKey="key" listDisplayKey="value" [value]="circleFilter" (onSelect)="circleFilterData($event)" ></HmDropdown>
           <div class="py-1"></div>
-          <HmDropdown label="Division" [disable]="!roleHide" placeHolder="Select Circle for Division" formControlName="divisionFilter" class="w-full py-3 text-gray-500"  [dataList]="filterDivisionList" name="division" listValueKey="key" listDisplayKey="value" (onSelect)="divisionFilter($event)"></HmDropdown>
+          <HmDropdown label="Division" [disable]="!roleHide" placeHolder="Select Circle for Division" class="w-full py-3 text-gray-500"  [dataList]="filterDivisionList" name="division" listValueKey="key" listDisplayKey="value" [value]="divisionFilter" (onSelect)="divisionFilterData($event)"></HmDropdown>
           <div class="py-1"></div>
-          <HmDropdown label="Range" placeHolder="Select Division for Range" class="w-full py-3 text-gray-500" formControlName="rangeFilter" [dataList]="filterRangeList" name="range" listValueKey="key" listDisplayKey="value" (onSelect)="rangeFilter($event)"></HmDropdown>
+          <HmDropdown label="Range" placeHolder="Select Division for Range" class="w-full py-3 text-gray-500" [dataList]="filterRangeList" name="range" listValueKey="key" listDisplayKey="value" [value]="rangeFilter" (onSelect)="rangeFilterData($event)"></HmDropdown>
           <!-- <div class="py-1"></div>
           <HmDropdown label="Nursery" placeHolder="Select Range for Nursery" class="w-full py-3 text-gray-500"></HmDropdown> -->
         </div>
@@ -541,7 +541,7 @@
             <HmButton text="Submit" size="xl" variant="success" textSize="sm" class="flex-row shrink-0 justify-center items-center text-white" (onClick)="onFilterSubmit()"></HmButton>
           </div>
         </div>
-      </form>
+      <!-- </form> -->
     </div>
   </HmSlideOver>
 </div>

@@ -45,7 +45,7 @@ export class UserManagementAdminComponent {
       current: false,
     },
     {
-      name: "Range Officer",
+      name: "RO",
       routerLink: "layout/usermanagementro",
       current: false,
     },
@@ -57,12 +57,6 @@ export class UserManagementAdminComponent {
   ];
 
   columnList = [
-    {
-      type: "checkbox",
-      columnName: "Checkbox",
-      dataField: "checkbox",
-      isSorting: true,
-    },
     {
       columnName: "UserId",
       dataField: "departmentId",
@@ -89,7 +83,13 @@ export class UserManagementAdminComponent {
       isSorting: true,
     },
     {
-      columnName: "Location",
+      columnName: "Circle",
+      dataField: "workLocationCircle",
+      type: "text",
+      isSorting: false,
+    },
+    {
+      columnName: "Division",
       dataField: "workLocationDistrict",
       type: "text",
       isSorting: false,
@@ -263,8 +263,8 @@ export class UserManagementAdminComponent {
             this.division
           );
           this.initDFOFrom();
-        } else if (response && response["error"] === true) {
-          this.alertService.show(
+        } else if (response && response["error"] === true) {           
+           this.alertService.show(
             "dangerNew",
             "topCenter",
             "Failed to add new DFO. Try again.",
@@ -272,14 +272,13 @@ export class UserManagementAdminComponent {
           );
         }
       },
-      (error: any) => {
+      (error: any,) => {
         this.loading = false;
-        console.error("Error adding DFO:", error);
-
+        const message = error?.error?.message;
         this.alertService.show(
           "dangerNew",
-          "topCenter",
-          "Failed to add new DFO. Try again.",
+          "topCenter", 
+          message ? `${message}` : "Failed to add new DFO. Try again.",
           3000
         );
       }
@@ -470,7 +469,7 @@ export class UserManagementAdminComponent {
       isActive: [false],
       updated_by: [adminId],
     });
-    this.setupValidators();
+    // this.setupValidators();
 
     this.dfoForm.markAsPristine();
     this.dfoForm.markAsUntouched();
@@ -517,7 +516,7 @@ export class UserManagementAdminComponent {
       updated_on: currentDate,
       updated_by: adminId,
     });
-    this.setupValidators();
+    // this.setupValidators();
     this.cdr.detectChanges();
   }
 
@@ -547,6 +546,11 @@ export class UserManagementAdminComponent {
       controlName,
       this.dfoForm
     );
+  }
+
+  focusoutEmail(event:any){
+    this.dfoForm.get("emailId")?.setValue(event.target.value)
+    this.setupValidators();
   }
 
   tabChange(event: any) {

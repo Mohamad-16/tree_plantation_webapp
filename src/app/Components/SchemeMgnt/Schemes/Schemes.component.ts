@@ -150,7 +150,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
 
   saplingEdit: boolean = false;
   saplingEditList: any = [];
-
+  tempData:any[]=[];
   isNoSaplingNameFound: boolean = false;
 
   // role base view change
@@ -1222,6 +1222,13 @@ export class SchemesComponent implements OnInit, OnDestroy {
   onSubmit() {
     this.isFilterEdit = true;
     this.isSlideOverOpen = false;
+    this.tempData = [];
+    const data ={
+      circle: this.circleFilter,
+      division: this.divisionFilter,
+      range: this.rangeFilter
+    }
+    this.tempData.push(data);
     this.getSchemeTableData();
   }
   closeSlide(event: any) {
@@ -1236,6 +1243,20 @@ export class SchemesComponent implements OnInit, OnDestroy {
     if (!this.isFilterEdit) {
       this.resetQueryParams(this.roleId);
     }
+    if(this.tempData && this.tempData.length > 0){
+      this.checkData();
+    }else{
+      this.resetQueryParams(this.roleId);
+    }
+  }
+
+  checkData(){
+    this.getCircleList()
+    this.circleFilter = this.tempData[0].circle;
+    this.setDivisionList(this.circleFilter);
+    this.divisionFilter = this.tempData[0].division;
+    this.setRangeList(this.divisionFilter);
+    this.rangeFilter = this.tempData[0].range;
   }
 
   filterIcon(event: any) {

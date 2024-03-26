@@ -9,6 +9,7 @@ import { SaplingServiceService } from '@app/Services/SaplingRequest/sapling-serv
 import { ValidateService } from '@app/Services/Common/validate.service';
 import { ApiService } from '@app/api.service';
 import { TimeFormatService } from '@app/Services/Common/time-formate.service';
+import { environment } from 'environments/environment';
 
 @Component({
   selector: 'app-advance-sapling-detail',
@@ -17,7 +18,7 @@ import { TimeFormatService } from '@app/Services/Common/time-formate.service';
 })
 export class AdvanceSaplingDetailComponent implements OnInit {
 
-   // title style   // saplingRequests/293  roVisited
+   // title style 
 
    headerFontSize: string = "sm";
    headerFontWeight: string = "600";
@@ -127,6 +128,7 @@ export class AdvanceSaplingDetailComponent implements OnInit {
       workLocationPincode: [''],
       latitude: [''],
       longtitude: [''],
+      roVisited:[''],
       owner: [''],
       userType: [''],
       first_name: [''],
@@ -134,8 +136,8 @@ export class AdvanceSaplingDetailComponent implements OnInit {
       last_name:[''],
       circle:[''],
       division:[''],
-      ranges:['']
-
+      ranges:[''],
+      approvedName:['']
     });
   }
 
@@ -164,7 +166,16 @@ export class AdvanceSaplingDetailComponent implements OnInit {
 
     const baseUrl = this.apiService.getApiUrl()
     //  const profileImageUrl = saplingData.profileImage ? baseUrl + saplingData.profileImage : 'assets/forest1.png'; // Concatenate with baseUrl if necessary
+    const roVisit = saplingData?.roVisited;
+    const fileList = roVisit?.map((file: any, index: number) => {
+      // Check if file.fileName exists before accessing it
+      const fileName = file.fileName ? file.fileName : `roVisited ${index + 1}`;
 
+      return {
+        fileName: `roVisited ${index + 1}`,
+        filePath: file.fileName ? file.fileName : '', // Set filePath to empty string if fileName doesn't exist
+      };
+    });
 
     // Assign values to form controls
     this.saplingDetailForm.setValue({
@@ -181,7 +192,8 @@ export class AdvanceSaplingDetailComponent implements OnInit {
       fencings: fencings,
       requestedLatitude: saplingData.requestedLatitude || null,
       requestedLongitude: saplingData.requestedLongitude || null,
-      attachment: saplingData.attachment || '',
+      attachment: fileList ? fileList: '-',
+      roVisited:saplingData?.roVisited ? saplingData?.roVisited: '-',
       nurseryId: saplingData.nurseryId || '',
       requestedOnn: requestedOnn,
       assignedTo: saplingData.assignedTo || '',
@@ -235,7 +247,7 @@ export class AdvanceSaplingDetailComponent implements OnInit {
       division: saplingData.division || '',
       circle : saplingData.circle || '',
       ranges : saplingData.ranges || '',
-
+      approvedName: (saplingData.adminsFirstName + " " + saplingData.adminsLastName)
     });
     this.saplingDetailForm.patchValue(saplingData);
     this.setBadgeValue(saplingData.executedStatus)
@@ -262,6 +274,10 @@ export class AdvanceSaplingDetailComponent implements OnInit {
     }
   }
 
+  getImageUrl(image: string): string {    
+    const baseUrl = environment.imageApiUrl;    
+    return `${baseUrl}${image}`;
+  }
 
   setBadgeValue(executedStatus: string) {
     switch (executedStatus) {

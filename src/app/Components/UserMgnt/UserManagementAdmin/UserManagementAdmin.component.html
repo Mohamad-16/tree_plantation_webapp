@@ -115,7 +115,7 @@
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
                     <HmInputBox label="Email ID" inputType="text" [isRequired]="controlHasErrors('emailId')" [mandatory]="true"
-                      [requiredMsg]="getErrorMessage('emailId')" placeHolder="Enter Users Email Id"
+                      [requiredMsg]="getErrorMessage('emailId')" placeHolder="Enter Users Email Id" (onBlur)="focusoutEmail($event)"
                       formControlName="emailId" class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
                     </HmInputBox>
 
