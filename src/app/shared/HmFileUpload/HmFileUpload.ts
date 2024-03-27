@@ -5,7 +5,7 @@
  * @author COE
  */
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, forwardRef } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, forwardRef } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
 import { CommonService } from '@app/Services/Common/common.service';
 import { ApiService } from '@app/api.service';
@@ -74,12 +74,7 @@ export class HmFileUpload implements ControlValueAccessor, OnChanges {
   previewList: Array<any> = [];
   errorMessage: string = '';
 
-
-
-
-
-
-  constructor(private apiService: ApiService, private trimService: CommonService) { }
+    constructor(private apiService: ApiService, private trimService: CommonService,private cdr: ChangeDetectorRef, ) { }
 
   onChange: any = () => { };
   onTouched: any = () => { };
@@ -249,6 +244,7 @@ export class HmFileUpload implements ControlValueAccessor, OnChanges {
           // `this.fileData` is an array, safe to push values into it
           this.fileData.push(fileObj);
           this.fileList.push(fileObj);
+          this.cdr.detectChanges();
         } else {
           console.error('fileData is not an array:', this.fileData);
         }

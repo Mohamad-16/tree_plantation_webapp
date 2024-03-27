@@ -6,7 +6,7 @@
             [ngClass]="errorMessage ? 'border-red-500' : 'border-gray-200'">
             <div [ngClass]="disable ? 'opacity-50 pointer-events-none' : ''"
                 class="mt-1 flex   justify-center rounded-md  px-6">
-                <div class="space-y-1 text-center">
+                <div class="space-y-1 text-center cursor-pointer" (click)="uploadById()">
                     <div class="flex justify-center">
                         <div class="bg-gray-200 w-min rounded-full p-2">
                             <span class="i-[hm--uploadcloud02] text-gray-900 h-6 w-6 block m-auto ">
@@ -21,7 +21,7 @@
                           color ? color : '']"
                             class="relative cursor-pointer rounded-md bg-white font-medium  focus-within:outline-none focus-within:ring-2 focus-within:ring-indigo-500 focus-within:ring-offset-2 hover:text-hmc-500 dark:focus-within:ring-0 dark:focus-within:ring-gray-800 dark:focus-within:ring-offset-0 dark:hover:text-darkhmc-500 dark:bg-darkhmc-800 dark:text-darkhmc-300">
                         </HmLabel>
-                        <span (click)="uploadById()" class="text-orbis-900 cursor-pointer font-semibold text-md">Browse</span>
+                        <span class="text-orbis-900 cursor-pointer font-semibold text-md">Browse</span>
      
                             <input [id]="fileUploadUniqueName" [name]="fileUploadUniqueName" type="file" 
                             (change)="uploadFileByClick($event)"

@@ -406,6 +406,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   }
 
   async clearSlide(){
+    this.tempData = [];
     // this.isSlideOverOpen = false;  //cancel and clear button fix to complete filter
     this.clearFilter();
     await this.InicialsetValue();

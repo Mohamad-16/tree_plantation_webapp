@@ -95,9 +95,9 @@ export class SaplingManagementComponent implements OnInit {
   loading: boolean = false;
 
   // filter division list
-  filterCircleList: any;
-  filterDivisionList: any;
-  filterRangeList: any;
+  filterCircleList: any[]=[];
+  filterDivisionList: any[]=[];
+  filterRangeList: any[]=[];
   slideOverWidth: any = "25%";
 
   queryOptions: QueryParam = {
@@ -165,14 +165,11 @@ export class SaplingManagementComponent implements OnInit {
     this.roleId = this.authService.getAdminRoleID();
 
     if (this.roleId != 3) {
-      this.adminService.getDFODetails(this.adminId).subscribe((data: any) => {
-        this.divisionFilter = data.adminsDetail.workLocationDistrict;
-        this.circleFilter = data.adminsDetail.workLocationCircle;
-        this.loadTableData();
-      });
+      this.getCircleList();
+      this.getAdminDetails();
+    }else{
+      this.getCircleList();
     }
-
-    // this.getCircleList();
     const tab = this.saplingService.getTabName();
     if (tab!=null && this.saplingService.getTabDetails()) {
       this.tabList.forEach((tabItem) => {
@@ -462,15 +459,7 @@ export class SaplingManagementComponent implements OnInit {
   }
 
   filterIcon(event: any) {
-    // this.getCircleList();
-    if (this.roleId != 3) {
-      this.getAdminDetails();
-      return;
-    }
     this.isSlideOverOpen = true;
-    if (!this.isFilterEdit && this.roleId === 3) {
-      this.getCircleList();
-    }
   }
 
   loadTableData() {
@@ -544,7 +533,6 @@ export class SaplingManagementComponent implements OnInit {
         value: item.circle,
       }));
       this.filterCircleList = circleList;
-      this.cdr.detectChanges();
     });
   }
 
@@ -607,6 +595,7 @@ export class SaplingManagementComponent implements OnInit {
   }
 
   clearFilter(event: any) {
+    this.tempData = [];
     this.isFilterEdit = false;
     // this.isSlideOverOpen = false;
     this.resetQueryParams(this.roleId);

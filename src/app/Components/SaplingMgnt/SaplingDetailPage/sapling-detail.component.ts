@@ -478,7 +478,8 @@ export class SaplingDetailComponent {
   rejectOnClick(event: any) {
     if (event.isConfirmed) {
       const payload = {
-        rejectedResaon: event.reason,
+        rejected_resaon: event.reason,
+        executed_status: "Rejected"
       };
       this.loading = true;
       this.saplingService.singleRejected(this.selectedRowIds, payload).subscribe((response: any) => {

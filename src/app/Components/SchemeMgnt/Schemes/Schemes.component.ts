@@ -1231,8 +1231,9 @@ export class SchemesComponent implements OnInit, OnDestroy {
     this.tempData.push(data);
     this.getSchemeTableData();
   }
-  closeSlide(event: any) {
+  clearSlide(event: any) {
     this.isFilterEdit = false;
+    this.tempData = [];
     // this.isSlideOverOpen = false;
     this.resetQueryParams(this.roleId);
     this.getSchemeTableData();

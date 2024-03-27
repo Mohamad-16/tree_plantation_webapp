@@ -116,10 +116,10 @@
                 <!-- Edit window=> image -->
                 <div *ngIf="isImageUpload"
                   class="gap-[24px] flex flex-row w-[100%] min-h-[120px] lt-sm:h-fit shrink-0 justify-start items-start relative">
-                  <form action="" [formGroup]="imageForm">
+                  <form action="" [formGroup]="imageForm" class="w-[100%]">
                     <div
                       class="gap-[16px] flex flex-col w-[100%] min-h-[120px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
-                      <HmImage radius="none" objectFit="cover" height="120px" class="min-w-[500px]"
+                      <HmImage radius="none" objectFit="cover" height="120px" class="w-[100%] h-auto"
                         [showClearIcon]="true" (onClearClick)="clearIconClick($event)" formControlName="image">
                       </HmImage>
 
@@ -323,7 +323,7 @@
                 <div
                   class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                   <HmInputBox label="Venue" placeHolder="Enter the Venue" formControlName="venue"
-                    [requiredMsg]="getErrorMessageForControl('venue')" [isRequired]="controlHasErrors('venue')"
+                    [requiredMsg]="getErrorMessageForControl('venue')"
                     [isRequired]="controlHasErrors('venue')" [mandatory]="true"
                     class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
                   </HmInputBox>
@@ -416,7 +416,7 @@
   <HmLoader [isLoading]="loading"></HmLoader>
 
 
-  <HmSlideOver *ngIf="isSlideOverOpen" [slideOverWidth]="'25%'" [overflow]="''" (closeSlide)="closeSlide($event)">
+  <HmSlideOver *ngIf="isSlideOverOpen" [slideOverWidth]="'25%'" [overflow]="''" (closeSlide)="closeSlideOver()">
     <div class="flex flex-col w-full min-h-full justify-start items-start bg-base-white bg-[#ffffffff]">
       <div
         class="flex flex-row w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start pl-[12px] pr-[12px] pt-[24px] pb-[12px] bg-success-25 bg-[#e2fbed]">
@@ -460,7 +460,7 @@
             class="flex-row shrink-0 justify-center items-center text-white" (onClick)="onSubmit()"></HmButton> -->
 
           <HmButton text="Clear" size="sm" variant="transfertoro" textSize="sm"
-            class="flex-row shrink-0 justify-center items-center" (onClick)="closeSlide($event)"></HmButton>
+            class="flex-row shrink-0 justify-center items-center" (onClick)="clearSlide($event)"></HmButton>
           <HmButton text="Cancel" size="sm" variant="link_lightgray" textSize="sm"
             class="flex-row shrink-0 justify-center items-center" (onClick)="closeSlideOver()"></HmButton>
           <HmButton text="Submit" size="xl" variant="success" textSize="sm"
