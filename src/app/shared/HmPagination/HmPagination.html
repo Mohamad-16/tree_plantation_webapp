@@ -9,23 +9,22 @@
     </div>
    
     <div class="hidden items-center space-x-2 md:flex">
-        <ng-container *ngFor="let item of pages">
-          
-          <ng-container *ngIf="((item > pageNumber-3) && (item <= pageNumber) ) || ((item < pageNumber+3) && (item >= pageNumber) )   || (item == pages.length) || item == 1">
-            <HmButton [variant]="(pageNumber === item) ? 'secondary' : 'link_lightgray'" size="xs"  text="{{ item }}" (click)="changePage(item,'pageClick')"
-            [isFullWidth]="false"   >
-          </HmButton>
-         
-
-          </ng-container>
-          <ng-container *ngIf="(pageNumber + 3 == item) || (pageNumber - 3 == item)">
-
-            <div>
-             . . .
-            </div>
-     </ng-container>
-           
+      <ng-container *ngFor="let item of pages">
+        <!-- Display page numbers within a certain range around the current page -->
+        <ng-container *ngIf="shouldDisplayPage(item)">
+          <HmButton
+            [variant]="(pageNumber === item) ? 'success' : 'transparent'"
+            [text]="item.toString()"
+            (click)="changePage(item, 'pageClick')"
+            [isFullWidth]="true"
+            [isRoundButton]="false"
+          ></HmButton>
         </ng-container>
+        <!-- Display ellipses when the gap between pages is larger than 3 -->
+        <ng-container *ngIf="shouldDisplayEllipsis(item)">
+          <div>. . .</div>
+        </ng-container>
+      </ng-container>     
     </div>
     <div class="-mt-px flex w-0 pt-1 flex-1 justify-end">
       <div class="flex items-center space-x-2 mr-2">

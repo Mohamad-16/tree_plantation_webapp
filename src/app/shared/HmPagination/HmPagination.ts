@@ -57,7 +57,7 @@ export class HmPagination implements OnInit,OnChanges {
   @Input() pageList:Array<any>=[];
   @Output() onPageChange = new EventEmitter();
 
-  
+paginationRange: any[] = [];
   showPageList=false
   constructor() { }
 
@@ -97,7 +97,7 @@ export class HmPagination implements OnInit,OnChanges {
    * method to get the page number
    */
   changePage(pageNumber: number, event: any) {
-    this.pageNumber=pageNumber
+    this.pageNumber = pageNumber;
     const response = {
       "listPerPage": this.activePerPage,
       "pageEvent": event,
@@ -115,6 +115,19 @@ export class HmPagination implements OnInit,OnChanges {
     const endIndex = startIndex + this.pageSize;
     this.displayedItems = this.paginationData.slice(startIndex, endIndex);
     
+  }
+  
+  shouldDisplayPage(item: number): boolean {
+    const lowerBound = this.pageNumber - 3;
+    const upperBound = this.pageNumber + 3;
+    return item === 1 || item === this.pages.length || (item >= lowerBound && item <= upperBound);
+  }
+  
+  shouldDisplayEllipsis(item: number): boolean {
+    return (
+      (item === this.pageNumber - 4 && this.pageNumber > 5) ||
+      (item === this.pageNumber + 4 && this.pageNumber < this.pages.length - 4)
+    );
   }
 
   // It contains  paginationSize
@@ -148,6 +161,7 @@ export class HmPagination implements OnInit,OnChanges {
      this.pages.push(index)
       
     }
+    this.pageNumber = 1;
     const response = {
       "activePage":this.pageNumber,
       "pageEvent": "perPageClick",

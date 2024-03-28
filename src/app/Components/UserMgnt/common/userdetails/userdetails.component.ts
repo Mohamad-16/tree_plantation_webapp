@@ -94,6 +94,8 @@ export class UserdetailsComponent implements OnInit {
   }
 
   getUserROdetails() {
+    this.userROdetails = [];
+    this.userROdetailsData = [];
     const encryptedData = localStorage.getItem("details-RO-user");
     if (encryptedData) {
       const decryptedData = CryptoJS.AES.decrypt(
@@ -117,6 +119,8 @@ export class UserdetailsComponent implements OnInit {
   }
 
   getUserDFOdetails() {
+    this.userDFOdetailsData = [];
+    this.userDFOdetails = [];
     const encryptedData = localStorage.getItem("details-DFO-user");
     if (encryptedData) {
       const decryptedData = CryptoJS.AES.decrypt(
@@ -137,7 +141,10 @@ export class UserdetailsComponent implements OnInit {
       );
     }
   }
+
   getUserDFOdetailsFilter() {
+    this.userDFOdetails = [];
+    this.userDFOdetailsData = [];
     const encryptedData = localStorage.getItem("details-DFO-user");
     if (encryptedData) {
       const decryptedData = CryptoJS.AES.decrypt(
@@ -182,7 +189,19 @@ export class UserdetailsComponent implements OnInit {
 
     this.router.navigate([event.href]);
   }
+
+  clear(){
+    this.userDetails = []
+    this.userDetailsData = [];
+    this.userROdetails = []
+    this.userRoareas = [];
+    this.userROdetailsData = [];
+    this.userDFOdetails = [];
+    this.userDFOdetailsData = [];
+  }
+
   cancelDetails(event: any) {
+    this.clear();
     this.router.navigate(["layout/usermanagementuser"]);
     localStorage.removeItem("details-user");
     localStorage.removeItem("details-RO-user");
