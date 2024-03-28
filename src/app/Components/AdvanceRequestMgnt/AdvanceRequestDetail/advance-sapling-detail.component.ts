@@ -10,6 +10,7 @@ import { ValidateService } from '@app/Services/Common/validate.service';
 import { ApiService } from '@app/api.service';
 import { TimeFormatService } from '@app/Services/Common/time-formate.service';
 import { environment } from 'environments/environment';
+import { AdvancesaplingServiceService } from '@app/Services/AdvanceSaplingRequest/advancesapling-service.service';
 
 @Component({
   selector: 'app-advance-sapling-detail',
@@ -35,7 +36,7 @@ export class AdvanceSaplingDetailComponent implements OnInit {
    headerText: string = "Nuresery";
    badgeVarient: string = "noIssue";
    bageValue: string = "text";
-
+   isDfoRole:boolean = false;
   saplingDataList: saplingList[] = []
   saplingDetailForm!: FormGroup;
   advSaplingList: any;
@@ -58,14 +59,25 @@ export class AdvanceSaplingDetailComponent implements OnInit {
     ]
   }
 
-  constructor(private apiService: ApiService, private saplingService: SaplingServiceService, private router: Router, private fb: FormBuilder, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private timeFormat: TimeFormatService, private cdr: ChangeDetectorRef) { }
+  constructor(private apiService: ApiService, private saplingService: SaplingServiceService, private router: Router, private fb: FormBuilder, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private timeFormat: TimeFormatService, private cdr: ChangeDetectorRef, private advanceSapling: AdvancesaplingServiceService) { }
 
 
   ngOnInit():void{
     this.initSaplingForm()
-    this.getSaplingsDetailById()
+    this.getSaplingsDetailById();
+    this.checkRole();
   }
 
+
+  checkRole(){
+    let roleID = this.authservice.getAdminRoleID();
+    const tab = this.advanceSapling.getTabName();    
+    if(roleID != 3 && tab === "Request"){
+      this.isDfoRole = true;
+    }else{
+      this.isDfoRole = false;
+    }
+  }
 
   initSaplingForm() {
     this.saplingDetailForm = this.fb.group({
@@ -322,6 +334,9 @@ export class AdvanceSaplingDetailComponent implements OnInit {
 
   breadCrumbData(event: any) {
     this.router.navigate([event.href]);
+    if (event && event.name === "All Saplings") {
+      this.advanceSapling.removeSaplingId();
+    }
   }
 
 

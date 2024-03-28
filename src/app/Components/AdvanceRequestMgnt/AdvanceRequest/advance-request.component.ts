@@ -6,6 +6,7 @@ import { AuthService } from "@app/Services/Common/auth.service";
 import { QueryParam3 } from "@app/Interface/QueryParams/query-param";
 import { Column } from "@app/Interface/QueryParams/filter";
 import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
+import { AdvancesaplingServiceService } from "@app/Services/AdvanceSaplingRequest/advancesapling-service.service";
 
 @Component({
   selector: "app-advance-request",
@@ -27,6 +28,8 @@ export class AdvanceRequestComponent implements OnInit {
   queryOptions!: QueryParam3;
   selectedItem: any;
   divisionFilter: string = "";
+  tabName: string = "Request";
+
   assignQueryParam(roleId: number) {
     switch (roleId) {
       case 3:
@@ -144,6 +147,7 @@ export class AdvanceRequestComponent implements OnInit {
     private router: Router,
     private cdr: ChangeDetectorRef,
     private adminService: DfoService,
+    private advanceSapling: AdvancesaplingServiceService,
     private saplingService: SaplingServiceService
   ) {}
 
@@ -165,12 +169,25 @@ export class AdvanceRequestComponent implements OnInit {
     }
     this.executedStatus = "Pending";
     this.columnlist = this.getDefaultColumnList();
-    this.loadTableData(
-      this.limit,
-      this.index,
-      this.executedStatus,
-      this.searchBy
-    );
+    const tab = this.advanceSapling.getTabName();
+    if (tab!=null && this.advanceSapling.getTabDetails()) {
+      this.tabList.forEach((tabItem) => {
+        if (tabItem.name === tab) {
+          tabItem.current = true;
+        } else {
+          tabItem.current = false;
+        }
+      });
+      this.tabChange({name:tab})
+    }
+    else{      
+      this.loadTableData(
+        this.limit,
+        this.index,
+        this.executedStatus,
+        this.searchBy
+      );
+    }
   }
 
 
@@ -223,7 +240,8 @@ export class AdvanceRequestComponent implements OnInit {
     const saplingId = event?.saplingRequestId; // Using optional chaining in case event is undefined
     if (saplingId) {
       this.loading = true;
-      this.saplingService.setSaplingId(saplingId);
+      this.advanceSapling.setSaplingId(saplingId);
+      this.saplingService.setTabName(this.tabName);
       this.loading = false;
       this.router.navigate(["/layout/advancesaplingDetail"]);
     } else {
@@ -233,6 +251,7 @@ export class AdvanceRequestComponent implements OnInit {
 
 
   tabChange(event: any) {
+    this.tabName = event.name;
     switch (event.name) {
       case "Request":
         this.executedStatus = "Pending";
