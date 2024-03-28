@@ -226,7 +226,13 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
   breadCrumbData(event: any) {
      // Retrieve the encrypted data from sessionStorage
      const encryptedData = sessionStorage.getItem("currentMenu");
-
+      const temp = {
+        "name": "Dashboard",
+        "icon": "i-[hm--grid01]",
+        "expanded": false,
+        "routerLink": "/layout/dashboard",
+        "children": []
+      };
      // Check if encryptedData is not null
      if (encryptedData) {
        // Decrypt the encrypted data using the same encryption key
@@ -237,11 +243,13 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
  
        // Parse the decrypted JSON string to get the original event object
        event = JSON.parse(decryptedTitle);
+       
        // Now you have the original event object
        this.router.navigate([event.routerLink]);
        this.apiService.setCurrentTitle(event.name);
      } else {
-       console.error("No data found in sessionStorage for the key 'currentMenu'");
+      this.router.navigate([temp.routerLink]);
+      this.apiService.setCurrentTitle(temp.name);
      }
   }
  
