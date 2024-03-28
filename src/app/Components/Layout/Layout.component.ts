@@ -14,6 +14,7 @@ import { AlertService } from "@app/Services/Common/alert.service";
 import { environment } from "environments/environment";
 import { LayoutService } from "@app/Services/Layout/layout.service";
 import { SaplingServiceService } from "@app/Services/SaplingRequest/sapling-service.service";
+import CryptoJS from "crypto-js";
 
 @Component({
   selector: "layout-component, LayoutComponent",
@@ -34,6 +35,7 @@ export class LayoutComponent implements OnInit {
   profileImage: string = "assets/ProfileImage.jpg";
   ispopoveropen = false;
   public logoutPage: boolean = false;
+  private readonly encryptionKey = environment.securityKey;
 
   constructor(
     public router: Router,
@@ -267,7 +269,11 @@ export class LayoutComponent implements OnInit {
   ];
 
   menuOnclick(event: any) {
-    
+    const encryptedTitle = CryptoJS.AES.encrypt(
+      JSON.stringify(event),
+      this.encryptionKey
+    ).toString();
+    sessionStorage.setItem("currentMenu", encryptedTitle);
     this.router.navigate([event.routerLink]);
     this.saplingService.removeTabName()
   }
@@ -278,6 +284,7 @@ export class LayoutComponent implements OnInit {
     }
     if (event.label === "Logout") {
       sessionStorage.removeItem("activeMenu");
+      sessionStorage.removeItem('currentMenu');
       this.authService.removeUserData();
       this.authService.removeToken()
       this.router.navigate([event.date]);

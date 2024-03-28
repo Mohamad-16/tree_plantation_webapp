@@ -16,7 +16,7 @@ import { AlertService } from "@app/Services/Common/alert.service";
 import { TimeFormatService } from "@app/Services/Common/time-formate.service";
 import { ProfileService } from "@app/Services/Profile/profile.service";
 import { addDFO } from "@app/Interface/Dfo/addDFO";
-
+import CryptoJS from "crypto-js";
 @Component({
   selector: "editprofile-component, EditprofileComponent",
   templateUrl: "./Profile.component.html",
@@ -25,7 +25,7 @@ import { addDFO } from "@app/Interface/Dfo/addDFO";
 export class ProfileComponent implements OnInit {
   roleId!: number;
   adminId!: number;
-
+  private readonly encryptionKey = environment.securityKey;
   passwordForm!: FormGroup;
   profileForm!: FormGroup;
   breadCrumbList = [
@@ -63,9 +63,10 @@ export class ProfileComponent implements OnInit {
   httpClient: any;
 
   constructor(
-    private apiService: ProfileService,
+    private profileService: ProfileService,
     private alertService: AlertService,
     private authService: AuthService,
+    private apiService: ApiService,
     private router: Router,
     private fb: FormBuilder,
     private commonService: CommonService,
@@ -80,6 +81,14 @@ export class ProfileComponent implements OnInit {
     this.initPasswordForm();
     this.initProfileForm();
     this.fillProfileForm();
+
+    const encryptedTitle = sessionStorage.getItem('activeMenu');
+    let decryptedTitle = '';
+  
+    if (encryptedTitle) {
+      const bytes = CryptoJS.AES.decrypt(encryptedTitle, 'secret passphrase');
+      decryptedTitle = bytes.toString(CryptoJS.enc.Utf8);
+    }
   }
 
   initAdminDetails() {
@@ -92,7 +101,7 @@ export class ProfileComponent implements OnInit {
 
   fillProfileForm() {
      
-    this.apiService.getDFODetails(this.adminId).subscribe((data: any) => {
+    this.profileService.getDFODetails(this.adminId).subscribe((data: any) => {
       this.authService.notifyDataUpdated();
       const detail = data.adminsDetail;
       this.assignValuesToProfileForm(detail);
@@ -215,7 +224,25 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
   }
 
   breadCrumbData(event: any) {
-    this.router.navigate([event.href]);
+     // Retrieve the encrypted data from sessionStorage
+     const encryptedData = sessionStorage.getItem("currentMenu");
+
+     // Check if encryptedData is not null
+     if (encryptedData) {
+       // Decrypt the encrypted data using the same encryption key
+       const decryptedBytes = CryptoJS.AES.decrypt(encryptedData, this.encryptionKey);
+ 
+       // Convert the decrypted bytes to a readable string
+       const decryptedTitle = decryptedBytes.toString(CryptoJS.enc.Utf8);
+ 
+       // Parse the decrypted JSON string to get the original event object
+       event = JSON.parse(decryptedTitle);
+       // Now you have the original event object
+       this.router.navigate([event.routerLink]);
+       this.apiService.setCurrentTitle(event.name);
+     } else {
+       console.error("No data found in sessionStorage for the key 'currentMenu'");
+     }
   }
  
 
@@ -247,7 +274,7 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
 
   editDFO(payload: addDFO, id: number) {
     this.loading = true;
-    this.apiService.updateDFO(payload, id).subscribe(
+    this.profileService.updateDFO(payload, id).subscribe(
       (response: any) => {
         this.loading = false;
 
@@ -288,7 +315,7 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
 
   editSuperAdmin(payload: addDFO, id: number) {
     this.loading = true;
-    this.apiService.updateSuperAdmin(payload, id).subscribe(
+    this.profileService.updateSuperAdmin(payload, id).subscribe(
       (response: any) => {
         this.loading = false;
 
@@ -357,7 +384,7 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
       this.passwordForm.get("password")?.markAsTouched();
 
       if (this.passwordForm.valid) {
-        this.apiService
+        this.profileService
           .changePassword(this.passwordForm.value, this.adminId)
           .subscribe(
             (response: any) => {
