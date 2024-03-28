@@ -16,6 +16,8 @@ export class DetailService {
   UserDetails(event:any, type:any, details:any){
     if(type === "User page Details")
     {
+      localStorage.removeItem("details-RO-user");
+      localStorage.removeItem("details-DFO-user");
       this.userData = [];
       this.userData.push({ event: event, type: type });
       const userDataString = JSON.stringify(this.userData);
@@ -26,6 +28,8 @@ export class DetailService {
       return;
     }
     if(type === "User RO page Details"){
+      localStorage.removeItem("details-user");
+      localStorage.removeItem("details-DFO-user");
       this.userROdata = [];
       this.userROdata.push({ event: event, type: type, areas: details });
       const userDataString = JSON.stringify(this.userROdata);
@@ -36,6 +40,8 @@ export class DetailService {
       return;
     }
     if(type === "User Admin Details page"){
+      localStorage.removeItem("details-user");
+      localStorage.removeItem("details-RO-user");
       this.userDFOdata = [];
       this.userDFOdata.push({ event: event, type: type });
       const userDataString = JSON.stringify(this.userDFOdata);

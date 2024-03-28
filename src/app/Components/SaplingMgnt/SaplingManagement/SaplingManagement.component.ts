@@ -776,9 +776,36 @@ export class SaplingManagementComponent implements OnInit {
     }
   }
 
-  handleRowCheckboxChange(selectedRowIds: any[], checked: boolean) {
-    this.selectedRowIds = selectedRowIds;
+  handleRowCheckboxChange(selectedRowIds: any[], checked: boolean): void {
+    const updatedSelectedRowIds: number[] = []; // Temporary array to store updated row IDs
+  
+    // Convert all row IDs to numbers
+    selectedRowIds.forEach(rowId => {
+      const numericRowId = Number(rowId);
+      if (!isNaN(numericRowId)) { // Ensure it's a valid number
+        updatedSelectedRowIds.push(numericRowId);
+      }
+    });
+  
+    // Perform operations on updatedSelectedRowIds array
+    updatedSelectedRowIds.forEach(rowId => {
+      if (checked) {
+        if (!this.selectedRowIds.includes(rowId)) {
+          this.selectedRowIds.push(rowId);
+        }
+      } else {
+        const index = this.selectedRowIds.indexOf(rowId);
+        if (index !== -1) {
+          this.selectedRowIds.splice(index, 1);
+        }
+      }
+    });
+  
+    if(selectedRowIds.length === 0){      
+      this.selectedRowIds = [];
+    }
   }
+  
 
   pageOnChange(event: any) {
     this.limit = event.listPerPage;
@@ -790,6 +817,11 @@ export class SaplingManagementComponent implements OnInit {
     this.index = 0;
     this.limit = event.listPerPage;
     this.loadTableData();
+  }
+
+  clearSelectedRows(){
+    this.selectedRowIds = [];
+    this.handleRowCheckboxChange(this.selectedRowIds,false);
   }
 
   approveOnClick(event: any) {
@@ -823,7 +855,7 @@ export class SaplingManagementComponent implements OnInit {
         }
       });
     }
-    this.selectedRowIds = [];
+    this.clearSelectedRows();
     this.cdr.detectChanges();
   }
 
@@ -859,7 +891,8 @@ export class SaplingManagementComponent implements OnInit {
         }
       });
     }
-    this.selectedRowIds = [];
+    this.clearSelectedRows();
+    this.cdr.detectChanges();
   }
 
   tranferToROClick(event: any) {
@@ -895,11 +928,12 @@ export class SaplingManagementComponent implements OnInit {
           }
         });
     }
-    this.selectedRowIds = [];
+    this.clearSelectedRows();
+    this.cdr.detectChanges();
   }
 
   cancelOnClick(event: any) {
-    this.selectedRowIds = [];
+    this.clearSelectedRows();
     this.index = 0;
     this.searchBy = "";
     this.executedStatus = "Pending";

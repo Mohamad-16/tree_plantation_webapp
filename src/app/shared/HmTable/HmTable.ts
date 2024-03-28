@@ -281,16 +281,15 @@ data: any;
     } else {
       // If the checkbox is checked, add the ID to the selectedRowIds array if it's not already present
       if (!this.selectedRowIds.includes(rowData[this.idColumnName])) {
-        this.selectedRowIds.push(rowData[this.idColumnName]);
+        this.selectedRowIds.push(Number(rowData[this.idColumnName]));
       }
     }
   
     // Update header checkbox state based on row checkboxes
     this.isHeaderChecked = this.isHeaderCheckboxChecked();
-  
-    
+      
     // Emit the event with the updated array of checked IDs
-    this.emitCheckedIds(this.selectedRowIds,true);
+    this.emitCheckedIds(this.selectedRowIds,event);
   }
   isHeaderCheckboxChecked() {
     // Check if all rows are selected
@@ -298,7 +297,7 @@ data: any;
   }
 
     // Emit the event with the array of checked IDs and the checkbox state
-  emitCheckedIds(ids: any[], isChecked: boolean) {
+  emitCheckedIds(ids: any[], isChecked: boolean) {    
      const numericIds = ids.map(id => parseInt(id, 10));
     this.onHeadOrRowCheckboxChange.emit({ data:numericIds , isChecked: isChecked });
   }

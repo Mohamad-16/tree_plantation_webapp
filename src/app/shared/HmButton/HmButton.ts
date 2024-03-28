@@ -118,7 +118,7 @@ export class  HmButton implements OnInit {
     transfertoro: "bg-blue-400 text-white",
     success_plain:"bg-green-400 text-white",
     green: 'text-green-500 border border-green-500 dark:border-green-500 shadow-none hover:shadow hover:text-black',
-    secondary1: ' text-black border border-gray-300 bg-white',
+    secondary1: ' text-gray-800 border border-gray-300 bg-white',
     secondary2: ' text-black border border-gray-300 bg-gray-300',
     fileVariant: 'text-blue-500 bg-white underline border-transparent dark:border-transparent shadow-none',
     secondary3: ' text-gray-500 border border-gray-300 bg-white',
