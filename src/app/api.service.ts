@@ -239,7 +239,6 @@ export class ApiService {
       const response = await this.http
         .get<any>(this.apiUrl + `saplingRequests/${value}`)
         .toPromise();
-      // console.log(response,"response id scheme");
 
       return response;
     } catch (error) {
@@ -285,8 +284,6 @@ export class ApiService {
       const response = await this.http
         .post<any>(this.apiUrl + `nurserySaplings/list`, payload)
         .toPromise();
-      // console.log(response,"response id scheme");
-
       return response;
     } catch (error) {
       console.error("Error get scheme by id:", error);

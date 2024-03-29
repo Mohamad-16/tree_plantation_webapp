@@ -229,9 +229,7 @@ export class AdvanceRequestComponent implements OnInit {
 
   iconClickView(event: any) {
     if (event.type === "edit") {
-      // console.log('event edit',event);
     } else {
-      // console.log('event delete',event);
     }
   }
 
@@ -396,7 +394,6 @@ export class AdvanceRequestComponent implements OnInit {
   }
 
   handleRowCheckboxChange(selectedRowIds: any[], checked: boolean) {
-    // console.log("Selected Row IDs:", selectedRowIds);
     // this.isSelected = true;
     // this.selectedRowIds = selectedRowIds
   }
