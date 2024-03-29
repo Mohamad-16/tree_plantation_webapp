@@ -47,7 +47,7 @@
               </tr>
             </thead>
             <tbody>
-              <ng-container *ngIf="dataTableList && dataTableList.length">
+              <ng-container *ngIf="dataTableList && dataTableList.length; else nodata">
                 <ng-container *ngFor="let data of dataTableList; let i=index">
                   <tr class="border-b bg-white dark:border-neutral-500" (click)="onRowClick(data)">
                     <ng-container *ngFor="let table of columnListArr; let j=index">
@@ -64,16 +64,16 @@
                           </div>
                           <div class="text-[#101828] flex space-x-2 items-start font-normal text-sm gap-1">
                             <ng-template [ngIf]="table.type === 'text' || table.type === 'number'">
-                              <div class="text-[#475467]"> {{ data[table.dataField] }}</div>
+                              <div class="text-[#475467]"> {{ data[table.dataField] || '-' }}</div>
                             </ng-template>
                             <ng-template [ngIf]="table.type === 'input'">
-                              {{ data[table.dataField] }}
+                              {{ data[table.dataField] || '-' }}
                             </ng-template>
                             <ng-template [ngIf]="table.type === 'headerText'" class="text-[#101828] font-medium">
                               {{ data[table.dataField] }}
                             </ng-template>
                             <ng-template [ngIf]="table.type === 'currency'">
-                              {{ data[table.dataField] | currency:table.currency
+                              {{ data[table.dataField] | currency:table.currency || '-'
                               }}
                             </ng-template>
                             <ng-container *ngIf="table.type == 'expand'">
@@ -84,7 +84,7 @@
                             <!-- <ng-template [ngIf]="table.type === 'select'">
                             </ng-template> -->
                             <ng-template [ngIf]="table.type === 'email'">
-                              <a href="{{ 'mailto:' + data[table.dataField] }}">{{ data[table.dataField] }}
+                              <a href="{{ 'mailto:' + data[table.dataField] }}">{{ data[table.dataField] || '-' }}
                               </a>
                             </ng-template>
                             <ng-template [ngIf]="table.type === 'badge'">
@@ -108,7 +108,7 @@
           'bg-warning-50 text-warning-700': data[table.dataField] == 'In Process' || data[table.dataField] == 'In Progress' || data[table.dataField] == 'Requested',
           'bg-orange-100 text-orange-600': data[table.dataField] == 'Pending',
         }" (click)="togglePopover()" class="flex items-center rounded-full px-2 py-1 gap-1 cursor-pointer">
-                                    {{ data[table.dataField] }}
+                                    {{ data[table.dataField] || '-' }}
 
                                   </div>
 
@@ -119,7 +119,7 @@
 
                             <ng-template [ngIf]="table.type === 'phone'">
                               <a href="{{ 'tel:' + data[table.dataField] }}">
-                                {{ data[table.dataField] }}
+                                {{ data[table.dataField] || '-' }}
                               </a>
                             </ng-template>
                             <ng-template [ngIf]="table.type === 'hyperLink'">
@@ -171,7 +171,7 @@
                             <ng-template [ngIf]="table.type === 'date'">
                               <div class="group !text-[#475467] font-normal">
                                 <span class="rounded invisible absolute shadow-lg p-1 bg-gray-100 -mt-8">{{ data[table.dataField] | date: 'dd MMM yyyy' }}</span>
-                                {{ data[table.dataField] | date: 'dd MMM yyyy' }}
+                                {{ data[table.dataField] | date: 'dd MMM yyyy' || '-' }}
                               </div>
                             </ng-template>
                             
@@ -345,9 +345,14 @@
                 </ng-container>
 
               </ng-container>
-
-          
-          </tbody>
+              <ng-template #nodata>
+                <tr>
+                  <td [attr.colspan]="columnListArr.length" class="text-center" [ngClass]="noDataHeight">
+                    No data available
+                  </td>
+                </tr>
+              </ng-template>
+            </tbody>
           <tfoot>
             <ng-container *ngIf="footList && footList.length">
               <tr *ngFor="let footData of footList;let i=index">

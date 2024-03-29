@@ -51,7 +51,7 @@ export class HmPagination implements OnInit,OnChanges {
   // @Input() activePerPage!:number;
 
 
-  pageNumber=1
+  pageNumber: number = 1;
   @Input() activePerPage!: number;
   @Input() total:number=0;
   @Input() pageList:Array<any>=[];
@@ -65,7 +65,8 @@ paginationRange: any[] = [];
     if (changes['pageList']) {
       this.activePerPage=this.pageList[0]
     }
-      if (changes['total']) {
+    if (changes['total']) {
+        this.pageNumber = 1;
         const pages=(Math.ceil(this.total / this.activePerPage) * this.activePerPage)/this.activePerPage
         this.pages=[]
         for (let index = 1; index <= pages; index++) {
@@ -84,6 +85,7 @@ paginationRange: any[] = [];
    * total pages calculation
    */
   ngOnInit(): void {
+    this.pageNumber = 1;    
     // this.totalItems = this.paginationData.length;
     // this.totalPages = Math.ceil(this.totalItems / this.pageSize);
     // for (let i = 1; i <= this.totalPages; i++) {

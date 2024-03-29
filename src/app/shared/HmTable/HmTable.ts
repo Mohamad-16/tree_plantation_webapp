@@ -70,11 +70,13 @@ data: any;
   @Input() tooltipKey: any = "tooltip";
   @Input() idColumnName :string ='';
   @Input() border_radius : string = '0px';
+  @Input() noDataHeight: string = 'h-[300px]';
+  @Input() maxHeight: string = 'auto';  
+  @Input() minHeight: string = 'auto';  
+
   dataListArr: any; // datalist array
   columnListArr: any; //column lists array
 
-  @Input() maxHeight: string = 'auto';  
-  @Input() minHeight: string = 'auto';  
   /**
    * Btn text of hm table
    */
@@ -85,6 +87,7 @@ data: any;
   leadingButtonImg: string = '../assets/images/search-icon.svg'; //
   trailingButtonImg: string = '';
   dataTableList: any;
+  
   leadingButtonImgtwo = '../assets/images/icons8-plus.svg';
   // Pagination
   pageSize: number = 300; //total page size

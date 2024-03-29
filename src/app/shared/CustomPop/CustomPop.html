@@ -18,10 +18,10 @@
     <div class="inline-block bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all"
        [ngClass]="popoverWidthClass">
 
-      <div class="p-4 gap-[32px] flex flex-col w-full">
+      <div class="p-4 gap-[22px] flex flex-col w-full">
 
         <div class="flex flex-col w-full gap-[16px] ">
-          <div class="flex flex-col w-full gap-[8px]">
+          <div class="flex flex-col w-full gap-[8px] pl-4" [ngClass]="">
 
             <HmLabel [text]="title" [fontSize]="'xl'" fontWeight="600" textColor="text-[#101828]"></HmLabel>
             <HmLabel [text]="subText" [fontSize]="'sm'" textColor="text-[#475467]"></HmLabel>
@@ -40,7 +40,7 @@
         <div class="flex flex-row  gap-[32px] justify-center w-full">
 
           <HmButton [text]="'Cancel'" [size]="buttonSize" [variant]="'secondary2'"
-            class="flex-row shrink-0 justify-center items-center " (onClick)="onPopoverCancelButtonClick($event)">
+            class="flex shrink-0 justify-center items-center " (onClick)="onPopoverCancelButtonClick($event)">
           </HmButton>
           <HmButton [text]="butonText" [size]="buttonSize" [variant]="buttonVariant"
             class="flex-row shrink-0 justify-center items-center " (onClick)="onPopoverButtonClick($event)">

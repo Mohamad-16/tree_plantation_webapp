@@ -19,7 +19,7 @@
                 </span>
                 <div class="flex flex-row items-center">
                   <HmInputBox placeHolder="Search by EventName, NurseryName, RequesterName"
-                    class="flex-shrink-0 w-72 justify-start items-start" leadingIcon="i-[hm--searchlg]" [value]="searchBy"
+                    class="flex-shrink-0 w-[430px] justify-start items-start" leadingIcon="i-[hm--searchlg]" [value]="searchBy"
                     (onKeyup)="tableOnSearch($event)"></HmInputBox>
                   <div class="ml-2">
                     <HmButton class="flex-shrink-0 justify-start items-start" variant="secondary3" text="Filter"
@@ -107,7 +107,7 @@
     </div>
     <div
       class="gap-[24px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-end items-start grow basis-0">
-      <HmButton text="Cancel" size="md" variant="transparent" class="flex-row shrink-0 justify-center items-center"
+      <HmButton text="Cancel" size="md" variant="secondary1" class="flex-row shrink-0 justify-center items-center"
         (onClick)="cancelOnClick($event)">
       </HmButton>
 

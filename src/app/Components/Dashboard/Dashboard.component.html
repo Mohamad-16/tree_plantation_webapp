@@ -113,7 +113,7 @@
                         class="min-w-[90px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#475467] text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px]">
                         {{upcommingEvent.schemeStartDate| date: 'dd MMM yyyy'}}
                       </span>
-                      <div
+                      <div *ngIf="upcommingEvent"
                         class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
                       </div>
                     </div>
@@ -193,7 +193,7 @@
                         class="min-w-[90px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#475467] text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px]">
                         {{requestEvent.eventStartDate| date: 'dd MMM yyyy'}}
                       </span>
-                      <div
+                      <div *ngIf="requestEvent.area"
                         class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
                       </div>
                     </div>
@@ -203,7 +203,7 @@
                         class="min-w-[151px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#475467] text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px]">
                         {{requestEvent.area}} {{requestEvent.area ? ',': ''}} {{requestEvent.district}}
                       </span>
-                      <div
+                      <div *ngIf="requestEvent.fullName"
                         class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
                       </div>
                     </div>

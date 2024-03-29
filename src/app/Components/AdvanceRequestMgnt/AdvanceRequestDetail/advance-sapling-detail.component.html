@@ -395,7 +395,7 @@
               </div>
             </div>
 
-            <div
+            <div *ngIf="saplingDetailForm.get('roVisited')?.value && saplingDetailForm.get('roVisited')?.value.length > 0"
               class="gap-[20px] flex flex-col lt-sm:h-fit justify-start items-start self-stretch w-[100%]"
             >
               <div
@@ -411,7 +411,7 @@
               <div
                 class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
               >
-              <div  *ngIf="saplingDetailForm.get('roVisited')?.value && saplingDetailForm.get('roVisited')?.value.length > 0"
+              <div 
                 >
                 <HmLabel [text]="'Images'" [fontSize]="headerFontSize" [fontWeight]="headerFontWeight"
                   [textColor]="headerTextColor"></HmLabel>

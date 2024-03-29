@@ -168,7 +168,7 @@ private handleImage(photoUrl: string, profileData: any, currentDate: string) {
     mobileNumber: profileData.mobileNumber,
     emailId: profileData.emailId,
     department: profileData.department || "Tamil Nadu Forest Department",
-    departmentId: profileData.departmentId || "",
+    departmentId: profileData.departmentId ? profileData.departmentId : this.roleId === 3 ? 'SA-0001': '-' ,
     workLocationDistrict: profileData.workLocationDistrict,
     workLocationAddress: profileData.workLocationAddress || "",
     workLocationCircle: profileData.workLocationCircle,
