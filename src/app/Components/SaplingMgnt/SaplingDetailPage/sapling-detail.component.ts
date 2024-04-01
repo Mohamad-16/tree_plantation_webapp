@@ -470,7 +470,18 @@ export class SaplingDetailComponent {
             3000
           );
         }
-      });
+      });(error: any) => {
+        
+        console.error("Error Approve Request:", error);
+        
+        this.alertService.show(
+          "dangerNew",
+          "topCenter",
+          "Failed to Approve Request. Try again.",
+          3000
+        );
+        this.loading = false;
+      }
     }
     this.selectedRowIds = 0;
   }
@@ -500,7 +511,16 @@ export class SaplingDetailComponent {
             3000
           );
         }        
-      });
+      });(error: any) => {
+        console.error("Error Reject Request:", error);
+        this.alertService.show(
+          "dangerNew",
+          "topCenter",
+          "Failed to Reject Request. Try again.",
+          3000
+          );
+        this.loading = false;
+      }
     }
     this.selectedRowIds = 0;
   }
@@ -532,7 +552,16 @@ export class SaplingDetailComponent {
               3000
             );
           }
-        });
+        });(error: any) => {
+          console.error("Error Transfer Request:", error);
+          this.alertService.show(
+            "dangerNew",
+            "topCenter",
+            "Failed to Transfer Request. Try again.",
+            3000
+            );
+          this.loading = false;
+        }
       }
       this.rangeOfficerID = 0;
       this.selectedRowIds = 0;

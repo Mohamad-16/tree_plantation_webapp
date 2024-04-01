@@ -238,9 +238,9 @@ export class UserManagementAdminComponent {
     this.loading = true;
     this.dfoService.createDFO(payload).subscribe(
       (response: any) => {
-        this.loading = false;
-
+        
         if (response && response["error"] === false) {
+          this.loading = false;
           this.isSlideOverVisible = false;
           // this.getDFOTableData(10, 0, null, this.circle, null);
 
@@ -270,6 +270,7 @@ export class UserManagementAdminComponent {
             "Failed to add new DFO. Try again.",
             3000
           );
+          this.loading = false;
         }
       },
       (error: any,) => {
@@ -321,12 +322,12 @@ export class UserManagementAdminComponent {
             "Failed to updated DFO. Try again.",
             3000
           );
+          this.loading = false;
         }
       },
       (error: any) => {
         this.loading = false;
         console.error("Error updated DFO:", error);
-
         this.alertService.show(
           "dangerNew",
           "topCenter",
@@ -389,9 +390,11 @@ export class UserManagementAdminComponent {
           });
         } else {
           console.error("Invalid response format", response);
+          this.loading = false;
         }
       },
       (error: any) => {
+        this.loading = false;
         console.error("Error fetching DFO table list:", error);
       }
     );
@@ -430,6 +433,7 @@ export class UserManagementAdminComponent {
             "Failed to remove DFO. Try again.",
             3000
           );
+          this.loading = false;
         }
       },
       (error: any) => {
@@ -440,6 +444,7 @@ export class UserManagementAdminComponent {
           "Failed to remove DFO. Try again.",
           3000
         );
+        this.loading = false;
       }
     );
   }

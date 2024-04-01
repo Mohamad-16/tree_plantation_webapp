@@ -1,0 +1,12 @@
+
+.system-menu {
+    @media only screen and (min-width: 1700px) {
+        width: 15% !important;
+    }
+}
+
+.system-page {
+    @media only screen and (min-width: 1700px) {
+        width: 85% !important;
+    }
+}

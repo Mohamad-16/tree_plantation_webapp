@@ -223,6 +223,8 @@ export class AdvanceRequestComponent implements OnInit {
       });
       this.total = response.total;
       this.cdr.detectChanges();
+    }else{
+      this.loading = false;
     }
   }
 

@@ -470,10 +470,20 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       ],
     };
     try {
+      this.loading = true;
       const response = await this.apiService.deleteRO(payload, id);
+      try {
+        if(response){
+          this.loading = false;
+        }
+      } catch (error) {
+        console.error(error);
+        this.loading = false;        
+      }
       this.isSlideOverVisible = false;
       this.getROList(10, 0, null,this.defaultCircle,this.defaultDivision);
     } catch (error) {
+      this.loading = false;
       console.error("Error deleting DFO", error);
     }
   }
@@ -777,6 +787,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
               this.getROList(10, 0, null, this.defaultCircle,this.defaultDivision);
             }
             else{
+              this.loading = false;
               const messageType = "dangerNew";
               const position = "topCenter";
               const message = "Failed to add RO details. Please try again later.";
@@ -824,6 +835,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
           const position = "topCenter";
           const message = "Update RO details successfully";
           this.alertService.show(messageType, position, message, 3000);
+          this.loading = false;
           this.getROList(10, 0, null,this.defaultCircle,this.defaultDivision);
         }else {
           // Update error alert box
@@ -831,6 +843,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
           const position = "topCenter";
           const message = "Failed to update RO details.";
           this.alertService.show(messageType, position, message, 3000);
+          this.loading = false;
         }
         this.loading = false;
         return response.error;

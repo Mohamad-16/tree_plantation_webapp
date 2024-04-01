@@ -476,8 +476,8 @@ export class SaplingManagementComponent implements OnInit {
     this.loading = true;
     this.saplingService.getSaplingRequestTableData(this.queryOptions).subscribe(
       (response: any) => {
+        this.loading = false;
         if (response && response.saplingRequestsList) {
-          this.loading = false;
 
           this.dataList = response.saplingRequestsList.map((item: any) => {
             const approvedByAndRole = `${item["adminFirstName"]} ${item["adminLastName"]} - ${item["role"]}`;
@@ -491,6 +491,7 @@ export class SaplingManagementComponent implements OnInit {
         }
       },
       (error: any) => {
+        this.loading = false;
         console.error("Error fetching saplingRequest table list:", error);
       }
     );
@@ -829,6 +830,7 @@ export class SaplingManagementComponent implements OnInit {
       const payload = {
         saplingRequestIds: this.selectedRowIds,
       };
+      this.loading = true;
       this.saplingService.multiApproval(payload).subscribe((response: any) => {
         this.loading = false;
         if (response && response["error"] === false) {
@@ -853,7 +855,17 @@ export class SaplingManagementComponent implements OnInit {
             3000
           );
         }
-      });
+      });(error: any) => {
+        console.error("Error request approve:", error);
+        this.alertService.show(
+          "dangerNew",
+          "topCenter",
+          "Failed to Approve Request. Try again.",
+          3000
+        );
+        this.loading = false;
+      }
+
     }
     this.clearSelectedRows();
     this.cdr.detectChanges();
@@ -889,7 +901,16 @@ export class SaplingManagementComponent implements OnInit {
             3000
           );
         }
-      });
+      });(error: any) => {
+        console.error("Error Reject Request:", error);
+        this.alertService.show(
+          "dangerNew",
+          "topCenter",
+          "Failed to Reject Request. Try again.",
+          3000
+        );
+        this.loading = false;
+      }
     }
     this.clearSelectedRows();
     this.cdr.detectChanges();
@@ -926,7 +947,16 @@ export class SaplingManagementComponent implements OnInit {
               3000
             );
           }
-        });
+        });(error: any) => { 
+          console.error("Error Transfer Request:", error);
+          this.alertService.show(
+            "dangerNew",
+            "topCenter",
+            "Failed to Transfer Request. Try again.",
+            3000
+          );
+          this.loading = false;
+        }
     }
     this.clearSelectedRows();
     this.cdr.detectChanges();

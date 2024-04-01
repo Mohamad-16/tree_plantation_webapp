@@ -169,10 +169,22 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
     let id = event.data.id;
     try {
       if (event.conformation["isConfirmed"] == true) {
+        this.loading = true;
         let deleteData = await this.apiService.updateUser(id, dltData);
+        try{
+          if(deleteData){
+            this.loading = false;
+          }else{
+            this.loading = false;
+          }
+        }catch(error){
+          console.error(error);
+          this.loading = false;
+        }
         this.getData();
       }
     } catch (error) {
+      this.loading = false;
       console.error(error, "error");
     }
   }
@@ -208,15 +220,18 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
     if (roleID != 3) {
       this.circle = "";
       this.division = "";
+      this.loading = true;
       const adminID = this.authservice.getAdminId();
       this.userService.UserRODFODetils(adminID).subscribe(
         async (response) => {
+          this.loading = false;
           const data = response.adminsDetail;
           this.circle = data.workLocationCircle;
           this.division = data.workLocationDistrict;
           await this.getUserData();
         },
         async (error) => {
+          this.loading = false;
           console.error(error);
           this.circle = "";
           this.division = "";
@@ -224,6 +239,7 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
         }
       );
     } else {
+      this.loading = false;
       this.circle = "";
       this.division = "";
       await this.getUserData();

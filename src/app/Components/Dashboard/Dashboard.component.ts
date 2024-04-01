@@ -79,18 +79,22 @@ setDefault() {
             }
         ]
       }
+      this.loading = true;
       this.userService.getUsersList(userData).subscribe(
         response => {
+          this.loading = false;
           // Handle successful response here
           this.totalUsers = response.total;
         },
         error => {
+          this.loading = false;
           // Handle error here
           console.error(error);
           
         }
       );
     } catch (error) {
+      this.loading = false;
       console.error('Error fetching tatal user data:', error);
     }
 
@@ -115,18 +119,22 @@ setDefault() {
             }
         ]
       }  //  get data at total 
+      this.loading = true;
       this.schemeService.getSchemesTableList(totalScheme).subscribe(
         response => {
+          this.loading = false;
           // Handle successful response here
           this.totalSchemes = response.total;
         },
         error => {
+          this.loading = false;
           // Handle error here
           console.error(error);
           
         }
       )
     } catch (error) {
+      this.loading = false;
       console.error('Error total schemes list:', error);
     }
     // this.saplingsPlating = 0;
@@ -135,18 +143,22 @@ setDefault() {
         "index": 0,
         "limit": 1000
       } 
+      this.loading = true;
       this.dashboardService.getSaplingPlanted().subscribe(
         response => {
+          this.loading = false;
           // Handle successful response here
           this.saplingsPlating = response.total;
         },
         error => {
+          this.loading = false;
           // Handle error here
           console.error(error);
           
         }
       )
     } catch (error) {
+      this.loading = false;
       console.error('Error fetching sapling planting list:', error);
     }
 
@@ -159,15 +171,17 @@ setDefault() {
         response => {
           // Handle successful response here
           this.dashBoardDetails = response;
+          this.loading = false;
         },
         error => {
           // Handle error here
           console.error(error);
+          this.loading = false;
           
         }
       )
-      this.loading = false;
     } catch (error) {
+      this.loading = false;
       console.error('Error fetching dashboard data:', error);
     }
   }
@@ -178,16 +192,17 @@ setDefault() {
       this.dashboardService.getSaplingRequest(this.districtData).subscribe(
         response => {
           // Handle successful response here
-          this.schemesList = response;          
+          this.schemesList = response;         
+          this.loading = false;
         },
         error => {
           // Handle error here
+          this.loading = false;
           console.error(error);
-          
         }
       )
-      this.loading = false;
     } catch (error) {
+      this.loading = false;
       console.error('Error fetching schemes list:', error);
     }
   }

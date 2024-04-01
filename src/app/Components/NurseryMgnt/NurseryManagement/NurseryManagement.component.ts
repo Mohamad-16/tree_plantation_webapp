@@ -158,7 +158,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     },
     {
       type: "badge",
-      columnName: "Approval Status",
+      columnName: "Status",
       dataField: "isActive",
       columnIcon: "",
       isSorting: true,
@@ -588,6 +588,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
               const position = "topCenter"; // Example position
               const message = "Failed to delete nursery. Try again."; // Dynamic message
               this.alertService.show(messageType, position, message, 5000);
+              this.loading = false;
             }
             const circle = this.circleFilter;
             const division = this.divisionFilter;
@@ -595,6 +596,11 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
             this.getNurseryList(this.getIndex,this.limit,this.searchValue,circle,division,range);
           },
           (error: any) => {
+            const messageType = "dangerNew"; // Example message type
+            const position = "topCenter"; // Example position
+            const message = error?.error?.message || "Failed to delete nursery. Try again."; // Dynamic message
+            this.alertService.show(messageType, position, message, 5000);
+            this.loading = false;
             console.error(error, "error");
           }
         );
@@ -790,6 +796,10 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
         },
         (error: any) => {
           console.error(error, "error");
+          const messageType = "dangerNew"; // Example message type
+          const position = "topCenter"; // Example position
+          const message = error?.error?.message || "Failed to add nursery. Try again."; // Dynamic message
+          this.alertService.show(messageType, position, message, 5000);
           this.loading = false;
         }
       );
@@ -1022,6 +1032,10 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
           this.getNurseryList(this.getIndex,this.limit,this.searchValue,circle,division,range);
         },
         (error: any) => {
+          const messageType = "dangerNew"; // Example message type
+          const position = "topCenter"; // Example position
+          const message = error?.error?.message || "Failed to update nursery. Try again."; // Dynamic message
+          this.alertService.show(messageType, position, message, 5000);
           console.error(error, "error");
           this.loading = false;
         }

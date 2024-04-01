@@ -314,10 +314,12 @@ export class SchemesComponent implements OnInit, OnDestroy {
             this.total = response.total;
             this.cdr.detectChanges();
           } else {
+            this.loading = false;
             console.error("Invalid response format");
           }
         },
         (error: any) => {
+          this.loading = false;
           console.error("Error fetching schemes table list:", error);
         }
       );
@@ -436,16 +438,16 @@ export class SchemesComponent implements OnInit, OnDestroy {
         // Handle success here
       },
       (error: any) => {
-        this.loading = false;
-
+        
         console.error("Error editing scheme:", error);
-
+        
         this.alertService.show(
           "dangerNew",
           "topCenter",
           "Failed to update scheme. Try again.",
           3000
-        );
+          );
+        this.loading = false;
       }
     );
   }
@@ -845,6 +847,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
     if (this.saplingEditList.length === 0) {
       if (event.type === "delete") {
         if (schemeSaplingId !== 0) {
+          this.loading = true;
           this.schemesService
             .deleteSchemesSapling(schemeSaplingId)
             .pipe(
@@ -855,6 +858,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
             )
             .subscribe(
               (response: any) => {
+                this.loading = false;
                 if (response && response["error"] === false) {
                   this.alertService.show(
                     "successNew",
@@ -866,6 +870,8 @@ export class SchemesComponent implements OnInit, OnDestroy {
                   this.querySchemeSaplingList.filters[0].fieldValue =
                     this.schemesForm.value.schemeId;
                   this.getSchemeSablingList(this.querySchemeSaplingList);
+                }else{
+                  this.loading = false;
                 }
               },
               (error) => {
@@ -876,6 +882,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
                   "Failed to delete scheme sapling. Try again.",
                   3000
                 );
+                this.loading = false;
               }
             );
         } else {
@@ -1090,7 +1097,16 @@ export class SchemesComponent implements OnInit, OnDestroy {
                 3000
               );
             }
-          });
+          });(error:any) => {
+            console.error("Error deleting scheme:", error);
+            this.alertService.show(
+              "dangerNew",
+              "topCenter",
+              "Failed to delete scheme. Try again.",
+              3000
+            );
+            this.loading = false;
+          }
       }
     }
   }
