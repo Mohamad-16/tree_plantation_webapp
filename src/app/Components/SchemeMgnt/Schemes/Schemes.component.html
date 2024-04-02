@@ -171,7 +171,7 @@
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                     <HmDatePickerN label="Start Date" formControlName="schemeStartDate" format="datePicker" [mandatory]="true"
                       type="datePicker" [requiredMsg]="getErrorMessageForControl('schemeStartDate')"
-                      [isRequired]="controlHasErrors('schemeStartDate')"
+                      [isRequired]="controlHasErrors('schemeStartDate')" (onSelectedDay)="startSelectDate($event)"
                       class="flex-col strink-0 justify-start items-start flex-grow-1 w-full">
                     </HmDatePickerN>
                   </div>
@@ -191,7 +191,7 @@
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                     <HmDatePickerN label="Start Time" formControlName="schemeStartTime" format="timePicker"
                       type="timePicker" [requiredMsg]="getErrorMessageForControl('schemeStartTime')"
-                      [isRequired]="controlHasErrors('schemeStartTime')" [mandatory]="true"
+                      [isRequired]="controlHasErrors('schemeStartTime')" [mandatory]="true" (onSelectedDay)="startSelectTime($event)"
                       class="flex-col strink-0 justify-start items-start flex-grow-1 w-full">
                     </HmDatePickerN>
                   </div>
@@ -199,7 +199,7 @@
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                     <HmDatePickerN label="End Time" formControlName="schemeEndTime" format="timePicker"
                       type="timePicker" [requiredMsg]="getErrorMessageForControl('schemeEndTime')"
-                      [isRequired]="controlHasErrors('schemeEndTime')" [mandatory]="true"
+                      [isRequired]="controlHasErrors('schemeEndTime')" [mandatory]="true" (onSelectedDay)="endSelectTime($event)"
                       class="flex-col strink-0 justify-start items-start flex-grow-1 w-full">
                     </HmDatePickerN>
                   </div>
@@ -353,7 +353,7 @@
                   class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                   <HmDropdown placeHolder="Select Range" label="Range" [dataList]="rangeList" [listDisplayKey]="'value'"
                     [requiredMsg]="getErrorMessageForControl('area')" [isRequired]="controlHasErrors('area')"
-                    [listValueKey]="'key'" [value]="''" formControlName="area" [mandatory]="true"
+                    [listValueKey]="'key'" formControlName="area" [mandatory]="true" [value]="schemesForm.get('area')?.value"
                     class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start self-stretch"></HmDropdown>
                 </div>
               </div>

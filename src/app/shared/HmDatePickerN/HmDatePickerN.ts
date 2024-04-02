@@ -465,7 +465,7 @@ export class HmDatePickerN implements OnInit {
           // Now you can use updatedCustomDate wherever you need it
           this.customDate = updatedCustomDate;
           this.onChange(this.customDate);
-          this.onSelectedDay.emit(1)
+          this.onSelectedDay.emit(this.customDate)
 
         } else {
           console.error("Invalid custom date:", this.customDate);
@@ -491,7 +491,7 @@ export class HmDatePickerN implements OnInit {
       // Update the customDate with the updated time
       this.customDate = updatedTime;
       this.onChange(this.customDate);
-      this.onSelectedDay.emit(1)
+      this.onSelectedDay.emit(this.customDate)
 
 
     }
