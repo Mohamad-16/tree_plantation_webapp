@@ -403,7 +403,9 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
 
       // this.getRODetails(payload)
     } else if (event.type == "delete") {
-      this.onDeleteRO(roId);
+      if (event.conformation.isConfirmed == true) {
+        this.onDeleteRO(roId);
+      }
     }
   }
 

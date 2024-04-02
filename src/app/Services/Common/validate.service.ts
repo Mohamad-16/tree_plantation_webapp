@@ -156,14 +156,21 @@ export class ValidateService {
   notDayBeforeValidator(): ValidatorFn {
     return (control: AbstractControl): { [key: string]: any } | null => {
       const enteredDate = new Date(control.value);
-      const yesterday = new Date();
-      yesterday.setDate(yesterday.getDate() - 1);
-      if (enteredDate <= yesterday) {
-        return { notDayBefore: true };
+      const today = new Date();
+      const yesterday = new Date(today); // Clone today's date
+      yesterday.setDate(today.getDate() - 1); // Set it to yesterday
+  
+      // Extract the date part from enteredDate and yesterday
+      const enteredDateOnly = new Date(enteredDate.getFullYear(), enteredDate.getMonth(), enteredDate.getDate());
+      const yesterdayOnly = new Date(yesterday.getFullYear(), yesterday.getMonth(), yesterday.getDate());
+      
+      if (enteredDateOnly <= yesterdayOnly) {
+        return { notDayBefore: true }; // Return error if entered date is before yesterday
       }
-      return null;
+      return null; // Return null if the entered date is today or in the future
     };
   }
+
   startTimeValidator(getStartDateValue: () => string | null): ValidatorFn {
     return (control: AbstractControl): { [key: string]: any } | null => {
       const currentDate = new Date();
