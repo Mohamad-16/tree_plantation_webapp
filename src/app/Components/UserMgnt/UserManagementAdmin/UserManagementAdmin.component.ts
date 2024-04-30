@@ -15,6 +15,7 @@ import {
   FormGroup,
   ValidationErrors,
   Validators,
+  AbstractControl
 } from "@angular/forms";
 import { AuthService } from "@app/Services/Common/auth.service";
 import { CommonService } from "@app/Services/Common/common.service";
@@ -458,13 +459,13 @@ export class UserManagementAdminComponent {
     this.dfoForm = this.fb.group({
       roleId: [1, Validators.required],
       adminId: [0],
-      firstName: ["", Validators.required],
+      firstName: ["", [Validators.required, this.noLeadingSpaceValidator]],
       lastName: [""],
       mobileNumber: [
         "",
         [Validators.required, this.validatorService.indianMobileValidator()],
       ],
-      emailId: ["", Validators.required],
+      emailId: ['', [Validators.required, Validators.pattern(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/)]],
       department: ["Tamil Nadu Forest Department"],
       workLocationCircle: ["", Validators.required],
       workLocationDistrict: ["", [Validators.required]],
@@ -482,6 +483,13 @@ export class UserManagementAdminComponent {
     this.cdr.detectChanges();
   }
 
+  // Custom validator to disallow leading spaces
+  noLeadingSpaceValidator(control: AbstractControl): ValidationErrors | null {
+    if (control.value && control.value.trimLeft().length !== control.value.length) {
+      return { 'leadingSpace': true };
+    }
+    return null;
+  }
   setupValidators() {
     // Get a reference to the email control
     const emailControl = this.dfoForm.get("emailId");
@@ -558,6 +566,51 @@ export class UserManagementAdminComponent {
     this.setupValidators();
   }
 
+  // Validation function
+  showLeadingSpaceError(): boolean {
+    const firstNameControl = this.dfoForm.get('firstName');
+    return firstNameControl && firstNameControl.errors && firstNameControl.errors['leadingSpace'];
+  }
+  
+  getErrorMessageForControl(controlName: string): string {
+    const control = this.dfoForm.get(controlName);
+    if (!control || !control.errors) {
+      return "";
+    }
+
+    const errors: ValidationErrors = control.errors;
+
+    if (errors["required"]) {
+      return "This field is required.";
+    }
+
+    if (errors["email"]) {
+      return "Invalid email format.";
+    }
+
+    if (errors["minlength"]) {
+      return `Value must be at least ${errors["minlength"].requiredLength} characters long.`;
+    }
+
+    if (errors["maxlength"]) {
+      return `Value cannot exceed ${errors["maxlength"].requiredLength} characters.`;
+    }
+
+    if (errors["pattern"]) {
+      return "Invalid format.";
+    }
+
+    if (errors["indianMobile"]) {
+      return "Invalid mobile number or Enter 10 digit.";
+    }
+    if (errors["pincodeInvalid"]) {
+      return "Invalid pincode";
+    }
+    if (errors["invalidPassword"]) {
+      return 'Password must be at least 8 characters long, contain at least one uppercase letter and one digit, and should not contain "s".';
+    }
+    return "";
+  }
   tabChange(event: any) {
     this.onSelectTabs.emit(event);
     this.router.navigate([event.routerLink]);

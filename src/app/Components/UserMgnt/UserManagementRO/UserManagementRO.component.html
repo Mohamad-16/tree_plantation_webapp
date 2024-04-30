@@ -80,19 +80,19 @@
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
-                    <HmInputBox label="First Name" inputType="text" placeHolder="Enter First Name"  [restrictNumberInput]="true"
+                    <HmInputBox label="First Name" inputType="text" placeHolder="Enter First Name"  [restrictNumberInput]="true" helpText="Designation (ex.DFO)"
                       [requiredMsg]="getErrorMessageForControl('firstName')" [mandatory]="true"
                       [isRequired]="controlHasErrors('firstName')" formControlName="firstName"
                       class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
                       >
                     </HmInputBox>
-
+                    <div *ngIf="showLeadingSpaceError()" class="error-message text-red-600 ml-1 text-sm">First character cannot be a space.</div>
 
                   </div>
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
-                    <HmInputBox label="Last Name" inputType="text" placeHolder=" Enter Last Name"  [restrictNumberInput]="true"
+                    <HmInputBox label="Last Name" inputType="text" placeHolder=" Enter Last Name"  [restrictNumberInput]="true" helpText="Division (ex.Chengalpattu,Kancheepuram)"
                       formControlName="lastName" class="flex-col shrink-0  flex-grow-1 w-full justify-start items-start"
                       >
                     </HmInputBox>
@@ -115,7 +115,7 @@
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
                     <HmInputBox label="Email ID" inputType="text" [isRequired]="controlHasErrors('emailId')"
-                      [requiredMsg]="getErrorMessage('emailId')" placeHolder="Enter Users Email Id" [mandatory]="true" (onBlur)="focusoutEmail($event)"
+                      [requiredMsg]="getErrorMessageForControl('emailId')" placeHolder="Enter Users Email Id" [mandatory]="true" (onBlur)="focusoutEmail($event)"
                       formControlName="emailId" class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start"
                       >
                     </HmInputBox>

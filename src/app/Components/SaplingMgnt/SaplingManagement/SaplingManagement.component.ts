@@ -43,7 +43,7 @@ export class SaplingManagementComponent implements OnInit {
       current: false,
     },
     {
-      name: "Transfer to Ro",
+      name: "Transfer to RO",
       routerLink: "",
       current: false,
     },
@@ -57,11 +57,11 @@ export class SaplingManagementComponent implements OnInit {
       routerLink: "",
       current: false,
     },
-    {
-      name: "Auto Approved",
-      routerLink: "",
-      current: false,
-    },
+    // {
+    //   name: "Auto Approved",
+    //   routerLink: "",
+    //   current: false,
+    // },
   ];
 
   columnlist: Column[] = [];
@@ -700,7 +700,7 @@ export class SaplingManagementComponent implements OnInit {
         this.cdr.detectChanges();
 
         break;
-      case "Transfer to Ro":
+      case "Transfer to RO":        
         this.executedStatus = "Transferred to RO";
         this.index = 0;
         this.limit = 10;

@@ -5,6 +5,8 @@
       class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch">
       <HmTab [tabList]="tabList" tabVariant="Underline" class="flex-col shrink-0 justify-start items-start self-stretch"
         varient="normal" (onSelectTabs)="tabChange($event)"></HmTab>
+        <HmButton class="flex-row shrink-0 justify-center items-center text-white" variant="success" text="Export"
+        (onClick)="filterIcon($event)" iconLeading="i-[hm--outlineexport]" size="xs"></HmButton>
     </div>
     <div class="gap-[25px] flex flex-col w-[100%] lt-sm:h-fit shrink-0 justify-center items-start self-stretch">
       <div
@@ -18,7 +20,7 @@
                 <span class="text-gray-900 text-lg font-semibold">All Saplings
                 </span>
                 <div class="flex flex-row items-center">
-                  <HmInputBox placeHolder="Search by EventName, NurseryName, RequesterName"
+                  <HmInputBox placeHolder="Search by Event Name, Nursery Name, Requester Name"
                     class="flex-shrink-0 w-[430px] justify-start items-start" leadingIcon="i-[hm--searchlg]" [value]="searchBy"
                     (onKeyup)="tableOnSearch($event)"></HmInputBox>
                   <div class="ml-2">

@@ -9,6 +9,7 @@ import {
 import { Router } from "@angular/router";
 import { ApiService } from "@app/api.service";
 import {
+  AbstractControl,
   FormBuilder,
   FormGroup,
   ValidationErrors,
@@ -299,13 +300,13 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
 
     this.roForm = this.fb.group({
       roleId: [2, Validators.required],
-      firstName: ["", Validators.required],
+      firstName: ["", [Validators.required, this.noLeadingSpaceValidator]],
       lastName: [""],
       mobileNumber: [
         "",
         [Validators.required, this.validatorService.indianMobileValidator()],
       ],
-      emailId: ["", [Validators.required, Validators.email]],
+      emailId: ['', [Validators.required, Validators.pattern(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/)]],
       department: ["Tamil Nadu Forest Department"],
       departmentId:[""],
       workLocationDistrict: [""],  //this.divisionList[0].key
@@ -612,8 +613,18 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
     return !!control && control.invalid && (control.touched || control.dirty);
   }
 
+  // Custom validator to disallow leading spaces
+  noLeadingSpaceValidator(control: AbstractControl): ValidationErrors | null {
+    if (control.value && control.value.trimLeft().length !== control.value.length) {
+      return { 'leadingSpace': true };
+    }
+    return null;
+  }
   // Validation function
-
+  showLeadingSpaceError(): boolean {
+    const firstNameControl = this.roForm.get('firstName');
+    return firstNameControl && firstNameControl.errors && firstNameControl.errors['leadingSpace'];
+  }
   getErrorMessageForControl(controlName: string): string {
     const control = this.roForm.get(controlName);
     if (!control || !control.errors) {

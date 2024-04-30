@@ -157,6 +157,12 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       isSorting: false,
     },
     {
+      columnName: "Total Sapling",
+      dataField: "totalSapling",
+      type: "number",
+      isSorting: false,
+    },
+    {
       type: "badge",
       columnName: "Status",
       dataField: "isActive",
