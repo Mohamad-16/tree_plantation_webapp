@@ -60,6 +60,17 @@ export class SaplingServiceService {
       );
   }
 
+  getSaplingRequestExport(payload: QueryParam): Observable<any> {
+    return this.http
+      .post<any>(this.apiUrl + `webAdmin/saplingRequestExport`, payload)
+      .pipe(
+        catchError((error) => {
+          console.error("Error in get Sapling Export:", error);
+          return throwError(error);
+        })
+      )
+  }
+
   multiApproval(payload: multiApproval): Observable<any> {
     return this.http
       .post<any>(this.apiUrl + "webAdmin/multiApproved", payload)

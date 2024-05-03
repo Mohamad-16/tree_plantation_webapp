@@ -45,6 +45,17 @@ export class NurseryService {
         })
       );
   }
+  // export data for nursery mgnt 
+  getNurseryExport(payload:any): Observable<any> {
+    return this.http
+      .post<any>(this.apiUrl + `webAdmin/nurseryListExport`, payload)
+      .pipe(
+        catchError((error) => {
+          console.error("Error in get Nursery Export:", error);
+          return throwError (error);
+        })
+      )
+  }
 
   // update nursery mgnt data
 

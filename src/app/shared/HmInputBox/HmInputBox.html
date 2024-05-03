@@ -33,7 +33,7 @@
           'border-1 border-red-500':isRequired,
 
         }"
-      class="py-2 px-3 dark:bg-darkhmc-800 focus:border-orbis-100 focus:shadow-input   dark:border-darkhmc-600 dark:placeholder-gray-400 dark:text-darkhmc-300 dark:focus:border-slate-600 dark:ring-slate-600 block w-full focus:ring-0 rounded-md   sm:text-sm truncate py-1.5 px-1.5 disabled:opacity-75 disabled:bg-gray-100 disabled:text-gray-700 disabled:pointer-events-none shadowtest pt-3"
+      class="dark:bg-darkhmc-800 focus:border-orbis-100 focus:shadow-input   dark:border-darkhmc-600 dark:placeholder-gray-400 dark:text-darkhmc-300 dark:focus:border-slate-600 dark:ring-slate-600 block w-full focus:ring-0 rounded-md   sm:text-sm truncate disabled:opacity-75 disabled:bg-gray-100 disabled:text-gray-700 disabled:pointer-events-none shadowtest p-2.5"
       [placeholder]="placeHolder? placeHolder:''"
       style="font-size: 14.5px;"
     />
@@ -47,7 +47,7 @@
   </div>
 </div>
   <ng-template [ngIf]="helpText">
-    <p class="mt-2 text-sm dark:text-darkhmc-300 text-gray-500">{{ helpText }}</p>
+    <p class="mt-1 ml-1 text-sm dark:text-darkhmc-300 text-gray-500">{{ helpText }}</p>
   </ng-template>
 
   <ng-template [ngIf]="isRequired && requiredMsg">
