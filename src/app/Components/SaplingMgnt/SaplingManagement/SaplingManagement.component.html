@@ -2,11 +2,13 @@
   <div
     class="gap-[32px] flex flex-col w-full min-h-[747px] lt-sm:h-fit shrink-0 justify-start items-center pl-[24px] pr-[24px] pt-[32px] pb-[32px] bg-gray-25 bg-[#fcfdfdff]">
     <div
-      class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch">
+      class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-center self-stretch">
       <HmTab [tabList]="tabList" tabVariant="Underline" class="flex-col shrink-0 justify-start items-start self-stretch"
-        varient="normal" (onSelectTabs)="tabChange($event)"></HmTab>
-        <HmButton class="flex-row shrink-0 justify-center items-center text-white" variant="success" text="Export"
-        (onClick)="filterIcon($event)" iconLeading="i-[hm--outlineexport]" size="xs"></HmButton>
+        varient="normal" (onSelectTabs)="tabChange($event)">
+      </HmTab>
+      <HmButton *ngIf="isExport" class="flex-row shrink-0 justify-center items-center !text-white" variant="secondary3" text="Export"
+        (onClick)="onExportFile()" iconLeading="i-[hm--outlineexport]" size="xs">
+      </HmButton>
     </div>
     <div class="gap-[25px] flex flex-col w-[100%] lt-sm:h-fit shrink-0 justify-center items-start self-stretch">
       <div
@@ -62,34 +64,35 @@
           </HmButton>
         </div>
       </div>
-
-      <div class="bg-white pl-[12px] pr-[12px] transform transition-all py-7 sm:max-w-lg sm:w-full">
-        <HmDropdown label="Circle" placeHolder="Select Circle" class="w-full py-3 text-gray-500" [value]="circleFilter"
-          [listDisplayKey]="'value'" [listValueKey]="'key'" [disable]="roleId !== 3" [dataList]="filterCircleList"
-          (onSelect)="onSelecCircleFilter($event)"></HmDropdown>
-        <div class="py-1"></div>
-        <HmDropdown label="Division" placeHolder="Select Division" [disable]="roleId !== 3"
-          class="w-full py-3 text-gray-500" [value]="divisionFilter" [listDisplayKey]="'value'" [listValueKey]="'key'"
-          [dataList]="filterDivisionList" (onSelect)="onSelectDivisionFilter($event)"></HmDropdown>
-
-        <div class="py-1"></div>
-        <HmDropdown label="Range" placeHolder="Select Range" class="w-full py-3 text-gray-500" [value]="rangeFilter"
-          [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="filterRangeList"
-          (onSelect)="onSelectRangeFilter($event)">
-        </HmDropdown>
-        <div class="py-1"></div>
-      </div>
-      <!-- Cancel and Submit Buttons -->
-      <div class="flex flex-col w-full min-h-full justify-end items-center self-stretch py-8 pt-[198px]">
-        <div class="flex-grow"></div>
-        <div
-          class="gap-[40px] flex flex-row w-full min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center absolute bottom-[12px] right-[12px]">
-          <HmButton text="Clear" size="sm" variant="transfertoro" textSize="sm"
-            class="flex-row shrink-0 justify-center items-center" (onClick)="clearFilter($event)"></HmButton>
-          <HmButton text="Cancel" size="sm" variant="secondary1" textSize="sm"
-            class="flex-row shrink-0 justify-center items-center" (onClick)="closeSlideOver()"></HmButton>
-          <HmButton text="Submit" size="xl" variant="success" textSize="sm"
-            class="flex-row shrink-0 justify-center items-center text-white" (onClick)="onSubmit()"></HmButton>
+      <div class="flex flex-col w-full">
+        <div class="bg-white pl-[12px] pr-[12px] transform transition-all py-7 sm:max-w-lg sm:w-full">
+          <HmDropdown label="Circle" placeHolder="Select Circle" class="w-full py-3 text-gray-500" [value]="circleFilter"
+            [listDisplayKey]="'value'" [listValueKey]="'key'" [disable]="roleId !== 3" [dataList]="filterCircleList"
+            (onSelect)="onSelecCircleFilter($event)"></HmDropdown>
+          <div class="py-1"></div>
+          <HmDropdown label="Division" placeHolder="Select Division" [disable]="roleId !== 3"
+            class="w-full py-3 text-gray-500" [value]="divisionFilter" [listDisplayKey]="'value'" [listValueKey]="'key'"
+            [dataList]="filterDivisionList" (onSelect)="onSelectDivisionFilter($event)"></HmDropdown>
+  
+          <div class="py-1"></div>
+          <HmDropdown label="Range" placeHolder="Select Range" class="w-full py-3 text-gray-500" [value]="rangeFilter"
+            [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="filterRangeList"
+            (onSelect)="onSelectRangeFilter($event)">
+          </HmDropdown>
+          <div class="py-1"></div>
+        </div>
+        <!-- Cancel and Submit Buttons -->
+        <div class="flex flex-col w-full justify-end items-center self-stretch p-4 custom_height">
+          <div class="flex-grow"></div>
+          <div
+            class="flex flex-row w-full lt-sm:h-fit shrink-0 justify-between items-center mt-auto">
+            <HmButton text="Clear" size="sm" variant="transfertoro" textSize="sm"
+              class="flex-row shrink-0 justify-center items-center" (onClick)="clearFilter($event)"></HmButton>
+            <HmButton text="Cancel" size="sm" variant="secondary1" textSize="sm"
+              class="flex-row shrink-0 justify-center items-center" (onClick)="closeSlideOver()"></HmButton>
+            <HmButton text="Submit" size="xl" variant="success" textSize="sm"
+              class="flex-row shrink-0 justify-center items-center text-white" (onClick)="onSubmit()"></HmButton>
+          </div>
         </div>
       </div>
     </div>

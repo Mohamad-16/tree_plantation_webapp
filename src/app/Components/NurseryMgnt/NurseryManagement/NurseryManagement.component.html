@@ -6,13 +6,13 @@
       class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch"
     >
       <!-- Search -->
-
-      <HmInputBox
-        placeHolder="Search for Name, Owner"
-        class="flex-col shrink-0 w-96 justify-start items-start"
-        leadingIcon="i-[hm--searchlg]"
-        (onKeyup)="tableOnSearch($event)"
-      ></HmInputBox>
+<div class="flex items-center justify-between w-full">
+  <HmInputBox placeHolder="Search for Name, Owner" class="flex-col shrink-0 w-96 justify-start items-start"
+    leadingIcon="i-[hm--searchlg]" (onKeyup)="tableOnSearch($event)"></HmInputBox>
+  <HmButton *ngIf="isExport" class="flex-row shrink-0 justify-center items-center !text-white" variant="secondary3" text="Export"
+    (onClick)="onExportFile()" iconLeading="i-[hm--outlineexport]" size="md">
+  </HmButton>
+</div>
       <div *ngIf="!roleHide"
         class="gap-[12px] flex flex-row min-w-[146px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center"
       >
@@ -535,8 +535,9 @@
           <HmDropdown label="Nursery" placeHolder="Select Range for Nursery" class="w-full py-3 text-gray-500"></HmDropdown> -->
         </div>
         <!-- Cancel and Submit Buttons -->
-        <div class="flex flex-col w-full min-h-full justify-end items-center self-stretch">
-          <div class="gap-[40px] flex flex-row w-full min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center absolute bottom-[15px] right-[15px]">
+        <div class="flex flex-col w-full justify-end items-center self-stretch p-4 custom_height">
+          <div class="flex-grow"></div>
+          <div class="flex flex-row w-full lt-sm:h-fit shrink-0 justify-between items-center mt-auto">
             <HmButton text="Clear" size="sm" variant="transfertoro" textSize="sm" class="flex-row shrink-0 justify-center items-center" (onClick)="clearSlide()"></HmButton>
             <HmButton text="Cancel" size="sm" variant="secondary1" textSize="sm" class="flex-row shrink-0 justify-center items-center" (onClick)="closeSlide()"></HmButton>
             <HmButton text="Submit" size="xl" variant="success" textSize="sm" class="flex-row shrink-0 justify-center items-center text-white" (onClick)="onFilterSubmit()"></HmButton>
