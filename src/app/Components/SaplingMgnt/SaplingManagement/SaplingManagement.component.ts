@@ -17,6 +17,8 @@ import { MasterDataApiService } from "@app/Services/Common/MasterDataApi/master-
 import { getLocaleMonthNames } from "@angular/common";
 import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
 import { AlertService } from "@app/Services/Common/alert.service";
+import * as XLSX from 'xlsx';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: "sapling-management-component, SaplingManagementComponent",
@@ -43,7 +45,7 @@ export class SaplingManagementComponent implements OnInit {
       current: false,
     },
     {
-      name: "Transfer to Ro",
+      name: "Transfer to RO",
       routerLink: "",
       current: false,
     },
@@ -57,11 +59,11 @@ export class SaplingManagementComponent implements OnInit {
       routerLink: "",
       current: false,
     },
-    {
-      name: "Auto Approved",
-      routerLink: "",
-      current: false,
-    },
+    // {
+    //   name: "Auto Approved",
+    //   routerLink: "",
+    //   current: false,
+    // },
   ];
 
   columnlist: Column[] = [];
@@ -74,7 +76,7 @@ export class SaplingManagementComponent implements OnInit {
 
   // filter option
   isSlideOverOpen: boolean = false;
-  tempData:any[]=[];
+  tempData: any[] = [];
   limit: number = 10;
   index: number = 0;
   searchBy: string = "";
@@ -84,6 +86,7 @@ export class SaplingManagementComponent implements OnInit {
   rangeFilter: string = "";
   executedStatus: string = "Pending";
   autoApprove: boolean = false;
+  isExport: boolean = true;
 
   // temp variable
   circleFilter1: string = "";
@@ -95,9 +98,9 @@ export class SaplingManagementComponent implements OnInit {
   loading: boolean = false;
 
   // filter division list
-  filterCircleList: any[]=[];
-  filterDivisionList: any[]=[];
-  filterRangeList: any[]=[];
+  filterCircleList: any[] = [];
+  filterDivisionList: any[] = [];
+  filterRangeList: any[] = [];
   slideOverWidth: any = "25%";
 
   queryOptions: QueryParam = {
@@ -154,7 +157,7 @@ export class SaplingManagementComponent implements OnInit {
     private masterDataService: MasterDataApiService,
     private adminService: DfoService,
     private alertService: AlertService
-  ) {}
+  ) { }
 
 
   ngOnInit() {
@@ -163,15 +166,15 @@ export class SaplingManagementComponent implements OnInit {
     this.columnlist = this.getDefaultColumnList();
     this.adminId = this.authService.getAdminId();
     this.roleId = this.authService.getAdminRoleID();
-
+    this.isExport = this.roleId !== 3;
     if (this.roleId != 3) {
       this.getCircleList();
       this.getAdminDetails();
-    }else{
+    } else {
       this.getCircleList();
     }
     const tab = this.saplingService.getTabName();
-    if (tab!=null && this.saplingService.getTabDetails()) {
+    if (tab != null && this.saplingService.getTabDetails()) {
       this.tabList.forEach((tabItem) => {
         if (tabItem.name === tab) {
           tabItem.current = true;
@@ -180,14 +183,14 @@ export class SaplingManagementComponent implements OnInit {
           tabItem.current = false;
         }
       });
-      this.tabChange({name:tab})
+      this.tabChange({ name: tab })
     }
-    else{
+    else {
       this.loadTableData();
-      
+
 
     }
-    
+
   }
 
   // Function to get default column list
@@ -206,9 +209,9 @@ export class SaplingManagementComponent implements OnInit {
         },
       },
       {
-        columnName: "Event Date",
-        dataField: "eventStartDate",
-        type: "date",
+        columnName: "Planting Schedule ",
+        dataField: "formattedStartDate",
+        type: "text",
         isSorting: false,
       },
       {
@@ -278,9 +281,9 @@ export class SaplingManagementComponent implements OnInit {
         },
       },
       {
-        columnName: "Event Date",
-        dataField: "eventStartDate",
-        type: "date",
+        columnName: "Planting Schedule ",
+        dataField: "formattedStartDate",
+        type: "text",
         isSorting: false,
       },
       {
@@ -339,9 +342,9 @@ export class SaplingManagementComponent implements OnInit {
         },
       },
       {
-        columnName: "Event Date",
-        dataField: "eventStartDate",
-        type: "date",
+        columnName: "Planting Schedule ",
+        dataField: "formattedStartDate",
+        type: "text",
         isSorting: false,
       },
       {
@@ -406,9 +409,9 @@ export class SaplingManagementComponent implements OnInit {
         },
       },
       {
-        columnName: "Event Date",
-        dataField: "eventStartDate",
-        type: "date",
+        columnName: "Planting Schedule ",
+        dataField: "formattedStartDate",
+        type: "text",
         isSorting: false,
       },
       {
@@ -480,8 +483,9 @@ export class SaplingManagementComponent implements OnInit {
         if (response && response.saplingRequestsList) {
 
           this.dataList = response.saplingRequestsList.map((item: any) => {
-            const approvedByAndRole = `${item["adminFirstName"]} ${item["adminLastName"]} - ${item["role"]}`;
-            return { ...item, approvedByAndRole };
+            const eventStartDate = new Date(item.eventStartDate);
+            const formattedStartDate = eventStartDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+            return { ...item, formattedStartDate,approvedByAndRole: `${item["adminFirstName"]} ${item["adminLastName"]} - ${item["role"]}` };
           });
           this.total = response.total;
 
@@ -495,6 +499,43 @@ export class SaplingManagementComponent implements OnInit {
         console.error("Error fetching saplingRequest table list:", error);
       }
     );
+  }
+
+  onExportFile() {
+    if (this.isExport) {
+      this.queryOptions.limit = this.total;
+      this.queryOptions.index = this.index;
+      this.queryOptions.roleId = this.tabRoleId;
+      this.queryOptions.searchBy = this.searchBy;
+      this.queryOptions.circle = this.circleFilter;
+      this.queryOptions.division = this.divisionFilter;
+      this.queryOptions.ranges = this.rangeFilter;
+      this.queryOptions.filters[0].fieldValue = this.executedStatus;
+      this.queryOptions.filters[2].fieldValue = this.autoApprove;
+
+      this.loading = true;
+      this.saplingService.getSaplingRequestExport(this.queryOptions).subscribe(
+        (response: any) => {
+          this.loading = false;
+          if (response && response.bufferData.data) {
+            this.saveExcelFile(response.bufferData.data, response.fileName); // Call saveExcelFile method
+          } else {
+            console.error("Invalid response format");
+          }
+        },
+        (error: any) => {
+          this.loading = false;
+          console.error("Error fetching saplingRequest Export data:", error);
+        }
+      );
+    }
+  }
+
+  saveExcelFile(bufferData: any[], fileName: string): void {
+    const workbook = XLSX.read(bufferData, { type: 'array' });
+    const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+    const data: Blob = new Blob([excelBuffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    saveAs(data, fileName);
   }
 
   onSelecCircleFilter(circle: any) {
@@ -518,7 +559,7 @@ export class SaplingManagementComponent implements OnInit {
     this.isFilterEdit = true;
     this.isSlideOverOpen = false;
     this.tempData = [];
-    const data ={
+    const data = {
       circle: this.circleFilter,
       division: this.divisionFilter,
       range: this.rangeFilter
@@ -607,14 +648,14 @@ export class SaplingManagementComponent implements OnInit {
     if (!this.isFilterEdit) {
       this.resetQueryParams(this.roleId);
     }
-    if(this.tempData && this.tempData.length > 0){
+    if (this.tempData && this.tempData.length > 0) {
       this.checkData();
-    }else{
+    } else {
       this.resetQueryParams(this.roleId);
     }
   }
 
-  checkData(){
+  checkData() {
     this.getCircleList()
     this.circleFilter = this.tempData[0].circle;
     this.setDivisionList(this.circleFilter);
@@ -700,7 +741,7 @@ export class SaplingManagementComponent implements OnInit {
         this.cdr.detectChanges();
 
         break;
-      case "Transfer to Ro":
+      case "Transfer to RO":
         this.executedStatus = "Transferred to RO";
         this.index = 0;
         this.limit = 10;
@@ -779,7 +820,7 @@ export class SaplingManagementComponent implements OnInit {
 
   handleRowCheckboxChange(selectedRowIds: any[], checked: boolean): void {
     const updatedSelectedRowIds: number[] = []; // Temporary array to store updated row IDs
-  
+
     // Convert all row IDs to numbers
     selectedRowIds.forEach(rowId => {
       const numericRowId = Number(rowId);
@@ -787,7 +828,7 @@ export class SaplingManagementComponent implements OnInit {
         updatedSelectedRowIds.push(numericRowId);
       }
     });
-  
+
     // Perform operations on updatedSelectedRowIds array
     updatedSelectedRowIds.forEach(rowId => {
       if (checked) {
@@ -801,12 +842,12 @@ export class SaplingManagementComponent implements OnInit {
         }
       }
     });
-  
-    if(selectedRowIds.length === 0){      
+
+    if (selectedRowIds.length === 0) {
       this.selectedRowIds = [];
     }
   }
-  
+
 
   pageOnChange(event: any) {
     this.limit = event.listPerPage;
@@ -820,9 +861,9 @@ export class SaplingManagementComponent implements OnInit {
     this.loadTableData();
   }
 
-  clearSelectedRows(){
+  clearSelectedRows() {
     this.selectedRowIds = [];
-    this.handleRowCheckboxChange(this.selectedRowIds,false);
+    this.handleRowCheckboxChange(this.selectedRowIds, false);
   }
 
   approveOnClick(event: any) {
@@ -855,7 +896,7 @@ export class SaplingManagementComponent implements OnInit {
             3000
           );
         }
-      });(error: any) => {
+      }); (error: any) => {
         console.error("Error request approve:", error);
         this.alertService.show(
           "dangerNew",
@@ -901,7 +942,7 @@ export class SaplingManagementComponent implements OnInit {
             3000
           );
         }
-      });(error: any) => {
+      }); (error: any) => {
         console.error("Error Reject Request:", error);
         this.alertService.show(
           "dangerNew",
@@ -947,7 +988,7 @@ export class SaplingManagementComponent implements OnInit {
               3000
             );
           }
-        });(error: any) => { 
+        }); (error: any) => {
           console.error("Error Transfer Request:", error);
           this.alertService.show(
             "dangerNew",

@@ -154,7 +154,7 @@ export class  HmButton implements OnInit {
     transparent: 'text-gray-700',
     error: "text-red-800",
     danger: 'text-red-700',
-    success: "text-grey-900",
+    success: "text-white",
     fileVariant:"text-[#175CD3]"
 
   };

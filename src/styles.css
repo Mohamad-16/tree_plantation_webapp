@@ -31,4 +31,6 @@ body {
     background: #d3d4d6; 
   }
 
- 
+.custom_height{
+  height: calc(100vh - 360px);
+}
