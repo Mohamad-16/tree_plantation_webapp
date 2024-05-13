@@ -157,11 +157,13 @@ export class SchemesComponent implements OnInit, OnDestroy {
   // role base view change
   adminId: number = 0;
   roleId: number = 0;
-
+  adminData: any[] = [];
+  districtList: any[] = [];
   // paginationlist
   limit: number = 10;
   index: number = 0;
   searchBy: string = "";
+  districtFilter: string = "";
   circleFilter: string = "";
   divisionFilter: string = "";
   rangeFilter: string = "";
@@ -179,15 +181,15 @@ export class SchemesComponent implements OnInit, OnDestroy {
         this.limit = 10;
         this.index = 0;
         this.searchBy = "";
-        this.circleFilter = "";
-        this.divisionFilter = "";
-        this.rangeFilter = "";
+        // this.circleFilter = "";
+        // this.divisionFilter = "";
+        // this.rangeFilter = "";
         break;
       case 1:
         this.limit = 10;
         this.index = 0;
         this.searchBy = "";
-        this.rangeFilter = "";
+        // this.rangeFilter = "";
         break;
       default:
         break;
@@ -198,6 +200,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
 
   queryOptionsSchemes: QueryParam = {
     searchBy: this.searchBy,
+    district: this.districtFilter,
     circle: this.circleFilter,
     division: this.divisionFilter,
     ranges: this.rangeFilter,
@@ -273,7 +276,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
     this.adminId = this.authService.getAdminId();
 
     if (this.roleId != 3) {
-      this.divisionFilter = this.authService.getWorkLocationDistrict();
+      // this.divisionFilter = this.authService.getWorkLocationDistrict();
       this.getAdminDetails();
     }
 
@@ -282,20 +285,33 @@ export class SchemesComponent implements OnInit, OnDestroy {
 
     this.checkRole();
     this.initSaplingListForm();
-    this.getCircleList();
+    // this.getCircleList();
   }
 
   getAdminDetails() {
     this.adminService.getDFODetails(this.adminId).subscribe((data: any) => {
-      this.circleFilter = data.adminsDetail.workLocationCircle;
-      this.setDivisionList(this.circleFilter);
-      this.setRangeList(this.divisionFilter);
+      this.adminData.push(data.adminsDetail);
+      if (Array.isArray(this.adminData)) {
+        const admin = this.adminData[0];
+        this.districtList = [{
+          key: admin.workLocationDistrict,
+          value: admin.workLocationDistrict
+        }]
+        this.districtFilter = admin.workLocationDistrict;
+      }
+      // this.circleFilter = data.adminsDetail.workLocationCircle;
+      // this.setDivisionList(this.circleFilter);
+      // this.setRangeList(this.divisionFilter);
     });
+  }
+  districtChange(event: any) {
+   console.log(event);
   }
 
   getSchemeTableData() {
     this.queryOptionsSchemes.limit = this.limit;
     this.queryOptionsSchemes.index = this.index;
+    this.queryOptionsSchemes.district = this.districtFilter,
     this.queryOptionsSchemes.circle = this.circleFilter;
     this.queryOptionsSchemes.division = this.divisionFilter;
     this.queryOptionsSchemes.ranges = this.rangeFilter;
@@ -348,18 +364,18 @@ export class SchemesComponent implements OnInit, OnDestroy {
   }
 
   // load the circle list
-  getCircleList() {
-    this.masterDataService.getCircleList().subscribe((data: any) => {
-      const circleList = data.circleList.map((item: any) => ({
-        key: item.circle,
-        value: item.circle,
-      }));
-      this.filterCircleList = circleList;
-      this.circleFilter = this.circleFilter;
+  // getCircleList() {
+  //   this.masterDataService.getCircleList().subscribe((data: any) => {
+  //     const circleList = data.circleList.map((item: any) => ({
+  //       key: item.circle,
+  //       value: item.circle,
+  //     }));
+  //     this.filterCircleList = circleList;
+  //     this.circleFilter = this.circleFilter;
 
-      this.cdr.detectChanges();
-    });
-  }
+  //     this.cdr.detectChanges();
+  //   });
+  // }
 
   // create new schemes
   addScheme(payload: createSchemes) {
@@ -546,10 +562,10 @@ export class SchemesComponent implements OnInit, OnDestroy {
           ],
         ],
         addressLine1: ["" || null, Validators.maxLength(350)],
-
-        circle: [this.circleFilter, Validators.required],
-        area: ["", Validators.required],
-        district: [this.divisionFilter, Validators.required],
+        // circle: [this.circleFilter, Validators.required],
+        // area: ["", Validators.required],
+        // division: [this.divisionFilter, ""],
+        district: [this.districtFilter, ""],
         schemeStartDate: [
           "",
           [Validators.required, this.validationDateRemove ? () => null : this.validatorService.notDayBeforeValidator()],
@@ -771,7 +787,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
     this.initSchmesForm();
     this.initSaplingListForm();
     this.isSlideOverVisible = !this.isSlideOverVisible;
-    this.getCircleList();
+    // this.getCircleList();
     this.initImageForm();
     this.getSaplingDropDownList();
     this.schemesSaplingDataList = [];
@@ -1314,13 +1330,13 @@ export class SchemesComponent implements OnInit, OnDestroy {
   onSubmit() {
     this.isFilterEdit = true;
     this.isSlideOverOpen = false;
-    this.tempData = [];
-    const data ={
-      circle: this.circleFilter,
-      division: this.divisionFilter,
-      range: this.rangeFilter
-    }
-    this.tempData.push(data);
+    // this.tempData = [];
+    // const data ={
+    //   circle: this.circleFilter,
+    //   division: this.divisionFilter,
+    //   range: this.rangeFilter
+    // }
+    // this.tempData.push(data);
     this.getSchemeTableData();
   }
   clearSlide(event: any) {
@@ -1344,29 +1360,29 @@ export class SchemesComponent implements OnInit, OnDestroy {
   }
 
   checkData(){
-    this.getCircleList()
-    this.circleFilter = this.tempData[0].circle;
-    this.setDivisionList(this.circleFilter);
-    this.divisionFilter = this.tempData[0].division;
-    this.setRangeList(this.divisionFilter);
-    this.rangeFilter = this.tempData[0].range;
+    // this.getCircleList()
+    // this.circleFilter = this.tempData[0].circle;
+    // this.setDivisionList(this.circleFilter);
+    // this.divisionFilter = this.tempData[0].division;
+    // this.setRangeList(this.divisionFilter);
+    // this.rangeFilter = this.tempData[0].range;
   }
 
   filterIcon(event: any) {
     this.isSlideOverOpen = true;
-
-    this.circleFilter = this.circleFilter;
-    this.divisionFilter = this.divisionFilter;
-    this.rangeFilter = this.rangeFilter;
+    this.districtFilter = this.districtFilter;
+    // this.circleFilter = this.circleFilter;
+    // this.divisionFilter = this.divisionFilter;
+    // this.rangeFilter = this.rangeFilter;
     this.cdr.detectChanges();
 
-    if (this.roleId != 3) {
-      this.setDivisionList(this.circleFilter);
+    if (this.roleId !== 3) {
+      // this.setDivisionList(this.circleFilter);
     }
 
     if (!this.isFilterEdit && this.roleId == 3) {
       // this.resetQueryParams(this.roleId)
-      this.getCircleList();
+      // this.getCircleList();
     }
   }
 }
