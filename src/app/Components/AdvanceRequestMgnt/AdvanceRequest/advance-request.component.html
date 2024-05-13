@@ -50,6 +50,10 @@
                   All Advance Saplings Request
                 </span>
               </div>
+              <form [formGroup]="queryOptionsForm" class="flex justify-between items-center px-3">
+                <HmDropdown label="" placeHolder="Select Years" class="w-[200px] text-gray-500" [listDisplayKey]="'value'"
+                  [listValueKey]="'key'" [dataList]="financialYearList" formControlName="financialYear" (onSelect)="onSelectYear($event)"></HmDropdown>
+              </form>
             </div>
             <div
               class="w-[100%] h-[1px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"

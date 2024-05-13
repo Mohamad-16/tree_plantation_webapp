@@ -7,6 +7,7 @@ import { QueryParam3 } from "@app/Interface/QueryParams/query-param";
 import { Column } from "@app/Interface/QueryParams/filter";
 import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
 import { AdvancesaplingServiceService } from "@app/Services/AdvanceSaplingRequest/advancesapling-service.service";
+import { FormBuilder, FormGroup } from "@angular/forms";
 
 @Component({
   selector: "app-advance-request",
@@ -24,6 +25,7 @@ export class AdvanceRequestComponent implements OnInit {
   adminId: number = 0;
   index: number = 0;
   executedStatus: string = "Pending";
+  financialYearList: any[] = [];
   searchBy: string = "";
   queryOptions!: QueryParam3;
   selectedItem: any;
@@ -138,7 +140,7 @@ export class AdvanceRequestComponent implements OnInit {
       current: false,
     },
   ];
-
+  queryOptionsForm!: FormGroup;
 
   constructor(
     public apiService: ApiService,
@@ -148,8 +150,13 @@ export class AdvanceRequestComponent implements OnInit {
     private cdr: ChangeDetectorRef,
     private adminService: DfoService,
     private advanceSapling: AdvancesaplingServiceService,
-    private saplingService: SaplingServiceService
-  ) {}
+    private saplingService: SaplingServiceService,
+    private fb: FormBuilder
+  ) {
+    this.queryOptionsForm = this.fb.group({
+      financialYear: [''] //by default empty string
+    });
+  }
 
 
   ngOnInit(): void {
@@ -190,6 +197,18 @@ export class AdvanceRequestComponent implements OnInit {
     }
   }
 
+  onSelectYear(selectedYear: any) {
+    // Update the form control value
+    this.queryOptionsForm.get('financialYear')?.setValue(selectedYear.value);
+    // Now call the function to load table data with the updated queryOptions
+    this.loadTableData(
+      this.limit,
+      this.index,
+      this.executedStatus,
+      this.searchBy,
+      true
+    );  
+  }
 
   getAdminDetails() {
     this.adminService.getDFODetails(this.adminId).subscribe((data: any) => {
@@ -202,13 +221,15 @@ export class AdvanceRequestComponent implements OnInit {
     limit: number,
     index: number,
     executedStatus: string,
-    searchBy: string
+    searchBy: string,
+    event = false
   ) {
     const roleId = this.authService.getAdminRoleID()
     this.queryOptions.limit = limit;
     this.queryOptions.index = index;
     this.queryOptions.filters[0].fieldValue = executedStatus;
     this.queryOptions.searchBy = searchBy;
+    this.queryOptions.financialYear = this.queryOptionsForm?.value?.financialYear;
     this.loading = true;
     if(roleId!=3){
       this.queryOptions.circle = this.circle;
@@ -222,6 +243,13 @@ export class AdvanceRequestComponent implements OnInit {
         return { ...item, approvedByAndRole };
       });
       this.total = response.total;
+      if (!event) {
+        this.financialYearList = response.financialYearList.map((item: any) => ({ key: item.financial_year, value: item.financial_year }));
+        const temp = this.financialYearList.find(item => {
+          return item.key === this.queryOptions.financialYear;
+        })
+        this.queryOptionsForm.get('financialYear')?.setValue(temp?.key);
+      }
       this.cdr.detectChanges();
     }else{
       this.loading = false;

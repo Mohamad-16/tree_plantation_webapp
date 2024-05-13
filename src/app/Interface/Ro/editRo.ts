@@ -5,10 +5,11 @@ export interface editRO{
     firstName: string;   
     lastName?: string;  
     mobileNumber: number; 
-    
     department: string; 
     workLocationDistrict: string; 
+    workLocationCircle: string;
+    division: string;
+    areas: string;
     workLocationAddress?: string;  
-    areas: area[];
 }
 

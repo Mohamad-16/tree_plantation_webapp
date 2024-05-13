@@ -27,6 +27,7 @@ import { Observable } from "rxjs/internal/Observable";
 import { MasterDataApiService } from "@app/Services/Common/MasterDataApi/master-data-api.service";
 import { UserService } from "@app/Services/UsersMgnt/User/user.service";
 import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
+import { district } from "@app/Interface/Ro/district";
 
 @Component({
   selector: "user-management-ro-component, UserManagementROComponent",
@@ -35,14 +36,14 @@ import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
 })
 export class UserManagementROComponent implements OnInit, OnDestroy {
   @Output() onSelectTabs: EventEmitter<any> = new EventEmitter();
-  adminData:any[]=[];
+  adminData: any[] = [];
   isIconOpen: boolean = false;
   icon: string = "i-[hm--eyeoff]";
-  roleHide:boolean = false;
+  roleHide: boolean = false;
   inputtype: string = "password";
   limit: number = 10;
   index: number = 0;
-  adminID:number = 0;
+  adminID: number = 0;
   search_by: string | null = "";
   pincode!: number;
   areas: area | null = null;
@@ -58,7 +59,6 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
   pageList = [10, 25, 50, 75, 100];
   total = 10;
   userManagementRoDetails: any;
-  divisionList: any;
   totalCount: number = 1;
   search_user_type_id: number | undefined;
   loading: boolean = false;
@@ -67,9 +67,12 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
   pageSize: number = 10;
   areaList: any[] = [];
   circleList: any[] = [];
+  divisionList: any[] = [];
   rangeList: any[] = [];
-  defaultCircle:string = "";
-  defaultDivision:string = "";
+  defaultCircle: string = "";
+  defaultDivision: string = "";
+  districts: district | null = null;
+  districtList: any[] = [];
   roleList: any = [
     {
       roleId: 2,
@@ -135,8 +138,14 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       isSorting: true,
     },
     {
+      columnName: "Circle",
+      dataField: "workLocationCircle",
+      type: "text",
+      isSorting: false,
+    },
+    {
       columnName: "Division",
-      dataField: "workLocationDistrict",
+      dataField: "division",
       type: "text",
       isSorting: false,
     },
@@ -205,28 +214,18 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
 
   //set values in the circle & division
   InicialsetValue() {
-    this.circleList = [];
-    this.divisionList = [];
-    this.rangeList = [];
     this.adminID = this.authservice.getAdminId();
     this.userService.UserRODFODetils(this.adminID).subscribe(
       (response: any) => {
         this.adminData.push(response.adminsDetail);
         if (Array.isArray(this.adminData)) {
           const admin = this.adminData[0];
-          this.circleList = [{
-            key: admin.workLocationCircle,
-            value: admin.workLocationCircle
-          }];
-          this.divisionList = [{
+          this.districtList = [{
             key: admin.workLocationDistrict,
             value: admin.workLocationDistrict
-          }];                  
-          if(admin.workLocationDistrict){
-            this.getRangeData(admin.workLocationDistrict);
-          }
-          this.defaultCircle = admin.workLocationCircle || "";
-          this.defaultDivision = admin.workLocationDistrict || "";
+          }]
+          // this.defaultCircle = admin.workLocationCircle || "";
+          // this.defaultDivision = admin.workLocationDistrict || "";
           this.getROList(10, 0, null, this.defaultCircle, this.defaultDivision);
           resolve();
         }
@@ -237,21 +236,77 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       }
     );
   }
-  
-  getRangeData(division:any){
-    this.rangeList = [];
+
+  districtChange(event: any) {
+    if (event.value !== null) {
+      this.districts = { district: event.value };
+    }
+  }
+
+  getCircleListByDistrict() {
     this.loading = true;
-    this.roService.divisionbyRange(division).subscribe(
-      (response) => {
-        this.loading = false;
-        const demoRange = response.rangeList;
-        const rangeList = demoRange.map((r:any) => ({ key: r.range, value: r.range }));
-        this.rangeList = rangeList;
-      },
-      (error) => {
-        console.error(error);
-      }
-    )
+    return new Promise<void>(resolve => {
+      this.masterDataService.getCircleListByDistrict().subscribe(
+        (response: any) => {
+          this.loading = false;
+          const demoCircleList = response.circleList;
+          this.circleList = demoCircleList;
+          this.cdr.detectChanges();
+          resolve();
+        },
+        (error) => {
+          console.error(error);
+        }
+      )
+    })
+  }
+
+  onCircleSelectionChange(event: any) {
+    this.divisionListSet(event.value); // Fetch divisions based on selected circle
+  }
+
+
+  divisionListSet(circle: any) {
+    this.loading = true;
+    return new Promise<void>(resolve => {
+      this.masterDataService.getDivisionListByCircle(circle).subscribe(
+        (response: any) => {
+          this.loading = false;
+          this.divisionList = response.divisionList.map((division: any) => ({
+            key: division.division,
+            value: division.division
+          }));
+          this.cdr.detectChanges();
+          resolve();
+        },
+        (error) => {
+          console.error(error); // Handle error
+        }
+      );
+    })
+  }
+  divisionChange(event: any) {
+    this.getRangeData(event.value); // Fetch range data based on selected division
+  }
+
+
+  getRangeData(division: any) {
+    this.loading = true;
+    return new Promise<void>(resolve => {
+      this.roService.divisionbyRange(division).subscribe(
+        (response) => {
+          this.loading = false;
+          const demoRange = response.rangeList;
+          const rangeList = demoRange.map((r: any) => ({ key: r.range, value: r.range }));
+          this.rangeList = rangeList;
+          this.cdr.detectChanges();
+          resolve();
+        },
+        (error) => {
+          console.error(error);
+        }
+      )
+    })
   }
 
   // close slide over function
@@ -261,7 +316,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
   }
 
   //create RO function
-  
+
   createRO(payload: addRO): Observable<boolean> {
     return new Observable<boolean>((observer) => {
       this.loading = true;
@@ -308,13 +363,14 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       ],
       emailId: ['', [Validators.required, Validators.pattern(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/)]],
       department: ["Tamil Nadu Forest Department"],
-      departmentId:[""],
-      workLocationDistrict: [""],  //this.divisionList[0].key
-      workLocationCircle: [""],  //this.circleList[0].key
+      departmentId: [""],
+      workLocationDistrict: [""],
+      workLocationCircle: ["", [Validators.required]],
       areas: ["", Validators.required],
+      division: ["", Validators.required],
       workLocationAddress: [""],
       updated_on: [currentDate],
-      updated_by:[""],
+      updated_by: [""],
       isActive: [true],
       adminId: [this.adminID],
     });
@@ -325,17 +381,17 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
 
   //check role 
 
-  checkRole(){
-    let roleID = this.authservice.getAdminRoleID();    
-    if(roleID === 3){
+  checkRole() {
+    let roleID = this.authservice.getAdminRoleID();
+    if (roleID === 3) {
       this.roleHide = true;
       this.columnList = this.columnList.filter(column => column.type !== "Action");
       this.tabList.push({
         name: "DFO",
         routerLink: "layout/usermanagementadmin",
         current: false,
-      }as any);
-    }else{
+      } as any);
+    } else {
       this.columnList.push({
         type: "multiActionIcon",
         columnName: "Action",
@@ -344,12 +400,12 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
         isSorting: true,
       } as any);
       this.tabList = this.tabList.filter(tab => tab.name !== "DFO");
-    }    
+    }
   }
 
   // RO form assign value
 
-  assignValuesToRoForm(obj: any) {
+  async assignValuesToRoForm(obj: any) {
     const userNameParts = obj.userName.split(' ');
     const firstName = userNameParts[0];
     const lastName = userNameParts.slice(1).join(' ');
@@ -363,7 +419,8 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       emailId: obj.emailId || "",
       department: obj.department || "Tamil Nadu Forest Department",
       workLocationDistrict: obj.workLocationDistrict || "",
-      areas: obj.areas[0] || [],
+      areas: obj.areas || [],
+      division: obj.division || "",
       workLocationCircle: obj.workLocationCircle || "",
       workLocationAddress: obj.workLocationAddress || "",
       isActive: obj.isActive || false,
@@ -371,6 +428,9 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       updated_on: currentDate,
       updated_by: this.adminID,
     });
+    await this.getCircleListByDistrict();
+    await this.divisionListSet(obj.workLocationCircle);
+    await this.getRangeData(obj.division);
 
     this.cdr.detectChanges();
   }
@@ -397,11 +457,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
     const roId = event.data.admin_id;
 
     if (event.type == "edit") {
-      this.isSlideOverVisible = true;
-      this.isEditScenario = true;
-      
-      this.assignValuesToRoForm(event.data);
-
+      this.assignValue(event);
       // this.getRODetails(payload)
     } else if (event.type == "delete") {
       if (event.conformation.isConfirmed == true) {
@@ -410,25 +466,13 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
     }
   }
 
-  divisionListSet() {    
-    this.loading = true;
-    this.masterDataService.getDivisionListByCircle(this.circleList[0].value).subscribe(
-      (response) => {        
-        this.loading = false;
-        let division = response.divisionList;
-          this.divisionList = [];
-          division.forEach((data:any)=>{
-            this.divisionList.push({ "key": data.division, "value": data.division });
-          });          
-        this.getRangeData(this.divisionList[0].value);
-      },
-      (error) => {
-        console.error(error); // Handle error
-      }
-    );
+  async assignValue(event: any) {
+    await this.assignValuesToRoForm(event.data);
+    this.isSlideOverVisible = true;
+    this.isEditScenario = true;
   }
-  
-  focusoutEmail(event:any){
+
+  focusoutEmail(event: any) {
     this.roForm.get("emailId")?.setValue(event.target.value)
     this.setupValidators();
   }
@@ -476,15 +520,15 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       this.loading = true;
       const response = await this.apiService.deleteRO(payload, id);
       try {
-        if(response){
+        if (response) {
           this.loading = false;
         }
       } catch (error) {
         console.error(error);
-        this.loading = false;        
+        this.loading = false;
       }
       this.isSlideOverVisible = false;
-      this.getROList(10, 0, null,this.defaultCircle,this.defaultDivision);
+      this.getROList(10, 0, null, this.defaultCircle, this.defaultDivision);
     } catch (error) {
       this.loading = false;
       console.error("Error deleting DFO", error);
@@ -510,7 +554,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
 
   // user mgnt RO Table view
 
-  async getROList(limit: number, index: number, search_by: string | null, circle: string, division: string) {    
+  async getROList(limit: number, index: number, search_by: string | null, circle: string, division: string) {
     this.dataList = [];
     try {
       this.loading = true;
@@ -558,17 +602,17 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
     }
   }
 
-  transferRO(event:any){
+  transferRO(event: any) {
     this.transfer_range = true;
-    this.divisionListSet();
+    // this.divisionListSet();
   }
 
-  saveRangedata(event:any){
+  saveRangedata(event: any) {
     this.transfer_range = false;
-    this.roForm.get('division')?.setValue(this.roForm.get('division')?.value);    
+    this.roForm.get('division')?.setValue(this.roForm.get('division')?.value);
   }
 
-  cancelRO(event:any){
+  cancelRO(event: any) {
     this.transfer_range = false;
     this.InicialsetValue();
   }
@@ -666,6 +710,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
   }
   addOnClick(event: any) {
     this.initROFrom();
+    this.getCircleListByDistrict();
     this.ListOfArea = [];
     this.isEditScenario = false;
     this.isSlideOverVisible = true;
@@ -677,7 +722,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
   }
   tableOnSearch(event: any) {
     this.search_by = event.target.value;
-    this.getROList(this.limit, this.index, this.search_by,this.defaultCircle,this.defaultDivision);
+    this.getROList(this.limit, this.index, this.search_by, this.defaultCircle, this.defaultDivision);
   }
 
   editIconClick(event: any) {
@@ -685,7 +730,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
     this.isSlideOverVisible = !this.isSlideOverVisible;
   }
 
- 
+
 
   multiIconClick(event: any) {
     if (event.type == "edit") {
@@ -705,29 +750,23 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
   onPageChange(event: any) {
     this.index = (event.activePage - 1) * event.listPerPage;
     this.limit = event.listPerPage;
-    this.getROList(this.limit, this.index, null,this.defaultCircle,this.defaultDivision);
+    this.getROList(this.limit, this.index, null, this.defaultCircle, this.defaultDivision);
   }
 
   onPerpagechange(event: any) {
     this.index = 0;
     this.limit = event.listPerPage;
-    this.getROList(this.limit, this.index, null,this.defaultCircle,this.defaultDivision);
-  }
-
-  // delete function
-
-  divisionChange(event:any){
-    this.getRangeData(event.value);
+    this.getROList(this.limit, this.index, null, this.defaultCircle, this.defaultDivision);
   }
 
   areaChange(event: any) {
     this.ListOfArea = [];
     if (event.value !== null) {
-      
+
       // Assuming 'event' contains the selected area object
-      this.areas={area:event.value};
+      this.areas = { area: event.value };
       this.ListOfArea.push(this.areas);
-      
+
       // this.updateAddButtonState();
       // this.getDistrictArea(event);
     }
@@ -751,8 +790,9 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       department: inputData.department || "",
       workLocationDistrict: inputData.workLocationDistrict,
       workLocationCircle: inputData.workLocationCircle,
-      workLocationAddress: inputData.workLocationAddress || "",
+      division: inputData.division,
       areas: this.ListOfArea || [],
+      workLocationAddress: inputData.workLocationAddress || "",
       isActive: inputData.isActive,
     };
   }
@@ -768,6 +808,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       work_location_address: inputData.workLocationAddress || "",
       work_location_circle: inputData.workLocationCircle,
       areas: this.ListOfArea || [],
+      division: inputData.division,
       isActive: inputData.isActive,
     };
   }
@@ -776,30 +817,28 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
 
   async updateOnClick($event: any) {
     this.roForm.markAllAsTouched();
-
     if (!this.isEditScenario) {
-      this.roForm.get('workLocationCircle')?.setValue(this.circleList[0].value);          
-      this.roForm.get('workLocationDistrict')?.setValue(this.divisionList[0].value);  
-      this.roForm.get('areas')?.setValue(this.ListOfArea);        
+      // this.roForm.get('workLocationCircle')?.setValue(this.defaultCircle);          
+      // this.roForm.get('workLocationDistrict')?.setValue(this.defaultDivision);  
+      // this.roForm.get('areas')?.setValue(this.ListOfArea);
       if (this.roForm.valid) {
         const payload = this.mapDataToPostFormat(this.roForm.value);
         this.loading = true;
         this.roService.addRO(payload).subscribe(
           (response) => {
-            if(!response.error){
+            if (!response.error) {
               this.loading = false;
               this.isSlideOverVisible = false;
-              this.roForm.reset();
-              
+
               // Create Successfully alert box
               const messageType = "successNew";
               const position = "topCenter";
               const message = "New RO added successfully";
               this.alertService.show(messageType, position, message, 3000);
-    
-              this.getROList(10, 0, null, this.defaultCircle,this.defaultDivision);
+
+              this.getROList(10, 0, null, this.defaultCircle, this.defaultDivision);
             }
-            else{
+            else {
               this.loading = false;
               const messageType = "dangerNew";
               const position = "topCenter";
@@ -812,23 +851,22 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
             const message = error?.error?.message;
             this.alertService.show(
               "dangerNew",
-              "topCenter", 
+              "topCenter",
               message ? `${message}` : "Failed to add new DFO. Try again.",
               3000
             );
           }
         );
-        
       }
     }
     else if (this.roForm.valid && this.isEditScenario) {
-      this.ListOfArea = [];
+      // this.ListOfArea = [];
       const id = this.roForm.value.adminId;
-      const area = {
-        area: this.roForm.value.areas
-      }
-      this.ListOfArea.push(area);
-      
+      // const area = {
+      //   area: this.roForm.value.areas
+      // }
+      // this.ListOfArea.push(area);
+
       const payload = this.mapDataToPostFormat(this.roForm.value);
       this.editRO(payload, id);
     }
@@ -842,15 +880,14 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       (response) => {
         if (!response.error) {
           this.isSlideOverVisible = false;
-          this.roForm.reset();
           this.ListOfArea = [];
           const messageType = "successNew";
           const position = "topCenter";
           const message = "Update RO details successfully";
           this.alertService.show(messageType, position, message, 3000);
           this.loading = false;
-          this.getROList(10, 0, null,this.defaultCircle,this.defaultDivision);
-        }else {
+          this.getROList(10, 0, null, this.defaultCircle, this.defaultDivision);
+        } else {
           // Update error alert box
           const messageType = "dangerNew";
           const position = "topCenter";

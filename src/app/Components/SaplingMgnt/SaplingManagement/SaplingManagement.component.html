@@ -22,6 +22,10 @@
                 <span class="text-gray-900 text-lg font-semibold">All Saplings
                 </span>
                 <div class="flex flex-row items-center">
+                  <form [formGroup]="queryOptionsForm" class="flex justify-between items-center px-3 pb-1">
+                    <HmDropdown label="" placeHolder="Select Years" class="w-[200px] text-gray-500" [listDisplayKey]="'value'"
+                      [listValueKey]="'key'" [dataList]="financialYearList" formControlName="financialYear" (onSelect)="onSelectYear($event)"></HmDropdown>
+                  </form>
                   <HmInputBox placeHolder="Search by Event Name, Nursery Name, Requester Name"
                     class="flex-shrink-0 w-[430px] justify-start items-start" leadingIcon="i-[hm--searchlg]" [value]="searchBy"
                     (onKeyup)="tableOnSearch($event)"></HmInputBox>
@@ -50,7 +54,7 @@
   </div>
 
   <HmSlideOver *ngIf="isSlideOverOpen" [slideOverWidth]="slideOverWidth" [overflow]="''"
-    (closeSlide)="closeSlideOver()">
+    (closeSlide)="closeSlideOver($event)">
     <div class="flex flex-col w-full min-h-full justify-start items-start bg-base-white bg-[#ffffffff]">
       <div
         class="flex flex-row w-[100%] min-h-[24px] lt-sm:h-fit shrink-0 justify-start items-start pl-[12px] pr-[12px] pt-[24px] pb-[12px] bg-success-25 bg-[#e2fbed]">
@@ -59,20 +63,22 @@
           Filter
         </span>
         <div class="flex w-[30%] min-h-[24px] lt-sm:h-fit shrink-0 justify-end items-start">
-          <HmButton (click)="closeSlideOver(); $event.preventDefault()" variant="transparent" class="flex"
+          <HmButton (click)="closeSlideOver($event); $event.preventDefault()" variant="transparent" class="flex"
             [isRoundButton]="false" size="xs" iconTrailing="i-[hm--xclose]">
           </HmButton>
         </div>
       </div>
       <div class="flex flex-col w-full">
         <div class="bg-white pl-[12px] pr-[12px] transform transition-all py-7 sm:max-w-lg sm:w-full">
-          <HmDropdown label="Circle" placeHolder="Select Circle" class="w-full py-3 text-gray-500" [value]="circleFilter"
-            [listDisplayKey]="'value'" [listValueKey]="'key'" [disable]="roleId !== 3" [dataList]="filterCircleList"
-            (onSelect)="onSelecCircleFilter($event)"></HmDropdown>
+          <HmDropdown label="District" [disable]="roleId !== 3" placeHolder="Select District" class="w-full py-3 text-gray-500" [dataList]="districtList" name="district" listValueKey="key" listDisplayKey="value" [value]="districtFilter" (onSelect)="districtFilterChange($event)" ></HmDropdown>
           <div class="py-1"></div>
-          <HmDropdown label="Division" placeHolder="Select Division" [disable]="roleId !== 3"
-            class="w-full py-3 text-gray-500" [value]="divisionFilter" [listDisplayKey]="'value'" [listValueKey]="'key'"
-            [dataList]="filterDivisionList" (onSelect)="onSelectDivisionFilter($event)"></HmDropdown>
+          <HmDropdown label="Circle" placeHolder="Select Circle" class="w-full py-3 text-gray-500"
+            [listDisplayKey]="'circle'" [listValueKey]="'circle'" [dataList]="filterCircleList" [value]="circleFilter"
+            (onSelect)="setDivisionList($event)"></HmDropdown>
+          <div class="py-1"></div>
+          <HmDropdown label="Division" placeHolder="Select Division"
+            class="w-full py-3 text-gray-500" [listDisplayKey]="'value'" [listValueKey]="'key'" [value]="divisionFilter"
+            [dataList]="filterDivisionList" (onSelect)="setRangeList($event)"></HmDropdown>
   
           <div class="py-1"></div>
           <HmDropdown label="Range" placeHolder="Select Range" class="w-full py-3 text-gray-500" [value]="rangeFilter"
@@ -89,7 +95,7 @@
             <HmButton text="Clear" size="sm" variant="transfertoro" textSize="sm"
               class="flex-row shrink-0 justify-center items-center" (onClick)="clearFilter($event)"></HmButton>
             <HmButton text="Cancel" size="sm" variant="secondary1" textSize="sm"
-              class="flex-row shrink-0 justify-center items-center" (onClick)="closeSlideOver()"></HmButton>
+              class="flex-row shrink-0 justify-center items-center" (onClick)="closeSlideOver($event)"></HmButton>
             <HmButton text="Submit" size="xl" variant="success" textSize="sm"
               class="flex-row shrink-0 justify-center items-center text-white" (onClick)="onSubmit()"></HmButton>
           </div>
