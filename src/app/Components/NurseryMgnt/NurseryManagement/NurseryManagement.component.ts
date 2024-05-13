@@ -447,9 +447,11 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     }));
   }
   FilterIcon(event: any) {
-    this.getCircleListByDistrict(event.district);
     if (!this.isSlideOverOpen) {
       this.isSlideOverOpen = !this.isSlideOverOpen;
+    }
+    if(this.roleID !== 3){
+      this.getCircleListByDistrict(this.districtFilter);
     }
   }
 

@@ -236,23 +236,24 @@ export class AdvanceRequestComponent implements OnInit {
       this.queryOptions.division=this.authService.getWorkLocationDistrict();
     }
     const response = await this.apiService.getadvanceRequest(this.queryOptions);
-    if (response) {
+    if(response && response.saplingRequestsList){
       this.loading = false;
-      this.dataList = response.saplingRequestsList.map((item : any)  => {
-        const approvedByAndRole = `${item["adminFirstName"] + " " + item["adminLastName"]} - ${item["role"]}`;
-        return { ...item, approvedByAndRole };
-      });
-      this.total = response.total;
-      if (!event) {
-        this.financialYearList = response.financialYearList.map((item: any) => ({ key: item.financial_year, value: item.financial_year }));
-        const temp = this.financialYearList.find(item => {
-          return item.key === this.queryOptions.financialYear;
-        })
-        this.queryOptionsForm.get('financialYear')?.setValue(temp?.key);
-      }
-      this.cdr.detectChanges();
-    }else{
-      this.loading = false;
+        this.dataList = response.saplingRequestsList.map((item : any)  => {
+          const requestDate = new Date(item.requestedOn);
+          const formattedrequestDate = requestDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+          return { ...item, formattedrequestDate,approvedByAndRole: `${item["adminFirstName"]} ${item["adminLastName"]} - ${item["role"]}` };
+        });
+        this.total = response.total;
+        if (!event) {
+          this.financialYearList = response.financialYearList.map((item: any) => ({ key: item.financial_year, value: item.financial_year }));
+          const temp = this.financialYearList.find(item => {
+            return item.key === this.queryOptions.financialYear;
+          })
+          this.queryOptionsForm.get('financialYear')?.setValue(temp?.key);
+        }
+        this.cdr.detectChanges();      
+    }else {
+      console.error("Invalid response format");
     }
   }
 

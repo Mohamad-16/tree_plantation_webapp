@@ -186,7 +186,6 @@ export class SaplingManagementComponent{
       this.getAdminDetails();
     } else {
       this.districtListSapling();
-      this.getCircleListByDistrict(event);
     }
     const tab = this.saplingService.getTabName();
     if (tab != null && this.saplingService.getTabDetails()) {
@@ -486,7 +485,9 @@ export class SaplingManagementComponent{
     if(!this.isSlideOverOpen){
       this.isSlideOverOpen = true;
     }
-    this.getCircleListByDistrict(event.value);
+    if (this.roleId !== 3) {
+      this.getCircleListByDistrict(this.districtFilter);
+    }
   }
 
   onSelectYear(selectedYear: any) {
@@ -715,6 +716,7 @@ export class SaplingManagementComponent{
             value: admin.workLocationDistrict
           }];          
             this.districtFilter = admin.workLocationDistrict;
+            this.getCircleListByDistrict(this.districtFilter);
           resolve();
         } else {
           reject(); // Reject if adminData is not an array
@@ -752,9 +754,9 @@ export class SaplingManagementComponent{
   }
 
   checkData(event:any) {
-    this.getCircleListByDistrict(event);
-    this.setDivisionList(this.circleFilter);
-    this.setRangeList(this.divisionFilter);
+    // this.getCircleListByDistrict(event);
+    // this.setDivisionList(this.circleFilter);
+    // this.setRangeList(this.divisionFilter);
   }
 
   @HostListener("window:resize", ["$event"])
