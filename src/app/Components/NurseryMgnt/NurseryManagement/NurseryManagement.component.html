@@ -333,48 +333,48 @@
               class="gap-[24px] flex md:flex-row flex-col w-[100%] min-h-[57px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
               <!-- circle -->
-
+              
+              <HmDropdown label="District" [dataList]="districtList" placeHolder="Select the District"
+                [isRequired]="controlHasErrors('district')" [disable]="true"
+                [requiredMsg]="getErrorMessageForControl('district')"
+                (onSelect)="districtChange($event)" [mandatory]="false"
+                class="flex-col shrink-0 justify-start items-start md:w-[50%] w-full" listDisplayKey="value"
+                listValueKey="key" formControlName="district" [value]="districtList.length > 0 ? districtList[0].value : ''">
+              </HmDropdown>
               <HmDropdown
                 label="Circle"
                 placeHolder="Select the Circle"
                 class="flex-col shrink-0 justify-start items-start md:w-[50%] w-full"
                 formControlName="circle"
-                name="circle"
                 [mandatory]="true"
-                (ngModelChange)="circleChange($event)"
+                (onSelect)="onCircleSelectionChange($event)"
                 [requiredMsg]="getErrorMessageForControl('circle')"
                 [isRequired]="controlHasErrors('circle')"
-                listValueKey="key"
-                listDisplayKey="value"
-                [disable]="true"
-                [value]="circleList.length > 0 ? circleList[0].value : ''"
+                listValueKey="circle"
+                listDisplayKey="circle"
                 [dataList]="circleList"
-              >
-              </HmDropdown>
-
-              <!-- Division -->
-
-              <HmDropdown
-                label="Division"
-                placeHolder="Select the Division"
-                class="flex-col shrink-0 justify-start items-start md:w-[50%] w-full"
-                formControlName="division"
-                name="division"
-                [disable]="true"
-                [mandatory]="true"
-                [requiredMsg]="getErrorMessageForControl('division')"
-                [isRequired]="controlHasErrors('division')"
-                listValueKey="key"
-                listDisplayKey="value"
-                [dataList]="divisionList"
-                [value]="divisionList.length > 0 ? divisionList[0].value : ''"
-                (ngModelChange)="divisionChange($event)"
               >
               </HmDropdown>
             </div>
             <div
               class="gap-[24px] flex md:flex-row flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
+                <!-- Division -->
+
+                <HmDropdown
+                label="Division"
+                placeHolder="Select the Division"
+                class="flex-col shrink-0 justify-start items-start md:w-[50%] w-full"
+                formControlName="division"
+                [mandatory]="true"
+                [requiredMsg]="getErrorMessageForControl('division')"
+                [isRequired]="controlHasErrors('division')"
+                listValueKey="key"
+                listDisplayKey="value"
+                [dataList]="divisionList"
+                (onSelect)="divisionChange($event)"
+              >
+              </HmDropdown>
               <!-- Range dropdown -->
 
               <HmDropdown
@@ -382,7 +382,6 @@
                 placeHolder="Select the Range"
                 class="md:w-[50%] w-full flex-col shrink-0 justify-start items-start"
                 formControlName="range"
-                name="range"
                 [mandatory]="true"
                 [requiredMsg]="getErrorMessageForControl('range')"
                 [isRequired]="controlHasErrors('range')"
@@ -391,24 +390,25 @@
                 (onSelect)="rangeChange($event)"
                 [dataList]="rangeList"
               ></HmDropdown>
-
-                <!-- Lat & lng -->
-
-                <HmInputBox
-                label="Latitude & Longtitude"
-                placeHolder="12.961302, 80.256763"
-                class="flex-col shrink-0 md:w-[50%] w-full justify-start items-start w[40%]"
-                name="latLng"
-                [mandatory]="true"
-                formControlName="latLng"
-                [requiredMsg]="getErrorMessageForControl('latLng')"
-                [isRequired]="controlHasErrors('latLng')"
-                (onInputvalueChange)="latlngCheck($event)"
-              ></HmInputBox>
-
-              
             </div>
-            <div *ngIf="checklatLng && !controlHasErrors('latLng')" class="text-sm font-inter text-red-500 flex justify-end w-[100%]">Please enter Latitude & Longtitude value</div>
+            <div
+              class="gap-[24px] flex md:flex-row flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
+            >
+              <!-- Lat & lng -->
+
+              <HmInputBox
+              label="Latitude & Longtitude"
+              placeHolder="12.961302, 80.256763"
+              class="flex-col shrink-0 md:w-[50%] w-full justify-start items-start w[40%]"
+              [mandatory]="true"
+              formControlName="latLng"
+              [requiredMsg]="getErrorMessageForControl('latLng')"
+              [isRequired]="controlHasErrors('latLng')"
+              (onInputvalueChange)="latlngCheck($event)"
+            ></HmInputBox>
+          </div>
+
+            <div *ngIf="checklatLng && !controlHasErrors('latLng')" class="text-sm font-inter text-red-500 flex justify-start w-[100%]">Please enter Latitude & Longtitude value</div>
             <div
               class="gap-[24px] flex md:flex-row flex-col w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch"
             >
@@ -526,9 +526,12 @@
         <div class="bg-white pl-[12px] pr-[12px] transform transition-all py-7 sm:max-w-lg sm:w-full">
           <!-- Content of your Slide Over -->
           <!--  dropdowns for Circle, Division, Range, and Nursery -->
-          <HmDropdown label="Circle" [disable]="!roleHide" placeHolder="Select Circle" class="w-full py-3 text-gray-500" [dataList]="filterCircleList" name="circle" listValueKey="key" listDisplayKey="value" [value]="circleFilter" (onSelect)="circleFilterData($event)" ></HmDropdown>
+          <HmDropdown label="District" [disable]="!roleHide" placeHolder="Select District" class="w-full py-3 text-gray-500" [dataList]="districtList" name="district" listValueKey="key" listDisplayKey="value" [value]="districtFilter" (onSelect)="districtFilterChange($event)" ></HmDropdown>
+
           <div class="py-1"></div>
-          <HmDropdown label="Division" [disable]="!roleHide" placeHolder="Select Circle for Division" class="w-full py-3 text-gray-500"  [dataList]="filterDivisionList" name="division" listValueKey="key" listDisplayKey="value" [value]="divisionFilter" (onSelect)="divisionFilterData($event)"></HmDropdown>
+          <HmDropdown label="Circle"  placeHolder="Select Circle" class="w-full py-3 text-gray-500" [dataList]="circleList" name="circle" listValueKey="circle" listDisplayKey="circle" [value]="circleFilter" (onSelect)="circleFilterData($event)" ></HmDropdown>
+          <div class="py-1"></div>
+          <HmDropdown label="Division"  placeHolder="Select Circle for Division" class="w-full py-3 text-gray-500"  [dataList]="filterDivisionList" name="division" listValueKey="key" listDisplayKey="value" [value]="divisionFilter" (onSelect)="divisionFilterData($event)"></HmDropdown>
           <div class="py-1"></div>
           <HmDropdown label="Range" placeHolder="Select Division for Range" class="w-full py-3 text-gray-500" [dataList]="filterRangeList" name="range" listValueKey="key" listDisplayKey="value" [value]="rangeFilter" (onSelect)="rangeFilterData($event)"></HmDropdown>
           <!-- <div class="py-1"></div>
@@ -538,7 +541,7 @@
         <div class="flex flex-col w-full justify-end items-center self-stretch p-4 custom_height">
           <div class="flex-grow"></div>
           <div class="flex flex-row w-full lt-sm:h-fit shrink-0 justify-between items-center mt-auto">
-            <HmButton text="Clear" size="sm" variant="transfertoro" textSize="sm" class="flex-row shrink-0 justify-center items-center" (onClick)="clearSlide()"></HmButton>
+            <HmButton text="Clear" size="sm" variant="transfertoro" textSize="sm" class="flex-row shrink-0 justify-center items-center" (onClick)="clearSlide($event)"></HmButton>
             <HmButton text="Cancel" size="sm" variant="secondary1" textSize="sm" class="flex-row shrink-0 justify-center items-center" (onClick)="closeSlide()"></HmButton>
             <HmButton text="Submit" size="xl" variant="success" textSize="sm" class="flex-row shrink-0 justify-center items-center text-white" (onClick)="onFilterSubmit()"></HmButton>
           </div>

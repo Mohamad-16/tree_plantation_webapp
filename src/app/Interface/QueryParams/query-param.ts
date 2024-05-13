@@ -2,6 +2,7 @@ import { filter } from "./filter";
 
 export interface QueryParam {
     searchBy?: string;
+    district?: string;
     circle?: string;
     division?: string;
     roleId? : number;
@@ -13,6 +14,7 @@ export interface QueryParam {
     sort?: 'asc' | 'desc' | 'DESC';
     aggregator: 'and' | 'or';
     filters: filter[];
+    financialYear?: string;
 }
 
 export interface QueryParam1
@@ -56,5 +58,5 @@ export interface QueryParam3{
     sort?: 'asc' | 'desc' | 'DESC';
     aggregator: 'and' | 'or';
     filters: filter[];
-
+    financialYear?: string;
 }

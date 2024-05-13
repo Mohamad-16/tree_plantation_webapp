@@ -22,6 +22,7 @@ import { CommonService } from "@app/Services/Common/common.service";
 import { DetailService } from "@app/Services/UsersMgnt/Common/detail.service";
 import { QueryParam } from "@app/Interface/QueryParams/query-param";
 import { addDFO } from "@app/Interface/Dfo/addDFO";
+import { district } from "@app/Interface/Ro/district";
 import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
 import { AlertService } from "@app/Services/Common/alert.service";
 import { MasterDataApiService } from "@app/Services/Common/MasterDataApi/master-data-api.service";
@@ -38,6 +39,7 @@ export class UserManagementAdminComponent {
 
   dataList: any;
   total: any;
+  adminID:number = 0;
 
   tabList = [
     {
@@ -84,13 +86,7 @@ export class UserManagementAdminComponent {
       isSorting: true,
     },
     {
-      columnName: "Circle",
-      dataField: "workLocationCircle",
-      type: "text",
-      isSorting: false,
-    },
-    {
-      columnName: "Division",
+      columnName: "District",
       dataField: "workLocationDistrict",
       type: "text",
       isSorting: false,
@@ -100,7 +96,7 @@ export class UserManagementAdminComponent {
       columnName: "Status",
       dataField: "isActive",
       columnIcon: "",
-      isSorting: true,
+      isSorting: false,
       isAction: true,
     },
     {
@@ -108,7 +104,7 @@ export class UserManagementAdminComponent {
       columnName: "Action",
       dataField: "multiIcon",
       columnIcon: "",
-      isSorting: true,
+      isSorting: false,
     },
   ];
 
@@ -122,7 +118,6 @@ export class UserManagementAdminComponent {
     },
   ];
   // district drop down
-  districtList: any;
   loading: boolean = false;
   queryParamExistMailId: QueryParam = {
     aggregator: "and",
@@ -160,6 +155,8 @@ export class UserManagementAdminComponent {
   search_by: string | null = "";
   circle: string | null = "";
   division: string | null = "";
+  districts: district | null = null;
+  districtList: any[] = [];
 
   //  password change
   isIconOpen: boolean = false;
@@ -187,9 +184,10 @@ export class UserManagementAdminComponent {
     private masterDataService: MasterDataApiService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit(event:any): void {
     this.getDFOTableData(10, 0, null, null, null);
     this.initDFOFrom();
+    this.districtListDFO(event);
   }
 
   getDFOTableData(
@@ -202,7 +200,7 @@ export class UserManagementAdminComponent {
     this.loading = true;
 
     this.dfoTableListSubscription = this.dfoService
-      .getDFOList(limit, index, search_by, circle, division)
+      .getDFOList(limit, index, search_by)
       .subscribe(
         (response: any) => {
           if (response && response["error"] == false) {
@@ -221,6 +219,28 @@ export class UserManagementAdminComponent {
       );
   }
 
+  districtListDFO(dist:any){
+    this.districtList = [];
+    this.loading = true;
+    this.adminID = this.authservice.getAdminId();
+    this.dfoService.getDFODistrictDetail(dist).subscribe(
+      (response:any)=>{
+        this.loading = false;
+        const distList = response.districtList;
+        const districtList = distList.map((r:any)=>({key: r.district, value: r.district}));
+        this.districtList = districtList;
+      },
+      (error)=>{
+        console.error(error);
+      }
+    )
+  }
+
+  districtChange(event: any){
+    if(event.value !== null){
+      this.districts = {district:event.value};
+    }
+  }
   async mailIdExist(value: string): Promise<boolean> {
     try {
       this.queryParamExistMailId.filters[0].fieldValue = value;
@@ -349,46 +369,54 @@ export class UserManagementAdminComponent {
           const dfoDetail = response.adminsDetail;
           this.assignValuesToDfoForm(dfoDetail);
 
-          this.masterDataService.getCircleList().subscribe((data: any) => {
-            this.circleList = data.circleList.map((item: any) => ({
-              key: item.circle,
-              value: item.circle,
-            }));
-            this.cdr.detectChanges();
-
-            const circle = dfoDetail.workLocationCircle;
-            const dfoId = dfoDetail.adminId;
-
-            this.dfoService
-              .getDFOList(null, null, null, circle, null)
-              .subscribe((dataList: any) => {
+          this.dfoService.getDFOList(null, null, null).subscribe((dataList: any) => {
                 // Filter active admins from dataList.adminsList
                 const activeAdmins = dataList.adminsList.filter(
                   (admin: any) => admin.isActive
                 );
-
-                this.masterDataService
-                  .getDivisionListByCircle(circle)
-                  .subscribe((data: any) => {
-                    const dataListDivision = data.divisionList.map(
-                      (item: any) => ({
-                        key: item.division,
-                        value: item.division,
-                      })
-                    );
-
-                    // Pass activeAdmins to filterDivisionList
-                    this.filterDivisionList(
-                      activeAdmins,
-                      dataListDivision,
-                      dfoId
-                    );
-
-                    this.isSlideOverVisible = true;
-                    this.isEditScenario = true;
-                  });
+                this.isSlideOverVisible = true;
+                this.isEditScenario = true;
               });
-          });
+          // this.masterDataService.getCircleList().subscribe((data: any) => {
+          //   this.circleList = data.circleList.map((item: any) => ({
+          //     key: item.circle,
+          //     value: item.circle,
+          //   }));
+          //   this.cdr.detectChanges();
+
+          //   const circle = dfoDetail.workLocationCircle;
+          //   const dfoId = dfoDetail.adminId;
+
+            // this.dfoService
+            //   .getDFOList(null, null, null)
+            //   .subscribe((dataList: any) => {
+            //     // Filter active admins from dataList.adminsList
+            //     const activeAdmins = dataList.adminsList.filter(
+            //       (admin: any) => admin.isActive
+            //     );
+
+              // this.masterDataService
+              //   .getDivisionListByCircle(circle)
+              //   .subscribe((data: any) => {
+              //     const dataListDivision = data.divisionList.map(
+              //       (item: any) => ({
+              //         key: item.division,
+              //         value: item.division,
+              //       })
+              //     );
+
+              //     // Pass activeAdmins to filterDivisionList
+              //     this.filterDivisionList(
+              //       activeAdmins,
+              //       dataListDivision,
+              //       dfoId
+              //     );
+
+              //     this.isSlideOverVisible = true;
+              //     this.isEditScenario = true;
+            //   });
+            //   });
+          // });
         } else {
           console.error("Invalid response format", response);
           this.loading = false;
@@ -467,7 +495,6 @@ export class UserManagementAdminComponent {
       ],
       emailId: ['', [Validators.required, Validators.pattern(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/)]],
       department: ["Tamil Nadu Forest Department"],
-      workLocationCircle: ["", Validators.required],
       workLocationDistrict: ["", [Validators.required]],
       workLocationAddress: [""],
       departmentId: [""],
@@ -521,7 +548,6 @@ export class UserManagementAdminComponent {
       mobileNumber: obj.mobileNumber || null,
       emailId: obj.emailId || "",
       department: obj.department || "Tamil Nadu Forest Department",
-      workLocationCircle: obj.workLocationCircle || "",
       workLocationDistrict: obj.workLocationDistrict || "",
       workLocationAddress: obj.workLocationAddress || "",
       departmentId: obj.departmentId || "",
@@ -542,7 +568,6 @@ export class UserManagementAdminComponent {
       mobileNumber: inputData.mobileNumber,
       emailId: inputData.emailId,
       department: inputData.department || "",
-      workLocationCircle: inputData.workLocationCircle,
       workLocationAddress: inputData.workLocationAddress || "",
       workLocationDistrict: inputData.workLocationDistrict,
     };
@@ -641,31 +666,31 @@ export class UserManagementAdminComponent {
     });
   }
 
-  onCircleChange(event: any) {
-    const circle = this.dfoForm.value.workLocationCircle;
+  // onCircleChange(event: any) {
+  //   const circle = this.dfoForm.value.workLocationCircle;
 
-    const adminId = this.dfoForm.value.adminId;
+  //   const adminId = this.dfoForm.value.adminId;
 
-    this.dfoService
-      .getDFOList(null, null, null, circle, null)
-      .subscribe((dataList: any) => {
-        // Filter active admins from dataList.adminsList
-        const activeAdmins = dataList.adminsList.filter(
-          (admin: any) => admin.isActive
-        );
+  //   this.dfoService
+  //     .getDFOList(null, null, null, circle, null)
+  //     .subscribe((dataList: any) => {
+  //       // Filter active admins from dataList.adminsList
+  //       const activeAdmins = dataList.adminsList.filter(
+  //         (admin: any) => admin.isActive
+  //       );
 
-        this.masterDataService
-          .getDivisionListByCircle(circle)
-          .subscribe((data: any) => {
-            const dataListDivision = data.divisionList.map((item: any) => ({
-              key: item.division,
-              value: item.division,
-            }));
-            // Pass activeAdmins to filterDivisionList
-            this.filterDivisionList(activeAdmins, dataListDivision, adminId);
-          });
-      });
-  }
+  //       this.masterDataService
+  //         .getDivisionListByCircle(circle)
+  //         .subscribe((data: any) => {
+  //           const dataListDivision = data.divisionList.map((item: any) => ({
+  //             key: item.division,
+  //             value: item.division,
+  //           }));
+  //           // Pass activeAdmins to filterDivisionList
+  //           this.filterDivisionList(activeAdmins, dataListDivision, adminId);
+  //         });
+  //     });
+  // }
 
   filterDivisionList(
     activeAdmins: any[],
@@ -704,7 +729,6 @@ export class UserManagementAdminComponent {
 
   updateOnClick($event: any) {
     this.dfoForm.markAllAsTouched();
-
     if (!this.isEditScenario) {
       if (this.dfoForm.valid) {
         const payload = this.mapDataToPostFormat(this.dfoForm.value);
@@ -748,7 +772,6 @@ export class UserManagementAdminComponent {
     this.divisionalList = [];
 
     const dfoId = event.data.admin_id;
-    const circle = event.data.workLocationCircle;
 
     if (event.type == "edit") {
       this.getDFODetails(dfoId);
