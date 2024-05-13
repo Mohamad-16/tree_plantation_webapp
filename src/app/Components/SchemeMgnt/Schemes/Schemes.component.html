@@ -328,7 +328,15 @@
                     class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
                   </HmInputBox>
                 </div>
-                <div
+                <div class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                  <HmDropdown label="District" [dataList]="districtList" placeHolder="Select the District"
+                    [isRequired]="controlHasErrors('district')" [disable]="true" [requiredMsg]="getErrorMessageForControl('district')"
+                    (onSelect)="districtChange($event)" [mandatory]="false"
+                    class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start self-stretch" listDisplayKey="value" listValueKey="key"
+                    formControlName="district" [value]="districtFilter">
+                  </HmDropdown>
+                </div>
+                <!-- <div
                   class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                   <HmDropdown placeHolder="Select Circle" label="Circle" [dataList]="filterCircleList"
                     [requiredMsg]="getErrorMessageForControl('circle')" [isRequired]="controlHasErrors('circle')"
@@ -355,7 +363,7 @@
                     [requiredMsg]="getErrorMessageForControl('area')" [isRequired]="controlHasErrors('area')"
                     [listValueKey]="'key'" formControlName="area" [mandatory]="true" [value]="schemesForm.get('area')?.value"
                     class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start self-stretch"></HmDropdown>
-                </div>
+                </div> -->
               </div>
               <div
                 class="gap-[24px] flex flex-row w-[100%] min-h-[135px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
