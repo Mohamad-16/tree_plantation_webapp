@@ -484,22 +484,22 @@
           class="gap-[639px] flex flex-row w-[100%] min-h-[73px] lt-sm:h-fit shrink-0 justify-end items-center self-stretch pl-[32px] pr-[32px] pt-[20px] pb-[20px] bg-base-white bg-[#ffffffff] border-gray-300 border-t-[1px]"
         >
           <div
-            class="gap-[40px] flex flex-row w-[100%] min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center grow basis-0"
+            class="gap-[20px] flex flex-row w-[100%] min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center grow basis-0"
           >
             <!-- add & cancel -->
 
             <HmButton
               text="Cancel"
               size="sm"
-              variant="link_lightgray"
+              variant="transparent"
               textSize="sm"
-              class="flex-row shrink-0 justify-center items-center"
+              class="flex-row shrink-0 justify-center items-center border rounded-md"
               (onClick)="cancelOnClick($event)"
             ></HmButton>
 
             <HmButton
               text="{{ editSenario ? 'Update' : 'Create' }}"
-              size="xl"
+              size="sm"
               variant="success"
               textSize="sm"
               class="flex-row shrink-0 justify-center items-center text-white"
@@ -517,7 +517,7 @@
           Filter
         </span>
         <div class="flex w-[30%] min-h-[24px] lt-sm:h-fit shrink-0 justify-end items-start">
-          <HmButton (click)="closeSlides(); $event.preventDefault()" variant="transparent" class="flex"
+          <HmButton (click)="closeSlide(); $event.preventDefault()" variant="transparent" class="flex"
             [isRoundButton]="false" size="xs" iconTrailing="i-[hm--xclose]">
           </HmButton>
         </div>
