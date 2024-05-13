@@ -486,17 +486,6 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   //   )
   // }
 
-
-  async closeSlides() {
-    this.isSlideOverOpen = false;
-    if (this.tempData && this.tempData.length > 0) {
-      this.checkData();
-    } else {
-      this.clearFilter();
-      this.InicialsetValue();
-    }
-  }
-
   async onFilterSubmit() {
     this.tempData = [];
     const data = {
