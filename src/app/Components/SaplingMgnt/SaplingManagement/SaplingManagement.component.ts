@@ -19,13 +19,15 @@ import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
 import { AlertService } from "@app/Services/Common/alert.service";
 import * as XLSX from 'xlsx';
 import { saveAs } from 'file-saver';
+import { FormBuilder, FormGroup } from "@angular/forms";
+import { district } from "@app/Interface/Ro/district";
 
 @Component({
   selector: "sapling-management-component, SaplingManagementComponent",
   templateUrl: "./SaplingManagement.component.html",
   styleUrls: ["./SaplingManagement.component.css"],
 })
-export class SaplingManagementComponent implements OnInit {
+export class SaplingManagementComponent{
   adminId: number = 0;
   roleId: number = 0;
 
@@ -81,12 +83,14 @@ export class SaplingManagementComponent implements OnInit {
   index: number = 0;
   searchBy: string = "";
   tabRoleId: number = 0;
+  districtFilter: string = "";
   circleFilter: string = "";
   divisionFilter: string = "";
   rangeFilter: string = "";
   executedStatus: string = "Pending";
   autoApprove: boolean = false;
   isExport: boolean = true;
+  adminData: any[] = [];
 
   // temp variable
   circleFilter1: string = "";
@@ -100,11 +104,14 @@ export class SaplingManagementComponent implements OnInit {
   // filter division list
   filterCircleList: any[] = [];
   filterDivisionList: any[] = [];
+  districtList: any[] = [];
+  adminDistrictList: any = "";
   filterRangeList: any[] = [];
   slideOverWidth: any = "25%";
-
+  financialYearList: any[] = [];
   queryOptions: QueryParam = {
     searchBy: this.searchBy,
+    district:this.districtFilter,
     circle: this.circleFilter,
     division: this.divisionFilter,
     ranges: this.rangeFilter,
@@ -147,7 +154,10 @@ export class SaplingManagementComponent implements OnInit {
         fieldValue: false,
       },
     ],
+    financialYear:''
   };
+  queryOptionsForm!: FormGroup;
+  districts: district | null = null;
 
   constructor(
     private saplingService: SaplingServiceService,
@@ -156,22 +166,27 @@ export class SaplingManagementComponent implements OnInit {
     private cdr: ChangeDetectorRef,
     private masterDataService: MasterDataApiService,
     private adminService: DfoService,
-    private alertService: AlertService
-  ) { }
+    private alertService: AlertService,
+    private fb: FormBuilder
+  ) {
+    this.queryOptionsForm = this.fb.group({
+      financialYear: [''] // Initialize with empty string or default value if needed
+    });
+   }
 
 
-  ngOnInit() {
+  ngOnInit(event:any) {
     this.tabRoleId = 2;
     this.executedStatus = "Pending";
     this.columnlist = this.getDefaultColumnList();
     this.adminId = this.authService.getAdminId();
     this.roleId = this.authService.getAdminRoleID();
     this.isExport = this.roleId !== 3;
-    if (this.roleId != 3) {
-      this.getCircleList();
+    if (this.roleId !== 3) {
       this.getAdminDetails();
     } else {
-      this.getCircleList();
+      this.districtListSapling();
+      this.getCircleListByDistrict(event);
     }
     const tab = this.saplingService.getTabName();
     if (tab != null && this.saplingService.getTabDetails()) {
@@ -223,6 +238,12 @@ export class SaplingManagementComponent implements OnInit {
       {
         columnName: "Nursery Name",
         dataField: "nurseryName",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "District",
+        dataField: "district",
         type: "text",
         isSorting: false,
       },
@@ -462,19 +483,31 @@ export class SaplingManagementComponent implements OnInit {
   }
 
   filterIcon(event: any) {
-    this.isSlideOverOpen = true;
+    if(!this.isSlideOverOpen){
+      this.isSlideOverOpen = true;
+    }
+    this.getCircleListByDistrict(event.value);
   }
 
-  loadTableData() {
+  onSelectYear(selectedYear: any) {
+    // Update the form control value
+    this.queryOptionsForm.get('financialYear')?.setValue(selectedYear.value);
+    // Now call the function to load table data with the updated queryOptions
+    this.loadTableData(true);  
+  }
+
+  loadTableData(event = false) {
     this.queryOptions.limit = this.limit;
     this.queryOptions.index = this.index;
     this.queryOptions.roleId = this.tabRoleId;
     this.queryOptions.searchBy = this.searchBy;
+    this.queryOptions.district =  this.districtFilter;
     this.queryOptions.circle = this.circleFilter;
     this.queryOptions.division = this.divisionFilter;
     this.queryOptions.ranges = this.rangeFilter;
     this.queryOptions.filters[0].fieldValue = this.executedStatus;
     this.queryOptions.filters[2].fieldValue = this.autoApprove;
+    this.queryOptions.financialYear = this.queryOptionsForm?.value?.financialYear;
 
     this.loading = true;
     this.saplingService.getSaplingRequestTableData(this.queryOptions).subscribe(
@@ -488,7 +521,14 @@ export class SaplingManagementComponent implements OnInit {
             return { ...item, formattedStartDate,approvedByAndRole: `${item["adminFirstName"]} ${item["adminLastName"]} - ${item["role"]}` };
           });
           this.total = response.total;
-
+          
+          if (!event) {
+            this.financialYearList = response.financialYearList.map((item: any) => ({ key: item.financial_year, value: item.financial_year }));
+            const temp = this.financialYearList.find(item => {
+              return item.key === this.queryOptions.financialYear;
+            })
+            this.queryOptionsForm.get('financialYear')?.setValue(temp?.key);
+          }
           this.cdr.detectChanges();
         } else {
           console.error("Invalid response format");
@@ -507,6 +547,7 @@ export class SaplingManagementComponent implements OnInit {
       this.queryOptions.index = this.index;
       this.queryOptions.roleId = this.tabRoleId;
       this.queryOptions.searchBy = this.searchBy;
+      this.queryOptions.district =  this.districtFilter;
       this.queryOptions.circle = this.circleFilter;
       this.queryOptions.division = this.divisionFilter;
       this.queryOptions.ranges = this.rangeFilter;
@@ -538,21 +579,21 @@ export class SaplingManagementComponent implements OnInit {
     saveAs(data, fileName);
   }
 
-  onSelecCircleFilter(circle: any) {
-    this.circleFilter = circle.valuekey;
-    this.divisionFilter = "";
-    this.rangeFilter = "";
-    this.setDivisionList(circle.valuekey);
-  }
+  // onSelecCircleFilter(circle: any) {
+  //   this.circleFilter = circle.valuekey;
+  //   this.divisionFilter = "";
+  //   this.rangeFilter = "";
+  //   this.setDivisionList(circle.valuekey);
+  // }
 
-  onSelectDivisionFilter(division: any) {
-    this.divisionFilter = division.valuekey;
-    this.rangeFilter = "";
-    this.setRangeList(division.valuekey);
-  }
+  // onSelectDivisionFilter(division: any) {
+  //   this.divisionFilter = division.valuekey;
+  //   this.rangeFilter = "";
+  //   this.setRangeList(division.valuekey);
+  // }
 
   onSelectRangeFilter(event: any) {
-    this.rangeFilter = event.valuekey;
+    this.rangeFilter = event.value;
   }
 
   onSubmit() {
@@ -560,6 +601,7 @@ export class SaplingManagementComponent implements OnInit {
     this.isSlideOverOpen = false;
     this.tempData = [];
     const data = {
+      district:this.districtFilter,
       circle: this.circleFilter,
       division: this.divisionFilter,
       range: this.rangeFilter
@@ -568,19 +610,60 @@ export class SaplingManagementComponent implements OnInit {
     this.loadTableData();
   }
 
-  getCircleList() {
-    this.masterDataService.getCircleList().subscribe((data: any) => {
-      const circleList = data.circleList.map((item: any) => ({
-        key: item.circle,
-        value: item.circle,
-      }));
-      this.filterCircleList = circleList;
-    });
+  districtListSapling(){
+    this.districtList = [];
+    this.loading = true;
+    this.masterDataService.getDistrictDetail().subscribe(
+      (response:any)=>{
+        this.loading = false;
+        const distList = response.districtList;
+        const districtList = distList.map((r:any)=>({key: r.district, value: r.district}));
+        this.districtList = districtList;
+      },
+      (error)=>{
+        console.error(error);
+      }
+    )
+  }
+  districtFilterChange(event:any){
+    this.districtFilter = event.value;
+    if (event.value !== null) {
+      this.districts = { district: event.value };
+    }
+    this.getCircleListByDistrict(event.value);
   }
 
-  setRangeList(division: string) {
+  getCircleListByDistrict(district: any) {
+    this.loading = true;
+    return new Promise<void>(resolve => {
+      this.masterDataService.getCircleListByDistrictNursery(district).subscribe(
+        (response: any) => {
+          this.loading = false;
+          const demoCircleList = response.circleList;
+          this.filterCircleList = demoCircleList;
+          this.cdr.detectChanges();
+          resolve();
+        },
+        (error) => {
+          console.error(error);
+        }
+      )
+    })
+  }
+  // getCircleList() {
+  //   this.masterDataService.getCircleList().subscribe((data: any) => {
+  //     const circleList = data.circleList.map((item: any) => ({
+  //       key: item.circle,
+  //       value: item.circle,
+  //     }));
+  //     this.filterCircleList = circleList;
+  //   });
+  // }
+
+  setRangeList(event: any) {
+    this.divisionFilter = event.value;
     this.masterDataService
-      .getRangeListByDivision(division)
+      .getRangeListByDivision(event.value)
       .subscribe((data2: any) => {
         const rangeList = data2.rangeList.map((item: any) => ({
           key: item.range,
@@ -590,9 +673,10 @@ export class SaplingManagementComponent implements OnInit {
       });
   }
 
-  setDivisionList(circle: string) {
+  setDivisionList(event: any) {
+    this.circleFilter = event.value;
     this.masterDataService
-      .getDivisionListByCircle(circle)
+      .getDivisionListByCircle(event.value)
       .subscribe((data1: any) => {
         const divisionalList = data1.divisionList.map((item: any) => ({
           key: item.division,
@@ -621,13 +705,25 @@ export class SaplingManagementComponent implements OnInit {
   }
 
   getAdminDetails() {
-    this.adminService.getDFODetails(this.adminId).subscribe((data: any) => {
-      this.divisionFilter = data.adminsDetail.workLocationDistrict;
-      this.circleFilter = data.adminsDetail.workLocationCircle;
-      this.setDivisionList(this.circleFilter);
-      this.setRangeList(this.divisionFilter);
+    return new Promise<void>((resolve, reject) => {
+      this.adminService.getDFODetails(this.adminId).subscribe((response: any) => {
+        this.adminData.push(response.adminsDetail);
+        if (Array.isArray(this.adminData)) {
+          const admin = this.adminData[0];
+          this.districtList = [{
+            key: admin.workLocationDistrict,
+            value: admin.workLocationDistrict
+          }];          
+            this.districtFilter = admin.workLocationDistrict;
+          resolve();
+        } else {
+          reject(); // Reject if adminData is not an array
+        }
+      }, error => {
+        reject(error); // Reject with the error if there is one
+      });
     });
-  }
+  }  
 
   // Edit and Delete button click event function
   iconClickView(event: any) {
@@ -643,25 +739,22 @@ export class SaplingManagementComponent implements OnInit {
     this.resetQueryParams(this.roleId);
     this.loadTableData();
   }
-  closeSlideOver() {
+  closeSlideOver(event:any) {
     this.isSlideOverOpen = false;
     if (!this.isFilterEdit) {
       this.resetQueryParams(this.roleId);
     }
     if (this.tempData && this.tempData.length > 0) {
-      this.checkData();
+      this.checkData(event);
     } else {
       this.resetQueryParams(this.roleId);
     }
   }
 
-  checkData() {
-    this.getCircleList()
-    this.circleFilter = this.tempData[0].circle;
+  checkData(event:any) {
+    this.getCircleListByDistrict(event);
     this.setDivisionList(this.circleFilter);
-    this.divisionFilter = this.tempData[0].division;
     this.setRangeList(this.divisionFilter);
-    this.rangeFilter = this.tempData[0].range;
   }
 
   @HostListener("window:resize", ["$event"])
@@ -687,6 +780,7 @@ export class SaplingManagementComponent implements OnInit {
         this.limit = 10;
         this.index = 0;
         this.searchBy = "";
+        this.districtFilter = "";
         this.circleFilter = "";
         this.divisionFilter = "";
         this.rangeFilter = "";
@@ -695,6 +789,9 @@ export class SaplingManagementComponent implements OnInit {
         this.limit = 10;
         this.index = 0;
         this.searchBy = "";
+        this.districtFilter = "";
+        this.circleFilter = "";
+        this.divisionFilter = "";
         this.rangeFilter = "";
         break;
       default:
@@ -713,6 +810,7 @@ export class SaplingManagementComponent implements OnInit {
         this.autoApprove = false;
         this.searchBy = "";
         if (this.roleId == 3) {
+          this.districtFilter = "";
           this.circleFilter = "";
           this.divisionFilter = "";
           this.rangeFilter = "";
@@ -731,6 +829,7 @@ export class SaplingManagementComponent implements OnInit {
         this.autoApprove = false;
         this.searchBy = "";
         if (this.roleId == 3) {
+          this.districtFilter = "";
           this.circleFilter = "";
           this.divisionFilter = "";
           this.rangeFilter = "";
@@ -749,6 +848,7 @@ export class SaplingManagementComponent implements OnInit {
         this.autoApprove = false;
         this.searchBy = "";
         if (this.roleId == 3) {
+          this.districtFilter = "";
           this.circleFilter = "";
           this.divisionFilter = "";
           this.rangeFilter = "";
@@ -767,6 +867,7 @@ export class SaplingManagementComponent implements OnInit {
         this.autoApprove = false;
         this.searchBy = "";
         if (this.roleId == 3) {
+          this.districtFilter = "";
           this.circleFilter = "";
           this.divisionFilter = "";
           this.rangeFilter = "";
@@ -785,6 +886,7 @@ export class SaplingManagementComponent implements OnInit {
         this.autoApprove = false;
         this.searchBy = "";
         if (this.roleId == 3) {
+          this.districtFilter = "";
           this.circleFilter = "";
           this.divisionFilter = "";
           this.rangeFilter = "";
@@ -804,6 +906,7 @@ export class SaplingManagementComponent implements OnInit {
         this.autoApprove = true;
         this.searchBy = "";
         if (this.roleId == 3) {
+          this.districtFilter = "";
           this.circleFilter = "";
           this.divisionFilter = "";
           this.rangeFilter = "";

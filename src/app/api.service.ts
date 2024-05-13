@@ -11,7 +11,7 @@ import {
 } from "./Interface/QueryParams/query-param";
 import { QueryDeleteParam } from "./Interface/QueryParams/query-delete-param";
 import CryptoJS from "crypto-js";
-import { addDFO } from "./Interface/Dfo/addDFO";
+import { addDFO, editDFO } from "./Interface/Dfo/addDFO";
 import { addRO } from "./Interface/Ro/addRo";
 import { createSchemes } from "./Interface/Schemes/createSchemes";
 import { AuthService } from "./Services/Common/auth.service";
@@ -177,7 +177,7 @@ export class ApiService {
     }
   }
 
-  async editDFO(payload: addDFO, id: number): Promise<any> {
+  async editDFO(payload: editDFO, id: number): Promise<any> {
     
 
     try {

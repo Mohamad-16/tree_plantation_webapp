@@ -83,7 +83,7 @@
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
-                    <HmInputBox label="First Name" inputType="text" placeHolder="Enter First Name" [mandatory]="true" helpText="Designation (ex.DFO)"
+                    <HmInputBox label="Designation" inputType="text" placeHolder="Enter Designation" [mandatory]="true"
                       [requiredMsg]="getErrorMessageForControl('firstName')" [isRequired]="controlHasErrors('firstName')"
                       formControlName="firstName" [restrictNumberInput]="true"
                       class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
@@ -94,8 +94,8 @@
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
 
-                    <HmInputBox label="Last Name" inputType="text" placeHolder=" Enter Last Name"
-                      [restrictNumberInput]="true" formControlName="lastName" helpText="Division (ex.Ariyalur)"
+                    <HmInputBox label="Division" inputType="text" placeHolder=" Enter Division"
+                      [restrictNumberInput]="true" formControlName="lastName"
                       class="flex-col shrink-0  flex-grow-1 w-full justify-start items-start">
                     </HmInputBox>
 
@@ -189,7 +189,7 @@
                   class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 content-center flex-wrap justify-start items-start self-stretch">
 
 
-                  <div
+                  <!-- <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                     <HmDropdown label="Circle" [dataList]="circleList" placeHolder="Select the Circle" [mandatory]="true"
                       [isRequired]="controlHasErrors('workLocationCircle' )"
@@ -199,8 +199,8 @@
                     </HmDropdown>
 
 
-                  </div>
-                  <div
+                  </div> -->
+                  <!-- <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                     <HmDropdown label="Division" [dataList]="divisionalList" placeHolder="Select the Division" [mandatory]="true"
                       [isRequired]="controlHasErrors('workLocationDistrict' )"
@@ -210,6 +210,17 @@
                     </HmDropdown>
 
 
+                  </div> -->
+
+                  <div
+                    class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start">
+                    <HmDropdown label="District" [dataList]="districtList" placeHolder="Select the District"
+                      [isRequired]="controlHasErrors('workLocationDistrict')"
+                      [requiredMsg]="getErrorMessageForControl('workLocationDistrict')"
+                      (onSelect)="districtChange($event)" [mandatory]="true"
+                      class="flex-col shrink-0 justify-start items-start flex-grow-1 w-full" listDisplayKey="value"
+                      listValueKey="key" formControlName="workLocationDistrict">
+                    </HmDropdown>
                   </div>
 
                   <!-- 
@@ -270,7 +281,7 @@
           <div
             class="gap-[10px] flex flex-row w-[100%] min-h-[33px] lt-sm:h-fit shrink-0 justify-end items-center grow basis-0">
             <HmButton text="Cancel" size="sm" size="md" variant="transparent"
-              class="flex-row shrink-0 justify-center items-center" (onClick)="cancelOnClick($event)"></HmButton>
+              class="flex-row shrink-0 justify-center items-center border rounded-md" (onClick)="cancelOnClick($event)"></HmButton>
             <HmButton text="{{ isEditScenario ? 'Update' : 'Create' }}" size="sm" variant="success" textSize="sm"
               class="flex-row shrink-0 justify-center items-center" (onClick)="updateOnClick($event)"></HmButton>
           </div>

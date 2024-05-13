@@ -109,8 +109,8 @@ export class UserdetailsComponent implements OnInit {
         (response) => {          
           this.loading = false;
           this.userROdetailsData = response.adminsDetail;
-          this.userRoareas = userData[0].areas;          
-        },
+          this.userRoareas = userData[0].areas;
+          },
         (error) => {
           console.error(error, "details page error");
         }

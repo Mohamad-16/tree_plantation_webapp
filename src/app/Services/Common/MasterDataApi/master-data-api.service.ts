@@ -21,6 +21,18 @@ export class MasterDataApiService {
     return this.http.get<any>(this.apiUrl + "webAdmin/divisionList");
   }
 
+  getCircleListByDistrictNursery(district:any): Observable<any> {
+    return this.http.get<any>(
+      this.apiUrl + `webAdmin/circleListByDistrict?district=${district}`
+    );
+  }
+
+  getCircleListByDistrict(): Observable<any> {
+    return this.http.get<any>(
+      this.apiUrl + `webAdmin/circleListByDistrict`
+    );
+  }
+
   getDivisionListByCircle(circle: string): Observable<any> {
     return this.http.get<any>(
       this.apiUrl + `webAdmin/divisionListByCircle?circle=${circle}`
@@ -32,10 +44,15 @@ export class MasterDataApiService {
       this.apiUrl + `user/rangeListByDivision?division=${division}`
     );
   }
+
   changePassword(payload: changePassword, adminId: number): Observable<any> {
     return this.http.post<any>(
       this.apiUrl + `/webAdmin/changePassword/${adminId}`,
       payload
     );
+  }
+
+  getDistrictDetail(): Observable<any>{
+    return this.http.get<any>(this.apiUrl + `webAdmin/districtList`);
   }
 }

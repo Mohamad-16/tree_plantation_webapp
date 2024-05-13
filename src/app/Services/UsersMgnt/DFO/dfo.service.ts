@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { addDFO } from "@app/Interface/Dfo/addDFO";
+import { addDFO, editDFO } from "@app/Interface/Dfo/addDFO";
 import { statusUpdate } from "@app/Interface/Dfo/statusUpdate";
 import { QueryParam } from "@app/Interface/QueryParams/query-param";
 import { AuthService } from "@app/Services/Common/auth.service";
@@ -20,16 +20,16 @@ export class DfoService {
     limit: number | null,
     index: number | null,
     search_by: any | null,
-    circle: string | null,
-    division: string | null
+    // circle: string | null,
+    // division: string | null
   ): Observable<any> {
     const searchByParam = search_by ?? "";
-    const circleParam = circle ?? "";
-    const divisionParam = division ?? "";
+    // const circleParam = circle ?? "";
+    // const divisionParam = division ?? "";
 
     return this.http.get<any>(
       this.apiUrl +
-        `webAdmin/listAdmin?roleTypeId=1&index=${index}&limit=${limit}&searchBy=${searchByParam}&circle=${circleParam}&division=${divisionParam}`
+        `webAdmin/listAdmin?roleTypeId=1&index=${index}&limit=${limit}&searchBy=${searchByParam}`
     );
   }
 
@@ -41,7 +41,11 @@ export class DfoService {
     return this.http.get<any>(this.apiUrl + `admins/${id}`);
   }
 
-  updateDFO(payload: addDFO, id: number): Observable<any> {
+  getDFODistrictDetail(district : string): Observable<any>{
+    return this.http.get<any>(this.apiUrl + `webAdmin/districtList?district=${district}`);
+  }
+
+  updateDFO(payload: editDFO, id: number): Observable<any> {
     return this.http.put<any>(this.apiUrl + `webAdmin/editDFO/${id}`, payload);
   }
 

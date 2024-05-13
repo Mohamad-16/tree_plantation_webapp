@@ -111,7 +111,7 @@
     </div>
     <div class="flex flex-col">
         <div
-        class="gap-[32px] flex flex-col lt-sm:h-fit shrink-0 justify-start items-start pl-[32px] pr-[32px] pt-[16px] pb-[16px] bg-white  p-10 w-[96%] mx-auto">
+        class="gap-[32px] flex flex-col lt-sm:h-fit shrink-0 justify-start items-start pl-[32px] pr-[32px] pt-[16px] pb-[16px] bg-white  p-10 w-[100%] mx-auto">
         <div id="button"
           class="gap-[24px] flex flex-row w-[100%] h-auto lt-sm:h-fit justify-end items-start grow basis-0">
           <HmButton text="Cancel" size="md" variant="secondary1" class="flex-row justify-center items-center float-right"
@@ -201,8 +201,8 @@
                                 </div>
                     
                                 <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Circle'" [labelText]='userROdetailsData.workLocationCircle' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"> </LabelText>
-                                <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userROdetailsData.workLocationDistrict' [labelHeaderText]="'Division'" textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>                
-                                <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Range'" [labelText]='userRoareas[0]' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"  ></LabelText>                
+                                <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userROdetailsData.division' [labelHeaderText]="'Division'" textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>                
+                                <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Range'" [labelText]='userRoareas' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"  ></LabelText>                
                             </div>
             
                     </div>
@@ -213,7 +213,7 @@
     </div>
     <div class="flex flex-row">
         <div
-        class="gap-[32px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start pl-[32px] pr-[32px] pt-[16px] pb-[16px] bg-white p-10 w-[96%] mx-auto">
+        class="gap-[32px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start pl-[32px] pr-[32px] pt-[16px] pb-[16px] bg-white p-10 w-[100%] mx-auto">
         <div id="button"
           class="gap-[24px] flex flex-row w-[100%] h-auto lt-sm:h-fit justify-end items-start grow basis-0">
           <HmButton text="Cancel" size="md" variant="secondary1" class="flex-row justify-center items-center float-right"
@@ -240,7 +240,7 @@
                     <div class="flex flex-row text-xxl font-semibold text-[#027A48] w-[100%]">
                         {{userDFOdetailsData ? (userDFOdetailsData.firstName + " " + userDFOdetailsData.lastName) : '-'}}
     
-                        <span class="relative bottom-2 left-3">
+                        <span class="relative bottom-1.5 left-3">
                             <HmBadge text="{{userDFOdetailsData?.isActive === true ? 'Active' : 'Inactive'}}" size="sm" icon="false" [variant]="userDFOdetailsData?.isActive === true ? 'success' : 'secondary'"
                                 class="flex-row shrink-0 justify-center items-center"></HmBadge>
                         </span>
@@ -296,10 +296,10 @@
     
                         <div
                             class="gap-[0px] flex flex-row w-[100%] h-auto lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch">
-                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelHeaderText]="'Circle'"
+                            <!-- <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelHeaderText]="'Circle'"
                                 [labelText]='userDFOdetailsData ? (userDFOdetailsData.workLocationCircle) : "-"' textHeaderColor="text-[#475467]"
-                                headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>
-                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelHeaderText]="'division'"
+                                headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText> -->
+                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelHeaderText]="'District'"
                                 [labelText]='userDFOdetailsData ? (userDFOdetailsData.workLocationDistrict) : "-"' textHeaderColor="text-[#475467]"
                                 headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>
                         </div>
@@ -311,7 +311,7 @@
     </div>
     <div class="flex flex-row">
         <div
-        class="gap-[32px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start pl-[32px] pr-[32px] pt-[16px] pb-[16px] bg-white p-10 w-[96%] mx-auto">
+        class="gap-[32px] flex flex-col  lt-sm:h-fit shrink-0 justify-start items-start pl-[32px] pr-[32px] pt-[16px] pb-[16px] bg-white p-10 w-[100%] mx-auto">
         <div id="button"
           class="gap-[24px] flex flex-row w-[100%] h-auto lt-sm:h-fit justify-end items-start grow basis-0">
           <HmButton text="Cancel" size="md" variant="secondary1" class="flex-row justify-center items-center float-right"

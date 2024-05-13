@@ -3,7 +3,7 @@ import { Injectable } from "@angular/core";
 import { environment } from "environments/environment";
 import { AuthService } from "../Common/auth.service";
 import { Observable } from "rxjs";
-import { addDFO } from "@app/Interface/Dfo/addDFO";
+import { addDFO, editDFO } from "@app/Interface/Dfo/addDFO";
 import { changePassword } from "@app/Interface/Common/changePassword";
 
 @Injectable({
