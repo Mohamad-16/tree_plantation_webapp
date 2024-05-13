@@ -860,13 +860,21 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       }
     }
     else if (this.roForm.valid && this.isEditScenario) {
-      // this.ListOfArea = [];
+      this.ListOfArea = [];
       const id = this.roForm.value.adminId;
-      // const area = {
-      //   area: this.roForm.value.areas
-      // }
-      // this.ListOfArea.push(area);
+      const area = {
+        area: this.roForm.value.areas
+      }
+      // Find the existing object in ListOfArea using reference comparison
+      const existingAreaIndex = this.ListOfArea.findIndex(item => item === area);
 
+      if (existingAreaIndex !== -1) {
+        // Update the existing object
+        this.ListOfArea[existingAreaIndex] = area;
+      } else {
+        // If no existing object found, push the new area
+        this.ListOfArea.push(area);
+      }
       const payload = this.mapDataToPostFormat(this.roForm.value);
       this.editRO(payload, id);
     }
