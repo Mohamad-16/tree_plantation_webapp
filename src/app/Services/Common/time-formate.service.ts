@@ -75,9 +75,20 @@ export class TimeFormatService {
     const day = date.getDate().toString().padStart(2, "0");
 
     // Construct the formatted date string in "YYYY-MM-DD" format
-    const formattedDate = `${day}-${month}-${year}`;
+    // const formattedDate = `${day}-${month}-${year}`;
+    const formattedDate = `${year}-${month}-${day}`;
 
     return formattedDate;
+  }
+
+  formatDate3(inputDate: string): string {
+    const [year, month, day] = inputDate.split("-").map(Number);
+    const formattedDate = new Date(year, month - 1, day);
+    if (formattedDate && !isNaN(formattedDate.getTime())) {
+            return this.datePipe.transform(formattedDate, "dd-MM-yyyy") || ""; 
+    } else {
+      return "";  
+    }
   }
 
   formatDate(dateString: string): string {
