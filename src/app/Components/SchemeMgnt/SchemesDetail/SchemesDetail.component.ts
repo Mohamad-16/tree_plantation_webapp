@@ -12,7 +12,7 @@ import { QueryParam } from "@app/Interface/QueryParams/query-param";
 import { schemesSaplingsTableList } from "@app/Interface/Schemes/schemesSaplingsTableList";
 import { fileUploadDownload } from "@app/Interface/Common/fileUploadDownload";
 import { TimeFormatService } from "@app/Services/Common/time-formate.service";
-import { catchError, throwError } from "rxjs";
+import { catchError, of, throwError } from "rxjs";
 
 @Component({
   selector: "schemesDetail-component, SchemesDetailComponent",
@@ -106,10 +106,13 @@ export class SchemesDetailComponent implements OnInit {
         .pipe(
           catchError((error) => {
             console.error("Error fetching scheme by ID:", error);
-            return throwError(error);
+            if (error.error && error.error.message) {
+              // Handle specific error message (optional)
+              console.error("Error message:", error.error.message);
+            }
+            return of(error);
           })
-        )
-        .subscribe(
+        ).subscribe(
           (scheme: any) => {
             this.assignValuesToSchemeDetails(scheme.schemesDetail);
           },
@@ -174,7 +177,7 @@ export class SchemesDetailComponent implements OnInit {
       description: [""],
       venue: [""],
       addressLine1: [""],
-      circle: [""],
+      // circle: [""],
       schemeStartDate: [""],
       schemeEndDate: [""],
       schemeStartTime: [""],
@@ -183,7 +186,7 @@ export class SchemesDetailComponent implements OnInit {
       organizerMobileNumber: [],
       isActive: [true],
       district: [""],
-      area: [""],
+      // area: [""],
       profileImage: [""],
       address:[""]
     });
@@ -231,7 +234,7 @@ export class SchemesDetailComponent implements OnInit {
       description: schemeData.description || "",
       venue: schemeData.venue || "",
       addressLine1: schemeData.addressLine1 || "",
-      circle: schemeData.circle || "",
+      // circle: schemeData.circle || "",
       schemeStartDate: schemeStartDate,
       schemeEndDate: schemeEndDate,
       schemeStartTime: schemeStartTimeValue,
@@ -240,7 +243,7 @@ export class SchemesDetailComponent implements OnInit {
       organizerMobileNumber: schemeData.organizerMobileNumber || "",
       isActive: schemeData.isActive || true,
       district: schemeData.district || "",
-      area: schemeData.area || "",
+      // area: schemeData.area || "",
       profileImage: profileImageUrl,
       address:schemeData.addressLine1
     });
