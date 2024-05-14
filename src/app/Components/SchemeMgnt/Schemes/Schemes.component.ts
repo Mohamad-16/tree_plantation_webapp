@@ -1155,7 +1155,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
 
     const schemeStartDate = event.schemeStartDate
       ? this.timeFormat.formatDate1(event.schemeStartDate)
-      : null;
+      : "null";
     const schemeEndDate = event.schemeEndDate
       ? this.timeFormat.formatDate1(event.schemeEndDate)
       : null;
@@ -1196,7 +1196,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
     this.schemesForm.get('organizerMobileNumber')?.setValue(event.organizerMobileNumber || '')
     this.schemesForm.get('updated_by')?.setValue(this.adminId)
     this.schemesForm.get('createdBy')?.setValue(event.createdBy || '')
-    this.schemesForm.get('schemeStartDate')?.setValue(schemeStartDate || "");
+    this.schemesForm.get('schemeStartDate')?.setValue(this.timeFormat.formatDate3(schemeStartDate) || "");
     this.schemesForm.get('schemeStartTime')?.setValue(schemeStartTimeValue || "");
     this.schemesForm.get('schemeEndTime')?.setValue(schemeEndTimeValue || "");
     this.schemesForm.get('updated_on')?.setValue(currentDate || "");
