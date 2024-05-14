@@ -562,10 +562,10 @@ export class SchemesComponent implements OnInit, OnDestroy {
           ],
         ],
         addressLine1: ["" || null, Validators.maxLength(350)],
+        district: [this.districtFilter, ""],
         // circle: [this.circleFilter, Validators.required],
         // area: ["", Validators.required],
         // division: [this.divisionFilter, ""],
-        district: [this.districtFilter, ""],
         schemeStartDate: [
           "",
           [Validators.required, this.validationDateRemove ? () => null : this.validatorService.notDayBeforeValidator()],
@@ -1187,10 +1187,10 @@ export class SchemesComponent implements OnInit, OnDestroy {
     this.schemesForm.get("schemeName")?.setValue(event.schemeName || '');
     this.schemesForm.get("description")?.setValue(event.description || '');
     this.schemesForm.get("venue")?.setValue(event.venue || '');
-    this.schemesForm.get("addressLine1")?.setValue(event.addressLine1 || '');
-    this.schemesForm.get("area")?.setValue(event.area || '');
-    this.schemesForm.get('circle')?.setValue(event.circle || '');
     this.schemesForm.get('district')?.setValue(event.district || '');
+    this.schemesForm.get("addressLine1")?.setValue(event.addressLine1 || '');
+    // this.schemesForm.get("area")?.setValue(event.area || '');
+    // this.schemesForm.get('circle')?.setValue(event.circle || '');
     this.schemesForm.get('isActive')?.setValue(event.isActive || false)
     this.schemesForm.get('organizerName')?.setValue(event.organizerName || '')
     this.schemesForm.get('organizerMobileNumber')?.setValue(event.organizerMobileNumber || '')
