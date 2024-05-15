@@ -486,6 +486,7 @@ export class SaplingManagementComponent{
       this.isSlideOverOpen = true;
     }
     if (this.roleId !== 3) {
+      this.getAdminDetails();
       this.getCircleListByDistrict(this.districtFilter);
     }
   }
