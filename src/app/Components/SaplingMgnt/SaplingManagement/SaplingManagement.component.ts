@@ -734,13 +734,25 @@ export class SaplingManagementComponent{
     } else {
     }
   }
+  clearFilterValues() {
+    if(this.roleId == 3){
+      this.districtFilter = "";
+    }
+    this.circleFilter = "";
+    this.divisionFilter = "";
+    this.rangeFilter = "";
+    this.filterCircleList = [];
+    this.filterDivisionList = [];
+    this.filterRangeList = [];
+  }
 
-  clearFilter(event: any) {
+  async clearFilter(event: any) {
     this.tempData = [];
     this.isFilterEdit = false;
     // this.isSlideOverOpen = false;
+    this.clearFilterValues();
     this.resetQueryParams(this.roleId);
-    this.loadTableData();
+    await this.loadTableData();
   }
   closeSlideOver(event:any) {
     this.isSlideOverOpen = false;
