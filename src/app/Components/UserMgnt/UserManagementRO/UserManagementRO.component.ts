@@ -138,6 +138,12 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       isSorting: true,
     },
     {
+      columnName: "District",
+      dataField: "workLocationDistrict",
+      type: "text",
+      isSorting: false,
+    },
+    {
       columnName: "Circle",
       dataField: "workLocationCircle",
       type: "text",

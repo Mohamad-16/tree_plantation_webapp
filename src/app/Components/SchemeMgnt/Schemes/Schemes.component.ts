@@ -305,7 +305,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
     });
   }
   districtChange(event: any) {
-   console.log(event);
+   console.info(event);
   }
 
   getSchemeTableData() {
