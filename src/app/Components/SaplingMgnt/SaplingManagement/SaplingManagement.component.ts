@@ -319,6 +319,12 @@ export class SaplingManagementComponent{
         isSorting: false,
       },
       {
+        columnName: "District",
+        dataField: "district",
+        type: "text",
+        isSorting: false,
+      },
+      {
         columnName: "Circle",
         dataField: "circle",
         type: "text",
@@ -376,6 +382,12 @@ export class SaplingManagementComponent{
       {
         columnName: "Nursery Name",
         dataField: "nurseryName",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "District",
+        dataField: "district",
         type: "text",
         isSorting: false,
       },
@@ -443,6 +455,12 @@ export class SaplingManagementComponent{
       {
         columnName: "Nursery Name",
         dataField: "nurseryName",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "District",
+        dataField: "district",
         type: "text",
         isSorting: false,
       },
