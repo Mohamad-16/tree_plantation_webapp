@@ -211,6 +211,9 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     this.adminID = await this.authservice.getAdminId()
     this.InicialForm();
     this.checkRole();
+    if(this.roleID !== 3){
+      this.getCircleListByDistrict(this.districtFilter);
+    }
     await this.InicialsetValue();
   }
 
@@ -450,9 +453,6 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     if (!this.isSlideOverOpen) {
       this.isSlideOverOpen = !this.isSlideOverOpen;
     }
-    if(this.roleID !== 3){
-      this.getCircleListByDistrict(this.districtFilter);
-    }
   }
 
   async closeSlide() {
@@ -654,7 +654,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       const selectedRange = event.data.area;
       const selectDistrict = event.data.district;
       
-      await this.getCircleListByDistrict(event.data.district); // Ensure circle list is fetched first
+      await this.getCircleListByDistrict(selectDistrict); // Ensure circle list is fetched first
       await this.divisionListSet(selectedCircle);
       await this.getRangeData(selectedDivision); // Fetch and set range data
   

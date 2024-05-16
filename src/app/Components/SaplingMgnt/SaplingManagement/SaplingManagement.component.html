@@ -2,7 +2,7 @@
   <div
     class="gap-[32px] flex flex-col w-full min-h-[747px] lt-sm:h-fit shrink-0 justify-start items-center pl-[24px] pr-[24px] pt-[32px] pb-[32px] bg-gray-25 bg-[#fcfdfdff]">
     <div
-      class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-center self-stretch">
+      class="gap-[16px] flex flex-row max-[960px]:flex-col max-[960px]:items-end w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-center self-stretch">
       <HmTab [tabList]="tabList" tabVariant="Underline" class="flex-col shrink-0 justify-start items-start self-stretch"
         varient="normal" (onSelectTabs)="tabChange($event)">
       </HmTab>
@@ -18,20 +18,22 @@
           <div
             class="gap-[16px] flex flex-row w-[100%] min-h-[42px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[12px]">
             <div class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0">
-              <div class="flex flex-row w-full justify-between items-center">
-                <span class="text-gray-900 text-lg font-semibold">All Saplings
-                </span>
-                <div class="flex flex-row items-center">
-                  <form [formGroup]="queryOptionsForm" class="flex justify-between items-center px-3 pb-1">
-                    <HmDropdown label="" placeHolder="Select Years" class="w-[200px] text-gray-500" [listDisplayKey]="'value'"
+              <div class="flex flex-row max-xl:flex-col max-lg:items-start w-full justify-between items-center">
+                <div class="flex flex-row justify-between w-full items-center">
+                  <span class="text-gray-900 text-lg font-semibold">All Saplings
+                  </span>
+                  <form [formGroup]="queryOptionsForm" class="flex justify-between items-center max-lg:pl-0 max-xl:px-0 px-3 pb-1">
+                    <HmDropdown label="" placeHolder="Select Years" class="w-[200px] max-xl:w-auto text-gray-500" [listDisplayKey]="'value'"
                       [listValueKey]="'key'" [dataList]="financialYearList" formControlName="financialYear" (onSelect)="onSelectYear($event)"></HmDropdown>
                   </form>
+                </div>
+                <div class="flex flex-row items-center max-xl:py-1 max-xl:justify-between max-xl:w-full">
                   <HmInputBox placeHolder="Search by Event Name, Nursery Name, Requester Name"
-                    class="flex-shrink-0 w-[430px] justify-start items-start" leadingIcon="i-[hm--searchlg]" [value]="searchBy"
+                    class="flex-shrink-0 w-[430px] max-xl:w-auto justify-start items-start" leadingIcon="i-[hm--searchlg]" [value]="searchBy"
                     (onKeyup)="tableOnSearch($event)"></HmInputBox>
                   <div class="ml-2">
-                    <HmButton class="flex-shrink-0 justify-start items-start" variant="secondary3" text="Filter"
-                      (onClick)="filterIcon($event)" iconLeading="i-[hm--filterfunnel01]" size="xs"></HmButton>
+                    <HmButton class="flex flex-row flex-shrink-0 justify-start items-start" variant="secondary3" text="Filter"
+                      (onClick)="filterIcon($event)" iconLeading="i-[hm--filterfunnel01]" size="sm"></HmButton>
                   </div>
                 </div>
               </div>
@@ -70,19 +72,21 @@
       </div>
       <div class="flex flex-col w-full">
         <div class="bg-white pl-[12px] pr-[12px] transform transition-all py-7 sm:w-full">
-          <HmDropdown label="District" [disable]="roleId !== 3" placeHolder="Select District" class="w-full py-3 text-gray-500" [dataList]="districtList" name="district" listValueKey="key" listDisplayKey="value" [value]="districtFilter" (onSelect)="districtFilterChange($event)" ></HmDropdown>
+          <HmDropdown label="District" [disable]="roleId !== 3" placeHolder="Select District" class="w-full py-3 text-gray-500" 
+          [dataList]="districtList" name="district" listValueKey="key" listDisplayKey="value" [value]="districtFilter" (onSelect)="districtFilterChange($event)" >
+          </HmDropdown>
           <div class="py-1"></div>
           <HmDropdown label="Circle" placeHolder="Select Circle" class="w-full py-3 text-gray-500"
-            [listDisplayKey]="'circle'" [listValueKey]="'circle'" [dataList]="filterCircleList" [value]="circleFilter"
+            [listDisplayKey]="'value'" [listValueKey]="'key'" name="circle" [dataList]="filterCircleList" [value]="circleFilter"
             (onSelect)="setDivisionList($event)"></HmDropdown>
           <div class="py-1"></div>
           <HmDropdown label="Division" placeHolder="Select Division"
             class="w-full py-3 text-gray-500" [listDisplayKey]="'value'" [listValueKey]="'key'" [value]="divisionFilter"
-            [dataList]="filterDivisionList" (onSelect)="setRangeList($event)"></HmDropdown>
+            [dataList]="filterDivisionList" name="division" (onSelect)="setRangeList($event)"></HmDropdown>
   
           <div class="py-1"></div>
           <HmDropdown label="Range" placeHolder="Select Range" class="w-full py-3 text-gray-500" [value]="rangeFilter"
-            [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="filterRangeList"
+            [listDisplayKey]="'value'" name="range" [listValueKey]="'key'" [dataList]="filterRangeList"
             (onSelect)="onSelectRangeFilter($event)">
           </HmDropdown>
           <div class="py-1"></div>

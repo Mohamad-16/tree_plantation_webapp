@@ -27,7 +27,7 @@ import { district } from "@app/Interface/Ro/district";
   templateUrl: "./SaplingManagement.component.html",
   styleUrls: ["./SaplingManagement.component.css"],
 })
-export class SaplingManagementComponent{
+export class SaplingManagementComponent {
   adminId: number = 0;
   roleId: number = 0;
 
@@ -111,7 +111,7 @@ export class SaplingManagementComponent{
   financialYearList: any[] = [];
   queryOptions: QueryParam = {
     searchBy: this.searchBy,
-    district:this.districtFilter,
+    district: this.districtFilter,
     circle: this.circleFilter,
     division: this.divisionFilter,
     ranges: this.rangeFilter,
@@ -154,7 +154,7 @@ export class SaplingManagementComponent{
         fieldValue: false,
       },
     ],
-    financialYear:''
+    financialYear: ''
   };
   queryOptionsForm!: FormGroup;
   districts: district | null = null;
@@ -172,10 +172,10 @@ export class SaplingManagementComponent{
     this.queryOptionsForm = this.fb.group({
       financialYear: [''] // Initialize with empty string or default value if needed
     });
-   }
+  }
 
 
-  ngOnInit(event:any) {
+  ngOnInit(event: any) {
     this.tabRoleId = 2;
     this.executedStatus = "Pending";
     this.columnlist = this.getDefaultColumnList();
@@ -499,21 +499,11 @@ export class SaplingManagementComponent{
     ];
   }
 
-  filterIcon(event: any) {
-    if(!this.isSlideOverOpen){
-      this.isSlideOverOpen = true;
-    }
-    if (this.roleId !== 3) {
-      this.getAdminDetails();
-      this.getCircleListByDistrict(this.districtFilter);
-    }
-  }
-
   onSelectYear(selectedYear: any) {
     // Update the form control value
     this.queryOptionsForm.get('financialYear')?.setValue(selectedYear.value);
     // Now call the function to load table data with the updated queryOptions
-    this.loadTableData(true);  
+    this.loadTableData(true);
   }
 
   loadTableData(event = false) {
@@ -521,7 +511,7 @@ export class SaplingManagementComponent{
     this.queryOptions.index = this.index;
     this.queryOptions.roleId = this.tabRoleId;
     this.queryOptions.searchBy = this.searchBy;
-    this.queryOptions.district =  this.districtFilter;
+    this.queryOptions.district = this.districtFilter;
     this.queryOptions.circle = this.circleFilter;
     this.queryOptions.division = this.divisionFilter;
     this.queryOptions.ranges = this.rangeFilter;
@@ -538,10 +528,10 @@ export class SaplingManagementComponent{
           this.dataList = response.saplingRequestsList.map((item: any) => {
             const eventStartDate = new Date(item.eventStartDate);
             const formattedStartDate = eventStartDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-            return { ...item, formattedStartDate,approvedByAndRole: `${item["adminFirstName"]} ${item["adminLastName"]} - ${item["role"]}` };
+            return { ...item, formattedStartDate, approvedByAndRole: `${item["adminFirstName"]} ${item["adminLastName"]} - ${item["role"]}` };
           });
           this.total = response.total;
-          
+
           if (!event) {
             this.financialYearList = response.financialYearList.map((item: any) => ({ key: item.financial_year, value: item.financial_year }));
             const temp = this.financialYearList.find(item => {
@@ -567,7 +557,7 @@ export class SaplingManagementComponent{
       this.queryOptions.index = this.index;
       this.queryOptions.roleId = this.tabRoleId;
       this.queryOptions.searchBy = this.searchBy;
-      this.queryOptions.district =  this.districtFilter;
+      this.queryOptions.district = this.districtFilter;
       this.queryOptions.circle = this.circleFilter;
       this.queryOptions.division = this.divisionFilter;
       this.queryOptions.ranges = this.rangeFilter;
@@ -599,53 +589,22 @@ export class SaplingManagementComponent{
     saveAs(data, fileName);
   }
 
-  // onSelecCircleFilter(circle: any) {
-  //   this.circleFilter = circle.valuekey;
-  //   this.divisionFilter = "";
-  //   this.rangeFilter = "";
-  //   this.setDivisionList(circle.valuekey);
-  // }
-
-  // onSelectDivisionFilter(division: any) {
-  //   this.divisionFilter = division.valuekey;
-  //   this.rangeFilter = "";
-  //   this.setRangeList(division.valuekey);
-  // }
-
-  onSelectRangeFilter(event: any) {
-    this.rangeFilter = event.value;
-  }
-
-  onSubmit() {
-    this.isFilterEdit = true;
-    this.isSlideOverOpen = false;
-    this.tempData = [];
-    const data = {
-      district:this.districtFilter,
-      circle: this.circleFilter,
-      division: this.divisionFilter,
-      range: this.rangeFilter
-    }
-    this.tempData.push(data);
-    this.loadTableData();
-  }
-
-  districtListSapling(){
+  districtListSapling() {
     this.districtList = [];
     this.loading = true;
     this.masterDataService.getDistrictDetail().subscribe(
-      (response:any)=>{
+      (response: any) => {
         this.loading = false;
         const distList = response.districtList;
-        const districtList = distList.map((r:any)=>({key: r.district, value: r.district}));
+        const districtList = distList.map((r: any) => ({ key: r.district, value: r.district }));
         this.districtList = districtList;
       },
-      (error)=>{
+      (error) => {
         console.error(error);
       }
     )
   }
-  districtFilterChange(event:any){
+  districtFilterChange(event: any) {
     this.districtFilter = event.value;
     if (event.value !== null) {
       this.districts = { district: event.value };
@@ -659,7 +618,10 @@ export class SaplingManagementComponent{
       this.masterDataService.getCircleListByDistrictNursery(district).subscribe(
         (response: any) => {
           this.loading = false;
-          const demoCircleList = response.circleList;
+          const demoCircleList = response.circleList.map((item: any) => ({
+            key: item.circle,
+            value: item.circle,
+          }));
           this.filterCircleList = demoCircleList;
           this.cdr.detectChanges();
           resolve();
@@ -670,40 +632,110 @@ export class SaplingManagementComponent{
       )
     })
   }
-  // getCircleList() {
-  //   this.masterDataService.getCircleList().subscribe((data: any) => {
-  //     const circleList = data.circleList.map((item: any) => ({
-  //       key: item.circle,
-  //       value: item.circle,
-  //     }));
-  //     this.filterCircleList = circleList;
-  //   });
-  // }
-
-  setRangeList(event: any) {
-    this.divisionFilter = event.value;
-    this.masterDataService
-      .getRangeListByDivision(event.value)
-      .subscribe((data2: any) => {
-        const rangeList = data2.rangeList.map((item: any) => ({
-          key: item.range,
-          value: item.range,
-        }));
-        this.filterRangeList = rangeList;
-      });
-  }
 
   setDivisionList(event: any) {
+    this.loading = true;
     this.circleFilter = event.value;
-    this.masterDataService
-      .getDivisionListByCircle(event.value)
-      .subscribe((data1: any) => {
-        const divisionalList = data1.divisionList.map((item: any) => ({
-          key: item.division,
-          value: item.division,
-        }));
-        this.filterDivisionList = divisionalList;
-      });
+    return new Promise<void>(resolve => {
+      this.masterDataService
+        .getDivisionListByCircle(event.value)
+        .subscribe((data1: any) => {
+          this.loading = false;
+          const divisionalList = data1.divisionList.map((item: any) => ({
+            key: item.division,
+            value: item.division,
+          }));
+          this.filterDivisionList = divisionalList;
+          this.cdr.detectChanges();
+          resolve();
+        }, (error) => {
+          console.error(error);
+        }
+        );
+    })
+  }
+
+  setRangeList(event: any) {
+    this.loading = true;
+    this.divisionFilter = event.value;
+    return new Promise<void>(resolve => {
+      this.masterDataService
+        .getRangeListByDivision(event.value)
+        .subscribe((data2: any) => {
+          this.loading = false;
+          const rangeList = data2.rangeList.map((item: any) => ({
+            key: item.range,
+            value: item.range,
+          }));
+          this.filterRangeList = rangeList;
+          this.cdr.detectChanges();
+          resolve();
+        }, (error) => {
+          console.error(error);
+        }
+        );
+    })
+
+  }
+
+  onSelecCircleFilter(circle: any) {
+    console.log("Store");
+    this.circleFilter = circle.valuekey;
+    this.divisionFilter = "";
+    this.rangeFilter = "";
+    this.setDivisionList(circle.valuekey);
+  }
+
+  onSelectDivisionFilter(division: any) {
+    this.divisionFilter = division.valuekey;
+    this.rangeFilter = "";
+    this.setRangeList(division.valuekey);
+  }
+
+  onSelectRangeFilter(event: any) {
+    this.rangeFilter = event.value;
+  }
+
+  filterIcon(event: any) {
+    if (!this.isSlideOverOpen) {
+      this.isSlideOverOpen = true;
+    }
+  }
+
+
+  onSubmit() {
+    this.isFilterEdit = true;
+    this.isSlideOverOpen = false;
+    this.tempData = [];
+    const data = {
+      district: this.districtFilter,
+      circle: this.circleFilter,
+      division: this.divisionFilter,
+      range: this.rangeFilter
+    }
+    this.tempData.push(data);
+    this.loadTableData();
+  }
+
+  clearFilterValues() {
+    if (this.roleId == 3) {
+      this.districtFilter = "";
+    }
+    this.circleFilter = "";
+    this.divisionFilter = "";
+    this.rangeFilter = "";
+    this.filterCircleList = [];
+    this.filterDivisionList = [];
+    this.filterRangeList = [];
+  }
+
+  async clearFilter(event: any) {
+    this.tempData = [];
+    this.isFilterEdit = false;
+    // this.isSlideOverOpen = false;
+    this.clearFilterValues();
+    this.resetQueryParams(this.roleId);
+    await this.loadTableData();
   }
 
   tableOnSearch(event: any) {
@@ -733,9 +765,9 @@ export class SaplingManagementComponent{
           this.districtList = [{
             key: admin.workLocationDistrict,
             value: admin.workLocationDistrict
-          }];          
-            this.districtFilter = admin.workLocationDistrict;
-            this.getCircleListByDistrict(this.districtFilter);
+          }];
+          this.districtFilter = admin.workLocationDistrict;
+          this.getCircleListByDistrict(this.districtFilter);
           resolve();
         } else {
           reject(); // Reject if adminData is not an array
@@ -744,35 +776,15 @@ export class SaplingManagementComponent{
         reject(error); // Reject with the error if there is one
       });
     });
-  }  
+  }
 
   // Edit and Delete button click event function
   iconClickView(event: any) {
     if (event.type === "edit") {
     } else {
     }
-  }
-  clearFilterValues() {
-    if(this.roleId == 3){
-      this.districtFilter = "";
-    }
-    this.circleFilter = "";
-    this.divisionFilter = "";
-    this.rangeFilter = "";
-    this.filterCircleList = [];
-    this.filterDivisionList = [];
-    this.filterRangeList = [];
-  }
-
-  async clearFilter(event: any) {
-    this.tempData = [];
-    this.isFilterEdit = false;
-    // this.isSlideOverOpen = false;
-    this.clearFilterValues();
-    this.resetQueryParams(this.roleId);
-    await this.loadTableData();
-  }
-  closeSlideOver(event:any) {
+  }  
+  closeSlideOver(event: any) {
     this.isSlideOverOpen = false;
     if (!this.isFilterEdit) {
       this.resetQueryParams(this.roleId);
@@ -784,8 +796,8 @@ export class SaplingManagementComponent{
     }
   }
 
-  checkData(event:any) {
-    // this.getCircleListByDistrict(event);
+  checkData(event: any) {
+    // this.getCircleListByDistrict(this.districtFilter);
     // this.setDivisionList(this.circleFilter);
     // this.setRangeList(this.divisionFilter);
   }
