@@ -977,10 +977,9 @@ export class SchemesComponent implements OnInit, OnDestroy {
       this.noSaplingForm.valid
     ) {
       const getStartDate = this.schemesForm.value["schemeStartDate"];
-      const StartDate = this.timeFormat.formatDate2(getStartDate);
+      const StartDate = this.timeFormat.formatDateToSubmit(getStartDate);
 
       this.schemesForm.controls["schemeStartDate"].setValue(StartDate);
-
       const getEndTime = this.schemesForm.value["schemeEndTime"];
       const getStartTime = this.schemesForm.value["schemeStartTime"];
       const endTime = this.timeFormat.convert12to24(getEndTime);
@@ -998,13 +997,6 @@ export class SchemesComponent implements OnInit, OnDestroy {
       };
 
       if (!this.isEditScenario) {
-        let schemeDataWithSaplingDetails = {
-          ...formdata,
-          saplingDetails: this.schemesSaplingDataList.map(
-            ({ saplingName, ...rest }) => rest
-          ),
-        };
-
         delete schemeDataWithSaplingDetails.schemeId;
         delete schemeDataWithSaplingDetails.createdBy;
 
@@ -1196,7 +1188,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
     this.schemesForm.get('organizerMobileNumber')?.setValue(event.organizerMobileNumber || '')
     this.schemesForm.get('updated_by')?.setValue(this.adminId)
     this.schemesForm.get('createdBy')?.setValue(event.createdBy || '')
-    this.schemesForm.get('schemeStartDate')?.setValue(this.timeFormat.formatDate3(schemeStartDate) || "");
+    this.schemesForm.get('schemeStartDate')?.setValue(this.timeFormat.formatDateToDisplay(schemeStartDate) || "");
     this.schemesForm.get('schemeStartTime')?.setValue(schemeStartTimeValue || "");
     this.schemesForm.get('schemeEndTime')?.setValue(schemeEndTimeValue || "");
     this.schemesForm.get('updated_on')?.setValue(currentDate || "");

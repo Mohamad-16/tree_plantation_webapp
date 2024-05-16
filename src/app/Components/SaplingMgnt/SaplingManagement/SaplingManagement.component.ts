@@ -679,7 +679,6 @@ export class SaplingManagementComponent {
   }
 
   onSelecCircleFilter(circle: any) {
-    console.log("Store");
     this.circleFilter = circle.valuekey;
     this.divisionFilter = "";
     this.rangeFilter = "";
