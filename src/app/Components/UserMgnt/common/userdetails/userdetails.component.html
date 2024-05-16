@@ -37,9 +37,10 @@
                         <div
                             class="gap-[0px] flex flex-row w-[100%] h-auto lt-sm:h-fit content-center flex-wrap shrink-0 justify-start items-start self-stretch mb-4">
                 
-                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Type'" [labelText]='userDetailsData.userTypeId === 1 ? "USER" : userDetailsData.userTypeId === 3 ? "FARMER" : "ORGANIZATION"' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"> </LabelText>
-                            <LabelText [gap]="'gap-[6px]'" class="w-[30%]" [labelText]='userDetailsData.fullName' [labelHeaderText]="userDetailsData.userTypeId === 2 ? 'Organization Name' : 'Full Name'" textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>                
-                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%]"  [labelHeaderText]="'Email ID'" [labelText]='userDetailsData.emailId' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"  ></LabelText>                
+                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%] p-1"  [labelHeaderText]="'Type'" [labelText]='userDetailsData.userTypeId === 1 ? "USER" : userDetailsData.userTypeId === 3 ? "FARMER" : "ORGANIZATION"' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"> </LabelText>
+                            <LabelText [gap]="'gap-[6px]'" class="w-[30%] p-1" [labelText]='userDetailsData.fullName' [labelHeaderText]="userDetailsData.userTypeId === 2 ? 'Organization Name' : 'Full Name'" textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>                
+                            <LabelText [gap]="'gap-[6px]'" class="w-[30%] p-1" [labelText]='userDetailsData.mobileNumber' [labelHeaderText]="'Mobile Number'" textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"></LabelText>
+                            <LabelText [gap]="'gap-[6px]'"  class="w-[30%] p-1"  [labelHeaderText]="'Email ID'" [labelText]='userDetailsData.emailId' textHeaderColor="text-[#475467]" headerfontWeight="600" textColor="text-[#101828]" fontWeight="600"  ></LabelText>                
                         </div>
     
                         <div *ngIf="userDetailsData.userTypeId != 2"
