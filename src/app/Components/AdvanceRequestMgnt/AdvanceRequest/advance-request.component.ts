@@ -38,7 +38,7 @@ export class AdvanceRequestComponent implements OnInit {
         this.queryOptions = {
           index: 0,
           limit: 100,
-          division:"",
+          district:"",
           circle:"",
           searchBy:"",
           ranges:"",
@@ -79,7 +79,7 @@ export class AdvanceRequestComponent implements OnInit {
         this.queryOptions = {
           index: 0,
           limit: 100,
-          division:"",
+          district:"",
           circle:"",
           searchBy:"",
           ranges:"",
@@ -233,7 +233,7 @@ export class AdvanceRequestComponent implements OnInit {
     this.loading = true;
     if(roleId!=3){
       this.queryOptions.circle = this.circle;
-      this.queryOptions.division=this.authService.getWorkLocationDistrict();
+      this.queryOptions.district=this.authService.getWorkLocationDistrict();
     }
     const response = await this.apiService.getadvanceRequest(this.queryOptions);
     if(response && response.saplingRequestsList){
