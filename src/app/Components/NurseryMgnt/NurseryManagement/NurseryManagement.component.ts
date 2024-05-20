@@ -572,12 +572,28 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       this.loading = false;
       if (response && response.bufferData.data) {
         this.saveExcelFile(response.bufferData.data, response.fileName); // Call saveExcelFile method
+        this.alertService.show(
+          "successNew",
+          "topCenter",
+          "Report Downloaded Successfully",
+          3000
+        );
       } else {
-        console.error("Invalid response format");
+        this.alertService.show(
+          "dangerNew",
+          "topCenter",
+          "Invalid response format.",
+          3000
+        );
       }
     }, (error: any) => {
       this.loading = false;
-      console.error("Error fetching Nursery data:", error);
+      this.alertService.show(
+        "dangerNew",
+        "topCenter",
+        "No data found.",
+        3000
+      );
     }
     );
   }

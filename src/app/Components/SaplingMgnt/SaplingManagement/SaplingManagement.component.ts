@@ -91,7 +91,7 @@ export class SaplingManagementComponent {
   autoApprove: boolean = false;
   isExport: boolean = true;
   adminData: any[] = [];
-
+  showCustomSelection: boolean = false;
   // temp variable
   circleFilter1: string = "";
   divisionFilter1: string = "";
@@ -570,13 +570,29 @@ export class SaplingManagementComponent {
           this.loading = false;
           if (response && response.bufferData.data) {
             this.saveExcelFile(response.bufferData.data, response.fileName); // Call saveExcelFile method
+            this.alertService.show(
+              "successNew",
+              "topCenter",
+              "Report Downloaded Successfully",
+              3000
+            );
           } else {
-            console.error("Invalid response format");
+            this.alertService.show(
+              "dangerNew",
+              "topCenter",
+              "Invalid response format.",
+              3000
+            );
           }
         },
         (error: any) => {
           this.loading = false;
-          console.error("Error fetching saplingRequest Export data:", error);
+          this.alertService.show(
+            "dangerNew",
+            "topCenter",
+            "No data found.",
+            3000
+          );
         }
       );
     }
@@ -967,7 +983,7 @@ export class SaplingManagementComponent {
 
   handleRowCheckboxChange(selectedRowIds: any[], checked: boolean): void {
     const updatedSelectedRowIds: number[] = []; // Temporary array to store updated row IDs
-
+  
     // Convert all row IDs to numbers
     selectedRowIds.forEach(rowId => {
       const numericRowId = Number(rowId);
@@ -975,7 +991,7 @@ export class SaplingManagementComponent {
         updatedSelectedRowIds.push(numericRowId);
       }
     });
-
+  
     // Perform operations on updatedSelectedRowIds array
     updatedSelectedRowIds.forEach(rowId => {
       if (checked) {
@@ -989,13 +1005,12 @@ export class SaplingManagementComponent {
         }
       }
     });
-
+  
     if (selectedRowIds.length === 0) {
       this.selectedRowIds = [];
     }
   }
-
-
+  
   pageOnChange(event: any) {
     this.limit = event.listPerPage;
     this.index = (event.activePage - 1) * 10;
@@ -1011,6 +1026,7 @@ export class SaplingManagementComponent {
   clearSelectedRows() {
     this.selectedRowIds = [];
     this.handleRowCheckboxChange(this.selectedRowIds, false);
+    this.cdr.detectChanges();
   }
 
   approveOnClick(event: any) {

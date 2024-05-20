@@ -49,7 +49,7 @@ export interface QueryParam2 {
 export interface QueryParam3{
     searchBy?: string;
     circle?: string;
-    division?: string;
+    district?: string;
     ranges?: string;
     index?: number;
     limit?: number;
