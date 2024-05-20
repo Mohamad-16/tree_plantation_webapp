@@ -750,6 +750,9 @@ export class SaplingManagementComponent {
     // this.isSlideOverOpen = false;
     this.clearFilterValues();
     this.resetQueryParams(this.roleId);
+    if(this.roleId !== 3){
+      this.getCircleListByDistrict(event);
+    }
     await this.loadTableData();
   }
 
