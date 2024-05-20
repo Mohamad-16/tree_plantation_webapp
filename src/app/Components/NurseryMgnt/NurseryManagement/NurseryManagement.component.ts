@@ -623,7 +623,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   AddNurseryClick(event: any) {
     this.rangeOfficerList = [];
     this.checklatLng = true;
-    this.getCircleListByDistrict(event.district);
+    this.getCircleListByDistrict(event);
     this.nurserySaplingDataList = [];
     this.isSlideOverVisible = !this.isSlideOverVisible;
     this.getSaplingList(this.saplingPayload);
@@ -924,7 +924,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
         value: this.rangeOfficerList?.[data]?.value,
       },
     ];
-    this.nurseryForm.get("rangeOfficer")?.patchValue(rangeofflist?.[0]?.key);
+    this.nurseryForm.get("rangeOfficer")?.patchValue(rangeofflist?.[data]?.key);
     // this.nurseryForm.get('circle')?.setValue(this.circleList[0].value);
     // this.nurseryForm.get('division')?.setValue(this.divisionList[0].value);
     if (this.nurseryForm.valid) {
@@ -979,6 +979,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       mobileNumber: Number(inputData.mobileNumber),
       addressLine1: inputData.addressLine1,
       addressLine2: inputData.addressLine2 ? inputData.addressLine1 : "",
+      district: this.districtFilter,
       circle: inputData.circle,
       division: inputData.division,
       area: inputData.range,
