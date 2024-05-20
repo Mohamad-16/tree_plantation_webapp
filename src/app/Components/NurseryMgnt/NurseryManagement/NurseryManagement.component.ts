@@ -250,6 +250,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     return new Promise<void>((resolve, reject) => {
       let roleID = this.authservice.getAdminRoleID();
       this.isExport = roleID !== 3;
+      this.loading = true;
       if (roleID != 3) {
         this.circleList = [];
         this.divisionList = [];
@@ -257,6 +258,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
         this.adminID = this.authservice.getAdminId();
         this.userService.UserRODFODetils(this.adminID).subscribe(
           (response: any) => {
+        this.loading = false;
             this.adminData.push(response.adminsDetail);
             if (Array.isArray(this.adminData)) {
               const admin = this.adminData[0];
