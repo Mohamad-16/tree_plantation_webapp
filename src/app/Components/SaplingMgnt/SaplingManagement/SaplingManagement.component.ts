@@ -775,8 +775,10 @@ export class SaplingManagementComponent {
   }
 
   getAdminDetails() {
+    this.loading = true;
     return new Promise<void>((resolve, reject) => {
       this.adminService.getDFODetails(this.adminId).subscribe((response: any) => {
+        this.loading = false;
         this.adminData.push(response.adminsDetail);
         if (Array.isArray(this.adminData)) {
           const admin = this.adminData[0];
