@@ -849,7 +849,6 @@ export class SaplingManagementComponent {
         this.limit = 10;
         this.index = 0;
         this.searchBy = "";
-        this.districtFilter = "";
         this.circleFilter = "";
         this.divisionFilter = "";
         this.rangeFilter = "";
