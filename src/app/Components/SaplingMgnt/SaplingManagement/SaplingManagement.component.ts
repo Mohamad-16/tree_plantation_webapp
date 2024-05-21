@@ -71,6 +71,7 @@ export class SaplingManagementComponent {
   columnlist: Column[] = [];
   dataList: any[] = [];
   total: number = 0;
+  selectedCount: number = 0;
   pageList = [10, 25, 50, 75, 100];
 
   // multi approve, delete, reject, transfer to ro
@@ -274,15 +275,90 @@ export class SaplingManagementComponent {
       },
     ];
 
-    // Add checkbox column only if the user is not a superadmin
-    if (isDFO && this.tabRoleId == 1) {
-      columns.unshift({
-        type: "checkbox",
+    // // Add checkbox column only if the user is not a superadmin
+    // if (isDFO && this.tabRoleId == 1) {
+    //   columns.unshift({
+    //     type: "checkbox",
+    //     columnName: "Checkbox",
+    //     dataField: "checkbox",
+    //     isSorting: true,
+    //   });
+    // }
+    return columns;
+  }
+
+  getDefaultColumnListDFO(): Column[] {
+    const isDFO = this.authService.isAdmin();
+    const columns: Column[] = [
+      {
         columnName: "Checkbox",
-        dataField: "checkbox",
-        isSorting: true,
-      });
-    }
+        dataField: "isChecked",
+        type: "checkbox",
+        isSorting: false,
+        isActive: true
+      },
+      {
+        columnName: "Event Name",
+        dataField: "eventName",
+        type: "headerText",
+        isSorting: false,
+        subText: {
+          type: "subText",
+          subDataField: "district",
+          rowCellClass: "text-gray-500 text-xs",
+        },
+      },
+      {
+        columnName: "Planting Schedule ",
+        dataField: "formattedStartDate",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Requester Name",
+        dataField: "fullName",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Nursery Name",
+        dataField: "nurseryName",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "District",
+        dataField: "district",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Circle",
+        dataField: "circle",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Division",
+        dataField: "division",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Range",
+        dataField: "ranges",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Approval Status",
+        dataField: "executedStatus",
+        columnIcon: "",
+        isAction: true,
+        type: "select",
+        isSorting: false,
+      },
+    ];
     return columns;
   }
 
@@ -528,7 +604,7 @@ export class SaplingManagementComponent {
           this.dataList = response.saplingRequestsList.map((item: any) => {
             const eventStartDate = new Date(item.eventStartDate);
             const formattedStartDate = eventStartDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-            return { ...item, formattedStartDate, approvedByAndRole: `${item["adminFirstName"]} ${item["adminLastName"]} - ${item["role"]}` };
+            return { ...item, isChecked: false, formattedStartDate, approvedByAndRole: `${item["adminFirstName"]} ${item["adminLastName"]} - ${item["role"]}` };
           });
           this.total = response.total;
 
@@ -750,7 +826,7 @@ export class SaplingManagementComponent {
     // this.isSlideOverOpen = false;
     this.clearFilterValues();
     this.resetQueryParams(this.roleId);
-    if(this.roleId !== 3){
+    if (this.roleId !== 3) {
       this.getCircleListByDistrict(event);
     }
     await this.loadTableData();
@@ -803,7 +879,7 @@ export class SaplingManagementComponent {
     if (event.type === "edit") {
     } else {
     }
-  }  
+  }
   closeSlideOver(event: any) {
     this.isSlideOverOpen = false;
     if (!this.isFilterEdit) {
@@ -888,7 +964,7 @@ export class SaplingManagementComponent {
       case "DFO Request":
         this.executedStatus = "Pending";
         this.index = 0;
-        this.limit = 10;
+        this.limit = 2;
         this.tabRoleId = 1;
         this.autoApprove = false;
         this.searchBy = "";
@@ -898,7 +974,7 @@ export class SaplingManagementComponent {
           this.divisionFilter = "";
           this.rangeFilter = "";
         }
-        this.columnlist = this.getDefaultColumnList(); // column list for 'Request' tab
+        this.columnlist = this.getDefaultColumnListDFO(); // column list for 'Request' tab
         this.loadTableData();
         this.isSlideOverOpen = false;
         this.cdr.detectChanges();
@@ -985,39 +1061,79 @@ export class SaplingManagementComponent {
     }
   }
 
-  handleRowCheckboxChange(selectedRowIds: any[], checked: boolean): void {
-    const updatedSelectedRowIds: number[] = []; // Temporary array to store updated row IDs
-  
-    // Convert all row IDs to numbers
-    selectedRowIds.forEach(rowId => {
-      const numericRowId = Number(rowId);
-      if (!isNaN(numericRowId)) { // Ensure it's a valid number
-        updatedSelectedRowIds.push(numericRowId);
-      }
-    });
-  
-    // Perform operations on updatedSelectedRowIds array
-    updatedSelectedRowIds.forEach(rowId => {
-      if (checked) {
-        if (!this.selectedRowIds.includes(rowId)) {
-          this.selectedRowIds.push(rowId);
-        }
-      } else {
-        const index = this.selectedRowIds.indexOf(rowId);
-        if (index !== -1) {
-          this.selectedRowIds.splice(index, 1);
-        }
-      }
-    });
-  
-    if (selectedRowIds.length === 0) {
+  // handleRowCheckboxChange(selectedRowIds: any[], checked: boolean): void {
+  //   const updatedSelectedRowIds: number[] = []; // Temporary array to store updated row IDs
+
+  //   // Convert all row IDs to numbers
+  //   selectedRowIds.forEach(rowId => {
+  //     const numericRowId = Number(rowId);
+  //     if (!isNaN(numericRowId)) { // Ensure it's a valid number
+  //       updatedSelectedRowIds.push(numericRowId);
+  //     }
+  //   });
+
+  //   // Perform operations on updatedSelectedRowIds array
+  //   updatedSelectedRowIds.forEach(rowId => {
+  //     if (checked) {
+  //       if (!this.selectedRowIds.includes(rowId)) {
+  //         this.selectedRowIds.push(rowId);
+  //       }
+  //     } else {
+  //       const index = this.selectedRowIds.indexOf(rowId);
+  //       if (index !== -1) {
+  //         this.selectedRowIds.splice(index, 1);
+  //       }
+  //     }
+  //   });
+
+  //   if (selectedRowIds.length === 0) {
+  //     this.selectedRowIds = [];
+  //   }
+  //   this.updateSelectedCount();
+  // }
+
+  onSelectAllItem(isChecked: any) {
+    if (isChecked) {
+      // Add all IDs to selectedRowIds
+      this.selectedRowIds = this.dataList.map(item => item.saplingRequestId);
+    } else {
+      // Clear selectedRowIds
       this.selectedRowIds = [];
     }
+
+    this.dataList = this.dataList.map((item) => { 
+      item.isChecked = isChecked;
+      return item;
+    })
+    this.updateSelectedCount();
   }
-  
+
+  onSelectItem(selectedItem: any) {
+    this.dataList = this.dataList.map(item => {
+      if (item.saplingRequestId === selectedItem.saplingRequestId) {
+        item.isChecked = selectedItem.isChecked;
+        if (item.isChecked) {
+          // Add to selectedRowIds if checked
+          if (!this.selectedRowIds.includes(item.saplingRequestId)) {
+            this.selectedRowIds.push(item.saplingRequestId);
+          }
+        } else {
+          // Remove from selectedRowIds if unchecked
+          this.selectedRowIds = this.selectedRowIds.filter((id: any) => id !== item.saplingRequestId);
+        }
+      }
+      return item;
+    });
+    this.updateSelectedCount();
+  }
+
+  updateSelectedCount() {
+    this.selectedCount = this.dataList.filter(item => item.isChecked).length;
+  }
+
   pageOnChange(event: any) {
     this.limit = event.listPerPage;
-    this.index = (event.activePage - 1) * 10;
+    this.index = (event.activePage - 1) * 2;
     this.loadTableData();
   }
 
@@ -1029,7 +1145,7 @@ export class SaplingManagementComponent {
 
   clearSelectedRows() {
     this.selectedRowIds = [];
-    this.handleRowCheckboxChange(this.selectedRowIds, false);
+    this.selectedCount = 0;
     this.cdr.detectChanges();
   }
 

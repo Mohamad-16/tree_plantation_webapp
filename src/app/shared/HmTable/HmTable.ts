@@ -31,11 +31,11 @@ import { CustomPop } from "../CustomPop/CustomPop";
     HmIcon,
     HmCheckbox,
     HmImage,
-    HmMoreMenu,CustomPop
+    HmMoreMenu, CustomPop
   ]
 })
 export class HmTable implements OnInit, OnChanges {
-data: any;
+  data: any;
 
 
   iconActionEvent(obj: any, currentObj: any, rowIndex: any) {
@@ -68,11 +68,11 @@ data: any;
   @Input() childDataList: any = [];
   @Input() footList: any = [];
   @Input() tooltipKey: any = "tooltip";
-  @Input() idColumnName :string ='';
-  @Input() border_radius : string = '0px';
+  @Input() idColumnName: string = '';
+  @Input() border_radius: string = '0px';
   @Input() noDataHeight: string = 'h-[300px]';
-  @Input() maxHeight: string = 'auto';  
-  @Input() minHeight: string = 'auto';  
+  @Input() maxHeight: string = 'auto';
+  @Input() minHeight: string = 'auto';
 
   dataListArr: any; // datalist array
   columnListArr: any; //column lists array
@@ -87,7 +87,7 @@ data: any;
   leadingButtonImg: string = '../assets/images/search-icon.svg'; //
   trailingButtonImg: string = '';
   dataTableList: any;
-  
+
   leadingButtonImgtwo = '../assets/images/icons8-plus.svg';
   // Pagination
   pageSize: number = 300; //total page size
@@ -105,7 +105,7 @@ data: any;
   searchArrayIndex: Array<string> = [];
 
   //for checkbox select functionalities
- @Input() selectedRowIds: any[] = [];
+  @Input() selectedRowIds: any[] = [];
   isHeaderChecked: boolean = false;
 
 
@@ -119,15 +119,15 @@ data: any;
   @Output() onSort: EventEmitter<any> = new EventEmitter();
   @Output() onSelect: EventEmitter<any> = new EventEmitter();
   @Output() childEvent: EventEmitter<any> = new EventEmitter();
-  // @Output() onHeadCheckboxChange: EventEmitter<any> = new EventEmitter();
+  @Output() onHeadCheckboxChange: EventEmitter<any> = new EventEmitter();
   @Output() fileAttachmentEventEvent: EventEmitter<any> = new EventEmitter();
   @Output() onHyperlinkClick: EventEmitter<any> = new EventEmitter();
   @Output() iconActionClick: EventEmitter<any> = new EventEmitter();
-  // @Output() onRowCheckboxChange: EventEmitter<any> = new EventEmitter(); 
+  @Output() onRowCheckboxChange: EventEmitter<any> = new EventEmitter();
   @Output() onHeadOrRowCheckboxChange: EventEmitter<CheckboxChangeEvent> = new EventEmitter<CheckboxChangeEvent>();
 
 
-  
+
 
   constructor() { }
   ngOnChanges(changes: SimpleChanges): void {
@@ -226,84 +226,53 @@ data: any;
     this.iconMultiActionClick.emit(response);
   }
 
-  deleteIconEvent(data: any, type: string,popupConformation : any) {
+  deleteIconEvent(data: any, type: string, popupConformation: any) {
     const response = {
       data: data,
       type: type,
-      conformation : popupConformation
+      conformation: popupConformation
     };
     this.iconMultiActionClick.emit(response);
   }
 
-  cellEventAction(data: any, type: string,popupConformation : any) {
+  cellEventAction(data: any, type: string, popupConformation: any) {
     const response = {
       data: data,
       type: type,
-      conformation : popupConformation
+      conformation: popupConformation
     };
     this.iconActionClick.emit(response);
   }
 
-  onRowClick(row:any){
+  onRowClick(row: any) {
     this.onActionRowClick.emit(row)
   }
 
 
   headerCheck(event: any) {
-    this.isHeaderChecked = event ; // Update header checkbox state
-    this.selectedRowIds = []; // Clear the selected IDs array
-  
-    // Loop through the data and update checkboxes
+    const isChecked = event;
     this.dataTableList.forEach((dataRow: any) => {
-      this.columnListArr.forEach((column: any) => {
-        if (column.type === 'checkbox') {
-
-          dataRow[column.dataField] = event;
-          if (event) {
-            
-            this.selectedRowIds.push(dataRow[this.idColumnName]); // Push checked IDs to the array
-          }
-        }
-      });
+      dataRow.isChecked = isChecked;
     });
-  
-    // Emit the event with the array of checked IDs
-    this.emitCheckedIds(this.selectedRowIds,true);
-
-  }
-  
-  rowCheck(event: any, rowData: any) {
-    // If the checkbox is unchecked, remove the ID from the selectedRowIds array
-    // if (!event.target.checked) {
-
-    if (!event ) {
-      const indexToRemove = this.selectedRowIds.indexOf(rowData[this.idColumnName]);
-      if (indexToRemove !== -1) {
-        this.selectedRowIds.splice(indexToRemove, 1);
-      }
-    } else {
-      // If the checkbox is checked, add the ID to the selectedRowIds array if it's not already present
-      if (!this.selectedRowIds.includes(rowData[this.idColumnName])) {
-        this.selectedRowIds.push(Number(rowData[this.idColumnName]));
-      }
-    }
-  
-    // Update header checkbox state based on row checkboxes
-    this.isHeaderChecked = this.isHeaderCheckboxChecked();
-      
-    // Emit the event with the updated array of checked IDs
-    this.emitCheckedIds(this.selectedRowIds,event);
-  }
-  isHeaderCheckboxChecked() {
-    // Check if all rows are selected
-    return this.selectedRowIds.length === this.dataTableList.length;
+    this.onHeadCheckboxChange.emit(isChecked);
   }
 
-    // Emit the event with the array of checked IDs and the checkbox state
-  emitCheckedIds(ids: any[], isChecked: boolean) {    
-     const numericIds = ids.map(id => parseInt(id, 10));
-    this.onHeadOrRowCheckboxChange.emit({ data:numericIds , isChecked: isChecked });
+  rowCheck(event: any, dataField: string, data: any) {
+    const isChecked = event; // Get the checked state from the event
+    data[dataField] = isChecked;
+  
+    this.onRowCheckboxChange.emit({ ...data, isChecked });
   }
+
+  //   isHeaderCheckboxChecked() {
+  //     // Check if all rows are selected
+  //     return this.selectedRowIds.length === this.dataTableList.length;
+  //   }
+  // // Emit the event with the array of checked IDs and the checkbox state
+  //   emitCheckedIds(ids: any[], isChecked: boolean) {    
+  //      const numericIds = ids.map(id => parseInt(id, 10));
+  //     this.onHeadOrRowCheckboxChange.emit({ data:numericIds , isChecked: isChecked });
+  //   }
 
 
   /**
@@ -478,7 +447,7 @@ data: any;
     return data[tooltip]
   }
 
- 
+
   onClickHyperlink(event: any, index: number, column: number) {
     const response = {
       event: event,
@@ -486,6 +455,19 @@ data: any;
       column: column
     };
     this.onHyperlinkClick.emit(response);
+  }
+
+
+
+
+  // --------------------------x-------------------------
+
+  someItemsChecked(): boolean {
+    return this.dataList.some((item: { isChecked: any; }) => item.isChecked) && !this.allItemsChecked();
+  }
+
+  public allItemsChecked(): boolean {
+    return this.dataList.every((item: any) => item.isChecked);
   }
 }
 // Define a custom interface or type for the emitted data
