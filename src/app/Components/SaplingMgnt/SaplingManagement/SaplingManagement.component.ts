@@ -1134,6 +1134,8 @@ export class SaplingManagementComponent {
   pageOnChange(event: any) {
     this.limit = event.listPerPage;
     this.index = (event.activePage - 1) * 10;
+    this.selectedRowIds = [];
+    this.selectedCount = 0;
     this.loadTableData();
   }
 
