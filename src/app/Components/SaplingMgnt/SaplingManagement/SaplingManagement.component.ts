@@ -964,7 +964,7 @@ export class SaplingManagementComponent {
       case "DFO Request":
         this.executedStatus = "Pending";
         this.index = 0;
-        this.limit = 2;
+        this.limit = 10;
         this.tabRoleId = 1;
         this.autoApprove = false;
         this.searchBy = "";
@@ -1133,7 +1133,7 @@ export class SaplingManagementComponent {
 
   pageOnChange(event: any) {
     this.limit = event.listPerPage;
-    this.index = (event.activePage - 1) * 2;
+    this.index = (event.activePage - 1) * 10;
     this.loadTableData();
   }
 
