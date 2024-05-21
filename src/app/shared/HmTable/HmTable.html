@@ -23,7 +23,7 @@
                         <div>{{table.columnName}}</div>
                       </ng-container>
                       <ng-container *ngIf="table.type == 'checkbox'">
-                        <HmCheckbox [variant]="'secondary'" [value]="isHeaderChecked" (onChange)="headerCheck($event)">
+                        <HmCheckbox [variant]="'secondary'" [value]="allItemsChecked()" (onChange)="headerCheck($event)">
                         </HmCheckbox>
                       </ng-container>
 
@@ -137,7 +137,7 @@
                               </div>
                             </ng-template>
                             <ng-template [ngIf]="table.type === 'checkbox'">
-                              <HmCheckbox (onChange)="rowCheck($event, data)" [variant]="'secondary'"
+                              <HmCheckbox (onChange)="rowCheck($event,table.dataField ,data)" [variant]="'secondary'"
                                 [value]="data[table.dataField]"></HmCheckbox>
                             </ng-template>
                             <ng-template [ngIf]="table.type === 'status'">

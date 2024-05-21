@@ -16,4 +16,5 @@ export interface filter {
     };
     columnIcon?: string;
     isAction?: boolean;
+    isActive?: boolean;
 }
