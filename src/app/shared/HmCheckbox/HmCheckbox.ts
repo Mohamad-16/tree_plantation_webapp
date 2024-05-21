@@ -73,7 +73,7 @@ export class HmCheckbox implements OnInit {
    */
   checkBoXEvnt(event: Event) {
     event.stopPropagation();
-    this.value= !this.value
+    this.value= !this.value;
     this.onChange.emit(this.value);
   }
   varients: Varient = {
