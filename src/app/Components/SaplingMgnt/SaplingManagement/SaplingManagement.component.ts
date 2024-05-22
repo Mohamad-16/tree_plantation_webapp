@@ -213,7 +213,7 @@ export class SaplingManagementComponent {
     const isDFO = this.authService.isAdmin();
     const columns: Column[] = [
       {
-        columnName: "Event Name",
+        columnName: "Requirement",
         dataField: "eventName",
         type: "headerText",
         isSorting: false,
@@ -289,84 +289,151 @@ export class SaplingManagementComponent {
 
   getDefaultColumnListDFO(): Column[] {
     const isDFO = this.authService.isAdmin();
-    const columns: Column[] = [
-      {
-        columnName: "Checkbox",
-        dataField: "isChecked",
-        type: "checkbox",
-        isSorting: false,
-        isActive: true
-      },
-      {
-        columnName: "Event Name",
-        dataField: "eventName",
-        type: "headerText",
-        isSorting: false,
-        subText: {
-          type: "subText",
-          subDataField: "district",
-          rowCellClass: "text-gray-500 text-xs",
+    if(!isDFO){
+      const columns: Column[] = [
+        {
+          columnName: "Requirement",
+          dataField: "eventName",
+          type: "headerText",
+          isSorting: false,
+          subText: {
+            type: "subText",
+            subDataField: "district",
+            rowCellClass: "text-gray-500 text-xs",
+          },
         },
-      },
-      {
-        columnName: "Planting Schedule ",
-        dataField: "formattedStartDate",
-        type: "text",
-        isSorting: false,
-      },
-      {
-        columnName: "Requester Name",
-        dataField: "fullName",
-        type: "text",
-        isSorting: false,
-      },
-      {
-        columnName: "Nursery Name",
-        dataField: "nurseryName",
-        type: "text",
-        isSorting: false,
-      },
-      {
-        columnName: "District",
-        dataField: "district",
-        type: "text",
-        isSorting: false,
-      },
-      {
-        columnName: "Circle",
-        dataField: "circle",
-        type: "text",
-        isSorting: false,
-      },
-      {
-        columnName: "Division",
-        dataField: "division",
-        type: "text",
-        isSorting: false,
-      },
-      {
-        columnName: "Range",
-        dataField: "ranges",
-        type: "text",
-        isSorting: false,
-      },
-      {
-        columnName: "Approval Status",
-        dataField: "executedStatus",
-        columnIcon: "",
-        isAction: true,
-        type: "select",
-        isSorting: false,
-      },
-    ];
+        {
+          columnName: "Planting Schedule ",
+          dataField: "formattedStartDate",
+          type: "text",
+          isSorting: false,
+        },
+        {
+          columnName: "Requester Name",
+          dataField: "fullName",
+          type: "text",
+          isSorting: false,
+        },
+        {
+          columnName: "Nursery Name",
+          dataField: "nurseryName",
+          type: "text",
+          isSorting: false,
+        },
+        {
+          columnName: "District",
+          dataField: "district",
+          type: "text",
+          isSorting: false,
+        },
+        {
+          columnName: "Circle",
+          dataField: "circle",
+          type: "text",
+          isSorting: false,
+        },
+        {
+          columnName: "Division",
+          dataField: "division",
+          type: "text",
+          isSorting: false,
+        },
+        {
+          columnName: "Range",
+          dataField: "ranges",
+          type: "text",
+          isSorting: false,
+        },
+        {
+          columnName: "Approval Status",
+          dataField: "executedStatus",
+          columnIcon: "",
+          isAction: true,
+          type: "select",
+          isSorting: false,
+        },
+      ];
     return columns;
+    } else{
+      const columns: Column[] = [
+        {
+          columnName: "Checkbox",
+          dataField: "isChecked",
+          type: "checkbox",
+          isSorting: false,
+          isActive: true
+        },
+        {
+          columnName: "Requirement",
+          dataField: "eventName",
+          type: "headerText",
+          isSorting: false,
+          subText: {
+            type: "subText",
+            subDataField: "district",
+            rowCellClass: "text-gray-500 text-xs",
+          },
+        },
+        {
+          columnName: "Planting Schedule ",
+          dataField: "formattedStartDate",
+          type: "text",
+          isSorting: false,
+        },
+        {
+          columnName: "Requester Name",
+          dataField: "fullName",
+          type: "text",
+          isSorting: false,
+        },
+        {
+          columnName: "Nursery Name",
+          dataField: "nurseryName",
+          type: "text",
+          isSorting: false,
+        },
+        {
+          columnName: "District",
+          dataField: "district",
+          type: "text",
+          isSorting: false,
+        },
+        {
+          columnName: "Circle",
+          dataField: "circle",
+          type: "text",
+          isSorting: false,
+        },
+        {
+          columnName: "Division",
+          dataField: "division",
+          type: "text",
+          isSorting: false,
+        },
+        {
+          columnName: "Range",
+          dataField: "ranges",
+          type: "text",
+          isSorting: false,
+        },
+        {
+          columnName: "Approval Status",
+          dataField: "executedStatus",
+          columnIcon: "",
+          isAction: true,
+          type: "select",
+          isSorting: false,
+        },
+      ];
+      return columns;
+    }
   }
 
   // Function to get column list for Request tab
   getDefaultColumn(): Column[] {
     return [
       {
-        columnName: "Event Name",
+        columnName: "Requirement",
         dataField: "eventName",
         type: "headerText",
         isSorting: false,
@@ -433,7 +500,7 @@ export class SaplingManagementComponent {
   getApprovedColumnList(): Column[] {
     return [
       {
-        columnName: "Event Name",
+        columnName: "Requirement",
         dataField: "eventName",
         type: "headerText",
         isSorting: false,
@@ -506,7 +573,7 @@ export class SaplingManagementComponent {
   getRejectedColumnList() {
     return [
       {
-        columnName: "Event Name",
+        columnName: "Requirement",
         dataField: "eventName",
         type: "headerText",
         isSorting: false,
