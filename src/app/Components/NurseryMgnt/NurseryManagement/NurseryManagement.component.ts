@@ -557,9 +557,10 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
   // queryOption=
   //Get Nursery Report Export
-  downloadExcel(index: number, limit: number, search: string, circle: string, division: string, range: string) {
+  downloadExcel(index: number, limit: number, search: string, district:string ,circle: string, division: string, range: string) {
     const payload = {
       searchBy: search ? search : "",
+      district: district ? district : "",
       circle: circle ? circle : "",
       division: division ? division : "",
       ranges: range ? range : "",
@@ -610,10 +611,11 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       const indexValue = 0;
       const limitValue = this.total;
       const searchValue = "";
-      const circleValue = "";
-      const divisionValue = "";
-      const rangeValue = "";
-      this.downloadExcel(indexValue, limitValue, searchValue, circleValue, divisionValue, rangeValue);
+      const districtValue = this.districtFilter;
+      const circleValue = this.circleFilter;
+      const divisionValue = this.divisionFilter;
+      const rangeValue = this.rangeFilter;
+      this.downloadExcel(indexValue, limitValue, searchValue, districtValue ,circleValue, divisionValue, rangeValue);
     }
 
   }
