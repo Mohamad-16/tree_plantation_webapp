@@ -30,7 +30,7 @@
 
             <div
               class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap  justify-start items-start self-stretch" style="overflow-wrap: anywhere;">
-              <LabelText [gap]="labeGap" class="w-[198px]" [labelHeaderText]="'Event Name'"
+              <LabelText [gap]="labeGap" class="w-[198px]" [labelHeaderText]="'Requirement'"
                 [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
                 [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
                 [fontSize]="labelTextFontSize" formControlName="eventName"></LabelText>
@@ -119,7 +119,7 @@
             </div>
             <div
               class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap  justify-start items-start self-stretch" style="overflow-wrap: anywhere;">
-              <LabelText [gap]="labeGap" class="w-[198px]" labelText="" [labelHeaderText]="'LandType'"
+              <LabelText [gap]="labeGap" class="w-[198px]" labelText="" [labelHeaderText]="'Land Type'"
                 [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
                 [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
                 [fontSize]="labelTextFontSize" formControlName="landType"></LabelText>
@@ -137,9 +137,36 @@
                 [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
                 [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
                 [fontSize]="labelTextFontSize" formControlName="fencings"></LabelText>
+              <LabelText [gap]="labeGap" class="w-[198px]" labelText="" [labelHeaderText]="'Location Type'"
+                [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"
+                [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize"
+                formControlName="locationType"></LabelText>
+              <LabelText [gap]="labeGap" class="w-[198px]" labelText="" [labelHeaderText]="' Sub-Location Type'"
+                [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"
+                [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize"
+                formControlName="subLocationType"></LabelText>
 
 
+            </div>
 
+          </div>
+
+          <div class="gap-[20px] flex flex-col lt-sm:h-fit justify-start items-start self-stretch w-[100%]" *ngIf="saplingDetailForm.get('userType')?.value != 'Farmer'">
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit justify-start items-center self-stretch">
+              <HmLabel text="LAND DETAILS" [fontSize]="headerFontSize" [fontWeight]="'700'"
+                [textColor]="headerTextColor"></HmLabel>
+            </div>
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap  justify-start items-start self-stretch" style="overflow-wrap: anywhere;">
+              <LabelText [gap]="labeGap" class="w-[198px]" labelText="" [labelHeaderText]="'Location Type'"
+                [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"
+                [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize"
+                formControlName="locationType"></LabelText>
+              <LabelText [gap]="labeGap" class="w-[198px]" labelText="" [labelHeaderText]="' Sub-Location Type'"
+                [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight" [headerFontSize]="labelHeaderFontSize"
+                [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight" [fontSize]="labelTextFontSize"
+                formControlName="subLocationType"></LabelText>
             </div>
 
           </div>
@@ -328,7 +355,7 @@
         </div>
 
         <div
-          class="gap-[20px] flex flex-col  lt-sm:h-fit  justify-start items-start  shrink-0   lg-custom:max-w-[400px] w-full min-h-[752px]  ">
+          class="gap-[20px] flex flex-col  lt-sm:h-fit  justify-start items-start  shrink-0   lg-custom:max-w-[400px] w-full min-h-[752px]">
 
           <div
             class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit justify-start items-center self-stretch">
