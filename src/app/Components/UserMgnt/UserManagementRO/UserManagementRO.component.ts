@@ -340,7 +340,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       );
     });
   }
-  
+
 
   //details page function
 
@@ -528,16 +528,40 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       try {
         if (response) {
           this.loading = false;
+          const messageType = "successNew";
+          const position = "topCenter";
+          const message = response.message;
+          console.log('MESSAGE:', message);
+          this.alertService.show(messageType,
+            position,
+            message ? `${message}` : 'RO deleted successfully',
+            3000);
         }
       } catch (error) {
+        const message = response.message;
+        console.log('MESSAGE:', message);
+        this.alertService.show(
+          "dangerNew",
+          "topCenter",
+          message ? `${message}` : 'Error deleting RO',
+          3000
+        );
         console.error(error);
         this.loading = false;
       }
       this.isSlideOverVisible = false;
       this.getROList(10, 0, null, this.defaultCircle, this.defaultDivision);
-    } catch (error) {
+    } catch (error:any) {
       this.loading = false;
-      console.error("Error deleting DFO", error);
+      const message = error?.error?.message;
+        console.log('MESSAGE:', message);
+        this.alertService.show(
+          "dangerNew",
+          "topCenter",
+          message ? `${message}` : 'Error deleting RO',
+          3000
+        );
+      console.error("Error deleting RO", error);
     }
   }
 
@@ -858,7 +882,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
             this.alertService.show(
               "dangerNew",
               "topCenter",
-              message ? `${message}` : "Failed to add new DFO. Try again.",
+              message ? `${message}` : "Failed to add new RO. Try again.",
               3000
             );
           }
@@ -897,8 +921,13 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
           this.ListOfArea = [];
           const messageType = "successNew";
           const position = "topCenter";
-          const message = "Update RO details successfully";
-          this.alertService.show(messageType, position, message, 3000);
+          const message = response.message;
+          console.log('MESSAGE:', message);
+
+          this.alertService.show(messageType,
+            position,
+            message ? `${message}` : 'Update RO details successfully',
+            3000);
           this.loading = false;
           this.getROList(10, 0, null, this.defaultCircle, this.defaultDivision);
         } else {
