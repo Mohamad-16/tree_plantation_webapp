@@ -1312,6 +1312,8 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
   circleFilterData(event: any) {
     this.circleFilter = event.value;
+    this.divisionFilter = "";
+    this.rangeFilter = ""; 
     this.filterDivisionList = [];
     this.loading = true;
     this.masterService.getDivisionListByCircle(event.value).subscribe(
@@ -1330,6 +1332,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
   divisionFilterData(event: any) {
     this.divisionFilter = event.value;
+    this.rangeFilter = "";
     this.filterRangeList = [];
     this.loading = true;
     this.masterService.getRangeListByDivision(event.value).subscribe(

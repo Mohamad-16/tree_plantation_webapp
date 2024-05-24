@@ -765,6 +765,7 @@ export class SaplingManagementComponent {
   }
   districtFilterChange(event: any) {
     this.districtFilter = event.value;
+    this.circleFilter = "";
     if (event.value !== null) {
       this.districts = { district: event.value };
     }
@@ -795,6 +796,8 @@ export class SaplingManagementComponent {
   setDivisionList(event: any) {
     this.loading = true;
     this.circleFilter = event.value;
+    this.divisionFilter = "";
+    this.rangeFilter = ""; 
     return new Promise<void>(resolve => {
       this.masterDataService
         .getDivisionListByCircle(event.value)
@@ -817,6 +820,7 @@ export class SaplingManagementComponent {
   setRangeList(event: any) {
     this.loading = true;
     this.divisionFilter = event.value;
+    this.rangeFilter = ""; 
     return new Promise<void>(resolve => {
       this.masterDataService
         .getRangeListByDivision(event.value)
