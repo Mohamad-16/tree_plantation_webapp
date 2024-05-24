@@ -324,6 +324,14 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     )
   }
   districtChange(event: any) {
+    this.nurseryForm.patchValue({
+      circle: '',
+      division: '',
+      range: ''
+    });
+    this.circleList = [];
+    this.divisionList = [];
+    this.rangeList = [];
     this.getCircleListByDistrict(event.value);
   }
   getCircleList() {
@@ -374,6 +382,12 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   }
 
   onCircleSelectionChange(event: any) {
+    this.nurseryForm.patchValue({
+      division: '',
+      range: ''
+    });
+    this.divisionList = [];
+    this.rangeList = [];
     this.divisionListSet(event.value); // Fetch divisions based on selected circle
   }
 
@@ -398,6 +412,10 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     })
   }
   divisionChange(event: any) {
+    this.nurseryForm.patchValue({
+      range: ''
+    });
+    this.rangeList = [];
     this.getRangeData(event.value); // Fetch range data based on selected division
   }
 
@@ -965,6 +983,13 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
           this.loading = false;
         }
       );
+    } else{
+      this.alertService.show(
+        "dangerNew",
+        "topCenter",
+        "Please ensure all required fields are filled in.",
+        3000
+      );
     }
   }
 
@@ -1304,6 +1329,9 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
   districtFilterChange(event:any){
     this.districtFilter = event.value;
+    this.circleFilter = "";
+    this.divisionFilter = "";
+    this.rangeFilter = ""; 
     if (event.value !== null) {
       this.districts = { district: event.value };
     }

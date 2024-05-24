@@ -245,6 +245,15 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
 
   districtChange(event: any) {
     if (event.value !== null) {
+      this.roForm.patchValue({
+        workLocationCircle: '',
+        division: '',
+        areas: ''
+      });
+      this.circleList = [];
+      this.divisionList = [];
+      this.rangeList = [];
+      this.getCircleListByDistrict();
       this.districts = { district: event.value };
     }
   }
@@ -268,6 +277,12 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
   }
 
   onCircleSelectionChange(event: any) {
+    this.roForm.patchValue({
+      division: '',
+      areas: ''
+    });
+    this.divisionList = [];
+    this.rangeList = [];
     this.divisionListSet(event.value); // Fetch divisions based on selected circle
   }
 
@@ -292,6 +307,10 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
     })
   }
   divisionChange(event: any) {
+    this.roForm.patchValue({
+      areas: ''
+    });
+    this.rangeList = [];
     this.getRangeData(event.value); // Fetch range data based on selected division
   }
 
@@ -313,6 +332,20 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
         }
       )
     })
+  }
+
+
+  areaChange(event: any) {
+    this.ListOfArea = [];
+    if (event.value !== null) {
+
+      // Assuming 'event' contains the selected area object
+      this.areas = { area: event.value };
+      this.ListOfArea.push(this.areas);
+
+      // this.updateAddButtonState();
+      // this.getDistrictArea(event);
+    }
   }
 
   // close slide over function
@@ -531,7 +564,6 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
           const messageType = "successNew";
           const position = "topCenter";
           const message = response.message;
-          console.log('MESSAGE:', message);
           this.alertService.show(messageType,
             position,
             message ? `${message}` : 'RO deleted successfully',
@@ -539,7 +571,6 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
         }
       } catch (error) {
         const message = response.message;
-        console.log('MESSAGE:', message);
         this.alertService.show(
           "dangerNew",
           "topCenter",
@@ -551,16 +582,15 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
       }
       this.isSlideOverVisible = false;
       this.getROList(10, 0, null, this.defaultCircle, this.defaultDivision);
-    } catch (error:any) {
+    } catch (error: any) {
       this.loading = false;
       const message = error?.error?.message;
-        console.log('MESSAGE:', message);
-        this.alertService.show(
-          "dangerNew",
-          "topCenter",
-          message ? `${message}` : 'Error deleting RO',
-          3000
-        );
+      this.alertService.show(
+        "dangerNew",
+        "topCenter",
+        message ? `${message}` : 'Error deleting RO',
+        3000
+      );
       console.error("Error deleting RO", error);
     }
   }
@@ -789,19 +819,6 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
     this.getROList(this.limit, this.index, null, this.defaultCircle, this.defaultDivision);
   }
 
-  areaChange(event: any) {
-    this.ListOfArea = [];
-    if (event.value !== null) {
-
-      // Assuming 'event' contains the selected area object
-      this.areas = { area: event.value };
-      this.ListOfArea.push(this.areas);
-
-      // this.updateAddButtonState();
-      // this.getDistrictArea(event);
-    }
-  }
-
   //cancel function click
 
   cancelOnClick($event: any) {
@@ -887,6 +904,13 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
             );
           }
         );
+      } else {
+        this.alertService.show(
+          "dangerNew",
+          "topCenter",
+          "Please ensure all required fields are filled in.",
+          3000
+        );
       }
     }
     else if (this.roForm.valid && this.isEditScenario) {
@@ -922,7 +946,6 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
           const messageType = "successNew";
           const position = "topCenter";
           const message = response.message;
-          console.log('MESSAGE:', message);
 
           this.alertService.show(messageType,
             position,

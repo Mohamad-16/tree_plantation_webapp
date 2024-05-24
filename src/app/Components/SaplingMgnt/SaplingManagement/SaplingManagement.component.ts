@@ -266,6 +266,12 @@ export class SaplingManagementComponent {
         isSorting: false,
       },
       {
+        columnName: "Total Sapling",
+        dataField: "saplingTotalCount",
+        type: "number",
+        isSorting: false,
+      },
+      {
         columnName: "Approval Status",
         dataField: "executedStatus",
         columnIcon: "",
@@ -417,6 +423,12 @@ export class SaplingManagementComponent {
           isSorting: false,
         },
         {
+          columnName: "Total Sapling",
+          dataField: "saplingTotalCount",
+          type: "number",
+          isSorting: false,
+        },
+        {
           columnName: "Approval Status",
           dataField: "executedStatus",
           columnIcon: "",
@@ -486,6 +498,12 @@ export class SaplingManagementComponent {
         isSorting: false,
       },
       {
+        columnName: "Total Sapling",
+        dataField: "saplingTotalCount",
+        type: "number",
+        isSorting: false,
+      },
+      {
         columnName: "Approval Status",
         dataField: "executedStatus",
         columnIcon: "",
@@ -550,6 +568,12 @@ export class SaplingManagementComponent {
         columnName: "Range",
         dataField: "ranges",
         type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Total Sapling",
+        dataField: "saplingTotalCount",
+        type: "number",
         isSorting: false,
       },
       {
@@ -623,6 +647,12 @@ export class SaplingManagementComponent {
         columnName: "Range",
         dataField: "ranges",
         type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Total Sapling",
+        dataField: "saplingTotalCount",
+        type: "number",
         isSorting: false,
       },
       {
@@ -766,6 +796,8 @@ export class SaplingManagementComponent {
   districtFilterChange(event: any) {
     this.districtFilter = event.value;
     this.circleFilter = "";
+    this.divisionFilter = "";
+    this.rangeFilter = ""; 
     if (event.value !== null) {
       this.districts = { district: event.value };
     }
