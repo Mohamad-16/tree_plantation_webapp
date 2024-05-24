@@ -43,10 +43,10 @@ export class SaplingDetailComponent {
   executedStatus: string = "Pending";
   saplingDataList: saplingList[] = [];
   saplingDetailForm!: FormGroup;
-  loading:boolean = false;
-  selectedRowIds:any;
-  isDfoRole:boolean=false;
-  rangeOfficerID:number=0;
+  loading: boolean = false;
+  selectedRowIds: any;
+  isDfoRole: boolean = false;
+  rangeOfficerID: number = 0;
 
   querySaplingList: QueryParam = {
     index: 0,
@@ -77,13 +77,13 @@ export class SaplingDetailComponent {
     private cdr: ChangeDetectorRef,
     private fileDownloader: FileDownloaderService,
     private alertService: AlertService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.initSaplingForm();
     this.getSaplingsDetailById();
     this.getSablingsListDetail();
-    this.checkRole();    
+    this.checkRole();
   }
 
   initSaplingForm() {
@@ -116,8 +116,8 @@ export class SaplingDetailComponent {
       plantingDate: [],
       noOfLikes: [0],
       landType: [""],
-      locationType:[""],
-      subLocationType:[""],
+      locationType: [""],
+      subLocationType: [""],
       advSaplingList: [""],
       rejectedResaon: [""],
       userTypeId: [""],
@@ -164,12 +164,12 @@ export class SaplingDetailComponent {
     });
   }
 
-  checkRole(){
+  checkRole() {
     let roleID = this.authservice.getAdminRoleID();
     const tab = this.saplingService.getTabName();
-    if(roleID != 3 && tab === "DFO Request"){
+    if (roleID != 3 && tab === "DFO Request") {
       this.isDfoRole = true;
-    }else{
+    } else {
       this.isDfoRole = false;
     }
   }
@@ -235,7 +235,7 @@ export class SaplingDetailComponent {
     this.cdr.detectChanges();
   }
 
- async assignValuesToSaplingDetails(saplingData: any) {
+  async assignValuesToSaplingDetails(saplingData: any) {
     this.selectedRowIds = 0;
     this.rangeOfficerID = 0;
     if (!saplingData) {
@@ -243,11 +243,12 @@ export class SaplingDetailComponent {
       return;
     }
     const saplindId = saplingData.saplingRequestId;
-    this.selectedRowIds = Number(saplindId);    
-    
+    this.selectedRowIds = Number(saplindId);
+
     const eventStartDate = saplingData.eventStartDate
-      ? this.timeFormat.formatDate(saplingData.eventStartDate)
-      : "";
+    const eventDate = new Date(eventStartDate);
+    const formattedStartDate = eventDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    
     const requestedOn = saplingData.requestedOn
       ? this.timeFormat.formatDate(saplingData.requestedOn)
       : "";
@@ -307,7 +308,7 @@ export class SaplingDetailComponent {
       saplingRequestId: saplingData?.saplingRequestId || "",
       userId: saplingData?.userId || "",
       eventName: saplingData?.eventName || "",
-      eventStartDate: eventStartDate || "",
+      eventStartDate: formattedStartDate || "",
       eventEndDate: eventEndDate || "",
       eventStartTime: eventStartTimeValue || "",
       eventEndTime: eventEndTimeValue || "",
@@ -319,7 +320,7 @@ export class SaplingDetailComponent {
       requestedLongitude: saplingData?.requestedLongitude || null,
 
       attachment: saplingData?.attachment ? file1 : null,
-    
+
 
       nurseryId: saplingData?.nurseryId || "",
       requestedOn: requestedOn || "",
@@ -379,9 +380,8 @@ export class SaplingDetailComponent {
       planting_images: fileList ? fileList : '-',
       departmentId: saplingData?.departmentId || "",
       roFullName: await rangeofficername,
-      approvedName: `${saplingData?.adminsFirstName || ""} ${
-        saplingData?.adminsLastName || ""
-      }`,
+      approvedName: `${saplingData?.adminsFirstName || ""} ${saplingData?.adminsLastName || ""
+        }`,
     });
     this.setBadgeValue(saplingData.executedStatus);
     this.cdr.detectChanges();
@@ -474,10 +474,10 @@ export class SaplingDetailComponent {
             3000
           );
         }
-      });(error: any) => {
-        
+      }); (error: any) => {
+
         console.error("Error Approve Request:", error);
-        
+
         this.alertService.show(
           "dangerNew",
           "topCenter",
@@ -498,8 +498,8 @@ export class SaplingDetailComponent {
       };
       this.loading = true;
       this.saplingService.singleRejected(this.selectedRowIds, payload).subscribe((response: any) => {
-        this.loading = false;       
-        if (response.error === false) {         
+        this.loading = false;
+        if (response.error === false) {
           this.alertService.show(
             "successNew",
             "topCenter",
@@ -507,22 +507,22 @@ export class SaplingDetailComponent {
             3000
           );
           this.cancelOnClick(response);
-        } else {         
+        } else {
           this.alertService.show(
             "dangerNew",
             "topCenter",
             "Failed to Reject Request. Try again.",
             3000
           );
-        }        
-      });(error: any) => {
+        }
+      }); (error: any) => {
         console.error("Error Reject Request:", error);
         this.alertService.show(
           "dangerNew",
           "topCenter",
           "Failed to Reject Request. Try again.",
           3000
-          );
+        );
         this.loading = false;
       }
     }
@@ -556,18 +556,18 @@ export class SaplingDetailComponent {
               3000
             );
           }
-        });(error: any) => {
+        }); (error: any) => {
           console.error("Error Transfer Request:", error);
           this.alertService.show(
             "dangerNew",
             "topCenter",
             "Failed to Transfer Request. Try again.",
             3000
-            );
+          );
           this.loading = false;
         }
-      }
-      this.rangeOfficerID = 0;
-      this.selectedRowIds = 0;
+    }
+    this.rangeOfficerID = 0;
+    this.selectedRowIds = 0;
   }
 }
