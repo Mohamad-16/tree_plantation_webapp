@@ -58,7 +58,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   total = 0;
   slideOverWidth: string = '25%';
   circleList: CircleItem[] = [];
-  districtFilterList : CircleItem[] =[];
+  districtFilterList: CircleItem[] = [];
   divisionList: CircleItem[] = [];
   districts: district | null = null;
   districtList: any[] = [];
@@ -203,7 +203,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       },
     ],
   };
-  roleID : number = 0;
+  roleID: number = 0;
   // ngOnInit Function call
 
   async ngOnInit() {
@@ -211,7 +211,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     this.adminID = await this.authservice.getAdminId()
     this.InicialForm();
     this.checkRole();
-    if(this.roleID !== 3){
+    if (this.roleID !== 3) {
       this.getCircleListByDistrict(this.districtFilter);
     }
     await this.InicialsetValue();
@@ -233,8 +233,8 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       ],
       email: ["", Validators.compose([Validators.email, Validators.required])],
       district: [""],
-      division: ["",Validators.required],
-      circle: ["",Validators.required],
+      division: ["", Validators.required],
+      circle: ["", Validators.required],
       range: ["", Validators.required],
       latLng: ["", Validators.required],
       addressLine1: [""],
@@ -258,7 +258,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
         this.adminID = this.authservice.getAdminId();
         this.userService.UserRODFODetils(this.adminID).subscribe(
           (response: any) => {
-        this.loading = false;
+            this.loading = false;
             this.adminData.push(response.adminsDetail);
             if (Array.isArray(this.adminData)) {
               const admin = this.adminData[0];
@@ -278,14 +278,14 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
               //   key: admin.workLocationDistrict,
               //   value: admin.workLocationDistrict
               // }]
-                this.districtList = [{
-                  key: admin.workLocationDistrict,
-                  value: admin.workLocationDistrict
-                }]
-                this.districtFilter = admin.workLocationDistrict;
+              this.districtList = [{
+                key: admin.workLocationDistrict,
+                value: admin.workLocationDistrict
+              }]
+              this.districtFilter = admin.workLocationDistrict;
               // this.circleFilter = admin.workLocationCircle;
               // this.divisionFilter = admin.workLocationDistrict;
-              this.getNurseryList(this.getIndex, this.limit, this.searchValue, admin.workLocationDistrict ,admin.workLocationCircle, admin.division, "");
+              this.getNurseryList(this.getIndex, this.limit, this.searchValue, admin.workLocationDistrict, admin.workLocationCircle, admin.division, "");
 
               resolve();
             }
@@ -301,24 +301,24 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       } else {
         this.districtListNursery();
         this.getCircleList();
-        this.getNurseryList(this.getIndex, this.limit, this.searchValue, "" ,"", "", "");
+        this.getNurseryList(this.getIndex, this.limit, this.searchValue, "", "", "", "");
         resolve();
       }
     });
   }
 
-  districtListNursery(){
+  districtListNursery() {
     this.districtList = [];
     this.loading = true;
     this.adminID = this.authservice.getAdminId();
     this.masterService.getDistrictDetail().subscribe(
-      (response:any)=>{
+      (response: any) => {
         this.loading = false;
         const distList = response.districtList;
-        const districtList = distList.map((r:any)=>({key: r.district, value: r.district}));
+        const districtList = distList.map((r: any) => ({ key: r.district, value: r.district }));
         this.districtList = districtList;
       },
-      (error)=>{
+      (error) => {
         console.error(error);
       }
     )
@@ -395,7 +395,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   divisionListSet(circle: any) {
     this.loading = true;
     return new Promise<void>(resolve => {
-      this.masterService.getDivisionListByCircle(circle).subscribe(
+      this.masterService.getDivisionListByCircle(this.districtFilter, circle).subscribe(
         (response: any) => {
           this.loading = false;
           this.divisionList = response.divisionList.map((division: any) => ({
@@ -423,7 +423,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   getRangeData(division: any) {
     this.loading = true;
     return new Promise<void>(resolve => {
-      this.roService.divisionbyRange(division).subscribe(
+      this.roService.divisionbyRange(this.districtFilter, division).subscribe(
         (response) => {
           this.loading = false;
           const demoRange = response.rangeList;
@@ -516,11 +516,11 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     }
     this.tempData.push(data);
     this.isSlideOverOpen = false;
-    this.getNurseryList(this.getIndex, this.limit, this.searchValue, this.districtFilter ,this.circleFilter, this.divisionFilter, this.rangeFilter);
+    this.getNurseryList(this.getIndex, this.limit, this.searchValue, this.districtFilter, this.circleFilter, this.divisionFilter, this.rangeFilter);
   }
 
   clearFilter() {
-    if(this.roleID == 3){
+    if (this.roleID == 3) {
       this.districtFilter = "";
     }
     this.circleFilter = "";
@@ -535,7 +535,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     this.getRangeData(this.divisionFilter);
   }
 
-  async clearSlide(event:any) {
+  async clearSlide(event: any) {
     this.tempData = [];
     // this.isSlideOverOpen = false;  //cancel and clear button fix to complete filter
     this.clearFilter();
@@ -545,7 +545,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
   // Get Nursery List Function
 
-  async getNurseryList(index: number, limit: number, search: string, district:string ,circle: string, division: string, range: string) {
+  async getNurseryList(index: number, limit: number, search: string, district: string, circle: string, division: string, range: string) {
     const payload = {
       index: index,
       limit: limit,
@@ -575,7 +575,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
   // queryOption=
   //Get Nursery Report Export
-  downloadExcel(index: number, limit: number, search: string, district:string ,circle: string, division: string, range: string) {
+  downloadExcel(index: number, limit: number, search: string, district: string, circle: string, division: string, range: string) {
     const payload = {
       searchBy: search ? search : "",
       district: district ? district : "",
@@ -633,7 +633,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       const circleValue = this.circleFilter;
       const divisionValue = this.divisionFilter;
       const rangeValue = this.rangeFilter;
-      this.downloadExcel(indexValue, limitValue, searchValue, districtValue ,circleValue, divisionValue, rangeValue);
+      this.downloadExcel(indexValue, limitValue, searchValue, districtValue, circleValue, divisionValue, rangeValue);
     }
 
   }
@@ -691,11 +691,11 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       const selectedDivision = event.data.division;
       const selectedRange = event.data.area;
       const selectDistrict = event.data.district;
-      
+
       await this.getCircleListByDistrict(selectDistrict); // Ensure circle list is fetched first
       await this.divisionListSet(selectedCircle);
       await this.getRangeData(selectedDivision); // Fetch and set range data
-  
+
       // Set selected values in form controls
       this.nurseryForm.get(['circle'])?.setValue(selectedCircle);
       this.nurseryForm.get(['division'])?.setValue(selectedDivision);
@@ -771,7 +771,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
             const circle = this.circleFilter;
             const division = this.divisionFilter;
             const range = this.rangeFilter;
-            this.getNurseryList(this.getIndex, this.limit, this.searchValue, district,circle, division, range);
+            this.getNurseryList(this.getIndex, this.limit, this.searchValue, district, circle, division, range);
           },
           (error: any) => {
             const messageType = "dangerNew"; // Example message type
@@ -801,7 +801,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     const circle = this.circleFilter;
     const division = this.divisionFilter;
     const range = this.rangeFilter;
-    this.getNurseryList(this.getIndex, this.limit, this.searchValue, district ,circle, division, range);
+    this.getNurseryList(this.getIndex, this.limit, this.searchValue, district, circle, division, range);
   }
 
   onPerpagechange(event: any) {
@@ -811,7 +811,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     const circle = this.circleFilter;
     const division = this.divisionFilter;
     const range = this.rangeFilter;
-    this.getNurseryList(this.getIndex, this.limit, this.searchValue, district,circle, division, range);
+    this.getNurseryList(this.getIndex, this.limit, this.searchValue, district, circle, division, range);
   }
 
   mapDataEditFormat(event: any) {
@@ -972,7 +972,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
           const circle = this.circleFilter;
           const division = this.divisionFilter;
           const range = this.rangeFilter;
-          this.getNurseryList(this.getIndex, this.limit, this.searchValue, district ,circle, division, range);
+          this.getNurseryList(this.getIndex, this.limit, this.searchValue, district, circle, division, range);
         },
         (error: any) => {
           console.error(error, "error");
@@ -983,7 +983,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
           this.loading = false;
         }
       );
-    } else{
+    } else {
       this.alertService.show(
         "dangerNew",
         "topCenter",
@@ -1095,7 +1095,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   rangeOfficerChange(event: any) {
     this.nurseryForm.get('rangeOfficer')?.patchValue(event.value);
   }
- 
+
 
   closeSlideover(event: any) {
 
@@ -1211,7 +1211,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
           const circle = this.circleFilter;
           const division = this.divisionFilter;
           const range = this.rangeFilter;
-          this.getNurseryList(this.getIndex, this.limit, this.searchValue, district ,circle, division, range);
+          this.getNurseryList(this.getIndex, this.limit, this.searchValue, district, circle, division, range);
         },
         (error: any) => {
           const messageType = "dangerNew"; // Example message type
@@ -1327,11 +1327,11 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   }
 
 
-  districtFilterChange(event:any){
+  districtFilterChange(event: any) {
     this.districtFilter = event.value;
     this.circleFilter = "";
     this.divisionFilter = "";
-    this.rangeFilter = ""; 
+    this.rangeFilter = "";
     if (event.value !== null) {
       this.districts = { district: event.value };
     }
@@ -1341,13 +1341,13 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   circleFilterData(event: any) {
     this.circleFilter = event.value;
     this.divisionFilter = "";
-    this.rangeFilter = ""; 
+    this.rangeFilter = "";
     this.filterDivisionList = [];
     this.loading = true;
-    this.masterService.getDivisionListByCircle(event.value).subscribe(
+    this.masterService.getDivisionListByCircle(this.districtFilter, event.value).subscribe(
       (response: any) => {
         this.loading = false;
-        this.filterDivisionList = response.divisionList.map((division:any)=>({
+        this.filterDivisionList = response.divisionList.map((division: any) => ({
           key: division.division,
           value: division.division
         }));
@@ -1363,11 +1363,11 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     this.rangeFilter = "";
     this.filterRangeList = [];
     this.loading = true;
-    this.masterService.getRangeListByDivision(event.value).subscribe(
+    this.masterService.getRangeListByDivision(this.districtFilter, event.value).subscribe(
       (response) => {
         this.loading = false;
-        this.filterRangeList = response.rangeList.map((r:any)=>({
-          key: r.range, value: r.range 
+        this.filterRangeList = response.rangeList.map((r: any) => ({
+          key: r.range, value: r.range
         }));
       },
       (error) => {

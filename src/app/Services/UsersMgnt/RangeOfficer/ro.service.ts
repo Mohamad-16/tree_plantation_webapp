@@ -43,9 +43,9 @@ export class RoService {
       );
   }
 
-  divisionbyRange(division: string): Observable<any> {
+  divisionbyRange(district:string ,division: string): Observable<any> {
     return this.http.get<any>(
-      this.apiUrl + `user/rangeListByDivision?division=${division}`
+      this.apiUrl + `user/rangeListByDivision?district=${district}&division=${division}`
     );
   }
 

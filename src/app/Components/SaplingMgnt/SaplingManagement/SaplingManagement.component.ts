@@ -295,7 +295,7 @@ export class SaplingManagementComponent {
 
   getDefaultColumnListDFO(): Column[] {
     const isDFO = this.authService.isAdmin();
-    if(!isDFO){
+    if (!isDFO) {
       const columns: Column[] = [
         {
           columnName: "Requirement",
@@ -359,8 +359,8 @@ export class SaplingManagementComponent {
           isSorting: false,
         },
       ];
-    return columns;
-    } else{
+      return columns;
+    } else {
       const columns: Column[] = [
         {
           columnName: "Checkbox",
@@ -797,7 +797,7 @@ export class SaplingManagementComponent {
     this.districtFilter = event.value;
     this.circleFilter = "";
     this.divisionFilter = "";
-    this.rangeFilter = ""; 
+    this.rangeFilter = "";
     if (event.value !== null) {
       this.districts = { district: event.value };
     }
@@ -829,10 +829,10 @@ export class SaplingManagementComponent {
     this.loading = true;
     this.circleFilter = event.value;
     this.divisionFilter = "";
-    this.rangeFilter = ""; 
+    this.rangeFilter = "";
     return new Promise<void>(resolve => {
       this.masterDataService
-        .getDivisionListByCircle(event.value)
+        .getDivisionListByCircle(this.districtFilter, this.circleFilter)
         .subscribe((data1: any) => {
           this.loading = false;
           const divisionalList = data1.divisionList.map((item: any) => ({
@@ -852,10 +852,10 @@ export class SaplingManagementComponent {
   setRangeList(event: any) {
     this.loading = true;
     this.divisionFilter = event.value;
-    this.rangeFilter = ""; 
+    this.rangeFilter = "";
     return new Promise<void>(resolve => {
       this.masterDataService
-        .getRangeListByDivision(event.value)
+        .getRangeListByDivision(this.districtFilter, this.divisionFilter)
         .subscribe((data2: any) => {
           this.loading = false;
           const rangeList = data2.rangeList.map((item: any) => ({
@@ -1204,7 +1204,7 @@ export class SaplingManagementComponent {
       this.selectedRowIds = [];
     }
 
-    this.dataList = this.dataList.map((item) => { 
+    this.dataList = this.dataList.map((item) => {
       item.isChecked = isChecked;
       return item;
     })

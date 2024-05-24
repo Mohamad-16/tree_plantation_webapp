@@ -11,7 +11,7 @@ export class MasterDataApiService {
   private readonly encryptionKey = environment.securityKey;
   private readonly apiUrl = environment.baseApiUrl;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getCircleList(): Observable<any> {
     return this.http.get<any>(this.apiUrl + "webAdmin/circleList");
@@ -21,7 +21,7 @@ export class MasterDataApiService {
     return this.http.get<any>(this.apiUrl + "webAdmin/divisionList");
   }
 
-  getCircleListByDistrictNursery(district:any): Observable<any> {
+  getCircleListByDistrictNursery(district: any): Observable<any> {
     return this.http.get<any>(
       this.apiUrl + `webAdmin/circleListByDistrict?district=${district}`
     );
@@ -33,15 +33,15 @@ export class MasterDataApiService {
     );
   }
 
-  getDivisionListByCircle(circle: string): Observable<any> {
+  getDivisionListByCircle(district: string, circle: string): Observable<any> {
     return this.http.get<any>(
-      this.apiUrl + `webAdmin/divisionListByCircle?circle=${circle}`
+      this.apiUrl + `webAdmin/divisionListByCircle?district=${district}&circle=${circle}`
     );
   }
 
-  getRangeListByDivision(division: string): Observable<any> {
+  getRangeListByDivision(district: string, division: string): Observable<any> {
     return this.http.get<any>(
-      this.apiUrl + `user/rangeListByDivision?division=${division}`
+      this.apiUrl + `user/rangeListByDivision?district=${district}&division=${division}`
     );
   }
 
@@ -52,7 +52,7 @@ export class MasterDataApiService {
     );
   }
 
-  getDistrictDetail(): Observable<any>{
+  getDistrictDetail(): Observable<any> {
     return this.http.get<any>(this.apiUrl + `webAdmin/districtList`);
   }
 }
