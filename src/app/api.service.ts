@@ -23,10 +23,10 @@ export class ApiService {
   private apiUrl = "https://tsserver.hakunamatatatech.io/";
 
   constructor(private http: HttpClient, private authservice: AuthService) {
- 
+
   }
 
- 
+
   private currentTitleSubject = new BehaviorSubject<string>("");
   currentTitle$: Observable<string> = this.currentTitleSubject.asObservable();
 
@@ -50,7 +50,7 @@ export class ApiService {
   }
 
   async updateSuperAdmin(payload: any, id: number): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -66,7 +66,7 @@ export class ApiService {
   // user management user api
 
   async getActiveFarmer(): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -81,7 +81,7 @@ export class ApiService {
   }
 
   async getActiveNGO(): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -96,7 +96,7 @@ export class ApiService {
   }
 
   async getActiveInd(): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -113,7 +113,7 @@ export class ApiService {
   // delete api user management in user
 
   async updateUser(id: number, body: any): Promise<any> {
-    
+
 
     const url = `${this.apiUrl}users/${id}`;
 
@@ -134,15 +134,14 @@ export class ApiService {
     index: number,
     search_by: any | null | undefined
   ): Promise<any> {
-    
+
 
     try {
       const response = await this.http
         .get<any>(
           this.apiUrl +
-            `webAdmin/listAdmin?roleTypeId=1&index=${index}&limit=${limit}&searchBy=${
-              search_by ? search_by : ""
-            }` 
+          `webAdmin/listAdmin?roleTypeId=1&index=${index}&limit=${limit}&searchBy=${search_by ? search_by : ""
+          }`
         )
         .toPromise();
       return response;
@@ -152,7 +151,7 @@ export class ApiService {
   }
 
   async isMailIdExistOrNot(payload: QueryParam): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -165,7 +164,7 @@ export class ApiService {
   }
 
   async getRODetails(id: number): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -178,7 +177,7 @@ export class ApiService {
   }
 
   async editDFO(payload: editDFO, id: number): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -191,7 +190,7 @@ export class ApiService {
   }
 
   async deleteDFO(id: number): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -204,12 +203,12 @@ export class ApiService {
   }
   // Change password
   async changePassword(payload: any, id: number): Promise<any> {
-    
+
 
     try {
       const response = await this.http
         .put<any>(this.apiUrl + `webAdmin/changePassword/${id}`, {
-        
+
           body: payload,
         })
         .toPromise();
@@ -219,7 +218,7 @@ export class ApiService {
     }
   }
   async getSablingListDetail(payload: QueryParam): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -233,7 +232,7 @@ export class ApiService {
   }
 
   async getSaplingById(value: number): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -248,7 +247,7 @@ export class ApiService {
   }
 
   async getPincodes(pincode: string): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -263,7 +262,7 @@ export class ApiService {
   }
 
   async getNurseryById(value: number): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -278,7 +277,7 @@ export class ApiService {
   }
 
   async getNurserySaplingList(payload: QueryParam): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -291,7 +290,7 @@ export class ApiService {
     }
   }
   async emailcheck(payload: QueryParam): Promise<any> {
-    
+
     try {
       const response = await this.http
         .post<any>(this.apiUrl + `admins/list`, payload)
@@ -304,34 +303,34 @@ export class ApiService {
   }
 
   getDistricts(): Observable<any> {
-    
-    return this.http.get<any>(this.apiUrl + `apiserver/web/getDistricts`  );
+
+    return this.http.get<any>(this.apiUrl + `apiserver/web/getDistricts`);
   }
 
   getFliterUser(value: any): Observable<any> {
-    
+
     return this.http.get<any>(
       this.apiUrl +
-        `apiserver/web/userManagement?role_type_id=4&limit=2&offset=0&search_by=${value}`
-      
+      `apiserver/web/userManagement?role_type_id=4&limit=2&offset=0&search_by=${value}`
+
     );
   }
   getFliterRO(value: any): Observable<any> {
-    
+
     return this.http.get<any>(
       this.apiUrl +
-        `apiserver/web/userManagement?role_type_id=2&limit=2&offset=0&search_by=${value}`
-      
+      `apiserver/web/userManagement?role_type_id=2&limit=2&offset=0&search_by=${value}`
+
     );
   }
 
   async userROareaDelete(id: any, body: any): Promise<any> {
-    
+
 
     try {
       const response = await this.http
         .delete<any>(this.apiUrl + `officerAreas/${id}`, {
-          
+
           body: body,
         })
         .toPromise();
@@ -349,26 +348,25 @@ export class ApiService {
     search_by: any,
     search_role_type_id: number
   ): Observable<any> {
-    
+
     return this.http.get<any>(
       this.apiUrl +
-        `apiserver/web/userManagement?role_type_id=${role_type_id}&limit=${limit}&offset=${offset}&search_by=${search_by}&search_role_type_id=${
-          search_role_type_id ? search_role_type_id : ""
-        }`,
-      
+      `apiserver/web/userManagement?role_type_id=${role_type_id}&limit=${limit}&offset=${offset}&search_by=${search_by}&search_role_type_id=${search_role_type_id ? search_role_type_id : ""
+      }`,
+
     );
   }
   getRole(): Observable<any> {
-    
+
     return this.http.get<any>(
       this.apiUrl +
-        'crud/public/roles?fields[roles]=role_id,role,is_active&timezone=Asia/kolkata&filters={"field":"role_id","operator":"equal","value":1}',
-     
+      'crud/public/roles?fields[roles]=role_id,role,is_active&timezone=Asia/kolkata&filters={"field":"role_id","operator":"equal","value":1}',
+
     );
   }
 
   async getSaplingsTableList(payload: any): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -382,7 +380,7 @@ export class ApiService {
   }
 
   async getSablingsList(payload: QueryParam): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -397,7 +395,7 @@ export class ApiService {
 
 
   async filtercircledivisionrange(payload: QueryParam3): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -409,7 +407,7 @@ export class ApiService {
       throw error;
     }
   }
- 
+
 
   getlogin(payload1: any): Observable<any> {
     return this.http.post<any>(this.apiUrl + "webAdmin/adminlogin", payload1);
@@ -419,17 +417,17 @@ export class ApiService {
       .post<any>(this.apiUrl + "webAdmin/forgotPassword", payload1)
       .pipe(
         tap((response: any) => {
-         
+
         }),
         catchError((error) => {
           console.error("API error:", error);
-          throw error; 
+          throw error;
         })
       );
   }
 
   async getPincodeDistrictAreaList(value: number): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -443,7 +441,7 @@ export class ApiService {
   }
 
   async deleteRO(payload: any, id: number): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -465,27 +463,27 @@ export class ApiService {
     search_by: any | null | undefined,
     search_role_type_id: number | undefined
   ): Observable<any> {
-    
+
     return this.http.get<any>(
       this.apiUrl + `webAdmin/listAdmin?roleTypeId=2&index=0&limit=10&searchBy`
-   
+
     );
   }
 
- 
+
 
   getRoDetails(area: string, pincode: string): Observable<any> {
-    
+
 
     return this.http.get(
       this.apiUrl +
-        `crud/public/officer_areas?fields[officer_areas]=officer_area_id,pincode,area,district&timezone=Asia/kolkata&fields[admins]=user_name&filters={"aggregator": "and","conditions": [{"field": "officer_areas.pincode","operator": "equal","value": 626001},{"field": "officer_areas.area","operator": "equal","value":${area} },{"field": "admins.is_active","operator": "equal","value":true },{"field": "admins.is_deleted","operator": "equal","value":false}]}`
+      `crud/public/officer_areas?fields[officer_areas]=officer_area_id,pincode,area,district&timezone=Asia/kolkata&fields[admins]=user_name&filters={"aggregator": "and","conditions": [{"field": "officer_areas.pincode","operator": "equal","value": 626001},{"field": "officer_areas.area","operator": "equal","value":${area} },{"field": "admins.is_active","operator": "equal","value":true },{"field": "admins.is_deleted","operator": "equal","value":false}]}`
     );
   }
 
- 
+
   addSaplings(payload: any) {
-    
+
     return this.http.post(this.apiUrl + `saplings/list`, payload);
   }
 
@@ -537,7 +535,7 @@ export class ApiService {
 
   // advance request
   async getadvanceRequest(payload1: QueryParam): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -551,13 +549,13 @@ export class ApiService {
       throw error; // Rethrow the error to be handled by the caller
     }
   }
-  async getfilterdivision(circle: string): Promise<any> {
-    
+  async getfilterdivision(district: string, circle: string): Promise<any> {
+
 
     try {
       const response = await this.http
         .get<any>(
-          `${this.apiUrl}webAdmin/divisionListByCircle?circle=${circle}`
+          `${this.apiUrl}webAdmin/divisionListByCircle?district=${district}&circle=${circle}`
         )
         .toPromise();
 
@@ -569,7 +567,7 @@ export class ApiService {
   }
 
   async getfiltercircle(): Promise<any> {
-    
+
 
     try {
       const response = await this.http
@@ -583,13 +581,13 @@ export class ApiService {
     }
   }
 
-  async getfilterrange(division: string): Promise<any> {
-    
+  async getfilterrange(district: string, division: string): Promise<any> {
+
 
     try {
       const response = await this.http
         .get<any>(
-          this.apiUrl + `user/rangeListByDivision?division=${division}`
+          this.apiUrl + `user/rangeListByDivision?district=${district}&division=${division}`
         )
         .toPromise();
 

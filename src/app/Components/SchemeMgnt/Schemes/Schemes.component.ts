@@ -43,7 +43,7 @@ import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SchemesComponent implements OnInit, OnDestroy {
-  
+
   // loader
   loading: boolean = false;
   roleHide: boolean = false;
@@ -79,12 +79,12 @@ export class SchemesComponent implements OnInit, OnDestroy {
       type: "number",
       isSorting: false,
     },
-    {
-      columnName: "Total Sapling",
-      dataField: "saplingTotalCount",
-      type: "number",
-      isSorting: false,
-    },
+    // {
+    //   columnName: "Total Sapling",
+    //   dataField: "saplingTotalCount",
+    //   type: "number",
+    //   isSorting: false,
+    // },
     {
       type: "badge",
       columnName: "Status",
@@ -105,7 +105,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
 
   isSlideOverVisible: boolean = false;
   isEditScenario: boolean = false;
-  isInputValid:boolean = false;
+  isInputValid: boolean = false;
   // image handling
   isImageUpload: boolean = false;
   fileData: any = [];
@@ -154,10 +154,10 @@ export class SchemesComponent implements OnInit, OnDestroy {
   schemesSaplingDataList: schemesSaplingsTableList[] = [];
   selectedSapling: schemesSaplingsTableListSelect | null = null;
   saplingQuantity: number | null = null;
-  tempDetails:any[]=[];
+  tempDetails: any[] = [];
   saplingEdit: boolean = false;
   saplingEditList: any = [];
-  tempData:any[]=[];
+  tempData: any[] = [];
   isNoSaplingNameFound: boolean = false;
 
   // role base view change
@@ -273,7 +273,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
     private validatorService: ValidateService,
     private masterDataService: MasterDataApiService,
     private adminService: DfoService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     // set the query param values
@@ -299,11 +299,11 @@ export class SchemesComponent implements OnInit, OnDestroy {
       this.adminData.push(data.adminsDetail);
       if (Array.isArray(this.adminData)) {
         const admin = this.adminData[0];
-        // this.districtList = [{
-        //   key: admin.workLocationDistrict,
-        //   value: admin.workLocationDistrict
-        // }]
-        // this.districtFilter = admin.workLocationDistrict;
+        this.districtList = [{
+          key: admin.workLocationDistrict,
+          value: admin.workLocationDistrict
+        }]
+        this.districtFilter = admin.workLocationDistrict;
       }
       // this.circleFilter = data.adminsDetail.workLocationCircle;
       // this.setDivisionList(this.circleFilter);
@@ -311,7 +311,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
     });
   }
   districtChange(event: any) {
-   console.info(event);
+    console.info(event);
   }
 
   getSchemeTableData() {
@@ -463,15 +463,15 @@ export class SchemesComponent implements OnInit, OnDestroy {
         // Handle success here
       },
       (error: any) => {
-        
+
         console.error("Error editing scheme:", error);
-        
+
         this.alertService.show(
           "dangerNew",
           "topCenter",
           "Failed to update scheme. Try again.",
           3000
-          );
+        );
         this.loading = false;
       }
     );
@@ -544,112 +544,112 @@ export class SchemesComponent implements OnInit, OnDestroy {
     );
   }
 
-    initSchmesForm() {
-      const currentDate = this.commonService.getCurrentDateTime(1);
+  initSchmesForm() {
+    const currentDate = this.commonService.getCurrentDateTime(1);
 
-      this.schemesForm = this.fb.group({
-        schemeId: [0],
-        schemeName: [
-          "",
-          [
-            Validators.required,
-            Validators.minLength(5),
-            Validators.maxLength(350),
-          ],
+    this.schemesForm = this.fb.group({
+      schemeId: [0],
+      schemeName: [
+        "",
+        [
+          Validators.required,
+          Validators.minLength(5),
+          Validators.maxLength(350),
         ],
-        attachment: [[]],
-        description: ["" || null],
-        venue: [
-          "",
-          [
-            Validators.required,
-            Validators.minLength(5),
-            Validators.maxLength(350),
-          ],
+      ],
+      attachment: [[]],
+      description: ["" || null],
+      venue: [
+        "",
+        [
+          Validators.required,
+          Validators.minLength(5),
+          Validators.maxLength(350),
         ],
-        addressLine1: ["" || null, Validators.maxLength(350)],
-        // district: [this.districtFilter, ""],
-        // circle: [this.circleFilter, Validators.required],
-        // area: ["", Validators.required],
-        // division: [this.divisionFilter, ""],
-        schemeStartDate: [
-          "",
-          [Validators.required, this.validationDateRemove ? () => null : this.validatorService.notDayBeforeValidator()],
-        ],
-        // schemeEndDate: [null],
-        schemeStartTime: [
-          "",
-          [
-            Validators.required, this.validationTimeRemove ? () => null :
+      ],
+      addressLine1: ["" || null, Validators.maxLength(350)],
+      // district: [this.districtFilter, ""],
+      // circle: [this.circleFilter, Validators.required],
+      // area: ["", Validators.required],
+      // division: [this.divisionFilter, ""],
+      schemeStartDate: [
+        "",
+        [Validators.required, this.validationDateRemove ? () => null : this.validatorService.notDayBeforeValidator()],
+      ],
+      // schemeEndDate: [null],
+      schemeStartTime: [
+        "",
+        [
+          Validators.required, this.validationTimeRemove ? () => null :
             this.validatorService.startTimeValidator(
               this.getSchemeStartDateValue
             ),
-          ],
         ],
+      ],
 
-        schemeEndTime: [
-          "",
-          [
-            Validators.required, this.validationTimeRemove ? () => null :
+      schemeEndTime: [
+        "",
+        [
+          Validators.required, this.validationTimeRemove ? () => null :
             this.validatorService.notBeforeOrEqualToCurrentTimeValidator(
               this.getSchemeStartTimeValue
             ),
-          ],
-        ], // Corrected typo here
-        profileImage: [""],
-        organizerName: ["" || null],
-        organizerMobileNumber: [
-          "" || null,
-          [Validators.required, , this.validService.indianMobileValidator()],
         ],
-        isActive: [true],
-        createdBy: [this.adminId],
-        updated_on: [currentDate],
-        updated_by: [this.adminId],
-      });
-      this.updateSchemeStartDateValidator();
-      this.updateSchemeTimeValidators();
-      this.cdr.detectChanges();
-    }
+      ], // Corrected typo here
+      profileImage: [""],
+      organizerName: ["" || null],
+      organizerMobileNumber: [
+        "" || null,
+        [Validators.required, , this.validService.indianMobileValidator()],
+      ],
+      isActive: [true],
+      createdBy: [this.adminId],
+      updated_on: [currentDate],
+      updated_by: [this.adminId],
+    });
+    this.updateSchemeStartDateValidator();
+    this.updateSchemeTimeValidators();
+    this.cdr.detectChanges();
+  }
 
-    updateSchemeStartDateValidator() {
-      const schemeStartDateControl = this.schemesForm.get('schemeStartDate');
-      if (schemeStartDateControl) {
-        const validators = [Validators.required];
-        if (!this.validationDateRemove) {
-          validators.push(this.validatorService.notDayBeforeValidator());
-        }
-        schemeStartDateControl.setValidators(validators);
-        schemeStartDateControl.updateValueAndValidity();
+  updateSchemeStartDateValidator() {
+    const schemeStartDateControl = this.schemesForm.get('schemeStartDate');
+    if (schemeStartDateControl) {
+      const validators = [Validators.required];
+      if (!this.validationDateRemove) {
+        validators.push(this.validatorService.notDayBeforeValidator());
       }
+      schemeStartDateControl.setValidators(validators);
+      schemeStartDateControl.updateValueAndValidity();
     }
-    
-    // Function to update validators for schemeStartTime and schemeEndTime
-    updateSchemeTimeValidators() {
-      const schemeStartTimeControl = this.schemesForm.get('schemeStartTime');
-      const schemeEndTimeControl = this.schemesForm.get('schemeEndTime');
-      
-      if (schemeStartTimeControl && schemeEndTimeControl) {
-        const validatorsStartTime = [Validators.required];
-        const validatorsEndTime = [Validators.required];
-        
-        if (!this.validationTimeRemove) {
-          validatorsStartTime.push(this.validatorService.startTimeValidator(this.getSchemeStartDateValue));
-          validatorsEndTime.push(this.validatorService.notBeforeOrEqualToCurrentTimeValidator(this.getSchemeStartTimeValue));
-        }
-        
-        schemeStartTimeControl.setValidators(validatorsStartTime);
-        schemeEndTimeControl.setValidators(validatorsEndTime);
-        
-        schemeStartTimeControl.updateValueAndValidity();
-        schemeEndTimeControl.updateValueAndValidity();
-      }
-    }
+  }
 
-    onValidationDateRemoveChange() {
-      this.updateSchemeStartDateValidator();
-      this.updateSchemeTimeValidators(); // Update validators for time fields
+  // Function to update validators for schemeStartTime and schemeEndTime
+  updateSchemeTimeValidators() {
+    const schemeStartTimeControl = this.schemesForm.get('schemeStartTime');
+    const schemeEndTimeControl = this.schemesForm.get('schemeEndTime');
+
+    if (schemeStartTimeControl && schemeEndTimeControl) {
+      const validatorsStartTime = [Validators.required];
+      const validatorsEndTime = [Validators.required];
+
+      if (!this.validationTimeRemove) {
+        validatorsStartTime.push(this.validatorService.startTimeValidator(this.getSchemeStartDateValue));
+        validatorsEndTime.push(this.validatorService.notBeforeOrEqualToCurrentTimeValidator(this.getSchemeStartTimeValue));
+      }
+
+      schemeStartTimeControl.setValidators(validatorsStartTime);
+      schemeEndTimeControl.setValidators(validatorsEndTime);
+
+      schemeStartTimeControl.updateValueAndValidity();
+      schemeEndTimeControl.updateValueAndValidity();
     }
+  }
+
+  onValidationDateRemoveChange() {
+    this.updateSchemeStartDateValidator();
+    this.updateSchemeTimeValidators(); // Update validators for time fields
+  }
 
   getSchemeStartDateValue = () =>
     this.schemesForm?.get("schemeStartDate")?.value;
@@ -735,13 +735,13 @@ export class SchemesComponent implements OnInit, OnDestroy {
     this.cdr.detectChanges();
   }
 
-  startSelectDate(event:any){
+  startSelectDate(event: any) {
 
   }
-  startSelectTime(event:any){
+  startSelectTime(event: any) {
   }
 
-  endSelectTime(event:any){
+  endSelectTime(event: any) {
   }
 
   setValuesToNoSaplingform() {
@@ -873,7 +873,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
                   this.querySchemeSaplingList.filters[0].fieldValue =
                     this.schemesForm.value.schemeId;
                   this.getSchemeSablingList(this.querySchemeSaplingList);
-                }else{
+                } else {
                   this.loading = false;
                 }
               },
@@ -950,33 +950,33 @@ export class SchemesComponent implements OnInit, OnDestroy {
   }
 
   addSchemesOnClick(data: any) {
-    this.schemesForm.markAllAsTouched(); 
-     if(this.isEditScenario){      
-       const temp = this.tempDetails?.[0]?.startDate;       
-       const tempDate = this.timeFormat.formatDate1(temp);
-       const valueDate =  this.schemesForm.get('schemeStartDate')?.value;
-       const tempTime = this.timeFormat.formatTime(this.tempDetails?.[0]?.startTime);
-       const valueStartTime = this.schemesForm.get('schemeStartTime')?.value;
-       if(tempDate === valueDate){
-         this.validationDateRemove = true;
-       }else{
-         this.validationDateRemove = false;
-         this.validationTimeRemove = false;
-         this.onValidationDateRemoveChange();
-         if(!this.schemesForm.valid){
-           return;
-         }
-       }
-      if(tempTime === valueStartTime){
-        this.validationTimeRemove = true;
-      }else{
+    this.schemesForm.markAllAsTouched();
+    if (this.isEditScenario) {
+      const temp = this.tempDetails?.[0]?.startDate;
+      const tempDate = this.timeFormat.formatDate1(temp);
+      const valueDate = this.schemesForm.get('schemeStartDate')?.value;
+      const tempTime = this.timeFormat.formatTime(this.tempDetails?.[0]?.startTime);
+      const valueStartTime = this.schemesForm.get('schemeStartTime')?.value;
+      if (tempDate === valueDate) {
+        this.validationDateRemove = true;
+      } else {
+        this.validationDateRemove = false;
         this.validationTimeRemove = false;
         this.onValidationDateRemoveChange();
-        if(!this.schemesForm.valid){
+        if (!this.schemesForm.valid) {
           return;
         }
       }
-     }
+      if (tempTime === valueStartTime) {
+        this.validationTimeRemove = true;
+      } else {
+        this.validationTimeRemove = false;
+        this.onValidationDateRemoveChange();
+        if (!this.schemesForm.valid) {
+          return;
+        }
+      }
+    }
     if (
       this.schemesForm.valid &&
       this.schemesSaplingDataList.length >= 1 &&
@@ -1014,7 +1014,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
       const id = schemeDataWithSaplingDetails.schemeId;
 
       this.editScheme(schemeDataWithSaplingDetails, id);
-    } else{
+    } else {
       this.alertService.show(
         "dangerNew",
         "topCenter",
@@ -1030,7 +1030,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
 
   setRangeList(division: string) {
     this.masterDataService
-      .getRangeListByDivision(division)
+      .getRangeListByDivision(this.districtFilter,division)
       .subscribe((data: any) => {
         const rangeList = data.rangeList.map((item: any) => ({
           key: item.range,
@@ -1040,9 +1040,9 @@ export class SchemesComponent implements OnInit, OnDestroy {
         this.filterRangeList = rangeList;
       });
   }
-  setDivisionList(circle: string) {
+  setDivisionList(district: string, circle: string) {
     this.masterDataService
-      .getDivisionListByCircle(circle)
+      .getDivisionListByCircle(district, circle)
       .subscribe((data: any) => {
         const divisionalList = data.divisionList.map((item: any) => ({
           key: item.division,
@@ -1054,7 +1054,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
   }
 
   onCircleSelect(event: any) {
-    this.setDivisionList(event.valuekey);
+    this.setDivisionList(this.districtFilter,event.valuekey);
   }
 
   pageOnChange(event: any) {
@@ -1069,7 +1069,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
     this.getSchemeTableData();
   }
 
-  async multiIconClick(event: any) {    
+  async multiIconClick(event: any) {
     this.tempDetails = [];
     const schemeId = event.data.schemeId;
     const pincode = event.data.pincode;
@@ -1079,12 +1079,12 @@ export class SchemesComponent implements OnInit, OnDestroy {
       this.initSchmesForm();
       this.initSaplingListForm();
       this.initNosaplingform();
-  
+
       this.getSaplingDropDownList();
       this.isImageUpload = true;
-  
+
       this.initImageForm();
-  
+
       this.isSlideOverVisible = true;
       this.isEditScenario = true;
       this.tempDetails = [{
@@ -1092,7 +1092,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
         startTime: event.data.schemeStartTime,
         endTime: event.data.schemeEndTime
       }];
-      
+
       try {
         const scheme = await this.getSchemeById(schemeId).toPromise();
         if (scheme) {
@@ -1101,11 +1101,11 @@ export class SchemesComponent implements OnInit, OnDestroy {
         }
       } catch (error) {
         console.error('Error fetching scheme by ID:', error);
-      }      
+      }
       this.querySchemeSaplingList.filters[0].fieldValue = schemeId;
       this.getSchemeSablingList(this.querySchemeSaplingList);
-    } 
-   else if (event.type == "delete") {
+    }
+    else if (event.type == "delete") {
       if (event.conformation.isConfirmed == true) {
         this.isEditScenario = true;
 
@@ -1140,7 +1140,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
                 3000
               );
             }
-          });(error:any) => {
+          }); (error: any) => {
             console.error("Error deleting scheme:", error);
             this.alertService.show(
               "dangerNew",
@@ -1154,7 +1154,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
     }
   }
 
-  mapDataEditFormat(event: any) {    
+  mapDataEditFormat(event: any) {
 
     const currentDate = this.commonService.getCurrentDateTime(1);
 
@@ -1263,14 +1263,14 @@ export class SchemesComponent implements OnInit, OnDestroy {
     if (!(event instanceof KeyboardEvent)) {
       const quantityValue = parseInt(event);
 
-    // Check if the parsed value is a valid number and greater than or equal to 0
-    if (!isNaN(quantityValue) && quantityValue >= 0) {
-      this.isInputValid = false;
-    } else {
-      this.isInputValid = true;
-    }
+      // Check if the parsed value is a valid number and greater than or equal to 0
+      if (!isNaN(quantityValue) && quantityValue >= 0) {
+        this.isInputValid = false;
+      } else {
+        this.isInputValid = true;
+      }
 
-  }
+    }
     this.saplingQuantity = parseInt(event, 10);
     this.updateAddButtonState();
     this.setValuesToNoSaplingform();
@@ -1330,7 +1330,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
     this.rangeFilter = "";
 
     this.circleFilter = event.valuekey;
-    this.setDivisionList(event.valuekey);
+    this.setDivisionList(this.districtFilter,event.valuekey);
   }
   onSubmit() {
     this.isFilterEdit = true;
@@ -1357,14 +1357,14 @@ export class SchemesComponent implements OnInit, OnDestroy {
     if (!this.isFilterEdit) {
       this.resetQueryParams(this.roleId);
     }
-    if(this.tempData && this.tempData.length > 0){
+    if (this.tempData && this.tempData.length > 0) {
       this.checkData();
-    }else{
+    } else {
       this.resetQueryParams(this.roleId);
     }
   }
 
-  checkData(){
+  checkData() {
     // this.getCircleList()
     // this.circleFilter = this.tempData[0].circle;
     // this.setDivisionList(this.circleFilter);

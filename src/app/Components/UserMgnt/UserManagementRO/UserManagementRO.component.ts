@@ -69,6 +69,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
   circleList: any[] = [];
   divisionList: any[] = [];
   rangeList: any[] = [];
+  districtValue: string = "";
   defaultCircle: string = "";
   defaultDivision: string = "";
   districts: district | null = null;
@@ -230,6 +231,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
             key: admin.workLocationDistrict,
             value: admin.workLocationDistrict
           }]
+          this.districtValue = admin.workLocationDistrict || "";
           // this.defaultCircle = admin.workLocationCircle || "";
           // this.defaultDivision = admin.workLocationDistrict || "";
           this.getROList(10, 0, null, this.defaultCircle, this.defaultDivision);
@@ -290,7 +292,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
   divisionListSet(circle: any) {
     this.loading = true;
     return new Promise<void>(resolve => {
-      this.masterDataService.getDivisionListByCircle(circle).subscribe(
+      this.masterDataService.getDivisionListByCircle(this.districtValue, circle).subscribe(
         (response: any) => {
           this.loading = false;
           this.divisionList = response.divisionList.map((division: any) => ({
@@ -318,7 +320,7 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
   getRangeData(division: any) {
     this.loading = true;
     return new Promise<void>(resolve => {
-      this.roService.divisionbyRange(division).subscribe(
+      this.roService.divisionbyRange(this.districtValue, division).subscribe(
         (response) => {
           this.loading = false;
           const demoRange = response.rangeList;
