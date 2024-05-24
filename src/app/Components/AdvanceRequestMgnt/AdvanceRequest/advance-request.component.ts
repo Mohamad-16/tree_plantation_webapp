@@ -339,10 +339,15 @@ export class AdvanceRequestComponent implements OnInit {
         isSorting: false,
       },
       {
+        columnName: "Total Sapling",
+        dataField: "saplingTotalCount",
+        type: "number",
+        isSorting: false,
+      },
+      {
         type: "select",
         columnName: "RO Approval Status",
         dataField: "executedStatus",
-
         isSorting: false,
       },
     ];

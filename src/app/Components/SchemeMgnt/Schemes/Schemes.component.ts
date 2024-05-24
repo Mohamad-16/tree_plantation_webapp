@@ -51,7 +51,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
   // table data
   columnList = [
     {
-      columnName: "Name",
+      columnName: "Scheme Name",
       dataField: "schemeName",
       type: "headerText",
       isSorting: false,
@@ -76,6 +76,12 @@ export class SchemesComponent implements OnInit, OnDestroy {
     {
       columnName: "Mobile No",
       dataField: "organizerMobileNumber",
+      type: "number",
+      isSorting: false,
+    },
+    {
+      columnName: "Total Sapling",
+      dataField: "saplingTotalCount",
       type: "number",
       isSorting: false,
     },
@@ -293,11 +299,11 @@ export class SchemesComponent implements OnInit, OnDestroy {
       this.adminData.push(data.adminsDetail);
       if (Array.isArray(this.adminData)) {
         const admin = this.adminData[0];
-        this.districtList = [{
-          key: admin.workLocationDistrict,
-          value: admin.workLocationDistrict
-        }]
-        this.districtFilter = admin.workLocationDistrict;
+        // this.districtList = [{
+        //   key: admin.workLocationDistrict,
+        //   value: admin.workLocationDistrict
+        // }]
+        // this.districtFilter = admin.workLocationDistrict;
       }
       // this.circleFilter = data.adminsDetail.workLocationCircle;
       // this.setDivisionList(this.circleFilter);
@@ -347,11 +353,6 @@ export class SchemesComponent implements OnInit, OnDestroy {
     let roleID = this.authService.getAdminRoleID();
     if (roleID === 3) {
       this.roleHide = true;
-      this.columnList = this.columnList.filter(
-        (column) => column.type !== "Action"
-      );
-    } else {
-      this.roleHide = false;
       this.columnList.push({
         type: "multiActionIcon",
         columnName: "Action",
@@ -360,6 +361,11 @@ export class SchemesComponent implements OnInit, OnDestroy {
         isAction: true,
         subStatus: "icon",
       } as any);
+    } else {
+      this.roleHide = false;
+      this.columnList = this.columnList.filter(
+        (column) => column.type !== "Action"
+      );
     }
   }
 
@@ -562,7 +568,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
           ],
         ],
         addressLine1: ["" || null, Validators.maxLength(350)],
-        district: [this.districtFilter, ""],
+        // district: [this.districtFilter, ""],
         // circle: [this.circleFilter, Validators.required],
         // area: ["", Validators.required],
         // division: [this.divisionFilter, ""],
@@ -1008,6 +1014,13 @@ export class SchemesComponent implements OnInit, OnDestroy {
       const id = schemeDataWithSaplingDetails.schemeId;
 
       this.editScheme(schemeDataWithSaplingDetails, id);
+    } else{
+      this.alertService.show(
+        "dangerNew",
+        "topCenter",
+        "Please ensure all required fields are filled in.",
+        3000
+      );
     }
   }
 
@@ -1179,7 +1192,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
     this.schemesForm.get("schemeName")?.setValue(event.schemeName || '');
     this.schemesForm.get("description")?.setValue(event.description || '');
     this.schemesForm.get("venue")?.setValue(event.venue || '');
-    this.schemesForm.get('district')?.setValue(event.district || '');
+    // this.schemesForm.get('district')?.setValue(event.district || '');
     this.schemesForm.get("addressLine1")?.setValue(event.addressLine1 || '');
     // this.schemesForm.get("area")?.setValue(event.area || '');
     // this.schemesForm.get('circle')?.setValue(event.circle || '');
@@ -1362,7 +1375,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
 
   filterIcon(event: any) {
     this.isSlideOverOpen = true;
-    this.districtFilter = this.districtFilter;
+    // this.districtFilter = this.districtFilter;
     // this.circleFilter = this.circleFilter;
     // this.divisionFilter = this.divisionFilter;
     // this.rangeFilter = this.rangeFilter;
