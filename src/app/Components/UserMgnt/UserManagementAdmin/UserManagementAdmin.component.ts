@@ -734,6 +734,13 @@ export class UserManagementAdminComponent {
         const payload = this.mapDataToPostFormat(this.dfoForm.value);
         this.addDFO(payload);
         return;
+      } else{
+        this.alertService.show(
+          "dangerNew",
+          "topCenter",
+          "Please ensure all required fields are filled in.",
+          3000
+        );
       }
     }
     if (this.dfoForm.valid) {
