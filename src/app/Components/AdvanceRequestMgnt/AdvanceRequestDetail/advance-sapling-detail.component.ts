@@ -175,7 +175,7 @@ export class AdvanceSaplingDetailComponent implements OnInit {
     const waterFacilitys= saplingData.waterFacility ? 'Yes' : 'No';
     const fencings = saplingData.fencing ? 'Yes' : 'No';
 
-   const requestedOnn = saplingData.requestedOn ? this.timeFormat.formatDate(saplingData.requestedOn) : ''
+   const requestedOnn = saplingData.eventStartDate ? this.timeFormat.formatDate(saplingData.eventStartDate) : ''
    const approvedOnn = saplingData.approvedOn ? this.timeFormat.formatDate(saplingData.approvedOn) : ''
 
     const baseUrl = this.apiService.getApiUrl()
