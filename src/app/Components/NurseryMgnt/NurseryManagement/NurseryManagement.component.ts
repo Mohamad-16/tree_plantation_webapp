@@ -516,6 +516,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
     }
     this.tempData.push(data);
     this.isSlideOverOpen = false;
+    this.getIndex = 0
     this.getNurseryList(this.getIndex, this.limit, this.searchValue, this.districtFilter, this.circleFilter, this.divisionFilter, this.rangeFilter);
   }
 
