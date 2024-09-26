@@ -112,8 +112,16 @@
                     variant="success"
                     textSize="xxl"
                     class="flex-row shrink-0 rounded text-white bg-lime-800 justify-center items-center self-stretch mt-2"
+                    [disable]="isLocked"
                   >
                   </HmButton>
+                  <div *ngIf="errorMessageLogin && !isLocked" class="text-red-500 mt-2">
+                    {{ errorMessageLogin }}
+                  </div>
+                  <span class="text-red-500 mt-2" *ngIf="isLocked">
+                    {{ errorMessageLogin}} <br>
+                    Account is Locked. Please wait {{ remainingTime }} seconds.
+                  </span>
                 </div>
               </form>
             </div>

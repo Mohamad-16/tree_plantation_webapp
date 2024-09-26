@@ -1,10 +1,11 @@
-import { Component, EventEmitter, Output } from "@angular/core";
+import { Component, EventEmitter, OnInit, Output } from "@angular/core";
 import { FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
 import { Router } from "@angular/router";
 import { AlertService } from "@app/Services/Common/alert.service";
 import { AuthService } from "@app/Services/Common/auth.service";
 import { ApiService } from "@app/api.service";
-
+import * as CryptoJS from 'crypto-js'; // Import CryptoJS
+import { environment } from 'environments/environment';
 
 
 @Component({
@@ -12,7 +13,7 @@ import { ApiService } from "@app/api.service";
   templateUrl: "./Login.component.html",
   styleUrls: ["./Login.component.css"],
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit{
 
   @Output() dashBoard = new EventEmitter<boolean>();
 
@@ -76,6 +77,9 @@ export class LoginComponent {
       { validators: this.passwordsMatchValidator }
     );
   }
+  ngOnInit() {
+    this.checkLockoutStatus(); // Check lockout status on initialization
+  }
 
   payloads: any = {
     index: 0,
@@ -99,42 +103,81 @@ export class LoginComponent {
       },
     ],
   };
+  
+  checkLockoutStatus() {
+    const lockoutData = localStorage.getItem('lockoutData');
+    if (lockoutData) {
+      const { isLocked, remainingTime } = JSON.parse(lockoutData);
+      this.isLocked = isLocked;
+      this.remainingTime = remainingTime;
 
-  //  login form
+      if (this.isLocked) {
+        this.startLockoutTimer(); // Start the timer if locked
+      }
+    }
+  }
+
+  startLockoutTimer() {
+    this.lockoutTimer = setInterval(() => {
+      this.remainingTime--;
+      if (this.remainingTime <= 0) {
+        clearInterval(this.lockoutTimer);
+        this.isLocked = false; // Unlock after specified time
+        this.loginAttempts = 0; // Reset attempts
+        this.errorMessageLogin = ""; // Clear the error message
+        localStorage.removeItem('lockoutData'); // Clear lockout data from local storage
+      }
+      // Update lockout data in local storage
+      localStorage.setItem('lockoutData', JSON.stringify({ isLocked: this.isLocked, remainingTime: this.remainingTime }));
+    }, 1000);
+  }
+
+  //  login form 
+  public loginAttempts: number = 0; // Track login attempts
+  public maxAttempts: number = 4; // Maximum allowed attempts
+  public isLocked: boolean = false; // Lock status
+  public lockoutTimer: any; // Timer reference
+  public remainingTime: number = 0; // Remaining time for lockout display
   async onSubmit(data: FormGroup) {
+    if (this.isLocked) {
+      this.errorMessageLogin;
+      return; // Prevent further attempts if locked
+    }
+
     if (data.valid) {
       const enteredEmail = data.value.username;
       const enteredPassword = data.value.password;
-      const payload1 = { emailId: enteredEmail, password: enteredPassword };
+
+      // Encrypt the password
+      const encryptedPassword = CryptoJS.AES.encrypt(enteredPassword, environment.securityKey).toString(); // New logic
+      const payload1 = { emailId: enteredEmail, password: encryptedPassword }; // Use encrypted password
+
       try {
         const response = await this.apiService.getlogin(payload1).toPromise();
-        if (response) {
-          this.authService.removeToken();
-          this.authService.removeUserData();
-          this.authService.storeUserData(response.adminsDetail)
-          this.authService.storeToken(response.token)
 
+        // Handle successful login response
+        this.authService.removeToken();
+        this.authService.removeUserData();
+        this.authService.storeUserData(response.adminsDetail);
+        this.authService.storeToken(response.token);
 
-          this.router.navigate(["/layout/dashboard"]); // Example navigation
+        this.router.navigate(["/layout/dashboard"]); // Example navigation
 
-          const messageType = "successNew"; // Example message type
-          const position = "topCenter"; // Example position
-          const message = "Login successful"; // Dynamic message
-          this.alertService.show(messageType, position, message, 5000);
-        } else {
-          this.errorMessageLogin =
-            "Invalid email or password. Please try again.";
-        }
+        const messageType = "successNew"; // Example message type
+        const position = "topCenter"; // Example position
+        const message = "Login successful"; // Dynamic message
+        this.alertService.show(messageType, position, message, 5000);
       } catch (error: any) {
-        console.error("An error occurred while logging in:", error);
-        // handle error
-        if (error.status === 401) {
-          // Unauthorized - Invalid email or password
-          this.errorMessageLogin =
-            "Invalid email or password. Please try again.";
+        if (error.error.statusCode === 429) {
+          // Handle the 429 error response
+          this.errorMessageLogin = error.error.message; // Get the error message from the response
+          this.remainingTime = Math.floor(error.error.reset / 1000); // Convert reset time from milliseconds to seconds
+          this.isLocked = true; // Lock the account
+          this.startLockoutTimer(); // Start the lockout timer
+          localStorage.setItem('lockoutData', JSON.stringify({ isLocked: this.isLocked, remainingTime: this.remainingTime })); // Store lockout data
         } else {
-          // Other server errors
-          this.passwordErrorLogin = "please enter the valid email or password";
+          
+          this.errorMessageLogin = error.error.message;
         }
       }
     } else {
@@ -143,7 +186,12 @@ export class LoginComponent {
       this.checkPasswordError();
     }
   }
-
+ 
+  ngOnDestroy() {
+    if (this.lockoutTimer) {
+      clearInterval(this.lockoutTimer); // Clear timer on component destroy
+    }
+  }
   // forget password form
   async onSubmit1(data1: FormGroup) {
     if (data1.valid) {
@@ -277,11 +325,6 @@ export class LoginComponent {
 
   //Forgetpassword-emailcheck function for password
   checkEmailError() {
-    if (this.errorMessageLogin) {
-      // If there's an error message from the server
-      this.emailErrorLogin = this.errorMessageLogin;
-    } else {
-      // Otherwise, check for form validation errors
       const emailControl = this.form.get("username");
       if (emailControl?.hasError("required")) {
         this.emailErrorLogin = "Email is required";
@@ -290,7 +333,6 @@ export class LoginComponent {
       } else {
         this.emailErrorLogin = "";
       }
-    }
   }
 
   //Forgetpassword-passwordcheck function for password
