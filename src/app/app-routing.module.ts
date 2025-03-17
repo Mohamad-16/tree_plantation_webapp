@@ -17,12 +17,22 @@ import { UserManagementAdminComponent } from './Components/UserMgnt/UserManageme
 import { UserManagementROComponent } from './Components/UserMgnt/UserManagementRO/UserManagementRO.component';
 import { UserManagementUserComponent } from './Components/UserMgnt/UserManagementUser/UserManagementUser.component';
 import { UserdetailsComponent } from './Components/UserMgnt/common/userdetails/userdetails.component';
+import { PolicyComponent } from './policy/policy.component';
+import { DeleteRequestComponent } from './delete-request/delete-request.component';
 
 
 const routes: Routes = [
      {
-         path: "login",
-         component: LoginComponent,
+          path: 'privacypolicy',
+          component: PolicyComponent,
+     },
+     {
+          path: 'delete',
+          component: DeleteRequestComponent,
+     },
+     {
+          path: "login",
+          component: LoginComponent,
      },
      {
           path: "layout",
@@ -31,7 +41,7 @@ const routes: Routes = [
           children: [
 
                {
-                    path: 'dashboard', component: DashboardComponent, 
+                    path: 'dashboard', component: DashboardComponent,
                     children: [
                     ]
                },
@@ -101,11 +111,11 @@ const routes: Routes = [
 
           ]
      },
- 
+
      { path: '', redirectTo: 'login', pathMatch: 'full' },
      { path: '**', redirectTo: 'login' }
- ]
- 
+]
+
 @NgModule({
      imports: [RouterModule.forRoot(routes)],
      exports: [RouterModule]

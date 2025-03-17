@@ -27,6 +27,8 @@ import { UserdetailsComponent } from "./Components/UserMgnt/common/userdetails/u
 import { HmLoader } from "./shared/HmLoader/HmLoader";
 import { DynamicMaxWidthDirective } from "./Directives/dynamic-max-width.directive";
 import { TokenInterceptorService } from "./Services/Common/Inerceptor/token-interceptor.service";
+import { PolicyComponent } from './policy/policy.component';
+import { DeleteRequestComponent } from './delete-request/delete-request.component';
 
 @NgModule({
   providers: [
@@ -57,6 +59,8 @@ import { TokenInterceptorService } from "./Services/Common/Inerceptor/token-inte
     SaplingDetailComponent,
     AdvanceSaplingDetailComponent,
     DynamicMaxWidthDirective,
+    PolicyComponent,
+    DeleteRequestComponent,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   bootstrap: [AppComponent],

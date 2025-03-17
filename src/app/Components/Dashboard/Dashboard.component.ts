@@ -1,66 +1,168 @@
 import { Component, OnInit } from "@angular/core";
 import { QueryParam } from "@app/Interface/QueryParams/query-param";
+import { RequestExecutedResponse } from "@app/Interface/RequestExecution/ro_dfo";
 import { AuthService } from "@app/Services/Common/auth.service";
 import { DashboardService } from "@app/Services/Dashboard/dashboard.service";
 import { SchemeService } from "@app/Services/Schemes/scheme.service";
 import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
 import { UserService } from "@app/Services/UsersMgnt/User/user.service";
+import { FormBuilder, FormGroup } from '@angular/forms';
 
 @Component({
   selector: "dashboard-component, DashboardComponent",
-  templateUrl:'./Dashboard.component.html',styleUrls: ['./Dashboard.component.css']})
+  templateUrl: './Dashboard.component.html', styleUrls: ['./Dashboard.component.css']
+})
 export class DashboardComponent implements OnInit {
-  dashBoardDetails : any;
-  schemesList:any;
-  totalUsers:any;
-  totalSchemes:any;
-  saplingsPlating:any;
-  districtData:string ="";
+  dashBoardDetails: any;
+  schemesList: any;
+  totalUsers: any;
+  totalSchemes: any;
+  saplingsPlanting: any;
+  ROCount: any;
+  saplingsPlantingByRO: any;
+  nurseryCount: any;
+  requestExecutedByRO: any;
+  requestExecutedByDFO: any;
+  districtData: string = "";
+  financialYear: string = "";
   loading: boolean = false;
+  queryOptionsForm: FormGroup;
+  roQueryForm: FormGroup;
+  dfoQueryForm: FormGroup;
+  financialYearList: any[] = [];
 
-  constructor(public dashboardService: DashboardService, 
-    private authService: AuthService, 
+  constructor(public dashboardService: DashboardService,
+    private authService: AuthService,
     private adminService: DfoService,
     private userService: UserService,
-    private schemeService: SchemeService
-    ){}
-  
+    private schemeService: SchemeService,
+    private fb: FormBuilder
+  ) {
+    this.queryOptionsForm = this.fb.group({
+      financialYear: ['']
+    });
+
+    // Generate financial year list
+    const currentYear = new Date().getFullYear();
+    const currentMonth = new Date().getMonth();
+    const startYear = currentMonth < 3 ? currentYear - 1 : currentYear;
+
+    // Set current financial year format
+    const currentFY = `${startYear}-${(startYear + 1).toString().slice(2)}`;
+
+    // Initialize form groups
+    this.roQueryForm = this.fb.group({
+      financialYear: [currentFY] // Set default value
+    });
+
+    this.dfoQueryForm = this.fb.group({
+      financialYear: [currentFY] // Set default value
+    });
+
+    // Generate financial year list with current year selected
+    for (let year = startYear - 1; year <= startYear + 1; year++) {
+      this.financialYearList.push({
+        key: `${year}-${(year + 1).toString().slice(2)}`,
+        value: `${year}-${(year + 1).toString().slice(2)}`,
+        selected: year === startYear // Mark current year as selected
+      });
+    }
+
+    // Store current financial year if not already stored
+    if (!this.authService.getStoredFinancialYear()) {
+      this.authService.storeFinancialYear(currentFY);
+    }
+  }
+
   async ngOnInit() {
     try {
-        await this.setDefault();
-        await this.getList();
-        await this.getScheme();
-        await this.getSapling();
-    } catch (error) {
-        console.error('Error in ngOnInit:', error);
-    }
-}
+      const storedFY = this.authService.getStoredFinancialYear();
 
-setDefault() {
-  return new Promise<void>((resolve, reject) => {
+      // Update form values with stored financial year
+      this.roQueryForm.patchValue({
+        financialYear: storedFY
+      }, { emitEvent: false });
+
+      this.dfoQueryForm.patchValue({
+        financialYear: storedFY
+      }, { emitEvent: false });
+
+      // Set component property
+      this.financialYear = storedFY;
+
+      await this.setDefault();
+      await this.loadDashboardData();
+    } catch (error) {
+      console.error('Error in ngOnInit:', error);
+    }
+  }
+
+  onSelectYear(event: any) {
+    const selectedYear = event.key;
+    this.authService.storeFinancialYear(selectedYear);
+    this.financialYear = selectedYear; // Update local financial year
+    this.loadDashboardData(); // Reload dashboard data with new financial year
+  }
+
+  // Separate handlers for RO and DFO year selection
+  onSelectROYear(event: any) {
+    const selectedYear = event.key;
+    this.getRequestRO();
+  }
+
+  onSelectDFOYear(event: any) {
+    const selectedYear = event.key;
+    this.getRequestDFO();
+  }
+
+  private async loadDashboardData() {
+    this.loading = true;
+    try {
+      await this.getList();
+      await this.getScheme();
+      await this.getSapling();
+      await this.getRequestRO();
+      await this.getRequestDFO();
+    } catch (error) {
+      console.error('Error loading dashboard data:', error);
+    } finally {
+      this.loading = false;
+    }
+  }
+
+  setDefault() {
+    return new Promise<void>((resolve, reject) => {
       this.districtData = "";
+      const storedFY = this.authService.getStoredFinancialYear();
+      this.financialYear = this.authService.getStoredFinancialYear();
+
+      // Update form control
+      this.queryOptionsForm.patchValue({
+        financialYear: storedFY
+      }, { emitEvent: false });
+
       const roleID = this.authService.getAdminRoleID();
       const adminID = this.authService.getAdminId();
       if (roleID != 3) {
-          this.adminService.getDFODetails(adminID).subscribe((data: any) => {
-              this.districtData = data.adminsDetail.workLocationDistrict;
-              resolve(); // Resolve when the district data is set
-          }, error => {
-              console.error('Error in setDefault:', error);
-              reject(error); // Reject if there's an error
-          });
+        this.adminService.getDFODetails(adminID).subscribe((data: any) => {
+          this.districtData = data.adminsDetail.workLocationDistrict;
+          resolve(); // Resolve when the district data is set
+        }, error => {
+          console.error('Error in setDefault:', error);
+          reject(error); // Reject if there's an error
+        });
       } else {
-          resolve(); // Resolve immediately if roleID is 3
+        resolve(); // Resolve immediately if roleID is 3
       }
-  });
-}
+    });
+  }
 
-  async getList(){
-    
+  async getList() {
+
     try {
 
       const userData = {
-        "searchBy":"",
+        "searchBy": "",
         "circle": "",
         "division": "",
         "ranges": "",
@@ -71,12 +173,18 @@ setDefault() {
         "sort": "DESC",
         "aggregator": "and",
         "filters": [
-            {
-                "tableName": "users",
-                "fieldName": "is_deleted",
-                "operator": "=",
-                "fieldValue": false
-            }
+          {
+            "tableName": "users",
+            "fieldName": "is_deleted",
+            "operator": "=",
+            "fieldValue": false
+          },
+          {
+            "tableName": "users",
+            "fieldName": "user_type_id",
+            "operator": "<=",
+            "fieldValue": 3
+          }
         ]
       }
       this.loading = true;
@@ -90,7 +198,7 @@ setDefault() {
           this.loading = false;
           // Handle error here
           console.error(error);
-          
+
         }
       );
     } catch (error) {
@@ -111,12 +219,12 @@ setDefault() {
         "sort": "desc",
         "aggregator": "and",
         "filters": [
-            {
-                "tableName": "schemes",
-                "fieldName": "isDeleted",
-                "operator": "=",
-                "fieldValue": false
-            }
+          {
+            "tableName": "schemes",
+            "fieldName": "isDeleted",
+            "operator": "=",
+            "fieldValue": false
+          }
         ]
       }  //  get data at total 
       this.loading = true;
@@ -130,41 +238,133 @@ setDefault() {
           this.loading = false;
           // Handle error here
           console.error(error);
-          
+
         }
       )
     } catch (error) {
       this.loading = false;
       console.error('Error total schemes list:', error);
     }
-    // this.saplingsPlating = 0;
+
     try {
-      const saplingData = {
-        "index": 0,
-        "limit": 1000
-      } 
       this.loading = true;
-      this.dashboardService.getSaplingPlanted().subscribe(
-        response => {
+      this.dashboardService.getSaplingPlanted("user").subscribe(
+        (response: any) => {
           this.loading = false;
-          // Handle successful response here
-          this.saplingsPlating = response.total;
+          if (response && response.total !== undefined) {
+            this.saplingsPlanting = response.total;
+          } else {
+            console.error('Invalid response format:', response);
+            this.saplingsPlanting = 0;
+          }
         },
         error => {
           this.loading = false;
-          // Handle error here
-          console.error(error);
-          
+          console.error('Error fetching sapling count:', error);
+          this.saplingsPlanting = 0;
         }
-      )
+      );
     } catch (error) {
       this.loading = false;
-      console.error('Error fetching sapling planting list:', error);
+      console.error('Error in sapling count try-catch:', error);
+      this.saplingsPlanting = 0;
     }
 
+    try {
+      const ROCount = {
+        "roleTypeId": 2,
+        "index": 0,
+        "limit": 10,
+        "searchBy": "",
+        "circle": "",
+        "division": "",
+      }
+      this.loading = true;
+      this.dashboardService.getROCount(ROCount).subscribe(
+        (response: any) => {
+          this.loading = false;
+          if (response && response.total !== undefined) {
+            this.ROCount = response.total;
+          } else {
+            console.error('Invalid response format:', response);
+            this.ROCount = 0;
+          }
+        },
+        error => {
+          this.loading = false;
+          console.error('Error fetching sapling count:', error);
+          this.ROCount = 0;
+        }
+      );
+    } catch (error) {
+      this.loading = false;
+      console.error('Error in sapling count try-catch:', error);
+      this.ROCount = 0;
+    }
+
+    try {
+      const nurserylist = {
+        index: 0,
+        limit: 10,
+        orderByTable: "nurseries",
+        orderByField: "nurseryId",
+        sort: "desc",
+        searchBy: "",
+        district: "",
+        circle: "",
+        division: "",
+        ranges: ""
+      };
+
+      this.loading = true;
+      this.dashboardService.getNurseryCount(nurserylist).subscribe(
+        (response: any) => {
+          this.loading = false;
+          if (response && response.total !== undefined) {
+            this.nurseryCount = response.total;
+          } else {
+            console.error('Invalid response format:', response);
+            this.nurseryCount = 0;
+          }
+        },
+        error => {
+          this.loading = false;
+          console.error('Error fetching sapling count:', error);
+          this.nurseryCount = 0;
+        }
+      );
+    } catch (error) {
+      this.loading = false;
+      console.error('Error in sapling count try-catch:', error);
+      this.nurseryCount = 0;
+    }
+
+    try {
+      this.loading = true;
+      this.dashboardService.getSaplingPlantedByRO("ro").subscribe(
+        (response: any) => {
+          this.loading = false;
+          if (response && response.total !== undefined) {
+            this.saplingsPlantingByRO = response.total;
+          } else {
+            console.error('Invalid response format:', response);
+            this.saplingsPlantingByRO = 0;
+          }
+        },
+        error => {
+          this.loading = false;
+          console.error('Error fetching sapling count:', error);
+          this.saplingsPlantingByRO = 0;
+        }
+      );
+    } catch (error) {
+      this.loading = false;
+      console.error('Error in sapling count try-catch:', error);
+      this.saplingsPlantingByRO = 0;
+    }
   }
 
-  async getScheme(){
+  async getScheme() {
     try {
       this.loading = true;
       this.dashboardService.getUpcomingschemes(this.districtData).subscribe(
@@ -177,7 +377,7 @@ setDefault() {
           // Handle error here
           console.error(error);
           this.loading = false;
-          
+
         }
       )
     } catch (error) {
@@ -186,13 +386,13 @@ setDefault() {
     }
   }
 
-  async getSapling(){
+  async getSapling() {
     try {
       this.loading = true;
       this.dashboardService.getSaplingRequest(this.districtData).subscribe(
         response => {
           // Handle successful response here
-          this.schemesList = response;         
+          this.schemesList = response;
           this.loading = false;
         },
         error => {
@@ -204,6 +404,93 @@ setDefault() {
     } catch (error) {
       this.loading = false;
       console.error('Error fetching schemes list:', error);
+    }
+  }
+
+  async getRequestRO() {
+    try {
+      const currentFinancialYear = this.roQueryForm.get('financialYear')?.value;
+      const requestParams = {
+        roleId: 2,
+        financialYear: currentFinancialYear || this.authService.getStoredFinancialYear(),
+      };
+
+      this.loading = true;
+      this.dashboardService.getRequestExecutedByRO(requestParams).subscribe({
+        next: (response: RequestExecutedResponse) => {
+          if (response && response.executedStatusList) {
+            this.requestExecutedByRO = {
+              total: response.executedStatusList.length,
+              requestsList: response.executedStatusList
+            };
+          } else {
+            console.error('Invalid response format:', response);
+            this.requestExecutedByRO = {
+              total: 0,
+              requestsList: []
+            };
+          }
+          this.loading = false;
+        },
+        error: (error) => {
+          console.error('Error fetching RO execution data:', error);
+          this.requestExecutedByRO = {
+            total: 0,
+            requestsList: []
+          };
+          this.loading = false;
+        }
+      });
+    } catch (error) {
+      this.loading = false;
+      console.error('Error in getRequestRO:', error);
+      this.requestExecutedByRO = {
+        total: 0,
+        requestsList: []
+      };
+    }
+  }
+
+  async getRequestDFO() {
+    try {
+      const currentFinancialYear = this.dfoQueryForm.get('financialYear')?.value;
+      const requestParams = {
+        roleId: 1,
+        financialYear: currentFinancialYear || this.authService.getStoredFinancialYear(),
+      };
+      this.loading = true;
+      this.dashboardService.getRequestExecutedByDFO(requestParams).subscribe({
+        next: (response: RequestExecutedResponse) => {
+          if (response && response.executedStatusList) {
+            this.requestExecutedByDFO = {
+              total: response.executedStatusList.length,
+              requestsList: response.executedStatusList
+            };
+          } else {
+            console.error('Invalid response format:', response);
+            this.requestExecutedByDFO = {
+              total: 0,
+              requestsList: []
+            };
+          }
+          this.loading = false;
+        },
+        error: (error) => {
+          console.error('Error fetching DFO execution data:', error);
+          this.requestExecutedByDFO = {
+            total: 0,
+            requestsList: []
+          };
+          this.loading = false;
+        }
+      });
+    } catch (error) {
+      this.loading = false;
+      console.error('Error in getRequestDFO:', error);
+      this.requestExecutedByDFO = {
+        total: 0,
+        requestsList: []
+      };
     }
   }
 }

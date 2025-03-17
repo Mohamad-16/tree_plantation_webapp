@@ -7,11 +7,14 @@ import { environment } from 'environments/environment';
 @Injectable({
   providedIn: 'root'
 })
+
+
 export class DashboardService {
-  token:string="";
+
+  token: string = "";
   apiUrl = environment.baseApiUrl;
 
-  constructor(private http:HttpClient, private authservice: AuthService) {
+  constructor(private http: HttpClient, private authservice: AuthService) {
     this.token = this.authservice.getAdminToken()
   }
 
@@ -22,20 +25,6 @@ export class DashboardService {
     });
 
     return this.http.post<any>(this.apiUrl + "users/list", body, { headers })
-      .pipe(
-        catchError(error => {
-          return throwError(error);
-        })
-      );
-  }
-
-  getSaplingRequest(district: string): Observable<any> {
-    const headers = new HttpHeaders({
-      "content-type": "application/json",
-      Authorization: `Bearer ${this.token}`,
-    });
-
-    return this.http.get<any>(`${this.apiUrl}webAdmin/monthRequestList?district=${district}`, { headers })
       .pipe(
         catchError(error => {
           return throwError(error);
@@ -57,13 +46,61 @@ export class DashboardService {
       );
   }
 
-  getSaplingPlanted(): Observable<any> {
+  getSaplingPlanted(params: string): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    // console.log("ro params:", params);
+    return this.http.get<any>(`${this.apiUrl}webAdmin/plantingCont?planting_type=${params}`, { headers })
+      .pipe(
+        catchError(error => {
+          return throwError(error);
+        })
+      );
+  }
+
+  getROCount(params: any): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
 
-    return this.http.get<any>(this.apiUrl + "webAdmin/plantingCont", { headers })
+    // Convert params object to query string
+    const queryParams = Object.keys(params)
+      .map(key => `${key}=${params[key]}`)
+      .join('&');
+    console.log("Query Params RO count: ", queryParams)
+
+    return this.http.get<any>(`${this.apiUrl}webAdmin/listAdmin?${queryParams}`, { headers })
+      .pipe(
+        catchError(error => {
+          return throwError(error);
+        })
+      );
+  }
+
+  getNurseryCount(body: any): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    return this.http.post<any>(this.apiUrl + "webAdmin/nurseryList", body, { headers })
+      .pipe(
+        catchError(error => {
+          return throwError(error);
+        })
+      );
+  }
+
+  getSaplingPlantedByRO(params: string): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    return this.http.get<any>(`${this.apiUrl}webAdmin/plantingCont?planting_type=${params}`, { headers })
       .pipe(
         catchError(error => {
           return throwError(error);
@@ -85,4 +122,59 @@ export class DashboardService {
       );
   }
 
+  getSaplingRequest(district: string): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    return this.http.get<any>(`${this.apiUrl}webAdmin/monthRequestList?district=${district}`, { headers })
+      .pipe(
+        catchError(error => {
+          return throwError(error);
+        })
+      );
+  }
+
+  getRequestExecutedByRO(params: any): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    // Convert params object to query string
+    const queryParams = Object.keys(params)
+      .map(key => `${key}=${params[key]}`)
+      .join('&');
+    console.log("Query Params request executed by RO: ", queryParams)
+
+    return this.http.get<any>(`${this.apiUrl}webAdmin/executedStatus?${queryParams}`, { headers })
+      .pipe(
+        catchError(error => {
+          return throwError(error);
+        })
+      );
+  }
+
+  getRequestExecutedByDFO(params: any): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+
+    // Convert params object to query string
+    const queryParams = Object.keys(params)
+      .map(key => `${key}=${params[key]}`)
+      .join('&');
+    console.log("Query Params request executed by DFO: ", queryParams)
+
+    return this.http.get<any>(`${this.apiUrl}webAdmin/executedStatus?${queryParams}`, { headers })
+      .pipe(
+        catchError(error => {
+          return throwError(error);
+        })
+      );
+  }
+
 }
+

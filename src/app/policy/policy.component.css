@@ -1,0 +1,16 @@
+.container {
+    max-width: 800px;
+}
+
+h1 {
+    color: #5C7285;
+}
+
+h2 {
+    margin-top: 20px;
+    color: #5C7285;
+}
+
+ul {
+    margin-left: 20px;
+}

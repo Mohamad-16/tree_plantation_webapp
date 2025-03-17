@@ -19,7 +19,7 @@ import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
 import { AlertService } from "@app/Services/Common/alert.service";
 import * as XLSX from 'xlsx';
 import { saveAs } from 'file-saver';
-import { FormBuilder, FormGroup } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { district } from "@app/Interface/Ro/district";
 
 @Component({
@@ -27,7 +27,7 @@ import { district } from "@app/Interface/Ro/district";
   templateUrl: "./SaplingManagement.component.html",
   styleUrls: ["./SaplingManagement.component.css"],
 })
-export class SaplingManagementComponent {
+export class SaplingManagementComponent implements OnInit {
   adminId: number = 0;
   roleId: number = 0;
 
@@ -157,55 +157,76 @@ export class SaplingManagementComponent {
     ],
     financialYear: ''
   };
-  queryOptionsForm!: FormGroup;
+  queryOptionsForm: FormGroup = this.fb.group({
+    financialYear: ['']
+  });
+
+  // Add getter for the form control
+  get financialYearControl(): FormControl {
+    return this.queryOptionsForm.get('financialYear') as FormControl;
+  }
   districts: district | null = null;
+  currentFinancialYear: string = '';
 
   constructor(
     private saplingService: SaplingServiceService,
     private authService: AuthService,
+    private fb: FormBuilder,
     private router: Router,
     private cdr: ChangeDetectorRef,
     private masterDataService: MasterDataApiService,
     private adminService: DfoService,
-    private alertService: AlertService,
-    private fb: FormBuilder
+    private alertService: AlertService
   ) {
     this.queryOptionsForm = this.fb.group({
-      financialYear: [''] // Initialize with empty string or default value if needed
+      financialYear: ['']
+    });
+
+    // Get current FY once and store it
+    this.currentFinancialYear = this.authService.getCurrentFinancialYear();
+    console.log("currentFinancialYear ", this.currentFinancialYear);
+
+    // Initialize queryOptions with current FY
+    this.queryOptions.financialYear = this.currentFinancialYear;
+
+    // Set the form value immediately
+    this.queryOptionsForm.patchValue({
+      financialYear: this.currentFinancialYear
     });
   }
 
-
-  ngOnInit(event: any) {
+  ngOnInit() {
     this.tabRoleId = 2;
     this.executedStatus = "Pending";
     this.columnlist = this.getDefaultColumnList();
     this.adminId = this.authService.getAdminId();
     this.roleId = this.authService.getAdminRoleID();
     this.isExport = this.roleId !== 3;
+
+    // Ensure financial year is set before loading data
+    this.queryOptions.financialYear = this.currentFinancialYear;
+    this.queryOptionsForm.get('financialYear')?.setValue(this.currentFinancialYear);
+
     if (this.roleId !== 3) {
-      this.getAdminDetails();
+      this.getAdminDetails().then(() => {
+        this.loadTableData();
+      });
     } else {
       this.districtListSapling();
+      this.loadTableData();
     }
+
     const tab = this.saplingService.getTabName();
     if (tab != null && this.saplingService.getTabDetails()) {
       this.tabList.forEach((tabItem) => {
         if (tabItem.name === tab) {
           tabItem.current = true;
-
         } else {
           tabItem.current = false;
         }
       });
-      this.tabChange({ name: tab })
+      this.tabChange({ name: tab });
     }
-    else {
-      this.loadTableData();
-
-
-    }
-
   }
 
   // Function to get default column list
@@ -673,13 +694,26 @@ export class SaplingManagementComponent {
   }
 
   onSelectYear(selectedYear: any) {
-    // Update the form control value
+    if (!selectedYear || !selectedYear.value) return;
+
+    // Update all financial year references
+    this.currentFinancialYear = selectedYear.value;
+    this.queryOptions.financialYear = selectedYear.value;
     this.queryOptionsForm.get('financialYear')?.setValue(selectedYear.value);
-    // Now call the function to load table data with the updated queryOptions
+
+    // Force change detection
+    this.cdr.detectChanges();
+
+    // Reload data with new financial year
     this.loadTableData(true);
   }
 
   loadTableData(event = false) {
+    // Ensure financial year is always set
+    if (!this.queryOptions.financialYear) {
+      this.queryOptions.financialYear = this.currentFinancialYear;
+    }
+
     this.queryOptions.limit = this.limit;
     this.queryOptions.index = this.index;
     this.queryOptions.roleId = this.tabRoleId;
@@ -690,14 +724,12 @@ export class SaplingManagementComponent {
     this.queryOptions.ranges = this.rangeFilter;
     this.queryOptions.filters[0].fieldValue = this.executedStatus;
     this.queryOptions.filters[2].fieldValue = this.autoApprove;
-    this.queryOptions.financialYear = this.queryOptionsForm?.value?.financialYear;
 
     this.loading = true;
     this.saplingService.getSaplingRequestTableData(this.queryOptions).subscribe(
       (response: any) => {
         this.loading = false;
         if (response && response.saplingRequestsList) {
-
           this.dataList = response.saplingRequestsList.map((item: any) => {
             const eventStartDate = new Date(item.eventStartDate);
             const formattedStartDate = eventStartDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
@@ -705,16 +737,18 @@ export class SaplingManagementComponent {
           });
           this.total = response.total;
 
-          if (!event) {
-            this.financialYearList = response.financialYearList.map((item: any) => ({ key: item.financial_year, value: item.financial_year }));
-            const temp = this.financialYearList.find(item => {
-              return item.key === this.queryOptions.financialYear;
-            })
-            this.queryOptionsForm.get('financialYear')?.setValue(temp?.key);
+          // Update financial year list only if not already set
+          if (!event && (!this.financialYearList || this.financialYearList.length === 0)) {
+            this.financialYearList = response.financialYearList.map((item: any) => ({
+              key: item.financial_year,
+              value: item.financial_year
+            }));
           }
+
+          // Always ensure the form control has the current value
+          this.queryOptionsForm.get('financialYear')?.setValue(this.currentFinancialYear);
+
           this.cdr.detectChanges();
-        } else {
-          console.error("Invalid response format");
         }
       },
       (error: any) => {
@@ -1044,156 +1078,70 @@ export class SaplingManagementComponent {
 
   tabChange(event: any) {
     this.tabName = event.name;
+
+    // Store current financial year
+    const currentFY = this.currentFinancialYear;
+
     switch (event.name) {
       case "RO Request":
-        this.executedStatus = "Pending";
-        this.index = 0;
-        this.limit = 10;
+        this.resetTabValues();
         this.tabRoleId = 2;
-        this.autoApprove = false;
-        this.searchBy = "";
-        if (this.roleId == 3) {
-          this.districtFilter = "";
-          this.circleFilter = "";
-          this.divisionFilter = "";
-          this.rangeFilter = "";
-        }
-        this.columnlist = this.getDefaultColumnList(); // column list for 'Request' tab
-        this.loadTableData();
-        this.isSlideOverOpen = false;
-        this.cdr.detectChanges();
-
+        this.columnlist = this.getDefaultColumnList();
         break;
       case "DFO Request":
-        this.executedStatus = "Pending";
-        this.index = 0;
-        this.limit = 10;
+        this.resetTabValues();
         this.tabRoleId = 1;
-        this.autoApprove = false;
-        this.searchBy = "";
-        if (this.roleId == 3) {
-          this.districtFilter = "";
-          this.circleFilter = "";
-          this.divisionFilter = "";
-          this.rangeFilter = "";
-        }
-        this.columnlist = this.getDefaultColumnListDFO(); // column list for 'Request' tab
-        this.loadTableData();
-        this.isSlideOverOpen = false;
-        this.cdr.detectChanges();
-
+        this.columnlist = this.getDefaultColumnListDFO();
         break;
       case "Transfer to RO":
+        this.resetTabValues();
         this.executedStatus = "Transferred to RO";
-        this.index = 0;
-        this.limit = 10;
-        this.tabRoleId = 0;
-        this.autoApprove = false;
-        this.searchBy = "";
-        if (this.roleId == 3) {
-          this.districtFilter = "";
-          this.circleFilter = "";
-          this.divisionFilter = "";
-          this.rangeFilter = "";
-        }
-        this.columnlist = this.getDefaultColumn(); // column list for 'Transfer to Ro' tab
-        this.loadTableData();
-        this.isSlideOverOpen = false;
-        this.cdr.detectChanges();
-
+        this.columnlist = this.getDefaultColumn();
         break;
       case "Approved":
+        this.resetTabValues();
         this.executedStatus = "Approved";
-        this.index = 0;
-        this.limit = 10;
-        this.tabRoleId = 0;
-        this.autoApprove = false;
-        this.searchBy = "";
-        if (this.roleId == 3) {
-          this.districtFilter = "";
-          this.circleFilter = "";
-          this.divisionFilter = "";
-          this.rangeFilter = "";
-        }
-        this.columnlist = this.getApprovedColumnList(); //column list for 'Approved' tab
-        this.loadTableData();
-        this.isSlideOverOpen = false;
-        this.cdr.detectChanges();
-
+        this.columnlist = this.getApprovedColumnList();
         break;
       case "Rejected":
+        this.resetTabValues();
         this.executedStatus = "Rejected";
-        this.index = 0;
-        this.limit = 10;
-        this.tabRoleId = 0;
-        this.autoApprove = false;
-        this.searchBy = "";
-        if (this.roleId == 3) {
-          this.districtFilter = "";
-          this.circleFilter = "";
-          this.divisionFilter = "";
-          this.rangeFilter = "";
-        }
-        this.columnlist = this.getRejectedColumnList(); //column list for 'Rejected' tab
-        this.loadTableData();
-        this.isSlideOverOpen = false;
-        this.cdr.detectChanges();
-
+        this.columnlist = this.getRejectedColumnList();
         break;
       case "Auto Approved":
+        this.resetTabValues();
         this.executedStatus = "Approved";
-        this.index = 0;
-        this.index = 0;
-        this.limit = 10;
-        this.tabRoleId = 0;
         this.autoApprove = true;
-        this.searchBy = "";
-        if (this.roleId == 3) {
-          this.districtFilter = "";
-          this.circleFilter = "";
-          this.divisionFilter = "";
-          this.rangeFilter = "";
-        }
-        this.columnlist = this.getDefaultColumn(); // column list for 'Auto Approved' tab
-        this.loadTableData();
-        this.isSlideOverOpen = false;
-        this.cdr.detectChanges();
-        break;
-      default:
+        this.columnlist = this.getDefaultColumn();
         break;
     }
+
+    // Restore financial year and ensure it's set everywhere
+    this.currentFinancialYear = currentFY;
+    this.queryOptions.financialYear = currentFY;
+    this.queryOptionsForm.get('financialYear')?.setValue(currentFY);
+
+    this.loadTableData();
+    this.isSlideOverOpen = false;
+    this.cdr.detectChanges();
   }
 
-  // handleRowCheckboxChange(selectedRowIds: any[], checked: boolean): void {
-  //   const updatedSelectedRowIds: number[] = []; // Temporary array to store updated row IDs
+  // Add helper method to reset tab values
+  private resetTabValues() {
+    this.executedStatus = "Pending";
+    this.index = 0;
+    this.limit = 10;
+    this.tabRoleId = 0;
+    this.autoApprove = false;
+    this.searchBy = "";
 
-  //   // Convert all row IDs to numbers
-  //   selectedRowIds.forEach(rowId => {
-  //     const numericRowId = Number(rowId);
-  //     if (!isNaN(numericRowId)) { // Ensure it's a valid number
-  //       updatedSelectedRowIds.push(numericRowId);
-  //     }
-  //   });
-
-  //   // Perform operations on updatedSelectedRowIds array
-  //   updatedSelectedRowIds.forEach(rowId => {
-  //     if (checked) {
-  //       if (!this.selectedRowIds.includes(rowId)) {
-  //         this.selectedRowIds.push(rowId);
-  //       }
-  //     } else {
-  //       const index = this.selectedRowIds.indexOf(rowId);
-  //       if (index !== -1) {
-  //         this.selectedRowIds.splice(index, 1);
-  //       }
-  //     }
-  //   });
-
-  //   if (selectedRowIds.length === 0) {
-  //     this.selectedRowIds = [];
-  //   }
-  //   this.updateSelectedCount();
-  // }
+    if (this.roleId == 3) {
+      this.districtFilter = "";
+      this.circleFilter = "";
+      this.divisionFilter = "";
+      this.rangeFilter = "";
+    }
+  }
 
   onSelectAllItem(isChecked: any) {
     if (isChecked) {

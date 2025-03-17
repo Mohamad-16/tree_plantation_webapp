@@ -16,7 +16,7 @@ export class AuthService {
   isLoggedIn: boolean = false;
   adminId: string = "";
 
-  constructor() {}
+  constructor() { }
 
   storeUserData(data: any) {
     const adminsDetail = {
@@ -138,5 +138,44 @@ export class AuthService {
 
   notifyDataUpdated() {
     this.dataUpdatedSource.next();
+  }
+
+  getCurrentFinancialYear(): string {
+    const today = new Date();
+    const month = today.getMonth() + 1;
+    const year = today.getFullYear();
+
+    // If current month is before April (start of FY), use previous year as start
+    if (month < 4) {
+      return `${year - 1}-${year}`;
+    } else {
+      return `${year}-${year + 1}`;
+    }
+  }
+
+  getFinancialYear(): string {
+    return this.getCurrentFinancialYear();
+  }
+
+  storeFinancialYear(financialYear: string) {
+    const encryptedFinancialYear = CryptoJS.AES.encrypt(
+      financialYear,
+      this.encryptionKey
+    ).toString();
+
+    localStorage.setItem('financialYear', encryptedFinancialYear);
+  }
+
+  getStoredFinancialYear(): string {
+    const encryptedFinancialYear = localStorage.getItem('financialYear');
+
+    if (encryptedFinancialYear) {
+      const bytes = CryptoJS.AES.decrypt(encryptedFinancialYear, this.encryptionKey);
+      return bytes.toString(CryptoJS.enc.Utf8);
+    }
+
+    const currentFY = this.getCurrentFinancialYear();
+    this.storeFinancialYear(currentFY);
+    return currentFY;
   }
 }

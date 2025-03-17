@@ -26,7 +26,8 @@
                     class="flex justify-between items-center max-lg:pl-0 max-xl:px-0 px-3 pb-1">
                     <HmDropdown label="" placeHolder="Select Years" class="w-[200px] max-xl:w-auto text-gray-500"
                       [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="financialYearList"
-                      formControlName="financialYear" (onSelect)="onSelectYear($event)"></HmDropdown>
+                      formControlName="financialYear" (onSelect)="onSelectYear($event)">
+                    </HmDropdown>
                   </form>
                 </div>
                 <div class="flex flex-row items-center max-xl:py-1 max-xl:justify-between max-xl:w-full">

@@ -1,7 +1,7 @@
 <div
   class="flex flex-col lt-sm:h-fit shrink-0 justify-start items-start bg-gray-50 bg-[#f9fafcff] w-[100%] relative min-h-[619px]">
   <div
-    class="gap-[21px] flex flex-row max-lg:flex-col w-[100%] min-h-[152px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[12px] pb-[12px]">
+    class="grid grid-cols-3 gap-[21px] max-lg:grid-cols-2 max-md:grid-cols-1 w-full max-lg:flex-col min-h-[152px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[12px] pb-[12px]">
     <div
       class="gap-[24px] flex flex-row w-[100%] h-[128px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-center grow basis-0 pl-[20px] pr-[20px] pt-[15px] pb-[15px] bg-white bg-[#ffffffff] shadow-[0px_1px_2px_0px_#1018280c] border-gray-200 border-[1px]">
       <div
@@ -15,7 +15,8 @@
           {{totalUsers}}
         </span>
       </div>
-      <HmFeaturedIcon class="shrink-0 justify-start items-start pointer-events-none" icon="i-[hm--userscheck]" size="lg" variant="Success">
+      <HmFeaturedIcon class="shrink-0 justify-start items-start pointer-events-none" icon="i-[hm--userscheck]" size="lg"
+        variant="Success">
       </HmFeaturedIcon>
     </div>
     <div
@@ -31,8 +32,8 @@
           {{totalSchemes}}
         </span>
       </div>
-      <HmFeaturedIcon class="shrink-0 justify-start items-start pointer-events-none" icon="i-[hm--announcement01]" size="lg"
-        variant="Warning"></HmFeaturedIcon>
+      <HmFeaturedIcon class="shrink-0 justify-start items-start pointer-events-none" icon="i-[hm--announcement01]"
+        size="lg" variant="Warning"></HmFeaturedIcon>
     </div>
     <div
       class="gap-[24px] flex flex-row w-[100%] h-[128px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-center grow basis-0 pl-[20px] pr-[20px] pt-[15px] pb-[15px] bg-white bg-[#ffffffff] shadow-[0px_1px_2px_0px_#1018280c] border-gray-200 border-[1px]">
@@ -44,7 +45,7 @@
         </span>
         <span
           class="w-[100%] min-h-[44px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-4xl text-left font-semibold font-inter text-[36px] leading-[43.568180084228516px]">
-          {{saplingsPlating}}
+          {{saplingsPlanting || 0}}
         </span>
       </div>
       <!-- <span class="shrink-0 justify-start items-start rounded-full bg-cyan-500 p-4">
@@ -60,175 +61,416 @@
           </defs>
           </svg>
       </span> -->
-      <HmFeaturedIcon class="shrink-0 justify-start items-start pointer-events-none" icon="i-[hm--saplingplant]" size="lg"
-        variant="Primary"></HmFeaturedIcon>
+      <HmFeaturedIcon class="shrink-0 justify-start items-start pointer-events-none" icon="i-[hm--saplingplant]"
+        size="lg" variant="Primary"></HmFeaturedIcon>
+    </div>
+    <div
+      class="gap-[24px] flex flex-row w-[100%] h-[128px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-center grow basis-0 pl-[20px] pr-[20px] pt-[15px] pb-[15px] bg-white bg-[#ffffffff] shadow-[0px_1px_2px_0px_#1018280c] border-gray-200 border-[1px]">
+      <div
+        class="gap-[15px] flex flex-col w-[100%] min-h-[98px] lt-sm:h-fit shrink-0 justify-start items-center grow basis-0 pt-[10px] pb-[10px]">
+        <span
+          class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-md text-left font-medium font-inter text-[16px] leading-[19.363636016845703px]">
+          Total RO
+        </span>
+        <span
+          class="w-[100%] min-h-[44px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-4xl text-left font-semibold font-inter text-[36px] leading-[43.568180084228516px]">
+          {{ROCount}}
+        </span>
+      </div>
+      <HmFeaturedIcon class="shrink-0 justify-start items-start pointer-events-none" icon="i-[hm--announcement01]"
+        size="lg" variant="Warning"></HmFeaturedIcon>
+    </div>
+    <div
+      class="gap-[24px] flex flex-row w-[100%] h-[128px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-center grow basis-0 pl-[20px] pr-[20px] pt-[15px] pb-[15px] bg-white bg-[#ffffffff] shadow-[0px_1px_2px_0px_#1018280c] border-gray-200 border-[1px]">
+      <div
+        class="gap-[15px] flex flex-col w-[100%] min-h-[98px] lt-sm:h-fit shrink-0 justify-start items-center grow basis-0 pt-[10px] pb-[10px]">
+        <span
+          class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-md text-left font-medium font-inter text-[16px] leading-[19.363636016845703px]">
+          Total Nurseries
+        </span>
+        <span
+          class="w-[100%] min-h-[44px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-4xl text-left font-semibold font-inter text-[36px] leading-[43.568180084228516px]">
+          {{nurseryCount || 0}}
+        </span>
+      </div>
+      <HmFeaturedIcon class="shrink-0 justify-start items-start pointer-events-none" icon="i-[hm--announcement01]"
+        size="lg" variant="Warning"></HmFeaturedIcon>
+    </div>
+    <div
+      class="gap-[24px] flex flex-row w-[100%] h-[128px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-center grow basis-0 pl-[20px] pr-[20px] pt-[15px] pb-[15px] bg-white bg-[#ffffffff] shadow-[0px_1px_2px_0px_#1018280c] border-gray-200 border-[1px]">
+      <div
+        class="gap-[15px] flex flex-col w-[100%] min-h-[98px] lt-sm:h-fit shrink-0 justify-start items-center grow basis-0 pt-[10px] pb-[10px]">
+        <span
+          class="w-[100%] min-h-[19px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-md text-left font-medium font-inter text-[16px] leading-[19.363636016845703px]">
+          Saplings Planted by RO
+        </span>
+        <span
+          class="w-[100%] min-h-[44px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-4xl text-left font-semibold font-inter text-[36px] leading-[43.568180084228516px]">
+          {{saplingsPlantingByRO || 0}}
+        </span>
+      </div>
+      <HmFeaturedIcon class="shrink-0 justify-start items-start pointer-events-none" icon="i-[hm--announcement01]"
+        size="lg" variant="Warning"></HmFeaturedIcon>
     </div>
   </div>
 
+  <!-- Main Container -->
   <div
-    class="gap-[12px] flex flex-row max-lg:flex-col max-lg:h-screen w-[100%] h-auto lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[12px] pb-[12px] bg-white bg-[#ffffffff]">
-    <div
-      class="overflow-auto flex flex-col w-[100%] h-[588px] lt-sm:h-fit shrink-0 rounded-[11px] justify-start items-start grow basis-0 bg-[#ffffffff] border-gray-200 border-[1px]">
+    class="gap-[12px] flex flex-col w-[100%] h-auto lt-sm:h-fit shrink-0 justify-start items-start self-stretch pl-[24px] pr-[24px] pt-[12px] pb-[12px] bg-white bg-[#ffffffff]">
+
+    <!-- First Row - Upcoming Schemes and Sapling Request -->
+    <div class="grid grid-cols-2 gap-4 w-full max-lg:grid-cols-1">
+      <!-- Upcoming Schemes Card -->
       <div
-        class="gap-[20px] flex flex-row w-[100%] h-[83px] lt-sm:h-fit rounded-tl-[4px] rounded-tr-[4px] shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] border-gray-200 border-b-[1px]">
-        <div class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0">
-          <div
-            class="gap-[8px] flex flex-row w-[100%] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
+        class="overflow-auto flex flex-col w-[100%] h-[588px] lt-sm:h-fit shrink-0 rounded-[11px] justify-start items-start grow basis-0 bg-[#ffffffff] border-gray-200 border-[1px]">
+        <div
+          class="gap-[20px] flex flex-row w-[100%] h-[83px] lt-sm:h-fit rounded-tl-[4px] rounded-tr-[4px] shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] border-gray-200 border-b-[1px]">
+          <div class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0">
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
+              <span
+                class="min-w-[143px] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-lg text-left font-semibold font-inter text-[18px] leading-[21.784090042114258px]">
+                Upcoming Schemes
+              </span>
+              <HmBadge text="{{dashBoardDetails && dashBoardDetails.total}} Schemes" size="sm" icon="false"
+                variant="primary" class="flex-row shrink-0 justify-center items-center"></HmBadge>
+            </div>
             <span
-              class="min-w-[143px] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-lg text-left font-semibold font-inter text-[18px] leading-[21.784090042114258px]">
-              Upcoming Schemes
+              class="w-[100%] h-[17px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-600 text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px]">
+              Schemes list for this Month
             </span>
-            <HmBadge text="{{dashBoardDetails && dashBoardDetails.total}} Schemes" size="sm" icon="false" variant="primary"
-              class="flex-row shrink-0 justify-center items-center"></HmBadge>
           </div>
-          <span
-            class="w-[100%] h-[17px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-600 text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px]">
-            Schemes list for this Month
-          </span>
         </div>
 
-      </div>
 
-
-      <div class="flex flex-row w-[100%] min-h-[360px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-        <div class="w-[100%] h-[360px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 box-border">
-          <div
-            class="flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start bg-white bg-[#ffffffff]"
-            *ngFor=" let upcommingEvent of dashBoardDetails?.schemesList; index as i">
+        <div class="flex flex-row w-[100%] min-h-[360px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+          <div class="w-[100%] h-[360px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 box-border">
             <div
-              class="flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+              class="flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start bg-white bg-[#ffffffff]"
+              *ngFor=" let upcommingEvent of dashBoardDetails?.schemesList; index as i">
               <div
-                class="flex flex-row w-[100%] h-[72px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[16px] pb-[16px] border-gray-200 border-b-[1px]">
+                class="flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                 <div
-                  class="gap-[5px] flex flex-col min-w-[370px] min-h-[39px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-                  <span
-                    class="min-w-[159px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#101828] text-sm text-left font-medium font-inter text-[14px] leading-[16.94318199157715px]">
-                    {{upcommingEvent.schemeName}}
-                  </span>
+                  class="flex flex-row w-[100%] h-[72px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[16px] pb-[16px] border-gray-200 border-b-[1px]">
                   <div
-                    class="gap-[14px] flex flex-row min-w-[370px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start">
-                    <div
-                      class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
-                      <span
-                        class="min-w-[90px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#475467] text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px]">
-                        {{upcommingEvent.schemeStartDate| date: 'dd MMM yyyy'}}
-                      </span>
-                      <div *ngIf="upcommingEvent"
-                        class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
-                      </div>
-                    </div>
-                    <div
-                      class="gap-[14px] flex flex-row min-w-[165px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
-                      <span
-                        class="min-w-[151px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#475467] text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px] mb-[-6px]">
-                        {{upcommingEvent.area}} {{upcommingEvent.area ? ',': ''}} {{upcommingEvent.district}}
-                      </span>
-                      <!-- <div
-                      class="h-[12px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px]"
-                    ></div> -->
-                    </div>
-                    <!-- <div
-                    class="gap-[14px] flex flex-row min-w-[73px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center"
-                  >
-                     <span
-                      class="min-w-[73px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-600 text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px]"
-                    >
-                      Olivia Rhye
+                    class="gap-[5px] flex flex-col min-w-[370px] min-h-[39px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+                    <span
+                      class="min-w-[159px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#101828] text-sm text-left font-medium font-inter text-[14px] leading-[16.94318199157715px]">
+                      {{upcommingEvent.schemeName}}
                     </span>
-                  </div> -->
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-        <!-- <HmScrollBar
-        class="flex-row shrink-0 justify-start items-start"
-      ></HmScrollBar> -->
-      </div>
-    </div>
-
-    <div
-      class="overflow-auto flex flex-col w-[100%] h-[588px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-start grow basis-0 bg-[#ffffffff] border-gray-200 border-[1px]">
-      <div
-        class="gap-[20px] flex flex-row w-[100%] h-[83px] lt-sm:h-fit rounded-tl-[4px] rounded-tr-[4px] shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] border-gray-200 border-b-[1px]">
-        <div class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0">
-          <div
-            class="gap-[8px] flex flex-row w-[100%] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
-            <span
-              class="min-w-[126px] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-lg text-left font-semibold font-inter text-[18px] leading-[21.784090042114258px]">
-              Saplings Request
-            </span>
-            <HmBadge text="{{schemesList && schemesList.total}} Request" size="sm" icon="false" variant="secondary"
-              class="flex-row shrink-0 justify-start items-center"></HmBadge>
-          </div>
-          <span
-            class="w-[100%] h-[17px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-600 text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px]">
-            Request list for this Month
-          </span>
-        </div>
-
-      </div>
-      <div class="flex flex-row w-[100%] min-h-[360px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-        <div class="w-[100%] h-[360px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 box-border">
-          <div
-            class="flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start bg-white bg-[#ffffffff]"
-            *ngFor="let requestEvent of schemesList?.requestsList; index as i">
-            <div
-              class="flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
-              <div
-                class="flex flex-row w-[100%] h-[72px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[16px] pb-[16px] border-gray-200 border-b-[1px]">
-                <div
-                  class="gap-[5px] flex flex-col min-w-[370px] min-h-[39px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-                  <span
-                    class="min-w-[159px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#101828] text-sm text-left font-medium font-inter text-[14px] leading-[16.94318199157715px]">
-                    {{requestEvent.eventName}}
-                  </span>
-                  <div
-                    class="gap-[14px] flex flex-row min-w-[370px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start">
                     <div
-                      class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
-                      <span
-                        class="min-w-[90px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#475467] text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px]">
-                        {{requestEvent.eventStartDate| date: 'dd MMM yyyy'}}
-                      </span>
-                      <div *ngIf="requestEvent.area"
-                        class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
+                      class="gap-[14px] flex flex-row min-w-[370px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start">
+                      <div
+                        class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
+                        <span
+                          class="min-w-[90px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#475467] text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px]">
+                          {{upcommingEvent.schemeStartDate| date: 'dd MMM yyyy'}}
+                        </span>
+                        <div *ngIf="upcommingEvent"
+                          class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
+                        </div>
                       </div>
-                    </div>
-                    <div
-                      class="gap-[14px] flex flex-row min-w-[165px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
-                      <span
-                        class="min-w-[151px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#475467] text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px]">
-                        {{requestEvent.area}} {{requestEvent.area ? ',': ''}} {{requestEvent.district}}
-                      </span>
-                      <div *ngIf="requestEvent.fullName"
-                        class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
+                      <div
+                        class="gap-[14px] flex flex-row min-w-[165px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
+                        <span
+                          class="min-w-[151px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#475467] text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px] mb-[-6px]">
+                          {{upcommingEvent.area}} {{upcommingEvent.area ? ',': ''}} {{upcommingEvent.district}}
+                        </span>
+                        <!-- <div
+                        class="h-[12px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px]"
+                      ></div> -->
                       </div>
-                    </div>
-                    <div
-                      class="gap-[14px] flex flex-row min-w-[73px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
-                      <span
-                        class="min-w-[73px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-600 text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px] mb-[-6px]">
-                        {{requestEvent.fullName}}
+                      <!-- <div
+                      class="gap-[14px] flex flex-row min-w-[73px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center"
+                    >
+                       <span
+                        class="min-w-[73px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-600 text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px]"
+                      >
+                        Olivia Rhye
                       </span>
+                    </div> -->
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
 
-        </div>
-        <!-- <HmScrollBar
+          </div>
+          <!-- <HmScrollBar
           class="flex-row shrink-0 justify-start items-start"
         ></HmScrollBar> -->
+        </div>
       </div>
 
+      <!-- Sapling Request Card -->
+      <div
+        class="overflow-auto flex flex-col w-[100%] h-[588px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-start grow basis-0 bg-[#ffffffff] border-gray-200 border-[1px]">
+        <div
+          class="gap-[20px] flex flex-row w-[100%] h-[83px] lt-sm:h-fit rounded-tl-[4px] rounded-tr-[4px] shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] border-gray-200 border-b-[1px]">
+          <div class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0">
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
+              <span
+                class="min-w-[126px] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-lg text-left font-semibold font-inter text-[18px] leading-[21.784090042114258px]">
+                Saplings Request
+              </span>
+              <HmBadge text="{{schemesList && schemesList.total}} Request" size="sm" icon="false" variant="secondary"
+                class="flex-row shrink-0 justify-start items-center"></HmBadge>
+            </div>
+            <span
+              class="w-[100%] h-[17px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-600 text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px]">
+              Request list for this Month
+            </span>
+          </div>
+
+        </div>
+        <div class="flex flex-row w-[100%] min-h-[360px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+          <div class="w-[100%] h-[360px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 box-border">
+            <div
+              class="flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start bg-white bg-[#ffffffff]"
+              *ngFor="let requestEvent of schemesList?.requestsList; index as i">
+              <div
+                class="flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                <div
+                  class="flex flex-row w-[100%] h-[72px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[16px] pb-[16px] border-gray-200 border-b-[1px]">
+                  <div
+                    class="gap-[5px] flex flex-col min-w-[370px] min-h-[39px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+                    <span
+                      class="min-w-[159px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#101828] text-sm text-left font-medium font-inter text-[14px] leading-[16.94318199157715px]">
+                      {{requestEvent.eventName}}
+                    </span>
+                    <div
+                      class="gap-[14px] flex flex-row min-w-[370px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start">
+                      <div
+                        class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
+                        <span
+                          class="min-w-[90px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#475467] text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px]">
+                          {{requestEvent.eventStartDate| date: 'dd MMM yyyy'}}
+                        </span>
+                        <div *ngIf="requestEvent.area"
+                          class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
+                        </div>
+                      </div>
+                      <div
+                        class="gap-[14px] flex flex-row min-w-[165px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
+                        <span
+                          class="min-w-[151px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#475467] text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px]">
+                          {{requestEvent.area}} {{requestEvent.area ? ',': ''}} {{requestEvent.district}}
+                        </span>
+                        <div *ngIf="requestEvent.fullName"
+                          class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
+                        </div>
+                      </div>
+                      <div
+                        class="gap-[14px] flex flex-row min-w-[73px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
+                        <span
+                          class="min-w-[73px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-600 text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px] mb-[-6px]">
+                          {{requestEvent.fullName}}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- <HmScrollBar
+            class="flex-row shrink-0 justify-start items-start"
+          ></HmScrollBar> -->
+        </div>
+      </div>
     </div>
-<HmLoader [isLoading]="loading"></HmLoader>
 
+    <!-- Second Row - RO and DFO Requests -->
+    <div class="grid grid-cols-2 gap-4 w-full max-lg:grid-cols-1">
+      <!-- Request Executed by RO Card -->
+      <div
+        class="overflow-auto flex flex-col w-[100%] h-[588px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-start grow basis-0 bg-[#ffffffff] border-gray-200 border-[1px]">
+        <!-- Header Section -->
+        <div
+          class="gap-[20px] flex flex-row w-[100%] h-[83px] lt-sm:h-fit rounded-tl-[4px] rounded-tr-[4px] shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] border-gray-200 border-b-[1px]">
+          <div class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0">
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
+              <span
+                class="min-w-[126px] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-lg text-left font-semibold font-inter text-[18px] leading-[21.784090042114258px]">
+                Request Executed by RO
+              </span>
+              <!-- RO Section -->
+              <form [formGroup]="roQueryForm">
+                <HmDropdown label="" placeHolder="Select Years" class="w-[200px] max-xl:w-auto text-gray-500"
+                  [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="financialYearList"
+                  [value]="roQueryForm.get('financialYear')?.value" formControlName="financialYear"
+                  (onSelect)="onSelectROYear($event)">
+                </HmDropdown>
+              </form>
+            </div>
+            <span
+              class="w-[100%] h-[17px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-600 text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px]">
+              Request list for this Year
+            </span>
+          </div>
+        </div>
 
+        <!-- Content Section with Loop -->
+        <div class="flex flex-row w-[100%] min-h-[360px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+          <div class="w-[100%] h-[360px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 box-border">
+            <div
+              class="flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start bg-white bg-[#ffffffff]"
+              *ngFor="let request of requestExecutedByRO?.requestsList">
+              <div
+                class="flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                <div
+                  class="flex flex-row w-[100%] h-[72px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[16px] pb-[16px] border-gray-200 border-b-[1px]">
+                  <div
+                    class="gap-[5px] flex flex-col min-w-[370px] min-h-[39px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+                    <!-- Officer Name -->
+                    <span
+                      class="min-w-[159px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#101828] text-sm text-left font-medium font-inter text-[14px] leading-[16.94318199157715px]">
+                      {{request.officerName}}
+                    </span>
+
+                    <div
+                      class="gap-[14px] flex flex-row min-w-[370px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start">
+                      <!-- Approved Count -->
+                      <div
+                        class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
+                        <span class="text-green-600">
+                          Approved: {{request.approvedCount}}
+                        </span>
+                        <div
+                          class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
+                        </div>
+                      </div>
+
+                      <!-- Rejected Count -->
+                      <div
+                        class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
+                        <span class="text-red-600">
+                          Rejected: {{request.rejectedCount}}
+                        </span>
+                        <div
+                          class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
+                        </div>
+                      </div>
+
+                      <!-- Pending Count -->
+                      <div
+                        class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
+                        <span class="text-yellow-600">
+                          Pending: {{request.pendingCount}}
+                        </span>
+                        <div
+                          class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
+                        </div>
+                      </div>
+
+                      <!-- Direct Count -->
+                      <div
+                        class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
+                        <span class="text-blue-600">
+                          Direct: {{request.directCount}}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Request Executed by DFO Card -->
+      <div
+        class="overflow-auto flex flex-col w-[100%] h-[588px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-start grow basis-0 bg-[#ffffffff] border-gray-200 border-[1px]">
+        <!-- Header Section -->
+        <div
+          class="gap-[20px] flex flex-row w-[100%] h-[83px] lt-sm:h-fit rounded-tl-[4px] rounded-tr-[4px] shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] border-gray-200 border-b-[1px]">
+          <div class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0">
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
+              <span
+                class="min-w-[126px] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-lg text-left font-semibold font-inter text-[18px] leading-[21.784090042114258px]">
+                Request Executed by DFO
+              </span>
+              <form [formGroup]="dfoQueryForm">
+                <HmDropdown label="" placeHolder="Select Years" class="w-[200px] max-xl:w-auto text-gray-500"
+                  [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="financialYearList"
+                  [value]="dfoQueryForm.get('financialYear')?.value" formControlName="financialYear"
+                  (onSelect)="onSelectDFOYear($event)">
+                </HmDropdown>
+              </form>
+            </div>
+            <span
+              class="w-[100%] h-[17px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-600 text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px]">
+              Request list for this Year
+            </span>
+          </div>
+        </div>
+
+        <!-- Content Section with Loop -->
+        <div class="flex flex-row w-[100%] min-h-[360px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+          <div class="w-[100%] h-[360px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 box-border">
+            <div
+              class="flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start bg-white bg-[#ffffffff]"
+              *ngFor="let request of requestExecutedByDFO?.requestsList">
+              <div
+                class="flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
+                <div
+                  class="flex flex-row w-[100%] h-[72px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[16px] pb-[16px] border-gray-200 border-b-[1px]">
+                  <div
+                    class="gap-[5px] flex flex-col min-w-[370px] min-h-[39px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
+                    <!-- Officer Name -->
+                    <span
+                      class="min-w-[159px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#101828] text-sm text-left font-medium font-inter text-[14px] leading-[16.94318199157715px]">
+                      {{request.officerName}}
+                    </span>
+
+                    <div
+                      class="gap-[14px] flex flex-row min-w-[370px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start">
+                      <!-- Approved Count -->
+                      <div
+                        class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
+                        <span class="text-green-600">
+                          Approved: {{request.approvedCount}}
+                        </span>
+                        <div
+                          class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
+                        </div>
+                      </div>
+
+                      <!-- Rejected Count -->
+                      <div
+                        class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
+                        <span class="text-red-600">
+                          Rejected: {{request.rejectedCount}}
+                        </span>
+                        <div
+                          class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
+                        </div>
+                      </div>
+
+                      <!-- Pending Count -->
+                      <div
+                        class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
+                        <span class="text-yellow-600">
+                          Pending: {{request.pendingCount}}
+                        </span>
+                        <div
+                          class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <HmLoader [isLoading]="loading"></HmLoader>
   </div>
 </div>

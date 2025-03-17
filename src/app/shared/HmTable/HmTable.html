@@ -2,7 +2,8 @@
   <div class="flex flex-col">
     <div class="sm:-mx-6 lg:-mx-8">
       <div class="inline-block w-full sm:px-6 lg:px-8">
-        <div class="overflow-x-auto scroll-smooth " [ngStyle]="{ 'max-height': maxHeight, 'min-height': minHeight, 'border-radius': border_radius }">
+        <div class="overflow-x-auto scroll-smooth "
+          [ngStyle]="{ 'max-height': maxHeight, 'min-height': minHeight, 'border-radius': border_radius }">
           <table
             class="min-w-full table-auto overflow-scroll scroll-smooth w-full text-sm font-light dark:bg-darkhmc-800 dark:text-darkhmc-300">
             <!-- <colgroup *ngFor="let table of columnListArr">
@@ -23,7 +24,8 @@
                         <div>{{table.columnName}}</div>
                       </ng-container>
                       <ng-container *ngIf="table.type == 'checkbox'">
-                        <HmCheckbox [variant]="'secondary'" [value]="allItemsChecked()" (onChange)="headerCheck($event)">
+                        <HmCheckbox [variant]="'secondary'" [value]="allItemsChecked()"
+                          (onChange)="headerCheck($event)">
                         </HmCheckbox>
                       </ng-container>
 
@@ -170,12 +172,13 @@
 
                             <ng-template [ngIf]="table.type === 'date'">
                               <div class="group !text-[#475467] font-normal">
-                                <span class="rounded invisible absolute shadow-lg p-1 bg-gray-100 -mt-8">{{ data[table.dataField] | date: 'dd MMM yyyy' }}</span>
-                                {{ data[table.dataField] | date: 'dd MMM yyyy' || '-' }}
+                                <span class="rounded invisible absolute shadow-lg p-1 bg-gray-100 -mt-8">{{
+                                  data[table.dataField] | date: 'dd MMM yyyy' }}</span>
+                                {{ data[table.dataField] ? (data[table.dataField] | date: 'dd MMM yyyy') : '-' }}
                               </div>
                             </ng-template>
-                            
-                            
+
+
                             <ng-template [ngIf]="table.type == 'action'">
                               <div class="flex items-center">
                                 <HmIcon color="text-gray-600" (click)="cellEvent(data, 'add')"
@@ -186,8 +189,8 @@
 
                             <ng-template [ngIf]="table.type == 'multiActionEdit'">
                               <div class="flex items-center">
-                                <HmIcon color="myColor" (click)="cellEventEdit(data,$event)"
-                                  icon="i-[hm--edit05]" size="base" class="mr-2">
+                                <HmIcon color="myColor" (click)="cellEventEdit(data,$event)" icon="i-[hm--edit05]"
+                                  size="base" class="mr-2">
                                 </HmIcon>
                               </div>
                             </ng-template>
@@ -198,23 +201,13 @@
                                 <HmIcon color="myColor" (click)="cellEventIcon(data, 'edit', $event)"
                                   icon="i-[hm--edit05]" size="base" class="mr-3">
                                 </HmIcon>
-                                <CustomPop
-                                 
-                                title="Delete"
-                                subText="Are you sure you want to Delete this Request ?"
-                                remarkPlaceHolder="Reason for Delete (Optional)"
-                                [butonText]="'Delete'"
-                                [buttonSize]="'xxxl'"
-                                [buttonVariant]="'success'"
-                                [isRound]="true"
-                                [popoverWidthClass]="'w-[693px]'"
-                                [height]="'300px'"
-                                [isIcon]="true"
-                                (onPopConfirm)="deleteIconEvent(data, 'delete',$event) "
-                                class="flex items-center"
-                              >
-                      
-                              </CustomPop>
+                                <CustomPop title="Delete" subText="Are you sure you want to Delete this Request ?"
+                                  remarkPlaceHolder="Reason for Delete (Optional)" [butonText]="'Delete'"
+                                  [buttonSize]="'xxxl'" [buttonVariant]="'success'" [isRound]="true"
+                                  [popoverWidthClass]="'w-[693px]'" [height]="'300px'" [isIcon]="true"
+                                  (onPopConfirm)="deleteIconEvent(data, 'delete',$event) " class="flex items-center">
+
+                                </CustomPop>
                                 <!-- <HmIcon color="myColor" (click)="cellEventIcon(data, 'delete', $event)"
                                   icon="i-[hm--trash01]" size="base" class="mr-2">
                                 </HmIcon> -->
@@ -236,23 +229,13 @@
                                   size="base" class="mr-2">
                                 </HmIcon> -->
 
-                                <CustomPop
-                                 
-                                title="Delete"
-                                subText="Are you sure you want to Delete this Request ?"
-                                remarkPlaceHolder="Reason for Delete (Optional)"
-                                [butonText]="'Delete'"
-                                [buttonSize]="'xxxl'"
-                                [buttonVariant]="'success'"
-                                [isRound]="true"
-                                [popoverWidthClass]="'w-[693px]'"
-                                [height]="'300px'"
-                                [isIcon]="true"
-                                (onPopConfirm)="cellEventAction(data, 'delete',$event)"
-                                class="flex items-center"
-                              >
-                      
-                              </CustomPop>
+                                <CustomPop title="Delete" subText="Are you sure you want to Delete this Request ?"
+                                  remarkPlaceHolder="Reason for Delete (Optional)" [butonText]="'Delete'"
+                                  [buttonSize]="'xxxl'" [buttonVariant]="'success'" [isRound]="true"
+                                  [popoverWidthClass]="'w-[693px]'" [height]="'300px'" [isIcon]="true"
+                                  (onPopConfirm)="cellEventAction(data, 'delete',$event)" class="flex items-center">
+
+                                </CustomPop>
                               </div>
                             </ng-template>
 
@@ -291,9 +274,10 @@
 
                               </div> -->
 
-                         <!-- </ng-template> -->
+                            <!-- </ng-template> -->
                             <ng-template [ngIf]="isOpen[i]">
-                              <ul class="absolute right-5 z-10 mt-5 origin-top-left rounded-md bg-white p-2 py-1 shadow-sm  ring-black ring-opacity-5 focus:outline-none transform opacity-100 scale-100 dark:bg-darkhmc-800 dark:text-darkhmc-300  dark:ring-slate-400">
+                              <ul
+                                class="absolute right-5 z-10 mt-5 origin-top-left rounded-md bg-white p-2 py-1 shadow-sm  ring-black ring-opacity-5 focus:outline-none transform opacity-100 scale-100 dark:bg-darkhmc-800 dark:text-darkhmc-300  dark:ring-slate-400">
 
                                 <li *ngFor="let menu of badgeMenulist; let menuIndex=index"
                                   class="py-2 flex cursor-pointer hover:bg-gray-50 rounded border-b-2 border-b-gray-100 md">
@@ -302,7 +286,8 @@
                                     class="items-center px-1 pt-1 text-sm font-normal flex w-full">
                                     <div [ngClass]="[menu.bgColor, 'rounded-full w-2 h-2']"></div>
 
-                                    <span class="pl-4 flex justify-start  dark:hover:text-darkhmc-100">{{ menu.name }}</span>
+                                    <span class="pl-4 flex justify-start  dark:hover:text-darkhmc-100">{{ menu.name
+                                      }}</span>
 
                                   </div>
                                 </li>
@@ -312,33 +297,30 @@
                           </div>
                           <div>
 
-                            <HmIcon *ngIf="table.subStatus == 'icon'"
-                              [icon]="data[table.iconname]">
+                            <HmIcon *ngIf="table.subStatus == 'icon'" [icon]="data[table.iconname]">
 
                             </HmIcon>
                           </div>
 
                         </div>
-                        <div *ngIf="table && table.subText"
-                          [ngClass]="table.subText.rowCellClass" class="font-normal !text-[#475467]" style="font-family: Inter!important">
+                        <div *ngIf="table && table.subText" [ngClass]="table.subText.rowCellClass"
+                          class="font-normal !text-[#475467]" style="font-family: Inter!important">
                           <ng-template [ngIf]="table.subText.type === 'subText'">
                             {{ data[table.subText.subDataField] }}
                           </ng-template>
                         </div>
-                  
-                    
-                      
-                    </td>
-                  </ng-container>
-                  </ng-container>
 
-               
+
+
+                      </td>
+                    </ng-container>
+                </ng-container>
+
+
                 <ng-container *ngIf="expand">
                   <tr *ngIf="data['expand'] == true">
-                    <td [colSpan]="columnList.length"
-                      class="p-2">
-                      <HmTable [dataList]="childDataList"
-                        [columnList]="childColumnList"></HmTable>
+                    <td [colSpan]="columnList.length" class="p-2">
+                      <HmTable [dataList]="childDataList" [columnList]="childColumnList"></HmTable>
                     </td>
 
                   </tr>
@@ -353,20 +335,20 @@
                 </tr>
               </ng-template>
             </tbody>
-          <tfoot>
-            <ng-container *ngIf="footList && footList.length">
-              <tr *ngFor="let footData of footList;let i=index">
-                <ng-container *ngFor="let table of columnListArr; let j=index">
-                  <td class="border-transparent min-w-min text-gray-900 font-bold text-sm px-3 py-3.5 lg:table-cell">
-                    {{footData?.[table.dataField]}}
-                  </td>
-                </ng-container>
-              </tr>
-            </ng-container>
+            <tfoot>
+              <ng-container *ngIf="footList && footList.length">
+                <tr *ngFor="let footData of footList;let i=index">
+                  <ng-container *ngFor="let table of columnListArr; let j=index">
+                    <td class="border-transparent min-w-min text-gray-900 font-bold text-sm px-3 py-3.5 lg:table-cell">
+                      {{footData?.[table.dataField]}}
+                    </td>
+                  </ng-container>
+                </tr>
+              </ng-container>
 
-          </tfoot>
-        </table>
+            </tfoot>
+          </table>
+        </div>
       </div>
     </div>
   </div>
-</div>
