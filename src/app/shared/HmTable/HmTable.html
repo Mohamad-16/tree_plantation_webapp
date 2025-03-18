@@ -104,7 +104,7 @@
                               <div class="flex relative items-center">
                                 <div *ngIf="data[table.dataField]" class="relative">
                                   <div [ngClass]="{
-          'bg-green-200 text-green-700': data[table.dataField] == 'success' || data[table.dataField] == 'Approved',
+          'bg-green-200 text-green-700': data[table.dataField] == 'Direct' || data[table.dataField] == 'Success' || data[table.dataField] == 'Approved',
           'bg-red-200 text-red-700': data[table.dataField] == 'Rejected' || data[table.dataField] == 'Closed',
           'bg-indigo-200 text-indigo-700': data[table.dataField] == 'Transfer to RO'  || data[table.dataField] == 'Transferred to RO',
           'bg-warning-50 text-warning-700': data[table.dataField] == 'In Process' || data[table.dataField] == 'In Progress' || data[table.dataField] == 'Requested',

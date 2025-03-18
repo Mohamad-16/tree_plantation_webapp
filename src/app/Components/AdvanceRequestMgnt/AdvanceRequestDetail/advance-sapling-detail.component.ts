@@ -19,29 +19,29 @@ import { AdvancesaplingServiceService } from '@app/Services/AdvanceSaplingReques
 })
 export class AdvanceSaplingDetailComponent implements OnInit {
 
-   // title style 
+  // title style 
 
-   headerFontSize: string = "sm";
-   headerFontWeight: string = "600";
-   headerTextColor: string = "text-[#475467]";
-   // field style
-   labelHeaderColor: string = "text-[#475467]";
-   labelHeaderFontSize: string = "sm";
-   labelHeaderFontWeight: string = "500";
-   labelTextColor: string = "text-[#101828]";
-   labelTextFontSize: string = "sm";
-   labelTextFontWeight: string = "600";
-   labeGap: string = "gap-[5px]";
- // header text
-   headerText: string = "Nuresery";
-   badgeVarient: string = "noIssue";
-   bageValue: string = "text";
-   isDfoRole:boolean = false;
+  headerFontSize: string = "sm";
+  headerFontWeight: string = "600";
+  headerTextColor: string = "text-[#475467]";
+  // field style
+  labelHeaderColor: string = "text-[#475467]";
+  labelHeaderFontSize: string = "sm";
+  labelHeaderFontWeight: string = "500";
+  labelTextColor: string = "text-[#101828]";
+  labelTextFontSize: string = "sm";
+  labelTextFontWeight: string = "600";
+  labeGap: string = "gap-[5px]";
+  // header text
+  headerText: string = "Nuresery";
+  badgeVarient: string = "noIssue";
+  bageValue: string = "text";
+  isDfoRole: boolean = false;
   saplingDataList: saplingList[] = []
   saplingDetailForm!: FormGroup;
   advSaplingList: any;
   executedStatus: string = '';
-  autoApproved:string="";
+  autoApproved: string = "";
   querySaplingList: QueryParam = {
     "index": 0,
     "limit": 30,
@@ -62,19 +62,19 @@ export class AdvanceSaplingDetailComponent implements OnInit {
   constructor(private apiService: ApiService, private saplingService: SaplingServiceService, private router: Router, private fb: FormBuilder, private commonService: CommonService, private validService: ValidateService, private authservice: AuthService, private timeFormat: TimeFormatService, private cdr: ChangeDetectorRef, private advanceSapling: AdvancesaplingServiceService) { }
 
 
-  ngOnInit():void{
+  ngOnInit(): void {
     this.initSaplingForm()
     this.getSaplingsDetailById();
     this.checkRole();
   }
 
 
-  checkRole(){
+  checkRole() {
     let roleID = this.authservice.getAdminRoleID();
-    const tab = this.advanceSapling.getTabName();    
-    if(roleID != 3 && tab === "Request"){
+    const tab = this.advanceSapling.getTabName();
+    if (roleID != 3 && tab === "Request") {
       this.isDfoRole = true;
-    }else{
+    } else {
       this.isDfoRole = false;
     }
   }
@@ -90,9 +90,9 @@ export class AdvanceSaplingDetailComponent implements OnInit {
       eventEndTimee: [],
       location: [''],
       landAvailablity: [''],
-      landType:[''],
-      locationType:[''],
-      subLocationType:[''],
+      landType: [''],
+      locationType: [''],
+      subLocationType: [''],
       waterFacilitys: [''],
       fencings: [false],
       requestedLatitude: [''],
@@ -142,16 +142,16 @@ export class AdvanceSaplingDetailComponent implements OnInit {
       workLocationPincode: [''],
       latitude: [''],
       longtitude: [''],
-      roVisited:[''],
+      roVisited: [''],
       owner: [''],
       userType: [''],
       first_name: [''],
-      role:[''],
-      last_name:[''],
-      circle:[''],
-      division:[''],
-      ranges:[''],
-      approvedName:['']
+      role: [''],
+      last_name: [''],
+      circle: [''],
+      division: [''],
+      ranges: [''],
+      approvedName: ['']
     });
   }
 
@@ -172,11 +172,11 @@ export class AdvanceSaplingDetailComponent implements OnInit {
     const eventEndDatee = saplingData.eventEndDate ? this.timeFormat.formatDate(saplingData.eventEndDate) : ''
     const eventStartTimee = saplingData.eventStartTime ? this.timeFormat.formatTime(saplingData.eventStartTime) : '';
     const eventEndTimee = saplingData.eventEndTime ? this.timeFormat.formatTime(saplingData.eventEndTime) : '';
-    const waterFacilitys= saplingData.waterFacility ? 'Yes' : 'No';
+    const waterFacilitys = saplingData.waterFacility ? 'Yes' : 'No';
     const fencings = saplingData.fencing ? 'Yes' : 'No';
 
-   const requestedOnn = saplingData.eventStartDate ? this.timeFormat.formatDate(saplingData.eventStartDate) : ''
-   const approvedOnn = saplingData.approvedOn ? this.timeFormat.formatDate(saplingData.approvedOn) : ''
+    const requestedOnn = saplingData.eventStartDate ? this.timeFormat.formatDate(saplingData.eventStartDate) : ''
+    const approvedOnn = saplingData.approvedOn ? this.timeFormat.formatDate(saplingData.approvedOn) : ''
 
     const baseUrl = this.apiService.getApiUrl()
     //  const profileImageUrl = saplingData.profileImage ? baseUrl + saplingData.profileImage : 'assets/forest1.png'; // Concatenate with baseUrl if necessary
@@ -196,26 +196,26 @@ export class AdvanceSaplingDetailComponent implements OnInit {
       saplingRequestId: saplingData.saplingRequestId || '',
       userId: saplingData.userId || '',
       eventName: saplingData.eventName || '',
-      eventStartDatee: eventStartDatee ,
+      eventStartDatee: eventStartDatee,
       eventEndDatee: eventEndDatee,
-      eventStartTimee: eventStartTimee ,
+      eventStartTimee: eventStartTimee,
       eventEndTimee: eventEndTimee,
       location: saplingData.location || '',
       landAvailablity: saplingData.landAvailablity || '',
       locationType: saplingData.locationType || '',
       subLocationType: saplingData.subLocationType || '',
-      waterFacilitys: waterFacilitys ,
+      waterFacilitys: waterFacilitys,
       fencings: fencings,
       requestedLatitude: saplingData.requestedLatitude || null,
       requestedLongitude: saplingData.requestedLongitude || null,
-      attachment: fileList ? fileList: '-',
-      roVisited:saplingData?.roVisited ? saplingData?.roVisited: '-',
+      attachment: fileList ? fileList : '-',
+      roVisited: saplingData?.roVisited ? saplingData?.roVisited : '-',
       nurseryId: saplingData.nurseryId || '',
       requestedOnn: requestedOnn,
       assignedTo: saplingData.assignedTo || '',
       executedStatus: saplingData.executedStatus || '',
       approvedBy: saplingData.approvedBy || '',
-      approvedOnn:approvedOnn,
+      approvedOnn: approvedOnn,
       collectedDate: saplingData.collectedDate || null,
       currentBooking: saplingData.currentBooking || false,
       description: saplingData.description || '',
@@ -261,8 +261,8 @@ export class AdvanceSaplingDetailComponent implements OnInit {
       last_name: saplingData.last_name || '',
       role: saplingData.role || '',
       division: saplingData.division || '',
-      circle : saplingData.circle || '',
-      ranges : saplingData.ranges || '',
+      circle: saplingData.circle || '',
+      ranges: saplingData.ranges || '',
       approvedName: (saplingData.adminsFirstName + " " + saplingData.adminsLastName)
     });
     this.saplingDetailForm.patchValue(saplingData);
@@ -279,9 +279,9 @@ export class AdvanceSaplingDetailComponent implements OnInit {
       this.saplingDetailForm.setControl('advSaplingList', this.fb.array(advSaplingList));
     }
     const newdata = this.saplingDetailForm?.value.advSaplingList;
-    if(newdata && Array.isArray(newdata)){
-      newdata.forEach((data:any)=>{
-        const obj ={
+    if (newdata && Array.isArray(newdata)) {
+      newdata.forEach((data: any) => {
+        const obj = {
           saplingName: data.saplingName,
           quantity: data.requestQuantity
         }
@@ -290,35 +290,39 @@ export class AdvanceSaplingDetailComponent implements OnInit {
     }
   }
 
-  getImageUrl(image: string): string {    
-    const baseUrl = environment.imageApiUrl;    
+  getImageUrl(image: string): string {
+    const baseUrl = environment.imageApiUrl;
     return `${baseUrl}${image}`;
   }
 
   setBadgeValue(executedStatus: string) {
     switch (executedStatus) {
-        case 'Approved':
-            this.badgeVarient = 'noIssue';
-            this.bageValue = 'Approved';
-            break;
-        case 'Rejected':
-            this.badgeVarient = 'danger';
-            this.bageValue = 'Rejected';
-            break;
-        case 'Transfer to RO':
-            this.badgeVarient = 'lightblue';
-            this.bageValue = 'Transfer to RO';
-            break;
-        case 'Pending':
-            this.badgeVarient = 'primary';
-            this.bageValue = 'Pending';
-            break;
-        default:
-            this.badgeVarient = 'default'; //  default variant if needed
-            this.bageValue = 'Unknown'; //  default value if needed
-            break;
+      case 'Approved':
+        this.badgeVarient = 'noIssue';
+        this.bageValue = 'Approved';
+        break;
+      case 'Rejected':
+        this.badgeVarient = 'danger';
+        this.bageValue = 'Rejected';
+        break;
+      case 'Transfer to RO':
+        this.badgeVarient = 'lightblue';
+        this.bageValue = 'Transfer to RO';
+        break;
+      case 'Pending':
+        this.badgeVarient = 'primary';
+        this.bageValue = 'Pending';
+        break;
+      case 'Direct':
+        this.badgeVarient = 'noIssue';
+        this.bageValue = 'Direct';
+        break;
+      default:
+        this.badgeVarient = 'default'; //  default variant if needed
+        this.bageValue = 'Unknown'; //  default value if needed
+        break;
     }
-}
+  }
 
 
   breadCrumbList = [
@@ -346,7 +350,7 @@ export class AdvanceSaplingDetailComponent implements OnInit {
 
   cancelOnClick(event: any) {
     this.router.navigate(['layout/advancerequest']);
-    }
+  }
 
 
 }

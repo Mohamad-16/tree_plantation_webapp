@@ -285,192 +285,48 @@
     <!-- Second Row - RO and DFO Requests -->
     <div class="grid grid-cols-2 gap-4 w-full max-lg:grid-cols-1">
       <!-- Request Executed by RO Card -->
-      <div
-        class="overflow-auto flex flex-col w-[100%] h-[588px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-start grow basis-0 bg-[#ffffffff] border-gray-200 border-[1px]">
-        <!-- Header Section -->
-        <div
-          class="gap-[20px] flex flex-row w-[100%] h-[83px] lt-sm:h-fit rounded-tl-[4px] rounded-tr-[4px] shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] border-gray-200 border-b-[1px]">
-          <div class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0">
-            <div
-              class="gap-[8px] flex flex-row w-[100%] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
-              <span
-                class="min-w-[126px] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-lg text-left font-semibold font-inter text-[18px] leading-[21.784090042114258px]">
-                Request Executed by RO
-              </span>
-              <!-- RO Section -->
-              <form [formGroup]="roQueryForm">
-                <HmDropdown label="" placeHolder="Select Years" class="w-[200px] max-xl:w-auto text-gray-500"
-                  [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="financialYearList"
-                  [value]="roQueryForm.get('financialYear')?.value" formControlName="financialYear"
-                  (onSelect)="onSelectROYear($event)">
-                </HmDropdown>
-              </form>
-            </div>
-            <span
-              class="w-[100%] h-[17px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-600 text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px]">
-              Request list for this Year
-            </span>
-          </div>
+      <div class="flex flex-col w-full h-[588px] lt-sm:h-fit rounded-[12px] bg-white border-gray-200 border-[1px]">
+        <!-- Header -->
+        <div class="flex flex-row items-center gap-4 p-5 border-b border-gray-200 shrink-0">
+          <span class="text-gray-900 text-lg font-semibold">Request Executed by RO</span>
+          <form [formGroup]="roQueryForm">
+            <HmDropdown label="" placeHolder="Select Years" class="w-[200px] max-xl:w-auto text-gray-500"
+              [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="financialYearList"
+              [value]="roQueryForm.get('financialYear')?.value" formControlName="financialYear"
+              (onSelect)="onSelectROYear($event)">
+            </HmDropdown>
+          </form>
         </div>
-
-        <!-- Content Section with Loop -->
-        <div class="flex flex-row w-[100%] min-h-[360px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-          <div class="w-[100%] h-[360px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 box-border">
-            <div
-              class="flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start bg-white bg-[#ffffffff]"
-              *ngFor="let request of requestExecutedByRO?.requestsList">
-              <div
-                class="flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
-                <div
-                  class="flex flex-row w-[100%] h-[72px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[16px] pb-[16px] border-gray-200 border-b-[1px]">
-                  <div
-                    class="gap-[5px] flex flex-col min-w-[370px] min-h-[39px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-                    <!-- Officer Name -->
-                    <span
-                      class="min-w-[159px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#101828] text-sm text-left font-medium font-inter text-[14px] leading-[16.94318199157715px]">
-                      {{request.officerName}}
-                    </span>
-
-                    <div
-                      class="gap-[14px] flex flex-row min-w-[370px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start">
-                      <!-- Approved Count -->
-                      <div
-                        class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
-                        <span class="text-green-600">
-                          Approved: {{request.approvedCount}}
-                        </span>
-                        <div
-                          class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
-                        </div>
-                      </div>
-
-                      <!-- Rejected Count -->
-                      <div
-                        class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
-                        <span class="text-red-600">
-                          Rejected: {{request.rejectedCount}}
-                        </span>
-                        <div
-                          class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
-                        </div>
-                      </div>
-
-                      <!-- Pending Count -->
-                      <div
-                        class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
-                        <span class="text-yellow-600">
-                          Pending: {{request.pendingCount}}
-                        </span>
-                        <div
-                          class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
-                        </div>
-                      </div>
-
-                      <!-- Direct Count -->
-                      <div
-                        class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
-                        <span class="text-blue-600">
-                          Direct: {{request.directCount}}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <!-- Table (takes remaining space) -->
+        <div class="flex-grow overflow-auto">
+          <HmTable [columnList]="roColumns" [dataList]="requestExecutedByRO?.requestsList || []" [maxHeight]="'100%'"
+            [border_radius]="'0'" style="width: 100%;">
+          </HmTable>
         </div>
       </div>
 
       <!-- Request Executed by DFO Card -->
-      <div
-        class="overflow-auto flex flex-col w-[100%] h-[588px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-start grow basis-0 bg-[#ffffffff] border-gray-200 border-[1px]">
-        <!-- Header Section -->
-        <div
-          class="gap-[20px] flex flex-row w-[100%] h-[83px] lt-sm:h-fit rounded-tl-[4px] rounded-tr-[4px] shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[20px] pb-[20px] bg-white bg-[#ffffffff] border-gray-200 border-b-[1px]">
-          <div class="gap-[4px] flex flex-col w-[100%] shrink-0 justify-center items-start self-stretch grow basis-0">
-            <div
-              class="gap-[8px] flex flex-row w-[100%] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch">
-              <span
-                class="min-w-[126px] min-h-[22px] lt-sm:h-fit shrink-0 justify-start items-start text-gray-900 text-lg text-left font-semibold font-inter text-[18px] leading-[21.784090042114258px]">
-                Request Executed by DFO
-              </span>
-              <form [formGroup]="dfoQueryForm">
-                <HmDropdown label="" placeHolder="Select Years" class="w-[200px] max-xl:w-auto text-gray-500"
-                  [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="financialYearList"
-                  [value]="dfoQueryForm.get('financialYear')?.value" formControlName="financialYear"
-                  (onSelect)="onSelectDFOYear($event)">
-                </HmDropdown>
-              </form>
-            </div>
-            <span
-              class="w-[100%] h-[17px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-600 text-sm text-left font-normal font-inter text-[14px] leading-[16.94318199157715px]">
-              Request list for this Year
-            </span>
-          </div>
+      <div class="flex flex-col w-full h-[588px] lt-sm:h-fit rounded-[12px] bg-white border-gray-200 border-[1px]">
+        <!-- Header -->
+        <div class="flex flex-row items-center gap-4 p-5 border-b border-gray-200 shrink-0">
+          <span class="text-gray-900 text-lg font-semibold">Request Executed by DFO</span>
+          <form [formGroup]="dfoQueryForm">
+            <HmDropdown label="" placeHolder="Select Years" class="w-[200px] max-xl:w-auto text-gray-500"
+              [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="financialYearList"
+              [value]="dfoQueryForm.get('financialYear')?.value" formControlName="financialYear"
+              (onSelect)="onSelectDFOYear($event)">
+            </HmDropdown>
+          </form>
         </div>
-
-        <!-- Content Section with Loop -->
-        <div class="flex flex-row w-[100%] min-h-[360px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-          <div class="w-[100%] h-[360px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0 box-border">
-            <div
-              class="flex flex-row w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start bg-white bg-[#ffffffff]"
-              *ngFor="let request of requestExecutedByDFO?.requestsList">
-              <div
-                class="flex flex-col w-[100%] min-h-[72px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
-                <div
-                  class="flex flex-row w-[100%] h-[72px] lt-sm:h-fit shrink-0 justify-start items-center self-stretch pl-[24px] pr-[24px] pt-[16px] pb-[16px] border-gray-200 border-b-[1px]">
-                  <div
-                    class="gap-[5px] flex flex-col min-w-[370px] min-h-[39px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-                    <!-- Officer Name -->
-                    <span
-                      class="min-w-[159px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start text-[#101828] text-sm text-left font-medium font-inter text-[14px] leading-[16.94318199157715px]">
-                      {{request.officerName}}
-                    </span>
-
-                    <div
-                      class="gap-[14px] flex flex-row min-w-[370px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-start">
-                      <!-- Approved Count -->
-                      <div
-                        class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
-                        <span class="text-green-600">
-                          Approved: {{request.approvedCount}}
-                        </span>
-                        <div
-                          class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
-                        </div>
-                      </div>
-
-                      <!-- Rejected Count -->
-                      <div
-                        class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
-                        <span class="text-red-600">
-                          Rejected: {{request.rejectedCount}}
-                        </span>
-                        <div
-                          class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
-                        </div>
-                      </div>
-
-                      <!-- Pending Count -->
-                      <div
-                        class="gap-[14px] flex flex-row min-w-[104px] min-h-[17px] lt-sm:h-fit shrink-0 justify-start items-center">
-                        <span class="text-yellow-600">
-                          Pending: {{request.pendingCount}}
-                        </span>
-                        <div
-                          class="h-[16px] lt-sm:h-fit shrink-0 justify-start items-start border-[#D0D5DD] border-[1px] mb-1">
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <!-- Table (takes remaining space) -->
+        <div class="flex-grow overflow-auto">
+          <HmTable [columnList]="dfoColumns" [dataList]="requestExecutedByDFO?.requestsList || []" [maxHeight]="'100%'"
+            [border_radius]="'0'" style="width: 100%;">
+          </HmTable>
         </div>
       </div>
     </div>
+
     <HmLoader [isLoading]="loading"></HmLoader>
   </div>
 </div>

@@ -17,7 +17,7 @@ export class SaplingServiceService {
   private readonly tabNameKey = "Name";
   private tabDetails: boolean = false;
   private readonly apiUrl = environment.baseApiUrl;
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   setSaplingId(saplingId: any): void {
     localStorage.setItem(this.saplingIdKey, JSON.stringify(saplingId));
@@ -44,10 +44,14 @@ export class SaplingServiceService {
     sessionStorage.removeItem(this.tabNameKey);
     this.tabDetails = true
   }
-  getTabDetails(){
-   return this.tabDetails
+  getTabDetails() {
+    return this.tabDetails
   }
-  
+
+  // // In sapling-service.service.ts
+  // getFinancialYears() {
+  //   return this.http.get(`${this.apiUrl}/webAdmin/executedStatus?roleId=1&financial-years`);
+  // }
 
   getSaplingRequestTableData(payload: QueryParam): Observable<any> {
     return this.http
@@ -105,14 +109,15 @@ export class SaplingServiceService {
   }
 
   singleApproved(id: number): Observable<any> {
-    return this.http.put<any>(this.apiUrl + `webAdmin/saplingRequestApproved/${id}`,null);
+    return this.http.put<any>(this.apiUrl + `webAdmin/saplingRequestApproved/${id}`, null);
   }
 
-  singleRejected(id: number, body:any): Observable<any> {
+  singleRejected(id: number, body: any): Observable<any> {
     return this.http.put<any>(this.apiUrl + `webAdmin/saplingRequestRejected/${id}`, body);
   }
 
-  singleTransfertoRO(id: number, payload:any): Observable<any> {
-    return this.http.put<any>(this.apiUrl + `webAdmin/saplingRequesTransferred/${id}`,payload);
+  singleTransfertoRO(id: number, payload: any): Observable<any> {
+    return this.http.put<any>(this.apiUrl + `webAdmin/saplingRequesTransferred/${id}`, payload);
   }
+
 }

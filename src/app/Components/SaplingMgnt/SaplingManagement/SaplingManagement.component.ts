@@ -61,6 +61,11 @@ export class SaplingManagementComponent implements OnInit {
       routerLink: "",
       current: false,
     },
+    {
+      name: "Direct RO Planting",
+      routerLink: "",
+      current: false,
+    },
     // {
     //   name: "Auto Approved",
     //   routerLink: "",
@@ -110,6 +115,7 @@ export class SaplingManagementComponent implements OnInit {
   filterRangeList: any[] = [];
   slideOverWidth: any = "25%";
   financialYearList: any[] = [];
+  currentFinancialYear: any;
   queryOptions: QueryParam = {
     searchBy: this.searchBy,
     district: this.districtFilter,
@@ -160,13 +166,11 @@ export class SaplingManagementComponent implements OnInit {
   queryOptionsForm: FormGroup = this.fb.group({
     financialYear: ['']
   });
-
-  // Add getter for the form control
-  get financialYearControl(): FormControl {
-    return this.queryOptionsForm.get('financialYear') as FormControl;
-  }
   districts: district | null = null;
-  currentFinancialYear: string = '';
+  // // Add getter for the form control
+  // get financialYearControl(): FormControl {
+  //   return this.queryOptionsForm.get('financialYear') as FormControl;
+  // }
 
   constructor(
     private saplingService: SaplingServiceService,
@@ -178,23 +182,8 @@ export class SaplingManagementComponent implements OnInit {
     private adminService: DfoService,
     private alertService: AlertService
   ) {
-    this.queryOptionsForm = this.fb.group({
-      financialYear: ['']
-    });
 
-    // Get current FY once and store it
-    this.currentFinancialYear = this.authService.getCurrentFinancialYear();
-    console.log("currentFinancialYear ", this.currentFinancialYear);
-
-    // Initialize queryOptions with current FY
-    this.queryOptions.financialYear = this.currentFinancialYear;
-
-    // Set the form value immediately
-    this.queryOptionsForm.patchValue({
-      financialYear: this.currentFinancialYear
-    });
   }
-
   ngOnInit() {
     this.tabRoleId = 2;
     this.executedStatus = "Pending";
@@ -203,10 +192,7 @@ export class SaplingManagementComponent implements OnInit {
     this.roleId = this.authService.getAdminRoleID();
     this.isExport = this.roleId !== 3;
 
-    // Ensure financial year is set before loading data
-    this.queryOptions.financialYear = this.currentFinancialYear;
-    this.queryOptionsForm.get('financialYear')?.setValue(this.currentFinancialYear);
-
+    // Initial load without any financial year set
     if (this.roleId !== 3) {
       this.getAdminDetails().then(() => {
         this.loadTableData();
@@ -227,6 +213,14 @@ export class SaplingManagementComponent implements OnInit {
       });
       this.tabChange({ name: tab });
     }
+
+    // this.loadFinancialYearList(); // Load financial year list and set current year
+  }
+
+  setCurrentFinancialYear() {
+    const currentYear = new Date().getFullYear();
+    this.currentFinancialYear = this.financialYearList.find(year => year.value === currentYear);
+    this.queryOptionsForm.get('financialYear')?.setValue(this.currentFinancialYear?.key);
   }
 
   // Function to get default column list
@@ -462,7 +456,6 @@ export class SaplingManagementComponent implements OnInit {
     }
   }
 
-  // Function to get column list for Request tab
   getDefaultColumn(): Column[] {
     return [
       {
@@ -693,27 +686,81 @@ export class SaplingManagementComponent implements OnInit {
     ];
   }
 
-  onSelectYear(selectedYear: any) {
-    if (!selectedYear || !selectedYear.value) return;
-
-    // Update all financial year references
-    this.currentFinancialYear = selectedYear.value;
-    this.queryOptions.financialYear = selectedYear.value;
-    this.queryOptionsForm.get('financialYear')?.setValue(selectedYear.value);
-
-    // Force change detection
-    this.cdr.detectChanges();
-
-    // Reload data with new financial year
-    this.loadTableData(true);
+  getDirectROPlantingColumnList(): Column[] {
+    return [
+      {
+        columnName: "Requirement",
+        dataField: "eventName",
+        type: "headerText",
+        isSorting: false,
+        subText: {
+          type: "subText",
+          subDataField: "district",
+          rowCellClass: "text-gray-400 text-xs",
+        },
+      },
+      {
+        columnName: "Planting Schedule",
+        dataField: "formattedStartDate",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Requester Name",
+        dataField: "fullName",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Nursery Name",
+        dataField: "nurseryName",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "District",
+        dataField: "district",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Circle",
+        dataField: "circle",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Division",
+        dataField: "division",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Range",
+        dataField: "ranges",
+        type: "text",
+        isSorting: false,
+      },
+      {
+        columnName: "Total Sapling",
+        dataField: "saplingTotalCount",
+        type: "number",
+        isSorting: false,
+      },
+      {
+        columnName: "Approval Status",
+        dataField: "executedStatus",
+        columnIcon: "",
+        isAction: true,
+        type: "select",
+        isSorting: false,
+      },
+    ];
   }
-
   loadTableData(event = false) {
-    // Ensure financial year is always set
-    if (!this.queryOptions.financialYear) {
-      this.queryOptions.financialYear = this.currentFinancialYear;
-    }
+    this.loading = true;
 
+    // Always ensure financial year is set in query options
     this.queryOptions.limit = this.limit;
     this.queryOptions.index = this.index;
     this.queryOptions.roleId = this.tabRoleId;
@@ -725,37 +772,89 @@ export class SaplingManagementComponent implements OnInit {
     this.queryOptions.filters[0].fieldValue = this.executedStatus;
     this.queryOptions.filters[2].fieldValue = this.autoApprove;
 
-    this.loading = true;
     this.saplingService.getSaplingRequestTableData(this.queryOptions).subscribe(
       (response: any) => {
         this.loading = false;
-        if (response && response.saplingRequestsList) {
-          this.dataList = response.saplingRequestsList.map((item: any) => {
-            const eventStartDate = new Date(item.eventStartDate);
-            const formattedStartDate = eventStartDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-            return { ...item, isChecked: false, formattedStartDate, approvedByAndRole: `${item["adminFirstName"]} ${item["adminLastName"]} - ${item["role"]}` };
-          });
-          this.total = response.total;
-
-          // Update financial year list only if not already set
-          if (!event && (!this.financialYearList || this.financialYearList.length === 0)) {
+        if (response) {
+          // Handle financial year list and current year
+          if (response.financialYearList && !event) {
             this.financialYearList = response.financialYearList.map((item: any) => ({
               key: item.financial_year,
               value: item.financial_year
             }));
+
+            // Set initial financial year only if not already set
+            if (!this.queryOptions.financialYear && response.financialYear) {
+              this.queryOptions.financialYear = response.financialYear;
+              this.queryOptionsForm.patchValue({
+                financialYear: {
+                  key: response.financialYear,
+                  value: response.financialYear
+                }
+              }, { emitEvent: false });
+            }
           }
 
-          // Always ensure the form control has the current value
-          this.queryOptionsForm.get('financialYear')?.setValue(this.currentFinancialYear);
+          // Process table data
+          if (response.saplingRequestsList) {
+            // Clear existing data first
+            this.dataList = [];
+
+            // Map new data
+            this.dataList = response.saplingRequestsList.map((item: any) => ({
+              ...item,
+              isChecked: false,
+              formattedStartDate: new Date(item.eventStartDate).toLocaleDateString('en-US', {
+                month: 'long',
+                year: 'numeric'
+              }),
+              approvedByAndRole: `${item.adminFirstName || ''} ${item.adminLastName || ''} ${item.role ? '- ' + item.role : ''}`
+            }));
+
+            // Update total count
+            this.total = response.total || 0;
+
+            // Reset selection state
+            this.selectedRowIds = [];
+            this.selectedCount = 0;
+          }
 
           this.cdr.detectChanges();
         }
       },
       (error: any) => {
         this.loading = false;
-        console.error("Error fetching saplingRequest table list:", error);
+        console.error("Error fetching sapling request table list:", error);
       }
     );
+  }
+
+  onSelectYear(selectedYear: any) {
+    console.log('Selected Year:', selectedYear);
+
+    if (!selectedYear?.value) return;
+
+    // Update query options with selected year
+    this.queryOptions.financialYear = selectedYear.value;
+    console.log("Current Financial year", this.queryOptions.financialYear);
+
+    // Update dropdown form control with same structure as financialYearList
+    this.queryOptionsForm.patchValue({
+      financialYear: {
+        key: selectedYear.value,
+        value: selectedYear.value
+      }
+    }, { emitEvent: false });
+
+    // Reset pagination
+    this.index = 0;
+    this.queryOptions.index = 0;
+
+    // Force change detection before loading data
+    this.cdr.detectChanges();
+
+    // Load new data with the selected financial year
+    this.loadTableData(true);
   }
 
   onExportFile() {
@@ -770,13 +869,14 @@ export class SaplingManagementComponent implements OnInit {
       this.queryOptions.ranges = this.rangeFilter;
       this.queryOptions.filters[0].fieldValue = this.executedStatus;
       this.queryOptions.filters[2].fieldValue = this.autoApprove;
+      // this.queryOptions.financialYear = this.currentFinancialYear; // Include financial year
 
       this.loading = true;
       this.saplingService.getSaplingRequestExport(this.queryOptions).subscribe(
         (response: any) => {
           this.loading = false;
           if (response && response.bufferData.data) {
-            this.saveExcelFile(response.bufferData.data, response.fileName); // Call saveExcelFile method
+            this.saveExcelFile(response.bufferData.data, response.fileName);
             this.alertService.show(
               "successNew",
               "topCenter",
@@ -1079,9 +1179,6 @@ export class SaplingManagementComponent implements OnInit {
   tabChange(event: any) {
     this.tabName = event.name;
 
-    // Store current financial year
-    const currentFY = this.currentFinancialYear;
-
     switch (event.name) {
       case "RO Request":
         this.resetTabValues();
@@ -1114,16 +1211,26 @@ export class SaplingManagementComponent implements OnInit {
         this.autoApprove = true;
         this.columnlist = this.getDefaultColumn();
         break;
+      case "Direct RO Planting":
+        this.resetTabValues();
+        this.executedStatus = "Direct";
+        this.autoApprove = true;
+        this.columnlist = this.getDirectROPlantingColumnList();
+        break;
     }
 
-    // Restore financial year and ensure it's set everywhere
-    this.currentFinancialYear = currentFY;
-    this.queryOptions.financialYear = currentFY;
-    this.queryOptionsForm.get('financialYear')?.setValue(currentFY);
+    // Additional logic for preserving financial year and loading data
+    const preservedYear = this.queryOptions.financialYear;
+    this.queryOptionsForm.patchValue({
+      financialYear: {
+        key: preservedYear,
+        value: preservedYear
+      }
+    }, { emitEvent: false });
 
-    this.loadTableData();
-    this.isSlideOverOpen = false;
     this.cdr.detectChanges();
+    this.loadTableData(true);
+    this.isSlideOverOpen = false;
   }
 
   // Add helper method to reset tab values

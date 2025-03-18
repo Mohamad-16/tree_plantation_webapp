@@ -310,7 +310,48 @@
             </div>
 
           </div>
+          <!-- start -->
+          <div *ngIf="saplingDetailForm.value.executedStatus === 'Direct' && !saplingDetailForm.value.autoApproved"
+            class="gap-[20px] flex flex-col lt-sm:h-fit justify-start items-start self-stretch w-[100%]">
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[19px] lt-sm:h-fit justify-start items-center self-stretch"
+              style="overflow-wrap: anywhere;">
+              <HmLabel text="STATUS" [fontSize]="headerFontSize" [fontWeight]="'700'" [textColor]="headerTextColor">
+              </HmLabel>
+            </div>
+            <div>
+              <HmLabel text="APPROVED BY" [fontSize]="labelHeaderFontSize" [fontWeight]="'700'"
+                [textColor]="headerTextColor"></HmLabel>
+            </div>
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center flex-wrap  justify-start items-start self-stretch"
+              style="overflow-wrap: anywhere;">
+              <LabelText [gap]="labeGap" class="w-[198px]" labelText="" [labelHeaderText]="'User ID'"
+                [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
+                [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
+                [fontSize]="labelTextFontSize" formControlName="departmentId"></LabelText>
 
+              <LabelText [gap]="labeGap" class="w-[198px]" [labelHeaderText]="'User Name'"
+                [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
+                [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
+                [fontSize]="labelTextFontSize" formControlName="approvedName"></LabelText>
+
+              <LabelText [gap]="labeGap" class="w-[198px]" [labelHeaderText]="'Role'"
+                [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
+                [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
+                [fontSize]="labelTextFontSize" formControlName="role"></LabelText>
+            </div>
+            <div
+              class="gap-[8px] flex flex-row w-[100%] min-h-[45px] lt-sm:h-fit content-center justify-start items-start self-stretch"
+              style="overflow-wrap: anywhere;">
+              <LabelText [gap]="labeGap" class="w-[198px]" [labelHeaderText]="'Approved Date'"
+                [textHeaderColor]="labelHeaderColor" [headerFontWeight]="labelHeaderFontWeight"
+                [headerFontSize]="labelHeaderFontSize" [textColor]="labelTextColor" [fontWeight]="labelTextFontWeight"
+                [fontSize]="labelTextFontSize" formControlName="approvedOn"></LabelText>
+            </div>
+
+          </div>
+          <!-- end -->
           <div
             *ngIf="saplingDetailForm.get('collectedDate')?.value && saplingDetailForm.get('collectedDate')?.value != null"
             class="gap-[20px] flex flex-col lt-sm:h-fit justify-start items-start self-stretch w-[100%]">
@@ -434,6 +475,13 @@
         [butonText]="'Approved'" [buttonSize]="'xxxl'" [buttonVariant]="'success'" [isRound]="true"
         [popoverWidthClass]="'w-[693px]'" [height]="'300px'" (onPopConfirm)="approveOnClick($event)"
         class="flex-row shrink-0 justify-center items-center">
+      </CustomPop>
+
+      <CustomPop [text]="'Direct'" [variant]="'direct_plain'" [transform]="'normal'" [Size]="'lg'" title="Direct"
+        subText="Are you sure you want to direct approve this Request ?"
+        remarkPlaceHolder="Reason for approve (Optional)" [butonText]="'Approved'" [buttonSize]="'xxxl'"
+        [buttonVariant]="'success'" [isRound]="true" [popoverWidthClass]="'w-[693px]'" [height]="'300px'"
+        (onPopConfirm)="directOnClick($event)" class="flex-row shrink-0 justify-center items-center">
       </CustomPop>
     </ng-container>
     <HmButton text="Back" size="md" variant="secondary1" class="flex-row justify-center items-center float-right"

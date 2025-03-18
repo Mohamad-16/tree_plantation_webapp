@@ -136,6 +136,21 @@ export class DashboardService {
       );
   }
 
+  getFinancialYearList(financialYear: string): Observable<any> {
+    const headers = new HttpHeaders({
+      "content-type": "application/json",
+      Authorization: `Bearer ${this.token}`,
+    });
+    const url = `${this.apiUrl}webAdmin/executedStatus?roleId=2&financialYear=${financialYear}`;
+    console.log('Fetching financial year list from:', url); // Log the URL
+    return this.http.get(url, { headers }).pipe(
+      catchError(error => {
+        console.error('Error fetching financial year list:', error);
+        return throwError(error);
+      })
+    );
+  }
+
   getRequestExecutedByRO(params: any): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
@@ -177,4 +192,3 @@ export class DashboardService {
   }
 
 }
-

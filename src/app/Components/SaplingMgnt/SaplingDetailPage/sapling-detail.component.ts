@@ -175,6 +175,7 @@ export class SaplingDetailComponent {
   }
 
   getImageUrl(image: string): string {
+    console.log("Image parameter:", image);
     const baseUrl = environment.imageApiUrl;
     return `${baseUrl}${image}`;
   }
@@ -192,13 +193,13 @@ export class SaplingDetailComponent {
     },
   ];
 
-  async getSaplingsDetailById() {
+  async getSaplingsDetailById(): Promise<void> {
     const saplingId = await this.saplingService.getSaplingId();
     const response = await this.apiService.getSaplingById(saplingId);
     this.assignValuesToSaplingDetails(response.saplingRequestsDetail);
   }
 
-  async getSablingsListDetail() {
+  async getSablingsListDetail(): Promise<void> {
     try {
       const saplingId = await this.saplingService.getSaplingId();
       this.querySaplingList.filters[0].fieldValue = parseInt(saplingId);
@@ -211,7 +212,7 @@ export class SaplingDetailComponent {
       );
     } catch (error) {
       // Handle error here
-      console.error("Error fetching sAPLING table list:", error);
+      console.error("Error fetching sapling table list:", error);
     }
   }
 
@@ -235,7 +236,7 @@ export class SaplingDetailComponent {
     this.cdr.detectChanges();
   }
 
-  async assignValuesToSaplingDetails(saplingData: any) {
+  async assignValuesToSaplingDetails(saplingData: any): Promise<void> {
     this.selectedRowIds = 0;
     this.rangeOfficerID = 0;
     if (!saplingData) {
@@ -248,7 +249,7 @@ export class SaplingDetailComponent {
     const eventStartDate = saplingData.eventStartDate
     const eventDate = new Date(eventStartDate);
     const formattedStartDate = eventDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-    
+
     const requestedOn = saplingData.requestedOn
       ? this.timeFormat.formatDate(saplingData.requestedOn)
       : "";
@@ -387,7 +388,7 @@ export class SaplingDetailComponent {
     this.cdr.detectChanges();
   }
 
-  getRangeOfficer(payload: any): Promise<string> { // Change return type to Promise<string>
+  getRangeOfficer(payload: any): Promise<string> {
     return new Promise((resolve, reject) => {
       this.dfoService.getDFODetails(payload).subscribe(
         (response: any) => {
@@ -418,6 +419,10 @@ export class SaplingDetailComponent {
       case "Pending":
         this.badgeVarient = "primary";
         this.bageValue = "Pending";
+        break;
+      case "Direct":
+        this.badgeVarient = "noIssue";
+        this.bageValue = "Direct";
         break;
       default:
         this.badgeVarient = "default"; // default variant if needed
@@ -482,6 +487,43 @@ export class SaplingDetailComponent {
           "dangerNew",
           "topCenter",
           "Failed to Approve Request. Try again.",
+          3000
+        );
+        this.loading = false;
+      }
+    }
+    this.selectedRowIds = 0;
+  }
+
+  directOnClick(event: any) {
+    if (event.isConfirmed) {
+      this.loading = true;
+      this.saplingService.singleApproved(this.selectedRowIds).subscribe((response: any) => {
+        this.loading = false;
+        if (response.error === false) {
+          this.alertService.show(
+            "successNew",
+            "topCenter",
+            "Request Direct Approved Successfully",
+            3000
+          );
+          this.cancelOnClick(response);
+        } else {
+          this.alertService.show(
+            "dangerNew",
+            "topCenter",
+            "Failed to Direct Approve Request. Try again.",
+            3000
+          );
+        }
+      }); (error: any) => {
+
+        console.error("Error Direct Approve Request:", error);
+
+        this.alertService.show(
+          "dangerNew",
+          "topCenter",
+          "Failed to Direct Approve Request. Try again.",
           3000
         );
         this.loading = false;

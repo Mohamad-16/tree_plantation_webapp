@@ -5,7 +5,7 @@ export interface QueryParam {
     district?: string;
     circle?: string;
     division?: string;
-    roleId? : number;
+    roleId?: number;
     ranges?: string;
     index?: number;
     limit?: number;
@@ -17,26 +17,24 @@ export interface QueryParam {
     financialYear?: string;
 }
 
-export interface QueryParam1
-    {
-        emailId: string,
-        password: string
-    }
+export interface QueryParam1 {
+    emailId: string,
+    password: string
+}
 
 
-    export interface multiApproval
-    {
-        saplingRequestIds: [];
-    }
+export interface multiApproval {
+    saplingRequestIds: [];
+}
 
 
-export interface multiReject{
+export interface multiReject {
     saplingRequestIds: [];
     rejectedResaon: string;
 }
 
 export interface QueryParam2 {
-    searchBy?:string;
+    searchBy?: string;
     index?: number;
     limit?: number;
     orderByTable?: string;
@@ -46,7 +44,7 @@ export interface QueryParam2 {
     aggregator: 'and' | 'or';
     filters: filter[];
 }
-export interface QueryParam3{
+export interface QueryParam3 {
     searchBy?: string;
     circle?: string;
     district?: string;
