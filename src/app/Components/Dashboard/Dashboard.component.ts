@@ -98,14 +98,13 @@ export class DashboardComponent implements OnInit {
     this.queryOptionsForm = this.fb.group({
       financialYear: [''] // Set default value
     });
-
     // Initialize form groups
     this.roQueryForm = this.fb.group({
-      financialYear: [''] // Set default value
+      financialYear: [this.financialYear] // Set default value
     });
 
     this.dfoQueryForm = this.fb.group({
-      financialYear: [''] // Set default value
+      financialYear: [this.financialYear] // Set default value
     });
 
     this.financialYearList = []; // Initialize financial year list
@@ -113,32 +112,11 @@ export class DashboardComponent implements OnInit {
 
   async ngOnInit() {
     try {
-      await this.loadFinancialYearData(); // Load financial year data from API
-      await this.loadDashboardData(); // Ensure this method is also called
-    } catch (error) {
-      console.error('Error in ngOnInit:', error);
-    }
-  }
+      // Fetch the current financial year from AuthService
+      this.financialYear = this.authService.getCurrentFinancialYear();
+      console.log("Current Financial Year:", this.financialYear);
 
-  private async loadFinancialYearData() {
-    try {
-      // Fetch the current financial year from the API
-      const response = await this.dashboardService.getFinancialYearList(this.financialYear).toPromise(); // Pass the current financial year      console.log("Financial Year Response:", response); // Log the response      console.log("Financial Year Response:", response); // Log the response
-
-      this.financialYearList = response.financialYearList; // Assuming the API returns a list of financial years
-      this.financialYear = response.currentFinancialYear; // Set the current financial year from the API response
-
-      // Ensure financialYear is not empty before making the next API call
-      if (!this.financialYear) {
-        console.error("Current financial year is not set.");
-        return; // Exit if financial year is not set
-      }
-
-      // Now use the financial year to get the financial year list
-      const financialYearResponse = await this.dashboardService.getFinancialYearList(this.financialYear).toPromise();
-      this.financialYearList = financialYearResponse.financialYearList; // Update the financial year list if needed
-
-      // Update form values with the current financial year
+      // Patch form values with the current financial year
       this.roQueryForm.patchValue({
         financialYear: this.financialYear
       }, { emitEvent: false });
@@ -146,25 +124,74 @@ export class DashboardComponent implements OnInit {
       this.dfoQueryForm.patchValue({
         financialYear: this.financialYear
       }, { emitEvent: false });
+
+      // Load financial year data from the API
+      await this.loadFinancialYearData();
+
+      // Load dashboard data
+      await this.loadDashboardData();
+    } catch (error) {
+      console.error('Error in ngOnInit:', error);
+    }
+  }
+
+  private async loadFinancialYearData() {
+    try {
+      // Fetch the current financial year from AuthService
+      const currentFinancialYear = this.authService.getCurrentFinancialYear();
+      console.log("Current Financial Year:", currentFinancialYear);
+
+      // Fetch financial year data from the API
+      const response = await this.dashboardService.getFinancialYearList(currentFinancialYear).toPromise();
+      console.log("API Response:", response); // Log the API response
+
+      // Check if the response contains the expected data
+      if (response && !response.error && response.financialYearList?.financialYearList) {
+        // Extract the nested financial year list from the response
+        const financialYearData = response.financialYearList.financialYearList;
+
+        // Map the financial year data to the financialYearList array
+        this.financialYearList = financialYearData.map((item: any) => ({
+          key: item.financial_year, // Use 'financial_year' as the key
+          value: item.financial_year, // Use 'financial_year' as the value
+          selected: item.financial_year === response.financialYear // Mark the current financial year as selected
+        }));
+
+        // Log the mapped financialYearList for debugging
+        console.log("Mapped financialYearList:", this.financialYearList);
+
+        // Set the current financial year (if provided by the API)
+        if (response.financialYear) {
+          this.financialYear = response.financialYear;
+          this.roQueryForm.patchValue({ financialYear: this.financialYear });
+          this.dfoQueryForm.patchValue({ financialYear: this.financialYear });
+        }
+      } else {
+        console.error("Unexpected response format:", response);
+      }
     } catch (error) {
       console.error('Error loading financial year data:', error);
     }
   }
 
-  onSelectYear(event: any) {
+  async onSelectYear(event: any) {
     const selectedYear = event.key;
-    this.financialYear = selectedYear; // Update local financial year
-    this.loadDashboardData(); // Reload dashboard data with new financial year
+    this.authService.storeFinancialYear(selectedYear);
+    this.financialYear = selectedYear;
+    this.loadDashboardData();
   }
 
-  // Separate handlers for RO and DFO year selection
   onSelectROYear(event: any) {
     const selectedYear = event.key;
-    this.getRequestRO();
+    this.authService.storeFinancialYear(selectedYear); // Store the selected year
+    this.financialYear = selectedYear; // Update the local property
+    this.getRequestRO(); // Reload RO data
   }
 
   onSelectDFOYear(event: any) {
     const selectedYear = event.key;
+    this.authService.storeFinancialYear(selectedYear); // Store the selected year
+    this.financialYear = selectedYear;
     this.getRequestDFO();
   }
 
@@ -186,6 +213,11 @@ export class DashboardComponent implements OnInit {
   setDefault() {
     return new Promise<void>((resolve, reject) => {
       this.districtData = "";
+      const storedFY = this.authService.getStoredFinancialYear();
+      this.queryOptionsForm.patchValue({
+        financialYear: storedFY
+      }, { emitEvent: false });
+
       const roleID = this.authService.getAdminRoleID();
       const adminID = this.authService.getAdminId();
       if (roleID != 3) {

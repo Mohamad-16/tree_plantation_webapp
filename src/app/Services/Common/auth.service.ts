@@ -142,14 +142,14 @@ export class AuthService {
 
   getCurrentFinancialYear(): string {
     const today = new Date();
-    const month = today.getMonth() + 1;
+    const month = today.getMonth() + 1; // Months are 0-based in JavaScript
     const year = today.getFullYear();
 
     // If current month is before April (start of FY), use previous year as start
     if (month < 4) {
-      return `${year - 1}-${year}`;
+      return `${year - 1}-${year.toString().slice(-2)}`; // e.g., "2023-24"
     } else {
-      return `${year}-${year + 1}`;
+      return `${year}-${(year + 1).toString().slice(-2)}`; // e.g., "2024-25"
     }
   }
 

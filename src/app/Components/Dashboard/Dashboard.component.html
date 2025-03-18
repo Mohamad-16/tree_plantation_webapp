@@ -313,7 +313,7 @@
           <form [formGroup]="dfoQueryForm">
             <HmDropdown label="" placeHolder="Select Years" class="w-[200px] max-xl:w-auto text-gray-500"
               [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="financialYearList"
-              [value]="dfoQueryForm.get('financialYear')?.value" formControlName="financialYear"
+              [value]="roQueryForm.get('financialYear')?.value" formControlName="financialYear"
               (onSelect)="onSelectDFOYear($event)">
             </HmDropdown>
           </form>
