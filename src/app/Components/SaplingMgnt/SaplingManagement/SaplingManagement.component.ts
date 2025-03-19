@@ -214,8 +214,43 @@ export class SaplingManagementComponent implements OnInit {
       this.tabChange({ name: tab });
     }
 
-    // this.loadFinancialYearList(); // Load financial year list and set current year
+    // Load financial year list and set current year
+    // this.loadFinancialYearList();
   }
+
+  // loadFinancialYearList() {
+  //   this.saplingService.getFinancialYearList(this.currentFinancialYear).subscribe(
+  //     (response: any) => {
+  //       if (response && response.financialYearList) {
+  //         this.financialYearList = response.financialYearList.map((item: any) => ({
+  //           key: item.financial_year,
+  //           value: item.financial_year
+  //         }));
+
+  //         // Set current financial year
+  //         const currentYear = new Date().getFullYear();
+  //         this.currentFinancialYear = this.financialYearList.find(year => year.value === currentYear);
+
+  //         // Set the current financial year in queryOptions and form control
+  //         if (this.currentFinancialYear) {
+  //           this.queryOptions.financialYear = this.currentFinancialYear.value;
+  //           this.queryOptionsForm.patchValue({
+  //             financialYear: {
+  //               key: this.currentFinancialYear.key,
+  //               value: this.currentFinancialYear.value
+  //             }
+  //           }, { emitEvent: false });
+  //         }
+
+  //         // Load table data with the current financial year
+  //         this.loadTableData(true);
+  //       }
+  //     },
+  //     (error: any) => {
+  //       console.error("Error fetching financial year list:", error);
+  //     }
+  //   );
+  // }
 
   setCurrentFinancialYear() {
     const currentYear = new Date().getFullYear();

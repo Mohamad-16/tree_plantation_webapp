@@ -231,6 +231,15 @@ export class ApiService {
     }
   }
 
+
+  // Add this method to update forum status
+  updateForumStatus(saplingRequest: number, payload: { forumStatus: boolean }): Observable<any> {
+    const url = `${this.apiUrl}saplingRequests/${saplingRequest}`;
+    console.log("forum url: ", url);
+    console.log("forum payload: ", payload);
+    return this.http.put(url, payload);
+  }
+
   async getSaplingById(value: number): Promise<any> {
 
 

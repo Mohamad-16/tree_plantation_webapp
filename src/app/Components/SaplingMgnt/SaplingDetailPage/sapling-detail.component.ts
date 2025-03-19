@@ -47,6 +47,7 @@ export class SaplingDetailComponent {
   selectedRowIds: any;
   isDfoRole: boolean = false;
   rangeOfficerID: number = 0;
+  forumStatus: boolean = false;
 
   querySaplingList: QueryParam = {
     index: 0,
@@ -161,6 +162,7 @@ export class SaplingDetailComponent {
       departmentId: [""],
       roFullName: [""],
       approvedName: [""],
+      forumStatus: [false],
     });
   }
 
@@ -175,9 +177,52 @@ export class SaplingDetailComponent {
   }
 
   getImageUrl(image: string): string {
-    console.log("Image parameter:", image);
+    // console.log("Image parameter:", image);
     const baseUrl = environment.imageApiUrl;
     return `${baseUrl}${image}`;
+  }
+
+
+
+  saveForumStatus(): void {
+    const payload = {
+      forumStatus: this.saplingDetailForm.get('forumStatus')?.value, // Get the value from the form control
+    };
+
+    this.loading = true; // Show loader
+    const saplingId = this.saplingDetailForm.get('saplingRequestId')?.value; // Get the sapling ID from the form
+
+    // Send the API request
+    this.apiService.updateForumStatus(saplingId, payload).subscribe(
+      (response: any) => {
+        this.loading = false; // Hide loader
+        if (response.error === false) {
+          this.alertService.show(
+            "successNew",
+            "topCenter",
+            "Forum status updated successfully!",
+            3000
+          );
+        } else {
+          this.alertService.show(
+            "dangerNew",
+            "topCenter",
+            "Failed to update forum status. Please try again.",
+            3000
+          );
+        }
+      },
+      (error: any) => {
+        this.loading = false; // Hide loader
+        console.error("Error updating forum status:", error);
+        this.alertService.show(
+          "dangerNew",
+          "topCenter",
+          "Failed to update forum status. Please try again.",
+          3000
+        );
+      }
+    );
   }
 
   breadCrumbList = [
@@ -203,32 +248,38 @@ export class SaplingDetailComponent {
     try {
       const saplingId = await this.saplingService.getSaplingId();
       this.querySaplingList.filters[0].fieldValue = parseInt(saplingId);
-      const response = await this.apiService.getSablingListDetail(
-        this.querySaplingList
-      );
+      const response = await this.apiService.getSablingListDetail(this.querySaplingList);
+      console.log("API Response for Direct RO Planting:", response); // Log the response
       this.saplingDataList = [];
-      this.assignSaplingDataList(
-        this.mapToSaplingsTableList(response.saplingRequestDetailsList)
-      );
+      this.assignSaplingDataList(this.mapToSaplingsTableList(response.saplingRequestDetailsList));
     } catch (error) {
-      // Handle error here
       console.error("Error fetching sapling table list:", error);
     }
   }
 
   mapToSaplingsTableList(data: any[]): saplingList[] {
     if (!Array.isArray(data)) {
-      // If data is not an array, return an empty array or handle the error accordingly
       console.error("Data is not an array:", data);
       return [];
     }
-    // Now you can safely call map on data
-    return data.map((item) => ({
-      saplingId: parseInt(item.saplingId),
-      saplingName: item.saplingName || "",
-      quantity: item.requestQuantity || 0,
-      SaplingId: parseInt(item.SaplingId),
-    }));
+    return data.map((item) => {
+      // Handle Direct RO Planting case
+      if (item.plantingType === "Direct RO Planting") {
+        return {
+          saplingId: parseInt(item.saplingId),
+          saplingName: item.saplingName || "Direct RO Planting Sapling", // Example
+          quantity: item.requestQuantity || 0,
+          SaplingId: parseInt(item.SaplingId),
+        };
+      }
+      // Default case
+      return {
+        saplingId: parseInt(item.saplingId),
+        saplingName: item.saplingName || "",
+        quantity: item.requestQuantity || 0,
+        SaplingId: parseInt(item.SaplingId),
+      };
+    });
   }
 
   assignSaplingDataList(value: saplingList[]): void {
@@ -237,6 +288,7 @@ export class SaplingDetailComponent {
   }
 
   async assignValuesToSaplingDetails(saplingData: any): Promise<void> {
+    const forumStatus = saplingData.forumStatus || false;
     this.selectedRowIds = 0;
     this.rangeOfficerID = 0;
     if (!saplingData) {
@@ -383,6 +435,7 @@ export class SaplingDetailComponent {
       roFullName: await rangeofficername,
       approvedName: `${saplingData?.adminsFirstName || ""} ${saplingData?.adminsLastName || ""
         }`,
+      forumStatus: forumStatus,
     });
     this.setBadgeValue(saplingData.executedStatus);
     this.cdr.detectChanges();

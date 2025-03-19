@@ -23,7 +23,7 @@ export class UserdetailsComponent implements OnInit {
     private router: Router,
     private detailService: DetailService,
     private userService: UserService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.getUserDetails();
@@ -106,11 +106,11 @@ export class UserdetailsComponent implements OnInit {
       this.userROdetails = userData;
       this.loading = true;
       this.userService.UserRODFODetils(userData[0].event).subscribe(
-        (response) => {          
+        (response) => {
           this.loading = false;
           this.userROdetailsData = response.adminsDetail;
           this.userRoareas = userData[0].areas;
-          },
+        },
         (error) => {
           console.error(error, "details page error");
         }
@@ -133,7 +133,7 @@ export class UserdetailsComponent implements OnInit {
       this.userService.UserRODFODetils(userData[0].event).subscribe(
         (response) => {
           this.loading = false;
-          this.userDFOdetailsData = response.adminsDetail;          
+          this.userDFOdetailsData = response.adminsDetail;
         },
         (error) => {
           console.error(error, "details page error");
@@ -177,7 +177,7 @@ export class UserdetailsComponent implements OnInit {
     return newDate;
   }
 
-   
+
 
   breadCrumbData(event: any) {
 
@@ -190,7 +190,7 @@ export class UserdetailsComponent implements OnInit {
     this.router.navigate([event.href]);
   }
 
-  clear(){
+  clear() {
     this.userDetails = []
     this.userDetailsData = [];
     this.userROdetails = []
@@ -204,7 +204,23 @@ export class UserdetailsComponent implements OnInit {
     this.clear();
     this.router.navigate(["layout/usermanagementuser"]);
     localStorage.removeItem("details-user");
+    // localStorage.removeItem("details-RO-user");
+    // localStorage.removeItem("details-DFO-user");
+  }
+
+  cancelDetailsRO(event: any) {
+    this.clear();
+    this.router.navigate(["layout/usermanagementro"]);
+    // localStorage.removeItem("details-user");
     localStorage.removeItem("details-RO-user");
+    // localStorage.removeItem("details-DFO-user");
+  }
+
+  cancelDetailsDFO(event: any) {
+    this.clear();
+    this.router.navigate(["layout/usermanagementadmin"]);
+    // localStorage.removeItem("details-user");
+    // localStorage.removeItem("details-RO-user");
     localStorage.removeItem("details-DFO-user");
   }
 }
