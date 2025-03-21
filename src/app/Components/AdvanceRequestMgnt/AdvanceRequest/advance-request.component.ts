@@ -3,7 +3,7 @@ import { ApiService } from "@app/api.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { SaplingServiceService } from "@app/Services/SaplingRequest/sapling-service.service";
 import { AuthService } from "@app/Services/Common/auth.service";
-import { QueryParam3 } from "@app/Interface/QueryParams/query-param";
+import { QueryParam, QueryParam3 } from "@app/Interface/QueryParams/query-param";
 import { Column } from "@app/Interface/QueryParams/filter";
 import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
 import { AdvancesaplingServiceService } from "@app/Services/AdvanceSaplingRequest/advancesapling-service.service";
@@ -25,9 +25,10 @@ export class AdvanceRequestComponent implements OnInit {
   adminId: number = 0;
   index: number = 0;
   executedStatus: string = "Pending";
+  financialYear: string = "";
   financialYearList: any[] = [];
   searchBy: string = "";
-  queryOptions!: QueryParam3;
+  queryOptions!: QueryParam;
   selectedItem: any;
   divisionFilter: string = "";
   tabName: string = "Request";
@@ -38,10 +39,10 @@ export class AdvanceRequestComponent implements OnInit {
         this.queryOptions = {
           index: 0,
           limit: 100,
-          district:"",
-          circle:"",
-          searchBy:"",
-          ranges:"",
+          district: "",
+          circle: "",
+          searchBy: "",
+          ranges: "",
           orderByTable: "saplingRequests",
           orderByField: "saplingRequestId",
           sort: "DESC",
@@ -79,10 +80,10 @@ export class AdvanceRequestComponent implements OnInit {
         this.queryOptions = {
           index: 0,
           limit: 100,
-          district:"",
-          circle:"",
-          searchBy:"",
-          ranges:"",
+          district: "",
+          circle: "",
+          searchBy: "",
+          ranges: "",
           orderByTable: "saplingRequests",
           orderByField: "saplingRequestId",
           sort: "DESC",
@@ -120,7 +121,9 @@ export class AdvanceRequestComponent implements OnInit {
         break;
     }
   }
-
+  queryOptionsForm: FormGroup = this.fb.group({
+    financialYear: ['']
+  });
   // tab list
   tabList = [
     {
@@ -140,7 +143,7 @@ export class AdvanceRequestComponent implements OnInit {
       current: false,
     },
   ];
-  queryOptionsForm!: FormGroup;
+
 
   constructor(
     public apiService: ApiService,
@@ -153,9 +156,7 @@ export class AdvanceRequestComponent implements OnInit {
     private saplingService: SaplingServiceService,
     private fb: FormBuilder
   ) {
-    this.queryOptionsForm = this.fb.group({
-      financialYear: [''] //by default empty string
-    });
+
   }
 
 
@@ -163,10 +164,13 @@ export class AdvanceRequestComponent implements OnInit {
     const roleId = this.authService.getAdminRoleID();
     this.adminId = this.authService.getAdminId();
     const workLocationDistrict = this.authService.getWorkLocationDistrict();
-   if(roleId!=3){
-   this.divisionFilter = this.authService.getWorkLocationDistrict();
-   this.getAdminDetails();
-   }
+    if (roleId != 3) {
+      this.divisionFilter = this.authService.getWorkLocationDistrict();
+      this.getAdminDetails();
+      this.loadTableData(
+
+      );
+    }
     this.assignQueryParam(roleId);
     const districtFilter = this.queryOptions.filters.find(
       (filter) => filter.fieldName === "district"
@@ -177,7 +181,7 @@ export class AdvanceRequestComponent implements OnInit {
     this.executedStatus = "Pending";
     this.columnlist = this.getDefaultColumnList();
     const tab = this.advanceSapling.getTabName();
-    if (tab!=null && this.advanceSapling.getTabDetails()) {
+    if (tab != null && this.advanceSapling.getTabDetails()) {
       this.tabList.forEach((tabItem) => {
         if (tabItem.name === tab) {
           tabItem.current = true;
@@ -185,29 +189,41 @@ export class AdvanceRequestComponent implements OnInit {
           tabItem.current = false;
         }
       });
-      this.tabChange({name:tab})
-    }
-    else{      
+      this.tabChange({ name: tab });
       this.loadTableData(
-        this.limit,
-        this.index,
-        this.executedStatus,
-        this.searchBy
+
+      );
+    }
+    else {
+      this.loadTableData(
+
       );
     }
   }
 
   onSelectYear(selectedYear: any) {
-    // Update the form control value
-    this.queryOptionsForm.get('financialYear')?.setValue(selectedYear.value);
-    // Now call the function to load table data with the updated queryOptions
-    this.loadTableData(
-      this.limit,
-      this.index,
-      this.executedStatus,
-      this.searchBy,
-      true
-    );  
+    if (!selectedYear?.value) return;
+
+    // Update query options with selected year
+    this.queryOptions.financialYear = selectedYear.value;
+
+    // Update dropdown form control with same structure as financialYearList
+    this.queryOptionsForm.patchValue({
+      financialYear: {
+        key: selectedYear.value,
+        value: selectedYear.value
+      }
+    }, { emitEvent: false });
+
+    // Reset pagination
+    this.index = 0;
+    this.queryOptions.index = 0;
+
+    // Force change detection before loading data
+    this.cdr.detectChanges();
+
+    // Load new data with the selected financial year
+    this.loadTableData(true);
   }
 
   getAdminDetails() {
@@ -217,46 +233,78 @@ export class AdvanceRequestComponent implements OnInit {
   }
 
 
-  async loadTableData(
-    limit: number,
-    index: number,
-    executedStatus: string,
-    searchBy: string,
-    event = false
-  ) {
-    const roleId = this.authService.getAdminRoleID()
-    this.queryOptions.limit = limit;
-    this.queryOptions.index = index;
-    this.queryOptions.filters[0].fieldValue = executedStatus;
-    this.queryOptions.searchBy = searchBy;
-    this.queryOptions.financialYear = this.queryOptionsForm?.value?.financialYear;
+  loadTableData(event = false) {
     this.loading = true;
-    if(roleId!=3){
-      this.queryOptions.circle = this.circle;
-      this.queryOptions.district=this.authService.getWorkLocationDistrict();
-    }
-    const response = await this.apiService.getadvanceRequest(this.queryOptions);
-    if(response && response.saplingRequestsList){
-      this.loading = false;
-        this.dataList = response.saplingRequestsList.map((item : any)  => {
-          const requestDate = new Date(item.requestedOn);
-          const formattedrequestDate = requestDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-          return { ...item, formattedrequestDate,approvedByAndRole: `${item["adminFirstName"]} ${item["adminLastName"]} - ${item["role"]}` };
-        });
-        this.total = response.total;
-        if (!event) {
-          this.financialYearList = response.financialYearList.map((item: any) => ({ key: item.financial_year, value: item.financial_year }));
-          const temp = this.financialYearList.find(item => {
-            return item.key === this.queryOptions.financialYear;
-          })
-          this.queryOptionsForm.get('financialYear')?.setValue(temp?.key);
-        }
-        this.cdr.detectChanges();      
-    }else {
-      console.error("Invalid response format");
-    }
-  }
 
+    this.queryOptions.limit = this.limit;
+    this.queryOptions.index = this.index;
+    this.queryOptions.searchBy = this.searchBy;
+    this.queryOptions.filters[0].fieldValue = this.executedStatus;
+
+    this.advanceSapling.getadvanceRequest(this.queryOptions).subscribe(
+      (response: any) => {
+        this.loading = false;
+        if (response) {
+          // Handle financial year list and current year
+          if (response.financialYearList && !event) {
+            this.financialYearList = response.financialYearList.map((item: any) => ({
+              key: item.financial_year,
+              value: item.financial_year
+            }));
+
+            // Set initial financial year only if not already set
+            if (!this.queryOptions.financialYear && response.financialYear) {
+              this.queryOptions.financialYear = response.financialYear;
+              this.queryOptionsForm.patchValue({
+                financialYear: {
+                  key: response.financialYear,
+                  value: response.financialYear
+                }
+              }, { emitEvent: false });
+            }
+          }
+          // Set the current FY from the API response
+          if (response.financialYear) {
+            this.financialYear = response.financialYear;
+
+            // Use setTimeout to ensure the dropdown is updated after the list is populated
+            setTimeout(() => {
+              this.queryOptionsForm.patchValue({
+                financialYear: this.financialYear,
+              }, { emitEvent: false });
+            }, 0);
+
+            // Update queryOptions with the current FY
+            this.queryOptions.financialYear = this.financialYear;
+          }
+          if (response.saplingRequestsList) {
+            // Clear existing data first
+            this.dataList = [];
+
+            // Map new data
+            this.dataList = response.saplingRequestsList.map((item: any) => ({
+              ...item,
+              isChecked: false,
+              formattedStartDate: new Date(item.eventStartDate).toLocaleDateString('en-US', {
+                month: 'long',
+                year: 'numeric'
+              }),
+              approvedByAndRole: `${item.adminFirstName || ''} ${item.adminLastName || ''} ${item.role ? '- ' + item.role : ''}`
+            }));
+
+            // Update total count
+            this.total = response.total || 0;
+          }
+
+          this.cdr.detectChanges();
+        }
+      },
+      (error: any) => {
+        this.loading = false;
+        console.error("Error fetching sapling request table list:", error);
+      }
+    );
+  }
 
   iconClickView(event: any) {
     if (event.type === "edit") {
@@ -281,43 +329,36 @@ export class AdvanceRequestComponent implements OnInit {
 
   tabChange(event: any) {
     this.tabName = event.name;
+
     switch (event.name) {
       case "Request":
         this.executedStatus = "Pending";
         this.columnlist = this.getDefaultColumnList();
-        this.loadTableData(
-          this.limit,
-          this.index,
-          this.executedStatus,
-          this.searchBy
-        );
         break;
       case "Approved":
         this.executedStatus = "Approved";
-        this.columnlist = this.getApprovedColumnList(); //column list for 'Approved' tab
-        this.loadTableData(
-          this.limit,
-          this.index,
-          this.executedStatus,
-          this.searchBy
-        );
+        this.columnlist = this.getApprovedColumnList();
         break;
       case "Rejected":
         this.executedStatus = "Rejected";
-        this.columnlist = this.getRejectedColumnList(); //column list for 'Rejected' tab
-        this.loadTableData(
-          this.limit,
-          this.index,
-          this.executedStatus,
-          this.searchBy
-        );
+        this.columnlist = this.getRejectedColumnList();
         break;
-
       default:
         break;
     }
-  }
 
+    // Additional logic for preserving financial year and loading data
+    const preservedYear = this.queryOptions.financialYear;
+    this.queryOptionsForm.patchValue({
+      financialYear: {
+        key: preservedYear,
+        value: preservedYear
+      }
+    }, { emitEvent: false });
+
+    this.cdr.detectChanges();
+    this.loadTableData(true);
+  }
 
   getDefaultColumnList(): Column[] {
     return [
@@ -424,7 +465,7 @@ export class AdvanceRequestComponent implements OnInit {
       },
     ];
   }
-  
+
   showDetailView(item: any) {
     this.selectedItem = item;
   }
@@ -437,10 +478,7 @@ export class AdvanceRequestComponent implements OnInit {
   tableOnSearch(event: any) {
     this.searchBy = event.target.value;
     this.loadTableData(
-      this.limit,
-      this.index,
-      this.executedStatus,
-      this.searchBy
+
     );
   }
 
@@ -448,10 +486,7 @@ export class AdvanceRequestComponent implements OnInit {
     this.limit = event.listPerPage;
     this.index = (event.activePage - 1) * 10;
     this.loadTableData(
-      this.limit,
-      this.index,
-      this.executedStatus,
-      this.searchBy
+
     );
   }
 
@@ -459,10 +494,9 @@ export class AdvanceRequestComponent implements OnInit {
     this.index = 0;
     this.limit = event.listPerPage;
     this.loadTableData(
-      this.limit,
-      this.index,
-      this.executedStatus,
-      this.searchBy
+
     );
   }
 }
+
+

@@ -53,13 +53,13 @@ export class HmDropdown implements OnInit, ControlValueAccessor {
   @Output() onSelect: EventEmitter<any> = new EventEmitter(); // emit the onselected event
   dropdownDataList: Array<any> = [];
 
-  onChange: (newValue: Object | string) => void = () => {};
-  onTouch: (newValue: Object | string) => void = () => {};
+  onChange: (newValue: Object | string) => void = () => { };
+  onTouch: (newValue: Object | string) => void = () => { };
 
-  constructor(private cdr: ChangeDetectorRef) {}
- 
+  constructor(private cdr: ChangeDetectorRef) { }
 
-  ngOnInit(): void {}
+
+  ngOnInit(): void { }
   writeValue(value: any) {
     if (this.dataList && this.dataList.length > 0) {
       const selectedItem = this.dataList.find(

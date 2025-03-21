@@ -1,4 +1,8 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { QueryParam } from '@app/Interface/QueryParams/query-param';
+import { environment } from 'environments/environment';
+import { catchError, Observable, throwError } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -9,9 +13,21 @@ export class AdvancesaplingServiceService {
   private readonly tabNameKey = "Name";
   private tabDetails: boolean = false;
   private readonly saplingIdKey = "saplingId";
+  private readonly apiUrl = environment.baseApiUrl;
 
-  constructor() { }
+  constructor(private http: HttpClient) { }
 
+  // advance request
+  getadvanceRequest(payload: QueryParam): Observable<any> {
+    return this.http
+      .post<any>(this.apiUrl + `webAdmin/sapReqList`, payload)
+      .pipe(
+        catchError((error) => {
+          console.error("Error in get Sapling Request list:", error);
+          return throwError(error);
+        })
+      );
+  }
 
   setSaplingId(saplingId: any): void {
     localStorage.setItem(this.saplingIdKey, JSON.stringify(saplingId));
@@ -41,7 +57,7 @@ export class AdvancesaplingServiceService {
     this.tabDetails = true
   }
 
-  getTabDetails(){
+  getTabDetails() {
     return this.tabDetails
-   }
+  }
 }

@@ -33,7 +33,6 @@ export class SaplingManagementComponent implements OnInit {
 
   tabName: string = "RO Request";
 
-  // table data
   //List of tabs
   tabList = [
     {
@@ -98,7 +97,6 @@ export class SaplingManagementComponent implements OnInit {
   isExport: boolean = true;
   adminData: any[] = [];
   showCustomSelection: boolean = false;
-  // temp variable
   circleFilter1: string = "";
   divisionFilter1: string = "";
   rangeFilter1: string = "";
@@ -114,6 +112,7 @@ export class SaplingManagementComponent implements OnInit {
   adminDistrictList: any = "";
   filterRangeList: any[] = [];
   slideOverWidth: any = "25%";
+  financialYear: string = "";
   financialYearList: any[] = [];
   currentFinancialYear: any;
   queryOptions: QueryParam = {
@@ -167,10 +166,6 @@ export class SaplingManagementComponent implements OnInit {
     financialYear: ['']
   });
   districts: district | null = null;
-  // // Add getter for the form control
-  // get financialYearControl(): FormControl {
-  //   return this.queryOptionsForm.get('financialYear') as FormControl;
-  // }
 
   constructor(
     private saplingService: SaplingServiceService,
@@ -213,44 +208,7 @@ export class SaplingManagementComponent implements OnInit {
       });
       this.tabChange({ name: tab });
     }
-
-    // Load financial year list and set current year
-    // this.loadFinancialYearList();
   }
-
-  // loadFinancialYearList() {
-  //   this.saplingService.getFinancialYearList(this.currentFinancialYear).subscribe(
-  //     (response: any) => {
-  //       if (response && response.financialYearList) {
-  //         this.financialYearList = response.financialYearList.map((item: any) => ({
-  //           key: item.financial_year,
-  //           value: item.financial_year
-  //         }));
-
-  //         // Set current financial year
-  //         const currentYear = new Date().getFullYear();
-  //         this.currentFinancialYear = this.financialYearList.find(year => year.value === currentYear);
-
-  //         // Set the current financial year in queryOptions and form control
-  //         if (this.currentFinancialYear) {
-  //           this.queryOptions.financialYear = this.currentFinancialYear.value;
-  //           this.queryOptionsForm.patchValue({
-  //             financialYear: {
-  //               key: this.currentFinancialYear.key,
-  //               value: this.currentFinancialYear.value
-  //             }
-  //           }, { emitEvent: false });
-  //         }
-
-  //         // Load table data with the current financial year
-  //         this.loadTableData(true);
-  //       }
-  //     },
-  //     (error: any) => {
-  //       console.error("Error fetching financial year list:", error);
-  //     }
-  //   );
-  // }
 
   setCurrentFinancialYear() {
     const currentYear = new Date().getFullYear();
@@ -563,7 +521,6 @@ export class SaplingManagementComponent implements OnInit {
     ];
   }
 
-  // Function to get column list for 'Approved' tab
   getApprovedColumnList(): Column[] {
     return [
       {
@@ -642,7 +599,6 @@ export class SaplingManagementComponent implements OnInit {
     ];
   }
 
-  // Function to get column list for 'Rejected' tab
   getRejectedColumnList() {
     return [
       {
@@ -829,8 +785,20 @@ export class SaplingManagementComponent implements OnInit {
               }, { emitEvent: false });
             }
           }
+          // Set the current FY from the API response
+          if (response.financialYear) {
+            this.financialYear = response.financialYear;
 
-          // Process table data
+            // Use setTimeout to ensure the dropdown is updated after the list is populated
+            setTimeout(() => {
+              this.queryOptionsForm.patchValue({
+                financialYear: this.financialYear,
+              }, { emitEvent: false });
+            }, 0);
+
+            // Update queryOptions with the current FY
+            this.queryOptions.financialYear = this.financialYear;
+          }
           if (response.saplingRequestsList) {
             // Clear existing data first
             this.dataList = [];
@@ -865,13 +833,10 @@ export class SaplingManagementComponent implements OnInit {
   }
 
   onSelectYear(selectedYear: any) {
-    console.log('Selected Year:', selectedYear);
-
     if (!selectedYear?.value) return;
 
     // Update query options with selected year
     this.queryOptions.financialYear = selectedYear.value;
-    console.log("Current Financial year", this.queryOptions.financialYear);
 
     // Update dropdown form control with same structure as financialYearList
     this.queryOptionsForm.patchValue({
@@ -904,7 +869,6 @@ export class SaplingManagementComponent implements OnInit {
       this.queryOptions.ranges = this.rangeFilter;
       this.queryOptions.filters[0].fieldValue = this.executedStatus;
       this.queryOptions.filters[2].fieldValue = this.autoApprove;
-      // this.queryOptions.financialYear = this.currentFinancialYear; // Include financial year
 
       this.loading = true;
       this.saplingService.getSaplingRequestExport(this.queryOptions).subscribe(

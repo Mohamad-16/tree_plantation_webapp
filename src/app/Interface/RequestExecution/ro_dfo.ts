@@ -10,4 +10,5 @@ export interface RequestExecutedResponse {
     error: boolean;
     executedStatusList: ExecutedStatus[];
     financialYear: string;
+    financialYearList: string[];
 }

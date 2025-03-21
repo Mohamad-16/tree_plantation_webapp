@@ -59,7 +59,7 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
     public detailService: DetailService,
     private authservice: AuthService,
     private userService: UserService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.getData();
@@ -103,17 +103,17 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
       sort: "DESC",
       aggregator: "and",
       filters: [
-        // {
-        //     "tableName": "users",
-        //     "fieldName": "userTypeId", // 1 -> ind 2-> ngo 3-> farmer
-        //     "operator": "=",
-        //     "fieldValue": 1
-        // },
         {
           tableName: "users",
           fieldName: "is_deleted",
           operator: "=",
           fieldValue: false,
+        },
+        {
+          tableName: "users",
+          fieldName: "user_type_id",
+          operator: "<=",
+          fieldValue: 3
         },
       ],
     };
@@ -171,13 +171,13 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
       if (event.conformation["isConfirmed"] == true) {
         this.loading = true;
         let deleteData = await this.apiService.updateUser(id, dltData);
-        try{
-          if(deleteData){
+        try {
+          if (deleteData) {
             this.loading = false;
-          }else{
+          } else {
             this.loading = false;
           }
-        }catch(error){
+        } catch (error) {
           console.error(error);
           this.loading = false;
         }
@@ -258,9 +258,9 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
     this.filter = true;
     await this.getUserData();
   }
-  editIconClick(event: any) {}
-  rowCheck(event: any) {}
-  deleteIconClick(event: any) {}
+  editIconClick(event: any) { }
+  rowCheck(event: any) { }
+  deleteIconClick(event: any) { }
   async pageOnChange(event: any) {
     this.getIndex = (event.activePage - 1) * event.listPerPage;
     this.limit = event.listPerPage;
@@ -337,9 +337,9 @@ export class UserManagementUserComponent implements OnInit, OnDestroy {
     this.router.navigate([event.routerLink]);
   }
 
-  deleteButtonClick(event: any) {}
-  rejectOnClick(event: any) {}
-  approveOnClick(event: any) {}
+  deleteButtonClick(event: any) { }
+  rejectOnClick(event: any) { }
+  approveOnClick(event: any) { }
 
   ngOnDestroy(): void {
     this.subscription.unsubscribe();

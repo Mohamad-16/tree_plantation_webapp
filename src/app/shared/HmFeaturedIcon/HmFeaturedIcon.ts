@@ -36,8 +36,8 @@ export class HmFeaturedIcon implements OnInit {
   @Input() icon: string = '';
   constructor() { }
 
-  
-  
+
+
 
   /**
    * Variant type of hm featured icon component
@@ -48,7 +48,7 @@ export class HmFeaturedIcon implements OnInit {
     Error: 'red',
     Gray: 'gray',
     Primary: 'bg-[#06AED4]',
-    orbis:"bg-orbis-50"
+    orbis: "bg-orbis-50"
   };
 
   colorType: IvariantList = {
@@ -57,7 +57,7 @@ export class HmFeaturedIcon implements OnInit {
     Error: 'red',
     Gray: 'gray',
     Primary: 'text-white',
-    orbis:"text-orbis-900"
+    orbis: "text-orbis-900"
   };
 
   /**
@@ -73,7 +73,7 @@ export class HmFeaturedIcon implements OnInit {
 
   ngOnInit(): void {
 
-    
-    
-   }
+
+
+  }
 }

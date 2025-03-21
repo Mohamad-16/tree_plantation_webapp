@@ -12,7 +12,7 @@
         </span>
         <span
           class="w-[100%] min-h-[44px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-4xl text-left font-semibold font-inter text-[36px] leading-[43.568180084228516px]">
-          {{totalUsers}}
+          {{totalUsers || 0}}
         </span>
       </div>
       <HmFeaturedIcon class="shrink-0 justify-start items-start pointer-events-none" icon="i-[hm--userscheck]" size="lg"
@@ -29,7 +29,7 @@
         </span>
         <span
           class="w-[100%] min-h-[44px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch text-gray-900 text-4xl text-left font-semibold font-inter text-[36px] leading-[43.568180084228516px]">
-          {{totalSchemes}}
+          {{totalSchemes || 0}}
         </span>
       </div>
       <HmFeaturedIcon class="shrink-0 justify-start items-start pointer-events-none" icon="i-[hm--announcement01]"
@@ -77,8 +77,8 @@
           {{ROCount}}
         </span>
       </div>
-      <HmFeaturedIcon class="shrink-0 justify-start items-start pointer-events-none" icon="i-[hm--announcement01]"
-        size="lg" variant="Warning"></HmFeaturedIcon>
+      <HmFeaturedIcon class="shrink-0 justify-start items-start pointer-events-none" icon="i-[hm--totalro]" size="lg"
+        variant="Warning"></HmFeaturedIcon>
     </div>
     <div
       class="gap-[24px] flex flex-row w-[100%] h-[128px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-center grow basis-0 pl-[20px] pr-[20px] pt-[15px] pb-[15px] bg-white bg-[#ffffffff] shadow-[0px_1px_2px_0px_#1018280c] border-gray-200 border-[1px]">
@@ -93,8 +93,8 @@
           {{nurseryCount || 0}}
         </span>
       </div>
-      <HmFeaturedIcon class="shrink-0 justify-start items-start pointer-events-none" icon="i-[hm--announcement01]"
-        size="lg" variant="Warning"></HmFeaturedIcon>
+      <HmFeaturedIcon class="shrink-0 justify-start items-start pointer-events-none" icon="i-[hm--totalnursery]"
+        size="lg" variant="Primary"></HmFeaturedIcon>
     </div>
     <div
       class="gap-[24px] flex flex-row w-[100%] h-[128px] lt-sm:h-fit shrink-0 rounded-[12px] justify-start items-center grow basis-0 pl-[20px] pr-[20px] pt-[15px] pb-[15px] bg-white bg-[#ffffffff] shadow-[0px_1px_2px_0px_#1018280c] border-gray-200 border-[1px]">
@@ -109,8 +109,8 @@
           {{saplingsPlantingByRO || 0}}
         </span>
       </div>
-      <HmFeaturedIcon class="shrink-0 justify-start items-start pointer-events-none" icon="i-[hm--announcement01]"
-        size="lg" variant="Warning"></HmFeaturedIcon>
+      <HmFeaturedIcon class="shrink-0 justify-start items-start pointer-events-none" icon="i-[hm--saplingbyro]"
+        size="lg" variant="Success"></HmFeaturedIcon>
     </div>
   </div>
 
@@ -292,9 +292,7 @@
           <form [formGroup]="roQueryForm">
             <HmDropdown label="" placeHolder="Select Years" class="w-[200px] max-xl:w-auto text-gray-500"
               [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="financialYearList"
-              [value]="roQueryForm.get('financialYear')?.value" formControlName="financialYear"
-              (onSelect)="onSelectROYear($event)">
-            </HmDropdown>
+              formControlName="financialYear" (onSelect)="onSelectROYear($event)"></HmDropdown>
           </form>
         </div>
         <!-- Table (takes remaining space) -->
@@ -313,9 +311,7 @@
           <form [formGroup]="dfoQueryForm">
             <HmDropdown label="" placeHolder="Select Years" class="w-[200px] max-xl:w-auto text-gray-500"
               [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="financialYearList"
-              [value]="roQueryForm.get('financialYear')?.value" formControlName="financialYear"
-              (onSelect)="onSelectDFOYear($event)">
-            </HmDropdown>
+              formControlName="financialYear" (onSelect)="onSelectDFOYear($event)"></HmDropdown>
           </form>
         </div>
         <!-- Table (takes remaining space) -->

@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { ChangeDetectorRef, Component, OnInit } from "@angular/core";
 import { QueryParam } from "@app/Interface/QueryParams/query-param";
 import { RequestExecutedResponse } from "@app/Interface/RequestExecution/ro_dfo";
 import { AuthService } from "@app/Services/Common/auth.service";
@@ -78,7 +78,6 @@ export class DashboardComponent implements OnInit {
   districtData: string = "";
   financialYear: string = "";
   loading: boolean = false;
-  queryOptionsForm: FormGroup;
   roQueryForm: FormGroup;
   dfoQueryForm: FormGroup;
   financialYearList: any[] = [];
@@ -93,79 +92,57 @@ export class DashboardComponent implements OnInit {
     private userService: UserService,
     private schemeService: SchemeService,
     private authService: AuthService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private cdr: ChangeDetectorRef
   ) {
-    this.queryOptionsForm = this.fb.group({
-      financialYear: [''] // Set default value
-    });
+
     // Initialize form groups
     this.roQueryForm = this.fb.group({
-      financialYear: [this.financialYear] // Set default value
+      financialYear: [this.financialYear]
     });
 
     this.dfoQueryForm = this.fb.group({
-      financialYear: [this.financialYear] // Set default value
+      financialYear: [this.financialYear]
     });
 
-    this.financialYearList = []; // Initialize financial year list
+    this.financialYearList = [];
   }
 
-  async ngOnInit() {
-    try {
-      // Fetch the current financial year from AuthService
-      this.financialYear = this.authService.getCurrentFinancialYear();
-      console.log("Current Financial Year:", this.financialYear);
-
-      // Patch form values with the current financial year
-      this.roQueryForm.patchValue({
-        financialYear: this.financialYear
-      }, { emitEvent: false });
-
-      this.dfoQueryForm.patchValue({
-        financialYear: this.financialYear
-      }, { emitEvent: false });
-
-      // Load financial year data from the API
-      await this.loadFinancialYearData();
-
-      // Load dashboard data
-      await this.loadDashboardData();
-    } catch (error) {
-      console.error('Error in ngOnInit:', error);
-    }
+  ngOnInit() {
+    this.loadFinancialYearData().then(() => {
+      // Set the form values with a short delay to ensure the component is fully initialized
+      setTimeout(() => {
+        if (this.financialYear) {
+          this.roQueryForm.patchValue({ financialYear: this.financialYear });
+          this.dfoQueryForm.patchValue({ financialYear: this.financialYear });
+          this.cdr.detectChanges();
+        }
+      }, 100);
+      this.loadDashboardData();
+    });
   }
 
   private async loadFinancialYearData() {
     try {
-      // Fetch the current financial year from AuthService
-      const currentFinancialYear = this.authService.getCurrentFinancialYear();
-      console.log("Current Financial Year:", currentFinancialYear);
+      const response = await this.dashboardService.getFinancialYearList().toPromise();
 
-      // Fetch financial year data from the API
-      const response = await this.dashboardService.getFinancialYearList(currentFinancialYear).toPromise();
-      console.log("API Response:", response); // Log the API response
-
-      // Check if the response contains the expected data
       if (response && !response.error && response.financialYearList?.financialYearList) {
-        // Extract the nested financial year list from the response
         const financialYearData = response.financialYearList.financialYearList;
+        const currentFY = response.financialYear || '';
 
-        // Map the financial year data to the financialYearList array
+        this.financialYear = currentFY;
+
         this.financialYearList = financialYearData.map((item: any) => ({
-          key: item.financial_year, // Use 'financial_year' as the key
-          value: item.financial_year, // Use 'financial_year' as the value
-          selected: item.financial_year === response.financialYear // Mark the current financial year as selected
+          key: item.financial_year,
+          value: item.financial_year,
+          selected: item.financial_year === currentFY
         }));
 
-        // Log the mapped financialYearList for debugging
-        console.log("Mapped financialYearList:", this.financialYearList);
+        this.roQueryForm.get('financialYear')?.setValue(currentFY);
+        this.dfoQueryForm.get('financialYear')?.setValue(currentFY);
 
-        // Set the current financial year (if provided by the API)
-        if (response.financialYear) {
-          this.financialYear = response.financialYear;
-          this.roQueryForm.patchValue({ financialYear: this.financialYear });
-          this.dfoQueryForm.patchValue({ financialYear: this.financialYear });
-        }
+        // Force change detection
+        this.cdr.detectChanges();
       } else {
         console.error("Unexpected response format:", response);
       }
@@ -174,24 +151,15 @@ export class DashboardComponent implements OnInit {
     }
   }
 
-  async onSelectYear(event: any) {
-    const selectedYear = event.key;
-    this.authService.storeFinancialYear(selectedYear);
-    this.financialYear = selectedYear;
-    this.loadDashboardData();
+  onSelectROYear(selectedYear: any) {
+    this.financialYear = selectedYear.value;
+    this.roQueryForm.get('financialYear')?.setValue(this.financialYear);
+    this.getRequestRO();
   }
 
-  onSelectROYear(event: any) {
-    const selectedYear = event.key;
-    this.authService.storeFinancialYear(selectedYear); // Store the selected year
-    this.financialYear = selectedYear; // Update the local property
-    this.getRequestRO(); // Reload RO data
-  }
-
-  onSelectDFOYear(event: any) {
-    const selectedYear = event.key;
-    this.authService.storeFinancialYear(selectedYear); // Store the selected year
-    this.financialYear = selectedYear;
+  onSelectDFOYear(selectedYear: any) {
+    this.financialYear = selectedYear.value;
+    this.dfoQueryForm.get('financialYear')?.setValue(this.financialYear);
     this.getRequestDFO();
   }
 
@@ -208,30 +176,6 @@ export class DashboardComponent implements OnInit {
     } finally {
       this.loading = false;
     }
-  }
-
-  setDefault() {
-    return new Promise<void>((resolve, reject) => {
-      this.districtData = "";
-      const storedFY = this.authService.getStoredFinancialYear();
-      this.queryOptionsForm.patchValue({
-        financialYear: storedFY
-      }, { emitEvent: false });
-
-      const roleID = this.authService.getAdminRoleID();
-      const adminID = this.authService.getAdminId();
-      if (roleID != 3) {
-        this.adminService.getDFODetails(adminID).subscribe((data: any) => {
-          this.districtData = data.adminsDetail.workLocationDistrict;
-          resolve(); // Resolve when the district data is set
-        }, error => {
-          console.error('Error in setDefault:', error);
-          reject(error); // Reject if there's an error
-        });
-      } else {
-        resolve(); // Resolve immediately if roleID is 3
-      }
-    });
   }
 
   async getList() {
@@ -268,12 +212,10 @@ export class DashboardComponent implements OnInit {
       this.userService.getUsersList(userData).subscribe(
         response => {
           this.loading = false;
-          // Handle successful response here
           this.totalUsers = response.total;
         },
         error => {
           this.loading = false;
-          // Handle error here
           console.error(error);
 
         }
@@ -308,12 +250,10 @@ export class DashboardComponent implements OnInit {
       this.schemeService.getSchemesTableList(totalScheme).subscribe(
         response => {
           this.loading = false;
-          // Handle successful response here
           this.totalSchemes = response.total;
         },
         error => {
           this.loading = false;
-          // Handle error here
           console.error(error);
 
         }
@@ -446,12 +386,10 @@ export class DashboardComponent implements OnInit {
       this.loading = true;
       this.dashboardService.getUpcomingschemes(this.districtData).subscribe(
         response => {
-          // Handle successful response here
           this.dashBoardDetails = response;
           this.loading = false;
         },
         error => {
-          // Handle error here
           console.error(error);
           this.loading = false;
 
@@ -468,12 +406,10 @@ export class DashboardComponent implements OnInit {
       this.loading = true;
       this.dashboardService.getSaplingRequest(this.districtData).subscribe(
         response => {
-          // Handle successful response here
           this.schemesList = response;
           this.loading = false;
         },
         error => {
-          // Handle error here
           this.loading = false;
           console.error(error);
         }
@@ -486,54 +422,52 @@ export class DashboardComponent implements OnInit {
 
   async getRequestRO() {
     try {
-      const currentFinancialYear = this.roQueryForm.get('financialYear')?.value;
       const requestParams = {
         roleId: 2,
-        financialYear: currentFinancialYear,
+        financialYear: this.financialYear,
       };
-
       this.loading = true;
       this.dashboardService.getRequestExecutedByRO(requestParams).subscribe({
         next: (response: RequestExecutedResponse) => {
           if (response && response.executedStatusList) {
             this.requestExecutedByRO = {
               total: response.executedStatusList.length,
-              requestsList: response.executedStatusList
+              requestsList: response.executedStatusList,
             };
           } else {
             console.error('Invalid response format:', response);
             this.requestExecutedByRO = {
               total: 0,
-              requestsList: []
+              requestsList: [],
             };
           }
           this.loading = false;
+          this.cdr.detectChanges();
         },
         error: (error) => {
           console.error('Error fetching RO execution data:', error);
           this.requestExecutedByRO = {
             total: 0,
-            requestsList: []
+            requestsList: [],
           };
           this.loading = false;
-        }
+        },
       });
     } catch (error) {
       this.loading = false;
       console.error('Error in getRequestRO:', error);
       this.requestExecutedByRO = {
         total: 0,
-        requestsList: []
+        requestsList: [],
       };
     }
   }
 
   async getRequestDFO() {
     try {
-      const currentFinancialYear = this.dfoQueryForm.get('financialYear')?.value;
       const requestParams = {
         roleId: 1,
-        financialYear: currentFinancialYear,
+        financialYear: this.financialYear,
       };
       this.loading = true;
       this.dashboardService.getRequestExecutedByDFO(requestParams).subscribe({
@@ -541,32 +475,33 @@ export class DashboardComponent implements OnInit {
           if (response && response.executedStatusList) {
             this.requestExecutedByDFO = {
               total: response.executedStatusList.length,
-              requestsList: response.executedStatusList
+              requestsList: response.executedStatusList,
             };
           } else {
             console.error('Invalid response format:', response);
             this.requestExecutedByDFO = {
               total: 0,
-              requestsList: []
+              requestsList: [],
             };
           }
           this.loading = false;
+          this.cdr.detectChanges();
         },
         error: (error) => {
           console.error('Error fetching DFO execution data:', error);
           this.requestExecutedByDFO = {
             total: 0,
-            requestsList: []
+            requestsList: [],
           };
           this.loading = false;
-        }
+        },
       });
     } catch (error) {
       this.loading = false;
       console.error('Error in getRequestDFO:', error);
       this.requestExecutedByDFO = {
         total: 0,
-        requestsList: []
+        requestsList: [],
       };
     }
   }

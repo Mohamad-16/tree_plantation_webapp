@@ -625,6 +625,8 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
           (res: any) => {
             if (!res.error) {
               this.dataList = res.adminsList;
+              this.total = res.total;
+              console.log('Total Count:', this.total);
               this.loading = false;
             }
           },
@@ -813,12 +815,16 @@ export class UserManagementROComponent implements OnInit, OnDestroy {
     this.index = (event.activePage - 1) * event.listPerPage;
     this.limit = event.listPerPage;
     this.getROList(this.limit, this.index, null, this.defaultCircle, this.defaultDivision);
+    console.log("Page changed:", event);
+    console.log("Total records:", this.total);
+    console.log("Page list:", this.pageList);
   }
 
   onPerpagechange(event: any) {
     this.index = 0;
     this.limit = event.listPerPage;
     this.getROList(this.limit, this.index, null, this.defaultCircle, this.defaultDivision);
+    console.log("Rows per page changed:", event);
   }
 
   //cancel function click

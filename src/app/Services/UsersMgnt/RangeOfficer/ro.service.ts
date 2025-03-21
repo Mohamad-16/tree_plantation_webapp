@@ -11,7 +11,7 @@ import { Observable } from "rxjs/internal/Observable";
 export class RoService {
   apiUrl = environment.baseApiUrl;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   // Usermanagement ro module
   getUserManagementRO(
@@ -23,9 +23,8 @@ export class RoService {
   ): Observable<any> {
     return this.http.get<any>(
       this.apiUrl +
-        `webAdmin/listAdmin?roleTypeId=2&index=${index}&limit=${limit}&searchBy=${
-          searchBy ? searchBy : ""
-        }&circle=${circle}&division=${division}`
+      `webAdmin/listAdmin?roleTypeId=2&index=${index}&limit=${limit}&searchBy=${searchBy ? searchBy : ""
+      }&circle=${circle}&division=${division}`
     );
   }
 
@@ -43,7 +42,7 @@ export class RoService {
       );
   }
 
-  divisionbyRange(district:string ,division: string): Observable<any> {
+  divisionbyRange(district: string, division: string): Observable<any> {
     return this.http.get<any>(
       this.apiUrl + `user/rangeListByDivision?district=${district}&division=${division}`
     );

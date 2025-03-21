@@ -235,8 +235,6 @@ export class ApiService {
   // Add this method to update forum status
   updateForumStatus(saplingRequest: number, payload: { forumStatus: boolean }): Observable<any> {
     const url = `${this.apiUrl}saplingRequests/${saplingRequest}`;
-    console.log("forum url: ", url);
-    console.log("forum payload: ", payload);
     return this.http.put(url, payload);
   }
 
@@ -542,22 +540,6 @@ export class ApiService {
     }
   }
 
-  // advance request
-  async getadvanceRequest(payload1: QueryParam): Promise<any> {
-
-
-    try {
-      const response = await this.http
-        .post<any>(this.apiUrl + `webAdmin/sapReqList`, payload1)
-        .toPromise();
-
-      return response;
-    } catch (error) {
-      // Handle error here if needed
-      console.error("Error adding sapling:", error);
-      throw error; // Rethrow the error to be handled by the caller
-    }
-  }
   async getfilterdivision(district: string, circle: string): Promise<any> {
 
 

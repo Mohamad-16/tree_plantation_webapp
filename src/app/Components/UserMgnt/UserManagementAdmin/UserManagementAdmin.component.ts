@@ -39,7 +39,7 @@ export class UserManagementAdminComponent {
 
   dataList: any;
   total: any;
-  adminID:number = 0;
+  adminID: number = 0;
 
   tabList = [
     {
@@ -182,9 +182,9 @@ export class UserManagementAdminComponent {
     private authservice: AuthService,
     private detailService: DetailService,
     private masterDataService: MasterDataApiService
-  ) {}
+  ) { }
 
-  ngOnInit(event:any): void {
+  ngOnInit(event: any): void {
     this.getDFOTableData(10, 0, null, null, null);
     this.initDFOFrom();
     this.districtListDFO(event);
@@ -219,26 +219,26 @@ export class UserManagementAdminComponent {
       );
   }
 
-  districtListDFO(dist:any){
+  districtListDFO(dist: any) {
     this.districtList = [];
     this.loading = true;
     this.adminID = this.authservice.getAdminId();
     this.dfoService.getDFODistrictDetail(dist).subscribe(
-      (response:any)=>{
+      (response: any) => {
         this.loading = false;
         const distList = response.districtList;
-        const districtList = distList.map((r:any)=>({key: r.district, value: r.district}));
+        const districtList = distList.map((r: any) => ({ key: r.district, value: r.district }));
         this.districtList = districtList;
       },
-      (error)=>{
+      (error) => {
         console.error(error);
       }
     )
   }
 
-  districtChange(event: any){
-    if(event.value !== null){
-      this.districts = {district:event.value};
+  districtChange(event: any) {
+    if (event.value !== null) {
+      this.districts = { district: event.value };
     }
   }
   async mailIdExist(value: string): Promise<boolean> {
@@ -259,7 +259,7 @@ export class UserManagementAdminComponent {
     this.loading = true;
     this.dfoService.createDFO(payload).subscribe(
       (response: any) => {
-        
+
         if (response && response["error"] === false) {
           this.loading = false;
           this.isSlideOverVisible = false;
@@ -284,8 +284,8 @@ export class UserManagementAdminComponent {
             this.division
           );
           this.initDFOFrom();
-        } else if (response && response["error"] === true) {           
-           this.alertService.show(
+        } else if (response && response["error"] === true) {
+          this.alertService.show(
             "dangerNew",
             "topCenter",
             "Failed to add new DFO. Try again.",
@@ -299,7 +299,7 @@ export class UserManagementAdminComponent {
         const message = error?.error?.message;
         this.alertService.show(
           "dangerNew",
-          "topCenter", 
+          "topCenter",
           message ? `${message}` : "Failed to add new DFO. Try again.",
           3000
         );
@@ -370,13 +370,13 @@ export class UserManagementAdminComponent {
           this.assignValuesToDfoForm(dfoDetail);
 
           this.dfoService.getDFOList(null, null, null).subscribe((dataList: any) => {
-                // Filter active admins from dataList.adminsList
-                const activeAdmins = dataList.adminsList.filter(
-                  (admin: any) => admin.isActive
-                );
-                this.isSlideOverVisible = true;
-                this.isEditScenario = true;
-              });
+            // Filter active admins from dataList.adminsList
+            const activeAdmins = dataList.adminsList.filter(
+              (admin: any) => admin.isActive
+            );
+            this.isSlideOverVisible = true;
+            this.isEditScenario = true;
+          });
           // this.masterDataService.getCircleList().subscribe((data: any) => {
           //   this.circleList = data.circleList.map((item: any) => ({
           //     key: item.circle,
@@ -387,35 +387,35 @@ export class UserManagementAdminComponent {
           //   const circle = dfoDetail.workLocationCircle;
           //   const dfoId = dfoDetail.adminId;
 
-            // this.dfoService
-            //   .getDFOList(null, null, null)
-            //   .subscribe((dataList: any) => {
-            //     // Filter active admins from dataList.adminsList
-            //     const activeAdmins = dataList.adminsList.filter(
-            //       (admin: any) => admin.isActive
-            //     );
+          // this.dfoService
+          //   .getDFOList(null, null, null)
+          //   .subscribe((dataList: any) => {
+          //     // Filter active admins from dataList.adminsList
+          //     const activeAdmins = dataList.adminsList.filter(
+          //       (admin: any) => admin.isActive
+          //     );
 
-              // this.masterDataService
-              //   .getDivisionListByCircle(circle)
-              //   .subscribe((data: any) => {
-              //     const dataListDivision = data.divisionList.map(
-              //       (item: any) => ({
-              //         key: item.division,
-              //         value: item.division,
-              //       })
-              //     );
+          // this.masterDataService
+          //   .getDivisionListByCircle(circle)
+          //   .subscribe((data: any) => {
+          //     const dataListDivision = data.divisionList.map(
+          //       (item: any) => ({
+          //         key: item.division,
+          //         value: item.division,
+          //       })
+          //     );
 
-              //     // Pass activeAdmins to filterDivisionList
-              //     this.filterDivisionList(
-              //       activeAdmins,
-              //       dataListDivision,
-              //       dfoId
-              //     );
+          //     // Pass activeAdmins to filterDivisionList
+          //     this.filterDivisionList(
+          //       activeAdmins,
+          //       dataListDivision,
+          //       dfoId
+          //     );
 
-              //     this.isSlideOverVisible = true;
-              //     this.isEditScenario = true;
-            //   });
-            //   });
+          //     this.isSlideOverVisible = true;
+          //     this.isEditScenario = true;
+          //   });
+          //   });
           // });
         } else {
           console.error("Invalid response format", response);
@@ -586,7 +586,7 @@ export class UserManagementAdminComponent {
     );
   }
 
-  focusoutEmail(event:any){
+  focusoutEmail(event: any) {
     this.dfoForm.get("emailId")?.setValue(event.target.value)
     this.setupValidators();
   }
@@ -596,7 +596,7 @@ export class UserManagementAdminComponent {
     const firstNameControl = this.dfoForm.get('firstName');
     return firstNameControl && firstNameControl.errors && firstNameControl.errors['leadingSpace'];
   }
-  
+
   getErrorMessageForControl(controlName: string): string {
     const control = this.dfoForm.get(controlName);
     if (!control || !control.errors) {
@@ -734,7 +734,7 @@ export class UserManagementAdminComponent {
         const payload = this.mapDataToPostFormat(this.dfoForm.value);
         this.addDFO(payload);
         return;
-      } else{
+      } else {
         this.alertService.show(
           "dangerNew",
           "topCenter",
@@ -772,7 +772,7 @@ export class UserManagementAdminComponent {
     this.limit = event.listPerPage;
     this.getDFOTableData(this.limit, this.index, this.search_by, null, null);
   }
- 
+
   onMultiIconClink(event: any) {
 
     this.initDFOFrom();
@@ -796,5 +796,5 @@ export class UserManagementAdminComponent {
     this.detailService.UserDetails(data, type, null);
     this.router.navigate(["/layout/userdetails"]);
   }
-  onStatusToggleChange(event: Event) {}
+  onStatusToggleChange(event: Event) { }
 }

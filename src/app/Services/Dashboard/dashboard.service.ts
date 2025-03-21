@@ -142,7 +142,7 @@ export class DashboardService {
       Authorization: `Bearer ${this.token}`,
     });
 
-    // Convert params object to query string
+    // // Convert params object to query string
     const queryParams = Object.keys(params)
       .map(key => `${key}=${params[key]}`)
       .join('&');
@@ -176,12 +176,12 @@ export class DashboardService {
       );
   }
 
-  getFinancialYearList(financialYear: string): Observable<any> {
+  getFinancialYearList(): Observable<any> {
     const headers = new HttpHeaders({
       "content-type": "application/json",
       Authorization: `Bearer ${this.token}`,
     });
-    const url = `${this.apiUrl}webAdmin/executedStatus?roleId=2&financialYear=${financialYear}`;
+    const url = `${this.apiUrl}webAdmin/executedStatus?roleId=2&financialYear=`;
     console.log('Fetching financial year list from:', url); // Log the URL
     return this.http.get(url, { headers }).pipe(
       catchError(error => {
