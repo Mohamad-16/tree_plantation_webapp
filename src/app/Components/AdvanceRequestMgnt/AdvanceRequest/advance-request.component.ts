@@ -247,10 +247,14 @@ export class AdvanceRequestComponent implements OnInit {
         if (response) {
           // Handle financial year list and current year
           if (response.financialYearList && !event) {
-            this.financialYearList = response.financialYearList.map((item: any) => ({
+            const requestsList = response.financialYearList.map((item: any) => ({
               key: item.financial_year,
               value: item.financial_year
             }));
+            if (this.financialYearList.length == 0
+            ) {
+              this.financialYearList = requestsList
+            }
 
             // Set initial financial year only if not already set
             if (!this.queryOptions.financialYear && response.financialYear) {

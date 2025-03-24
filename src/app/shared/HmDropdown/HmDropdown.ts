@@ -75,6 +75,7 @@ export class HmDropdown implements OnInit, ControlValueAccessor, OnChanges {
       );
       if (selectedItem) {
         this.value = selectedItem[this.listDisplayKey];
+        this.onChange(value);
       }
       else {
         this.value = ''
