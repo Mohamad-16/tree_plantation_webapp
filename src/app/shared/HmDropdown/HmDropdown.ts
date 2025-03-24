@@ -38,7 +38,7 @@ import { HmModal } from "@app/shared/HmModal/HmModal";
     },
   ],
 })
-export class HmDropdown implements OnInit, ControlValueAccessor {
+export class HmDropdown implements OnInit, ControlValueAccessor, OnChanges {
   @Input() label: string = ""; // for label name
   @Input() placeHolder: string = ""; // for placeholder value
   @Input() borderColor: string = "border-gray-300"; // border color class
@@ -60,6 +60,14 @@ export class HmDropdown implements OnInit, ControlValueAccessor {
 
 
   ngOnInit(): void { }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['dataList'] && this.value != '' && this.value != undefined && this.value != null) {
+      this.writeValue(this.value)
+    }
+
+  }
+
   writeValue(value: any) {
     if (this.dataList && this.dataList.length > 0) {
       const selectedItem = this.dataList.find(
@@ -68,8 +76,14 @@ export class HmDropdown implements OnInit, ControlValueAccessor {
       if (selectedItem) {
         this.value = selectedItem[this.listDisplayKey];
       }
+      else {
+        this.value = ''
+      }
     }
   }
+
+
+
 
   registerOnChange(fn: any): void {
     this.onChange = fn;

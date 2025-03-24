@@ -256,10 +256,7 @@ export class AdvanceRequestComponent implements OnInit {
             if (!this.queryOptions.financialYear && response.financialYear) {
               this.queryOptions.financialYear = response.financialYear;
               this.queryOptionsForm.patchValue({
-                financialYear: {
-                  key: response.financialYear,
-                  value: response.financialYear
-                }
+                financialYear: response.financialYear
               }, { emitEvent: false });
             }
           }

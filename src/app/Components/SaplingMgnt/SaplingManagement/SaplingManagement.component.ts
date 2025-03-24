@@ -77,7 +77,7 @@ export class SaplingManagementComponent implements OnInit {
   total: number = 0;
   selectedCount: number = 0;
   pageList = [10, 25, 50, 75, 100];
-
+  preservedYear: string = '';
   // multi approve, delete, reject, transfer to ro
   selectedRowIds: any = [];
 
@@ -250,25 +250,25 @@ export class SaplingManagementComponent implements OnInit {
         isSorting: false,
       },
       {
-        columnName: "District",
+        columnName: "Nursery District",
         dataField: "district",
         type: "text",
         isSorting: false,
       },
       {
-        columnName: "Circle",
+        columnName: "Nursery Circle",
         dataField: "circle",
         type: "text",
         isSorting: false,
       },
       {
-        columnName: "Division",
+        columnName: "Nursery Division",
         dataField: "division",
         type: "text",
         isSorting: false,
       },
       {
-        columnName: "Range",
+        columnName: "Nursery Range",
         dataField: "ranges",
         type: "text",
         isSorting: false,
@@ -769,36 +769,42 @@ export class SaplingManagementComponent implements OnInit {
         if (response) {
           // Handle financial year list and current year
           if (response.financialYearList && !event) {
-            this.financialYearList = response.financialYearList.map((item: any) => ({
+            const requestsList = response.financialYearList.map((item: any) => ({
               key: item.financial_year,
               value: item.financial_year
             }));
 
+            if (this.financialYearList.length == 0
+            ) {
+              this.financialYearList = requestsList
+            }
+
+
+            console.log(this.financialYearList);
+
+
             // Set initial financial year only if not already set
-            if (!this.queryOptions.financialYear && response.financialYear) {
-              this.queryOptions.financialYear = response.financialYear;
+            if (this.queryOptions.financialYear == '' && response.financialYear) {
               this.queryOptionsForm.patchValue({
-                financialYear: {
-                  key: response.financialYear,
-                  value: response.financialYear
-                }
+                financialYear: response.financialYear
               }, { emitEvent: false });
+
             }
           }
           // Set the current FY from the API response
-          if (response.financialYear) {
-            this.financialYear = response.financialYear;
+          // if (response.financialYear) {
+          //   this.financialYear = response.financialYear;
 
-            // Use setTimeout to ensure the dropdown is updated after the list is populated
-            setTimeout(() => {
-              this.queryOptionsForm.patchValue({
-                financialYear: this.financialYear,
-              }, { emitEvent: false });
-            }, 0);
+          //   // Use setTimeout to ensure the dropdown is updated after the list is populated
+          //   setTimeout(() => {
+          //     this.queryOptionsForm.patchValue({
+          //       financialYear: this.financialYear,
+          //     }, { emitEvent: false });
+          //   }, 0);
 
-            // Update queryOptions with the current FY
-            this.queryOptions.financialYear = this.financialYear;
-          }
+          //   // Update queryOptions with the current FY
+          //   this.queryOptions.financialYear = this.financialYear;
+          // }
           if (response.saplingRequestsList) {
             // Clear existing data first
             this.dataList = [];
@@ -833,17 +839,17 @@ export class SaplingManagementComponent implements OnInit {
   }
 
   onSelectYear(selectedYear: any) {
+    console.log(this.queryOptionsForm.value, selectedYear.value.financialYear, selectedYear.value);
+
     if (!selectedYear?.value) return;
 
-    // Update query options with selected year
+
+    // // Update query options with selected year
     this.queryOptions.financialYear = selectedYear.value;
 
-    // Update dropdown form control with same structure as financialYearList
+    // // Update dropdown form control with same structure as financialYearList
     this.queryOptionsForm.patchValue({
-      financialYear: {
-        key: selectedYear.value,
-        value: selectedYear.value
-      }
+      financialYear: selectedYear.value
     }, { emitEvent: false });
 
     // Reset pagination
@@ -1219,13 +1225,10 @@ export class SaplingManagementComponent implements OnInit {
     }
 
     // Additional logic for preserving financial year and loading data
-    const preservedYear = this.queryOptions.financialYear;
-    this.queryOptionsForm.patchValue({
-      financialYear: {
-        key: preservedYear,
-        value: preservedYear
-      }
-    }, { emitEvent: false });
+    // const preservedYear = this.queryOptions.financialYear;
+    // this.queryOptionsForm.patchValue({
+    //   financialYear: preservedYear
+    // }, { emitEvent: false });
 
     this.cdr.detectChanges();
     this.loadTableData(true);
@@ -1293,12 +1296,29 @@ export class SaplingManagementComponent implements OnInit {
     this.index = (event.activePage - 1) * 10;
     this.selectedRowIds = [];
     this.selectedCount = 0;
+    // Additional logic for preserving financial year and loading data
+    const preservedYear = this.queryOptions.financialYear;
+    // this.queryOptionsForm.patchValue({
+    //   financialYear: {
+    //     key: preservedYear,
+    //     value: preservedYear
+    //   }
+    // }, { emitEvent: false });
+    console.log("Preserved Year: ", preservedYear);
     this.loadTableData();
   }
 
   onPerpagechange(event: any) {
     this.index = 0;
     this.limit = event.listPerPage;
+    // Additional logic for preserving financial year and loading data
+    const preservedYear = this.queryOptions.financialYear;
+    // this.queryOptionsForm.patchValue({
+    //   financialYear: {
+    //     preservedYear
+    //   }
+    // }, { emitEvent: false });
+    console.log("Preserved Year: ", preservedYear);
     this.loadTableData();
   }
 

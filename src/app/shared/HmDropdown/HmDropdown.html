@@ -1,15 +1,33 @@
 <div class="w-full">
-  <HmLabel *ngIf="label" fontSize="sm" textColor="text-gray-700" fontWeight="500" class="w-full" [text]="label" [mandatory]="mandatory"></HmLabel>
-  <select #select id="location" name="location" (change)="onChangeItems(select.value)" [disabled]="disable" required="isRequired"
-    [attr.placeHolder]="placeHolder" [(ngModel)]="value"  [ngClass]="[borderColor ? borderColor : '', isRequired ? 'border-red-500' : '', disable ? 'cursor-not-allowed' : 'cursor-pointer']" class="mt-1 border block rounded-md py-2 w-full h-[43px] pl-3 pr-10 text-base  rtl:bg-left
-        focus:outline-none focus:ring-0  sm:text-sm dark:ring-slate-800 dark:focus:border-gray-500
-      dark:border-darkhmc-600 dark:bg-darkhmc-800 dark:text-darkhmc-300 truncate  px-1.5 disabled:opacity-75 disabled:bg-gray-100 disabled:text-gray-700 disabled:pointer-events-none focus:border-orbis-100 focus:shadow-input">
-    <option class="py-2 " *ngIf="placeHolder" value="" disabled >{{placeHolder}}</option>
-    <option class="py-2 " *ngFor="let item of dataList; let i = index" [value]="item[listValueKey] ? item[listDisplayKey] :item" [selected]="item.current">
-      {{ item[listDisplayKey] ? item[listDisplayKey] :item   }}
+  <!-- Label Component -->
+  <HmLabel *ngIf="label" fontSize="sm" textColor="text-gray-700" fontWeight="500" class="w-full" [text]="label"
+    [mandatory]="mandatory">
+  </HmLabel>
+
+  <!-- Dropdown Select -->
+  <select #select #selectDrodown id="location" name="location" (change)="onChangeItems(select.value)"
+    [disabled]="disable" [required]="isRequired" [(ngModel)]="value" [value]="value" [ngClass]="[
+      borderColor ? borderColor : '', 
+      isRequired ? 'border-red-500' : '', 
+      disable ? 'cursor-not-allowed' : 'cursor-pointer'
+    ]" class="mt-1 border block rounded-md py-2 w-full h-[43px] pl-3 pr-10 text-base rtl:bg-left
+      focus:outline-none focus:ring-0 sm:text-sm dark:ring-slate-800 dark:focus:border-gray-500
+      dark:border-darkhmc-600 dark:bg-darkhmc-800 dark:text-darkhmc-300 truncate px-1.5
+      disabled:opacity-75 disabled:bg-gray-100 disabled:text-gray-700 disabled:pointer-events-none 
+      focus:border-orbis-100 focus:shadow-input">
+
+    <!-- Placeholder Option -->
+    <option class="py-2" *ngIf="placeHolder" value="" disabled selected>{{ placeHolder }}</option>
+
+    <!-- Dynamic Options -->
+    <option class="py-2" *ngFor="let item of dataList" [value]="item[listValueKey]">
+      {{ item[listDisplayKey] }}
     </option>
+
   </select>
-  <ng-template [ngIf]="isRequired && requiredMsg">
-    <p class="text-sm p-2 text-red-500 w-full">{{ requiredMsg }}</p>
-  </ng-template>
+
+  <!-- Required Message -->
+  <p *ngIf="isRequired && requiredMsg" class="text-sm p-2 text-red-500 w-full">
+    {{ requiredMsg }}
+  </p>
 </div>
