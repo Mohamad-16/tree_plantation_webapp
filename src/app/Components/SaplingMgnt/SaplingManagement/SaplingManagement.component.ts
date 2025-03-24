@@ -779,10 +779,6 @@ export class SaplingManagementComponent implements OnInit {
               this.financialYearList = requestsList
             }
 
-
-            console.log(this.financialYearList);
-
-
             // Set initial financial year only if not already set
             if (this.queryOptions.financialYear == '' && response.financialYear) {
               this.queryOptionsForm.patchValue({

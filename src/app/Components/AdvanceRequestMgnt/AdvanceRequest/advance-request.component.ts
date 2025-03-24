@@ -205,15 +205,15 @@ export class AdvanceRequestComponent implements OnInit {
     if (!selectedYear?.value) return;
 
     // Update query options with selected year
-    this.queryOptions.financialYear = selectedYear.value;
+    // this.queryOptions.financialYear = selectedYear.value;
 
-    // Update dropdown form control with same structure as financialYearList
-    this.queryOptionsForm.patchValue({
-      financialYear: {
-        key: selectedYear.value,
-        value: selectedYear.value
-      }
-    }, { emitEvent: false });
+    // // Update dropdown form control with same structure as financialYearList
+    // this.queryOptionsForm.patchValue({
+    //   financialYear: {
+    //     key: selectedYear.value,
+    //     value: selectedYear.value
+    //   }
+    // }, { emitEvent: false });
 
     // Reset pagination
     this.index = 0;
@@ -246,37 +246,37 @@ export class AdvanceRequestComponent implements OnInit {
         this.loading = false;
         if (response) {
           // Handle financial year list and current year
-          if (response.financialYearList && !event) {
-            const requestsList = response.financialYearList.map((item: any) => ({
+          if (response.financialYearList && !event && this.financialYearList.length == 0) {
+            this.financialYearList = response.financialYearList.map((item: any) => ({
               key: item.financial_year,
               value: item.financial_year
             }));
-            if (this.financialYearList.length == 0
-            ) {
-              this.financialYearList = requestsList
-            }
+            // if (this.financialYearList.length == 0
+            // ) {
+            //   this.financialYearList = requestsList
+            // }
 
             // Set initial financial year only if not already set
-            if (!this.queryOptions.financialYear && response.financialYear) {
-              this.queryOptions.financialYear = response.financialYear;
-              this.queryOptionsForm.patchValue({
-                financialYear: response.financialYear
-              }, { emitEvent: false });
-            }
+            // if (!this.queryOptions.financialYear && response.financialYear) {
+            //   this.queryOptions.financialYear = response.financialYear;
+            //   this.queryOptionsForm.patchValue({
+            //     financialYear: response.financialYear
+            //   }, { emitEvent: false });
+            // }
           }
           // Set the current FY from the API response
           if (response.financialYear) {
-            this.financialYear = response.financialYear;
+            // this.financialYear = response.financialYear;
 
             // Use setTimeout to ensure the dropdown is updated after the list is populated
-            setTimeout(() => {
-              this.queryOptionsForm.patchValue({
-                financialYear: this.financialYear,
-              }, { emitEvent: false });
-            }, 0);
+            // setTimeout(() => {
+            //   this.queryOptionsForm.patchValue({
+            //     financialYear: this.financialYear,
+            //   }, { emitEvent: false });
+            // }, 0);
 
             // Update queryOptions with the current FY
-            this.queryOptions.financialYear = this.financialYear;
+            // this.queryOptions.financialYear = this.financialYear;
           }
           if (response.saplingRequestsList) {
             // Clear existing data first
@@ -349,13 +349,13 @@ export class AdvanceRequestComponent implements OnInit {
     }
 
     // Additional logic for preserving financial year and loading data
-    const preservedYear = this.queryOptions.financialYear;
-    this.queryOptionsForm.patchValue({
-      financialYear: {
-        key: preservedYear,
-        value: preservedYear
-      }
-    }, { emitEvent: false });
+    // const preservedYear = this.queryOptions.financialYear;
+    // this.queryOptionsForm.patchValue({
+    //   financialYear: {
+    //     key: preservedYear,
+    //     value: preservedYear
+    //   }
+    // }, { emitEvent: false });
 
     this.cdr.detectChanges();
     this.loadTableData(true);

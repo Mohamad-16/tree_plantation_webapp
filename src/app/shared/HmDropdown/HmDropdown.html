@@ -5,7 +5,7 @@
   </HmLabel>
 
   <!-- Dropdown Select -->
-  <select #select #selectDropdown id="location" name="location" (change)="onChangeItems(select.value)"
+  <select #select #selectDrodown id="location" name="location" (change)="onChangeItems(select.value)"
     [disabled]="disable" [required]="isRequired" [(ngModel)]="value" [value]="value" [ngClass]="[
       borderColor ? borderColor : '', 
       isRequired ? 'border-red-500' : '', 

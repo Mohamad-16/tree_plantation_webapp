@@ -27,7 +27,7 @@ const routes: Routes = [
           component: PolicyComponent,
      },
      {
-          path: 'delete',
+          path: 'deleteaccount',
           component: DeleteRequestComponent,
      },
      {
