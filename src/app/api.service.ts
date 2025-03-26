@@ -20,7 +20,7 @@ import { AuthService } from "./Services/Common/auth.service";
   providedIn: "root",
 })
 export class ApiService {
-  private apiUrl = "https://tsserver.hakunamatatatech.io/api/";
+  private apiUrl = "https://www.apimaramtbgp.tn.gov.in/api/";
 
   constructor(private http: HttpClient, private authservice: AuthService) {
 
