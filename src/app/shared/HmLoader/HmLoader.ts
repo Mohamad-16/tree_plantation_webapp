@@ -42,8 +42,11 @@ import { Component, Input, OnInit } from '@angular/core';
   </div>
   `,
   styles: [`
-  $spinner-color: #128fed;
-  $spinner-size: 3em;
+
+  :host {
+  --spinner-color: #128fed;
+  --spinner-size: 3em;
+ }
 
   .wrapper {
     height: 100vh;
@@ -68,18 +71,18 @@ import { Component, Input, OnInit } from '@angular/core';
   }
 
   #spinner {
-    width: $spinner-size;
-    
-    #sGD stop {
-      stop-color: $spinner-color
-    }
-    
-    .path-solid {
-      stroke: $spinner-color;
-    }
-    
-    .path-gradient {}
+    width: var(--spinner-size);
   }
+  #sGD stop {
+      stop-color: var(--spinner-color);
+    }
+    
+  .path-solid {
+      stroke: var(--spinner-color);
+    }
+    
+  .path-gradient {}
+ 
   `],
 })
 
