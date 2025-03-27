@@ -19,6 +19,7 @@ import { AuthService } from "./Services/Common/auth.service";
 @Injectable({
   providedIn: "root",
 })
+
 export class ApiService {
   private apiUrl = "https://www.apimaramtbgp.tn.gov.in/api/";
 
