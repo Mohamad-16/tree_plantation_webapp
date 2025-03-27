@@ -18,7 +18,7 @@ import { HmIcon } from '@app/shared/HmIcon/HmIcon';
   ],
   imports: [CommonModule, HmIcon]
 })
-export class  HmButton implements OnInit {
+export class HmButton implements OnInit {
 
   @Input() isButton: boolean = true
 
@@ -49,8 +49,8 @@ export class  HmButton implements OnInit {
   ngOnInit() {
   }
 
-  onChange: any = () => {};
-  onTouch: any = () => {};
+  onChange: any = () => { };
+  onTouch: any = () => { };
 
   writeValue(value: any): void {
     if (value !== undefined) {
@@ -83,13 +83,13 @@ export class  HmButton implements OnInit {
 
     if (!this.disable)
       this.filePathClicked.emit(file);
-      this.onTouch();
+    this.onTouch();
   }
   /**
    * Sizes  of hm button component
    */
   sizes: Sizes = {
-    emty:'px-0 py-0',
+    emty: 'px-0 py-0',
     xs: 'px-3 py-1.5  text-xs',
     sm: 'px-3.5 py-2  text-sm',
     md: 'px-4 py-2  text-sm',
@@ -108,7 +108,7 @@ export class  HmButton implements OnInit {
     plain: 'bg-white border-orbis-900 border text-orbis-900',
     secondary_color: 'bg-hmc-100 text-hmc-700 border-transparent',
     link_color: 'text-green-500 border-transparent dark:border-transparent shadow-none',
-    new_green:'text-[#29BC72]',
+    new_green: 'text-[#29BC72]',
     link_gray: 'text-blue-700',
     link_lightgray: 'text-gray-500',
     danger: 'text-red-700',
@@ -116,7 +116,7 @@ export class  HmButton implements OnInit {
     error: "bg-red-400 text-white",
     success: "text-white bg-[#29BC72]",
     transfertoro: "bg-blue-400 text-white",
-    success_plain:"bg-green-400 text-white",
+    success_plain: "bg-green-400 text-white",
     green: 'text-green-500 border border-green-500 dark:border-green-500 shadow-none hover:shadow hover:text-black',
     secondary1: ' text-gray-800 border border-gray-300 bg-white',
     secondary2: ' text-[#98A2B3] border border-[#EAECF0] bg-[#EAECF0]',
@@ -155,7 +155,7 @@ export class  HmButton implements OnInit {
     error: "text-red-800",
     danger: 'text-red-700',
     success: "text-white",
-    fileVariant:"text-[#175CD3]"
+    fileVariant: "text-[#175CD3]"
 
   };
 

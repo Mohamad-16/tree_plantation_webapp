@@ -167,9 +167,9 @@ export class AdvanceRequestComponent implements OnInit {
     if (roleId != 3) {
       this.divisionFilter = this.authService.getWorkLocationDistrict();
       this.getAdminDetails();
-      this.loadTableData(
+      // this.loadTableData(
 
-      );
+      // );
     }
     this.assignQueryParam(roleId);
     const districtFilter = this.queryOptions.filters.find(
@@ -246,23 +246,23 @@ export class AdvanceRequestComponent implements OnInit {
         this.loading = false;
         if (response) {
           // Handle financial year list and current year
-          if (response.financialYearList && !event && this.financialYearList.length == 0) {
-            this.financialYearList = response.financialYearList.map((item: any) => ({
+          if (response.financialYearList && !event) {
+            const requestsList = response.financialYearList.map((item: any) => ({
               key: item.financial_year,
               value: item.financial_year
             }));
-            // if (this.financialYearList.length == 0
-            // ) {
-            //   this.financialYearList = requestsList
-            // }
+            if (this.financialYearList.length == 0
+            ) {
+              this.financialYearList = requestsList
+            }
 
             // Set initial financial year only if not already set
-            // if (!this.queryOptions.financialYear && response.financialYear) {
-            //   this.queryOptions.financialYear = response.financialYear;
-            //   this.queryOptionsForm.patchValue({
-            //     financialYear: response.financialYear
-            //   }, { emitEvent: false });
-            // }
+            if (!this.queryOptions.financialYear && response.financialYear) {
+              this.queryOptions.financialYear = response.financialYear;
+              this.queryOptionsForm.patchValue({
+                financialYear: response.financialYear
+              }, { emitEvent: false });
+            }
           }
           // Set the current FY from the API response
           if (response.financialYear) {
