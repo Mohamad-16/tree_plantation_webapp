@@ -29,6 +29,7 @@ import { DynamicMaxWidthDirective } from "./Directives/dynamic-max-width.directi
 import { TokenInterceptorService } from "./Services/Common/Inerceptor/token-interceptor.service";
 import { PolicyComponent } from './policy/policy.component';
 import { DeleteRequestComponent } from './delete-request/delete-request.component';
+import { PolicyROComponent } from './policy-ro/policy-ro.component';
 
 @NgModule({
   providers: [
@@ -61,6 +62,7 @@ import { DeleteRequestComponent } from './delete-request/delete-request.componen
     DynamicMaxWidthDirective,
     PolicyComponent,
     DeleteRequestComponent,
+    PolicyROComponent,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   bootstrap: [AppComponent],

@@ -19,9 +19,14 @@ import { UserManagementUserComponent } from './Components/UserMgnt/UserManagemen
 import { UserdetailsComponent } from './Components/UserMgnt/common/userdetails/userdetails.component';
 import { PolicyComponent } from './policy/policy.component';
 import { DeleteRequestComponent } from './delete-request/delete-request.component';
+import { PolicyROComponent } from './policy-ro/policy-ro.component';
 
 
 const routes: Routes = [
+     {
+          path: 'privacypolicyro',
+          component: PolicyROComponent,
+     },
      {
           path: 'privacypolicy',
           component: PolicyComponent,
