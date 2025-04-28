@@ -6,6 +6,9 @@ import { AuthService } from "@app/Services/Common/auth.service";
 import { QueryParam, QueryParam3 } from "@app/Interface/QueryParams/query-param";
 import { Column } from "@app/Interface/QueryParams/filter";
 import { DfoService } from "@app/Services/UsersMgnt/DFO/dfo.service";
+import { AlertService } from "@app/Services/Common/alert.service";
+import * as XLSX from 'xlsx';
+import { saveAs } from 'file-saver';
 import { AdvancesaplingServiceService } from "@app/Services/AdvanceSaplingRequest/advancesapling-service.service";
 import { FormBuilder, FormGroup } from "@angular/forms";
 
@@ -32,6 +35,7 @@ export class AdvanceRequestComponent implements OnInit {
   selectedItem: any;
   divisionFilter: string = "";
   tabName: string = "Request";
+  isExport: boolean = true;
 
   assignQueryParam(roleId: number) {
     switch (roleId) {
@@ -154,7 +158,8 @@ export class AdvanceRequestComponent implements OnInit {
     private adminService: DfoService,
     private advanceSapling: AdvancesaplingServiceService,
     private saplingService: SaplingServiceService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private alertService: AlertService
   ) {
 
   }
@@ -313,6 +318,53 @@ export class AdvanceRequestComponent implements OnInit {
     }
   }
 
+  onExportFile() {
+    if (this.isExport) {
+      this.loading = true;
+
+    this.queryOptions.limit = this.limit;
+    this.queryOptions.index = this.index;
+    this.queryOptions.searchBy = this.searchBy;
+    this.queryOptions.filters[0].fieldValue = this.executedStatus;
+    this.advanceSapling.getadvanceRequest(this.queryOptions).subscribe(
+        (response: any) => {
+          this.loading = false;
+          if (response && response.bufferData.data) {
+            this.saveExcelFile(response.bufferData.data, response.fileName);
+            this.alertService.show(
+              "successNew",
+              "topCenter",
+              "Report Downloaded Successfully",
+              3000
+            );
+          } else {
+            this.alertService.show(
+              "dangerNew",
+              "topCenter",
+              "Invalid response format.",
+              3000
+            );
+          }
+        },
+        (error: any) => {
+          this.loading = false;
+          this.alertService.show(
+            "dangerNew",
+            "topCenter",
+            "No data found.",
+            3000
+          );
+        }
+      );
+    }
+  }
+
+  saveExcelFile(bufferData: any[], fileName: string): void {
+    const workbook = XLSX.read(bufferData, { type: 'array' });
+    const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+    const data: Blob = new Blob([excelBuffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    saveAs(data, fileName);
+  }
 
   openDetailedView(event: any) {
     const saplingId = event?.saplingRequestId; // Using optional chaining in case event is undefined
@@ -326,7 +378,6 @@ export class AdvanceRequestComponent implements OnInit {
       console.error("saplingId not found in event:", event);
     }
   }
-
 
   tabChange(event: any) {
     this.tabName = event.name;

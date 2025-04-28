@@ -429,9 +429,9 @@ export class SchemesComponent implements OnInit, OnDestroy {
     );
   }
   // update schemes
-  editScheme(payload: createSchemes, id: number) {
+  editScheme(payload: createSchemes, schemeId: number) {
     this.loading = true;
-    this.schemesService.updateScheme(payload, id).subscribe(
+    this.schemesService.updateScheme(payload, schemeId).subscribe(
       (response: any) => {
         this.loading = false;
         if (response && response["error"] === false) {
@@ -546,69 +546,26 @@ export class SchemesComponent implements OnInit, OnDestroy {
 
   initSchmesForm() {
     const currentDate = this.commonService.getCurrentDateTime(1);
-
+    
     this.schemesForm = this.fb.group({
       schemeId: [0],
-      schemeName: [
-        "",
-        [
-          Validators.required,
-          Validators.minLength(5),
-          Validators.maxLength(350),
-        ],
-      ],
+      schemeName: ["", Validators.required],
       attachment: [[]],
-      description: ["" || null],
-      venue: [
-        "",
-        [
-          Validators.required,
-          Validators.minLength(5),
-          Validators.maxLength(350),
-        ],
-      ],
-      addressLine1: ["" || null, Validators.maxLength(350)],
-      // district: [this.districtFilter, ""],
-      // circle: [this.circleFilter, Validators.required],
-      // area: ["", Validators.required],
-      // division: [this.divisionFilter, ""],
-      schemeStartDate: [
-        "",
-        [Validators.required, this.validationDateRemove ? () => null : this.validatorService.notDayBeforeValidator()],
-      ],
-      // schemeEndDate: [null],
-      schemeStartTime: [
-        "",
-        [
-          Validators.required, this.validationTimeRemove ? () => null :
-            this.validatorService.startTimeValidator(
-              this.getSchemeStartDateValue
-            ),
-        ],
-      ],
-
-      schemeEndTime: [
-        "",
-        [
-          Validators.required, this.validationTimeRemove ? () => null :
-            this.validatorService.notBeforeOrEqualToCurrentTimeValidator(
-              this.getSchemeStartTimeValue
-            ),
-        ],
-      ], // Corrected typo here
+      description: [""],
+      venue: [""],
+      addressLine1: ["", Validators.maxLength(350)],
+      schemeStartDate: [null],
+      schemeStartTime: [null],
+      schemeEndTime: [null],
       profileImage: [""],
-      organizerName: ["" || null],
-      organizerMobileNumber: [
-        "" || null,
-        [Validators.required, , this.validService.indianMobileValidator()],
-      ],
+      organizerName: [""],
+      organizerMobileNumber: [""],
       isActive: [true],
       createdBy: [this.adminId],
       updated_on: [currentDate],
       updated_by: [this.adminId],
     });
-    this.updateSchemeStartDateValidator();
-    this.updateSchemeTimeValidators();
+    
     this.cdr.detectChanges();
   }
 
@@ -792,14 +749,15 @@ export class SchemesComponent implements OnInit, OnDestroy {
     this.validationTimeRemove = false;
     this.initSchmesForm();
     this.initSaplingListForm();
-    this.isSlideOverVisible = !this.isSlideOverVisible;
-    // this.getCircleList();
+    this.isSlideOverVisible = true;
     this.initImageForm();
     this.getSaplingDropDownList();
     this.schemesSaplingDataList = [];
-    this.getSaplingDropDownList();
     this.isEditScenario = false;
     this.saplingEdit = false;
+    
+    console.log("Slide-over visibility:", this.isSlideOverVisible);
+    this.cdr.detectChanges();
   }
 
   openDetailedView(event: any) {
@@ -950,75 +908,85 @@ export class SchemesComponent implements OnInit, OnDestroy {
   }
 
   addSchemesOnClick(data: any) {
-    this.schemesForm.markAllAsTouched();
-    if (this.isEditScenario) {
-      const temp = this.tempDetails?.[0]?.startDate;
-      const tempDate = this.timeFormat.formatDate1(temp);
-      const valueDate = this.schemesForm.get('schemeStartDate')?.value;
-      const tempTime = this.timeFormat.formatTime(this.tempDetails?.[0]?.startTime);
-      const valueStartTime = this.schemesForm.get('schemeStartTime')?.value;
-      if (tempDate === valueDate) {
-        this.validationDateRemove = true;
-      } else {
-        this.validationDateRemove = false;
-        this.validationTimeRemove = false;
-        this.onValidationDateRemoveChange();
-        if (!this.schemesForm.valid) {
-          return;
-        }
-      }
-      if (tempTime === valueStartTime) {
-        this.validationTimeRemove = true;
-      } else {
-        this.validationTimeRemove = false;
-        this.onValidationDateRemoveChange();
-        if (!this.schemesForm.valid) {
-          return;
-        }
-      }
+    this.externalValidationTrigger();
+
+    // Make sure sapling list isn't empty before submission
+    if (this.schemesSaplingDataList.length === 0) {
+      this.setValuesToNoSaplingform();
+      this.noSaplingForm.get("error")?.setErrors({ required: true });
+      return;
     }
-    if (
-      this.schemesForm.valid &&
-      this.schemesSaplingDataList.length >= 1 &&
-      this.noSaplingForm.valid
-    ) {
-      const getStartDate = this.schemesForm.value["schemeStartDate"];
-      const StartDate = this.timeFormat.formatDateToSubmit(getStartDate);
 
-      this.schemesForm.controls["schemeStartDate"].setValue(StartDate);
-      const getEndTime = this.schemesForm.value["schemeEndTime"];
-      const getStartTime = this.schemesForm.value["schemeStartTime"];
-      const endTime = this.timeFormat.convert12to24(getEndTime);
-      const startTime = this.timeFormat.convert12to24(getStartTime);
+    // Only validate scheme name as required
+    if (this.schemesForm.get('schemeName')?.valid) {
+      const date = this.schemesForm.value.schemeStartDate
+        ? new Date(this.schemesForm.value.schemeStartDate)
+        : null;
 
-      this.schemesForm.controls["schemeEndTime"].setValue(endTime);
-      this.schemesForm.controls["schemeStartTime"].setValue(startTime);
+      // Format dates and times if present
+      let startDate = date ? this.formatDate(date) : "";
+      const startTime = this.schemesForm.value.schemeStartTime
+        ? this.timeFormat.formatTime(this.schemesForm.value.schemeStartTime)
+        : "";
+      const endTime = this.schemesForm.value.schemeEndTime
+        ? this.timeFormat.formatTime(this.schemesForm.value.schemeEndTime)
+        : "";
 
-      let formdata = this.schemesForm.value;
-      let schemeDataWithSaplingDetails = {
-        ...formdata,
-        saplingDetails: this.schemesSaplingDataList.map(
-          ({ saplingName, ...rest }) => rest
-        ),
+      // Get file data if any
+      const fileData = this.fileData && this.fileData.length > 0
+        ? this.fileData[0].image
+        : "";
+
+      // Create appropriate format for saplings list
+      const saplingDetails = this.schemesSaplingDataList.map((sapling) => ({
+        saplingId: sapling.saplingId,
+        quantity: sapling.saplingQuantity,
+        schemeSaplingId: sapling.schemeSaplingId
+      }));
+
+      // Create payload matching the expected interface structure
+      const schemeDataWithSaplingDetails = {
+        schemeName: this.schemesForm.value.schemeName,
+        schemeStartDate: startDate,
+        schemeStartTime: startTime,
+        schemeEndTime: endTime,
+        venue: this.schemesForm.value.venue || "",
+        description: this.schemesForm.value.description || "",
+        addressLine1: this.schemesForm.value.addressLine1 || "",
+        organizerName: this.schemesForm.value.organizerName || "",
+        organizerMobileNumber: this.schemesForm.value.organizerMobileNumber || "",
+        // schemeId is handled separately for edit scenario
+        profileImage: fileData,
+        isActive: true,
+        createdBy: this.schemesForm.value.createdBy,
+        updatedBy: this.adminId,
+        saplingDetails: saplingDetails,
+        area: this.schemesForm.value.area || "",
+        district: this.schemesForm.value.district || this.districtFilter || "",
+        attachment: this.convertAttachmentToString(this.schemesForm.value.attachment || [])
       };
 
       if (!this.isEditScenario) {
-        delete schemeDataWithSaplingDetails.schemeId;
-        delete schemeDataWithSaplingDetails.createdBy;
+        const createPayload = { ...schemeDataWithSaplingDetails };
+        // Remove id and createdBy for create operation
+        if (createPayload.hasOwnProperty('id')) {
+          delete (createPayload as any).id;
+        }
+        if (createPayload.hasOwnProperty('createdBy')) {
+          delete (createPayload as any).createdBy;
+        }
 
-        this.addScheme(schemeDataWithSaplingDetails);
-
+        this.addScheme(createPayload);
         return;
       }
 
-      const id = schemeDataWithSaplingDetails.schemeId;
-
-      this.editScheme(schemeDataWithSaplingDetails, id);
+      // For edit scenario
+      this.editScheme(schemeDataWithSaplingDetails, this.schemesForm.value.schemeId);
     } else {
       this.alertService.show(
         "dangerNew",
         "topCenter",
-        "Please ensure all required fields are filled in.",
+        "Please enter a Scheme Name and add at least one Sapling with Quantity.",
         3000
       );
     }
@@ -1155,12 +1123,11 @@ export class SchemesComponent implements OnInit, OnDestroy {
   }
 
   mapDataEditFormat(event: any) {
-
     const currentDate = this.commonService.getCurrentDateTime(1);
 
     const schemeStartDate = event.schemeStartDate
       ? this.timeFormat.formatDate1(event.schemeStartDate)
-      : "null";
+      : null;
     const schemeEndDate = event.schemeEndDate
       ? this.timeFormat.formatDate1(event.schemeEndDate)
       : null;
@@ -1201,9 +1168,9 @@ export class SchemesComponent implements OnInit, OnDestroy {
     this.schemesForm.get('organizerMobileNumber')?.setValue(event.organizerMobileNumber || '')
     this.schemesForm.get('updated_by')?.setValue(this.adminId)
     this.schemesForm.get('createdBy')?.setValue(event.createdBy || '')
-    this.schemesForm.get('schemeStartDate')?.setValue(this.timeFormat.formatDateToDisplay(schemeStartDate) || "");
-    this.schemesForm.get('schemeStartTime')?.setValue(schemeStartTimeValue || "");
-    this.schemesForm.get('schemeEndTime')?.setValue(schemeEndTimeValue || "");
+    this.schemesForm.get('schemeStartDate')?.setValue(schemeStartDate ? this.timeFormat.formatDateToDisplay(schemeStartDate) : null);
+    this.schemesForm.get('schemeStartTime')?.setValue(schemeStartTimeValue || null);
+    this.schemesForm.get('schemeEndTime')?.setValue(schemeEndTimeValue || null);
     this.schemesForm.get('updated_on')?.setValue(currentDate || "");
     return;
   }
@@ -1389,5 +1356,21 @@ export class SchemesComponent implements OnInit, OnDestroy {
       // this.resetQueryParams(this.roleId)
       // this.getCircleList();
     }
+  }
+
+  // Helper method to format date for the API
+  formatDate(date: Date): string {
+    const day = date.getDate().toString().padStart(2, '0');
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const year = date.getFullYear();
+    return `${year}-${month}-${day}`;
+  }
+
+  // Helper method to convert attachment array to string
+  convertAttachmentToString(attachments: any[]): string {
+    if (!attachments || !Array.isArray(attachments) || attachments.length === 0) {
+      return "";
+    }
+    return attachments.join(',');
   }
 }

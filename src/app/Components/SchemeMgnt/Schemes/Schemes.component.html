@@ -134,7 +134,6 @@
                   <HmInputBox label="Scheme Name" placeHolder="Enter the Scheme Name" [mandatory]="true"
                     [requiredMsg]="getErrorMessageForControl('schemeName')"
                     [isRequired]="controlHasErrors('schemeName')" formControlName="schemeName"
-                    [isRequired]="controlHasErrors('schemeName')"
                     class="flex-col shrink-0  justify-start items-start w-full">
                   </HmInputBox>
                 </div>
@@ -169,9 +168,9 @@
                   class="gap-[24px] flex flex-row w-[100%] min-h-[56px] lt-sm:h-fit shrink-0 content-center flex-wrap justify-start items-start self-stretch">
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
-                    <HmDatePickerN label="Start Date" formControlName="schemeStartDate" format="datePicker" [mandatory]="true"
-                      type="datePicker" [requiredMsg]="getErrorMessageForControl('schemeStartDate')"
-                      [isRequired]="controlHasErrors('schemeStartDate')" (onSelectedDay)="startSelectDate($event)"
+                    <HmDatePickerN label="Start Date" formControlName="schemeStartDate" format="datePicker" 
+                      type="datePicker" 
+                       (onSelectedDay)="startSelectDate($event)"
                       class="flex-col strink-0 justify-start items-start flex-grow-1 w-full">
                     </HmDatePickerN>
                   </div>
@@ -190,16 +189,14 @@
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                     <HmDatePickerN label="Start Time" formControlName="schemeStartTime" format="timePicker"
-                      type="timePicker" [requiredMsg]="getErrorMessageForControl('schemeStartTime')"
-                      [isRequired]="controlHasErrors('schemeStartTime')" [mandatory]="true" (onSelectedDay)="startSelectTime($event)"
+                      type="timePicker" (onSelectedDay)="startSelectTime($event)"
                       class="flex-col strink-0 justify-start items-start flex-grow-1 w-full">
                     </HmDatePickerN>
                   </div>
                   <div
                     class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                     <HmDatePickerN label="End Time" formControlName="schemeEndTime" format="timePicker"
-                      type="timePicker" [requiredMsg]="getErrorMessageForControl('schemeEndTime')"
-                      [isRequired]="controlHasErrors('schemeEndTime')" [mandatory]="true" (onSelectedDay)="endSelectTime($event)"
+                      type="timePicker" (onSelectedDay)="endSelectTime($event)"
                       class="flex-col strink-0 justify-start items-start flex-grow-1 w-full">
                     </HmDatePickerN>
                   </div>
@@ -228,7 +225,7 @@
                       <HmAutocomplete [dataList]="this.saplingDataList" [variant]="'primary'" [label]="'Select Sapling'"
                         formControlName="saplingName" [displayKeyName]="'saplingName'"
                         [placeHolder]="'Type to search...'" class="flex-grow-1 w-[100%]"
-                        [isRequired]="saplingControlHasErrors('saplingName')"
+                        [isRequired]="saplingControlHasErrors('saplingName')" [mandatory]="true"
                         [requiredMsg]="getErrorMessageForsaplingControl('saplingName')"
                         (noDataFound)="nodataFound($event)" (onClearInput)=" clearSapling($event) "
                         (onSelectedItem)="saplingNameChange($event)" [disable]="false">
@@ -238,7 +235,7 @@
                       class="gap-[6px] flex flex-col w-[45%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                       <HmInputBox label="Quantity" placeHolder="Enter the quantity" inputType="number"
                         inputType="number" [isRequired]="saplingControlHasErrors('saplingQuantity')"
-                        formControlName="saplingQuantity"
+                        formControlName="saplingQuantity" [mandatory]="true"
                         [requiredMsg]="getErrorMessageForsaplingControl('saplingQuantity')"
                         class="flex-col shrink-0 flex-grow-1 w-[100%] items-start"
                         (onInputvalueChange)="quantityChange($event)">
@@ -291,8 +288,7 @@
                 <div
                   class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                   <HmInputBox label="Name" placeHolder="Enter the Organizer Name" formControlName="organizerName"
-                    [restrictNumberInput]="true" [requiredMsg]="getErrorMessageForControl('organizerName')"
-                    [isRequired]="controlHasErrors('organizerName')"
+                    [restrictNumberInput]="true"
                     class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
                   </HmInputBox>
                 </div>
@@ -300,8 +296,6 @@
                   class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                   <HmInputBox label="Contact Number" placeHolder="Enter the Contact Number" inputType="number"
                     [restrictFirstNumber]="true" [maxLength]="10" formControlName="organizerMobileNumber"
-                    [requiredMsg]="getErrorMessageForControl('organizerMobileNumber')" [mandatory]="true"
-                    [isRequired]="controlHasErrors('organizerMobileNumber')"
                     class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
                   </HmInputBox>
                 </div>
@@ -323,8 +317,6 @@
                 <div
                   class="gap-[6px] flex flex-col w-[48.5%] min-w-[294px] min-h-[62px] lt-sm:h-fit shrink-0 justify-start items-start grow basis-0">
                   <HmInputBox label="Venue" placeHolder="Enter the Venue" formControlName="venue"
-                    [requiredMsg]="getErrorMessageForControl('venue')"
-                    [isRequired]="controlHasErrors('venue')" [mandatory]="true"
                     class="flex-col shrink-0 flex-grow-1 w-full justify-start items-start">
                   </HmInputBox>
                 </div>

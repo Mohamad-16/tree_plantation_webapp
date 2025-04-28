@@ -2,28 +2,27 @@
   <div class="flex flex-col w-full h-auto lt-sm:h-fit shrink-0 justify-start items-start bg-white bg-[#ffffffff]">
     <div
       class="gap-[32px] flex flex-col w-[100%] lt-sm:h-fit shrink-0 justify-center items-start self-stretch pl-[24px] pr-[24px] pt-[32px] pb-[90px] bg-gray-25 bg-[#fcfdfdff]">
-      <div
-        class="gap-[24px] flex flex-col w-[100%] min-h-[34px] lt-sm:h-fit shrink-0 justify-start items-start self-stretch">
-        <HmTab [tabList]="tabList" tabVariant="Underline"
-          class="flex-col shrink-0 justify-start items-start self-stretch" varient="normal"
-          (onSelectTabs)="tabChange($event)"></HmTab>
-      </div>
-      <div class="gap-[25px] flex flex-col w-[100%] lt-sm:h-fit shrink-0 justify-center items-start self-stretch">
         <div
-          class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-start self-stretch">
+          class="gap-[24px] flex flex-row w-[100%] min-h-[34px] lt-sm:h-fit shrink-0 justify-between items-center self-stretch">
+            <HmTab [tabList]="tabList" tabVariant="Underline"
+              class="flex-col shrink-0 justify-start items-start self-stretch" varient="normal"
+              (onSelectTabs)="tabChange($event)"></HmTab>
+            <HmButton *ngIf="isExport" class="flex-row shrink-0 justify-center items-center !text-white" variant="secondary3"
+              text="Export" (onClick)="onExportFile()" iconLeading="i-[hm--outlineexport]" size="xs">
+            </HmButton>
+        </div>
+      <div class="gap-[25px] flex flex-col w-[100%] lt-sm:h-fit shrink-0 justify-between items-start self-stretch">
+        <div
+          class="gap-[16px] flex flex-row w-[100%] min-h-[40px] lt-sm:h-fit shrink-0 justify-between items-center self-stretch">
           <HmInputBox placeHolder="Search by Requester Name" class="flex-col shrink-0 w-96 justify-start items-start"
             leadingIcon="i-[hm--searchlg]" (onKeyup)="tableOnSearch($event)"></HmInputBox>
-          <div
-            class="gap-[12px] flex flex-row min-w-[146px] min-h-[40px] lt-sm:h-fit shrink-0 justify-start items-center">
-            <form [formGroup]="queryOptionsForm"
-              class="flex justify-between items-center max-lg:pl-0 max-xl:px-0 px-3 pb-1">
-              <HmDropdown label="" placeHolder="Select Years" class="w-[200px] max-xl:w-auto text-gray-500"
-                [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="financialYearList"
-                [value]="queryOptionsForm.get('financialYear')?.value" formControlName="financialYear"
-                (onSelect)="onSelectYear($event)">
-              </HmDropdown>
-            </form>
-          </div>
+          <form [formGroup]="queryOptionsForm" class="flex flex-row items-center gap-[12px]">
+            <HmDropdown label="" placeHolder="Select Years" class="w-[200px] max-xl:w-auto text-gray-500"
+              [listDisplayKey]="'value'" [listValueKey]="'key'" [dataList]="financialYearList"
+              [value]="queryOptionsForm.get('financialYear')?.value" formControlName="financialYear"
+              (onSelect)="onSelectYear($event)">
+            </HmDropdown>
+          </form>
         </div>
         <div
           class="flex flex-col w-[100%] shrink-0 rounded-[12px] justify-start items-start self-stretch basis-0 bg-white bg-[#ffffffff] shadow-[0px_1px_3px_0px_#10182819] border-gray-200 border-[1px]">
