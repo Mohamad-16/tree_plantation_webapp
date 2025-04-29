@@ -167,6 +167,7 @@ export class AdvanceRequestComponent implements OnInit {
 
   ngOnInit(): void {
     const roleId = this.authService.getAdminRoleID();
+    this.isExport = roleId !== 3;
     this.adminId = this.authService.getAdminId();
     const workLocationDistrict = this.authService.getWorkLocationDistrict();
     if (roleId != 3) {
@@ -210,21 +211,18 @@ export class AdvanceRequestComponent implements OnInit {
     if (!selectedYear?.value) return;
 
     // Update query options with selected year
-    // this.queryOptions.financialYear = selectedYear.value;
+    this.queryOptions.financialYear = selectedYear.value;
 
-    // // Update dropdown form control with same structure as financialYearList
-    // this.queryOptionsForm.patchValue({
-    //   financialYear: {
-    //     key: selectedYear.value,
-    //     value: selectedYear.value
-    //   }
-    // }, { emitEvent: false });
+    // Update dropdown form control
+    this.queryOptionsForm.patchValue({
+      financialYear: selectedYear.value
+    }, { emitEvent: false });
 
     // Reset pagination
     this.index = 0;
     this.queryOptions.index = 0;
 
-    // Force change detection before loading data
+    // Force change detection
     this.cdr.detectChanges();
 
     // Load new data with the selected financial year
@@ -322,11 +320,13 @@ export class AdvanceRequestComponent implements OnInit {
     if (this.isExport) {
       this.loading = true;
 
-    this.queryOptions.limit = this.limit;
-    this.queryOptions.index = this.index;
-    this.queryOptions.searchBy = this.searchBy;
-    this.queryOptions.filters[0].fieldValue = this.executedStatus;
-    this.advanceSapling.getadvanceRequest(this.queryOptions).subscribe(
+      this.queryOptions.limit = this.limit;
+      this.queryOptions.index = this.index;
+      this.queryOptions.searchBy = this.searchBy;
+      this.queryOptions.filters[0].fieldValue = this.executedStatus;
+      this.queryOptions.financialYear = this.queryOptionsForm.get('financialYear')?.value;
+
+      this.advanceSapling.getadvanceRequestExport(this.queryOptions).subscribe(
         (response: any) => {
           this.loading = false;
           if (response && response.bufferData.data) {

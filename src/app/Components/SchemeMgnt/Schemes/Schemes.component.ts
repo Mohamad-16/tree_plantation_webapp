@@ -554,9 +554,9 @@ export class SchemesComponent implements OnInit, OnDestroy {
       description: [""],
       venue: [""],
       addressLine1: ["", Validators.maxLength(350)],
-      schemeStartDate: [null],
-      schemeStartTime: [null],
-      schemeEndTime: [null],
+      schemeStartDate: [""],
+      schemeStartTime: [""],
+      schemeEndTime: [""],
       profileImage: [""],
       organizerName: [""],
       organizerMobileNumber: [""],
@@ -919,18 +919,72 @@ export class SchemesComponent implements OnInit, OnDestroy {
 
     // Only validate scheme name as required
     if (this.schemesForm.get('schemeName')?.valid) {
-      const date = this.schemesForm.value.schemeStartDate
-        ? new Date(this.schemesForm.value.schemeStartDate)
-        : null;
+      // Get the date value directly from the form
+      const startDate = this.schemesForm.value.schemeStartDate || "";
+      
+      // Get the raw time values from the form
+      const rawStartTime = this.schemesForm.value.schemeStartTime;
+      const rawEndTime = this.schemesForm.value.schemeEndTime;
 
-      // Format dates and times if present
-      let startDate = date ? this.formatDate(date) : "";
-      const startTime = this.schemesForm.value.schemeStartTime
-        ? this.timeFormat.formatTime(this.schemesForm.value.schemeStartTime)
-        : "";
-      const endTime = this.schemesForm.value.schemeEndTime
-        ? this.timeFormat.formatTime(this.schemesForm.value.schemeEndTime)
-        : "";
+      // Format time values properly
+      let startTime = "";
+      let endTime = "";
+
+      // Handle start time
+      if (rawStartTime) {
+        // If it's already a string in HH:mm format, use it directly
+        if (typeof rawStartTime === 'string' && rawStartTime.match(/^\d{2}:\d{2}$/)) {
+          startTime = rawStartTime;
+        } else {
+          // Try to parse the time value
+          try {
+            // If it's a Date object, format it directly
+            if (rawStartTime instanceof Date) {
+              const hours = rawStartTime.getHours().toString().padStart(2, '0');
+              const minutes = rawStartTime.getMinutes().toString().padStart(2, '0');
+              startTime = `${hours}:${minutes}`;
+            } else if (typeof rawStartTime === 'string') {
+              // If it's a string, try to parse it
+              const timeParts = rawStartTime.split(':');
+              if (timeParts.length === 2) {
+                const hours = parseInt(timeParts[0]).toString().padStart(2, '0');
+                const minutes = parseInt(timeParts[1]).toString().padStart(2, '0');
+                startTime = `${hours}:${minutes}`;
+              }
+            }
+          } catch (e) {
+            console.error('Error formatting start time:', e);
+          }
+        }
+      }
+
+      // Handle end time
+      if (rawEndTime) {
+        // If it's already a string in HH:mm format, use it directly
+        if (typeof rawEndTime === 'string' && rawEndTime.match(/^\d{2}:\d{2}$/)) {
+          endTime = rawEndTime;
+        } else {
+          // Try to parse the time value
+          try {
+            // If it's a Date object, format it directly
+            if (rawEndTime instanceof Date) {
+              const hours = rawEndTime.getHours().toString().padStart(2, '0');
+              const minutes = rawEndTime.getMinutes().toString().padStart(2, '0');
+              endTime = `${hours}:${minutes}`;
+            } else if (typeof rawEndTime === 'string') {
+              // If it's a string, try to parse it
+              const timeParts = rawEndTime.split(':');
+              if (timeParts.length === 2) {
+                const hours = parseInt(timeParts[0]).toString().padStart(2, '0');
+                const minutes = parseInt(timeParts[1]).toString().padStart(2, '0');
+                endTime = `${hours}:${minutes}`;
+              }
+            }
+          } catch (e) {
+            console.error('Error formatting end time:', e);
+          }
+        }
+      }
 
       // Get file data if any
       const fileData = this.fileData && this.fileData.length > 0
@@ -955,7 +1009,6 @@ export class SchemesComponent implements OnInit, OnDestroy {
         addressLine1: this.schemesForm.value.addressLine1 || "",
         organizerName: this.schemesForm.value.organizerName || "",
         organizerMobileNumber: this.schemesForm.value.organizerMobileNumber || "",
-        // schemeId is handled separately for edit scenario
         profileImage: fileData,
         isActive: true,
         createdBy: this.schemesForm.value.createdBy,
@@ -1125,12 +1178,17 @@ export class SchemesComponent implements OnInit, OnDestroy {
   mapDataEditFormat(event: any) {
     const currentDate = this.commonService.getCurrentDateTime(1);
 
-    const schemeStartDate = event.schemeStartDate
-      ? this.timeFormat.formatDate1(event.schemeStartDate)
-      : null;
-    const schemeEndDate = event.schemeEndDate
-      ? this.timeFormat.formatDate1(event.schemeEndDate)
-      : null;
+    // Handle date formatting
+    let schemeStartDate = null;
+    if (event.schemeStartDate) {
+      // If the date is already in the correct format (YYYY-MM-DD), use it directly
+      if (typeof event.schemeStartDate === 'string' && event.schemeStartDate.match(/^\d{4}-\d{2}-\d{2}$/)) {
+        schemeStartDate = event.schemeStartDate;
+      } else {
+        // Otherwise, format it using the timeFormat service
+        schemeStartDate = this.timeFormat.formatDate1(event.schemeStartDate);
+      }
+    }
 
     const schemeStartTimeValue = event.schemeStartTime
       ? this.timeFormat.formatTime(event.schemeStartTime)
@@ -1159,16 +1217,20 @@ export class SchemesComponent implements OnInit, OnDestroy {
     this.schemesForm.get("schemeName")?.setValue(event.schemeName || '');
     this.schemesForm.get("description")?.setValue(event.description || '');
     this.schemesForm.get("venue")?.setValue(event.venue || '');
-    // this.schemesForm.get('district')?.setValue(event.district || '');
     this.schemesForm.get("addressLine1")?.setValue(event.addressLine1 || '');
-    // this.schemesForm.get("area")?.setValue(event.area || '');
-    // this.schemesForm.get('circle')?.setValue(event.circle || '');
     this.schemesForm.get('isActive')?.setValue(event.isActive || false)
     this.schemesForm.get('organizerName')?.setValue(event.organizerName || '')
     this.schemesForm.get('organizerMobileNumber')?.setValue(event.organizerMobileNumber || '')
     this.schemesForm.get('updated_by')?.setValue(this.adminId)
     this.schemesForm.get('createdBy')?.setValue(event.createdBy || '')
-    this.schemesForm.get('schemeStartDate')?.setValue(schemeStartDate ? this.timeFormat.formatDateToDisplay(schemeStartDate) : null);
+    
+    // Set the date value directly if it's already in the correct format
+    if (schemeStartDate) {
+      this.schemesForm.get('schemeStartDate')?.setValue(schemeStartDate);
+    } else {
+      this.schemesForm.get('schemeStartDate')?.setValue(null);
+    }
+    
     this.schemesForm.get('schemeStartTime')?.setValue(schemeStartTimeValue || null);
     this.schemesForm.get('schemeEndTime')?.setValue(schemeEndTimeValue || null);
     this.schemesForm.get('updated_on')?.setValue(currentDate || "");

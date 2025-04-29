@@ -29,6 +29,17 @@ export class AdvancesaplingServiceService {
       );
   }
 
+  getadvanceRequestExport(payload: QueryParam): Observable<any> {
+    return this.http
+      .post<any>(this.apiUrl + `webAdmin/saplingRequestExport`, payload)
+      .pipe(
+        catchError((error) => {
+          console.error("Error in get Sapling Request Export:", error);
+          return throwError(error);
+        })
+      );
+  }
+
   setSaplingId(saplingId: any): void {
     localStorage.setItem(this.saplingIdKey, JSON.stringify(saplingId));
   }
