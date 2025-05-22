@@ -230,7 +230,7 @@ export class SchemesComponent implements OnInit, OnDestroy {
     index: 0,
     limit: 1000,
     orderByTable: "saplings",
-    orderByField: "saplingId",
+    orderByField: "saplingName",
     sort: "asc",
     aggregator: "and",
     filters: [

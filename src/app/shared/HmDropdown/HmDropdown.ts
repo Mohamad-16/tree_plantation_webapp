@@ -111,7 +111,7 @@ export class HmDropdown implements OnInit, ControlValueAccessor, OnChanges {
     this.onSelect.emit({
       value: selectedValue,
       valuekey: selectedListValueKey,
-      displaykey: selectedItem[this.listDisplayKey],
+      displaykey: selectedItem ? selectedItem[this.listDisplayKey] : null,
     });
     this.cdr.detectChanges();
   }

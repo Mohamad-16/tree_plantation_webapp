@@ -189,9 +189,9 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
   saplingPayload: QueryParam = {
     index: 0,
-    limit: 100,
+    limit: 1000,
     orderByTable: "saplings",
-    orderByField: "saplingId",
+    orderByField: "saplingName",
     sort: "asc",
     aggregator: "and",
     filters: [
@@ -879,10 +879,27 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       ]
     };
 
+    // Store current sapling data before making the API call
+    const currentSaplingData = [...this.nurserySaplingDataList];
+
     this.rangeOfficerList = [];
     this.roService.getFieldOfficer(payload).subscribe(
       (response) => {
         const rangeofficedata = response.officerAreasList;
+        
+        // Check if there are already 3 range officers
+        if (rangeofficedata.length >= 3) {
+          this.alertService.show(
+            "warningNew",
+            "topCenter",
+            "Maximum 3 Range Officers can be assigned to a single range.",
+            3000
+          );
+          // Restore sapling data and return early
+          this.nurserySaplingDataList = currentSaplingData;
+          return;
+        }
+
         if (this.editSenario) {
           this.tempRangeOfficer = [];
           const selectedOfficer = rangeofficedata.find((data: any) => this.rangeofficerID === data.adminId);
@@ -905,9 +922,7 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
           ];
 
           this.tempRangeOfficer = rangeofflist;
-
           this.nurseryForm.get("rangeOfficer")?.patchValue(rangeofflist?.[0]?.value);
-
         } else {
           const rangelist = rangeofficedata.map((data: any) => {
             return {
@@ -916,11 +931,14 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
             };
           });
           this.rangeOfficerList = rangelist;
-
         }
+        // Restore sapling data after API call
+        this.nurserySaplingDataList = currentSaplingData;
       },
       (error) => {
         console.error(error, 'error');
+        // Restore sapling data even if there's an error
+        this.nurserySaplingDataList = currentSaplingData;
       }
     )
   }
@@ -930,12 +948,12 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
   onSubmit() {
     this.nurseryForm.markAllAsTouched();
     this.submitted = true;
-    let newArray = this.nurserySaplingDataList.map((item: any) => {
-      const { saplingName, ...rest } = item;
-      return rest;
-    });
-    this.nurserySaplingDataList = [];
-    this.nurserySaplingDataList = newArray.flat();
+    
+    // Create a copy of the sapling data without modifying the original
+    const saplingDetails = this.nurserySaplingDataList.map((item: any) => ({
+      saplingId: Number(item.saplingId),
+      totalQuantity: item.totalQuantity
+    }));
 
     const index = this.rangeOfficerList.findIndex((data: any) => data.value === this.nurseryForm.get('rangeOfficer')?.value);
     const data = index >= 0 ? index : 0;
@@ -946,25 +964,27 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
       },
     ];
     this.nurseryForm.get("rangeOfficer")?.patchValue(rangeofflist?.[data]?.key);
-    // this.nurseryForm.get('circle')?.setValue(this.circleList[0].value);
-    // this.nurseryForm.get('division')?.setValue(this.divisionList[0].value);
+
     if (this.nurseryForm.valid) {
       let payload = this.mapDataToPostFormat(this.nurseryForm.value);
+      // Update the saplingDetails in the payload
+      payload.saplingDetails = saplingDetails;
+      
       this.loading = true;
       this.nurseryService.addNursery(payload).subscribe(
         (response: any) => {
           if (!response.error) {
             this.loading = false;
             this.nurseryForm.reset();
-            const messageType = "successNew"; // Example message type
-            const position = "topCenter"; // Example position
-            const message = "New nursery added successfully."; // Dynamic message
+            const messageType = "successNew";
+            const position = "topCenter";
+            const message = "New nursery added successfully.";
             this.alertService.show(messageType, position, message, 3000);
           } else {
             this.loading = false;
-            const messageType = "dangerNew"; // Example message type
-            const position = "topCenter"; // Example position
-            const message = "Failed to add nursery. Try again."; // Dynamic message
+            const messageType = "dangerNew";
+            const position = "topCenter";
+            const message = "Failed to add nursery. Try again.";
             this.alertService.show(messageType, position, message, 5000);
           }
           this.isSlideOverVisible = false;
@@ -977,9 +997,9 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
         },
         (error: any) => {
           console.error(error, "error");
-          const messageType = "dangerNew"; // Example message type
-          const position = "topCenter"; // Example position
-          const message = error?.error?.message || "Failed to add nursery. Try again."; // Dynamic message
+          const messageType = "dangerNew";
+          const position = "topCenter";
+          const message = error?.error?.message || "Failed to add nursery. Try again.";
           this.alertService.show(messageType, position, message, 5000);
           this.loading = false;
         }
@@ -1165,11 +1185,18 @@ export class NurseryManagementComponent implements OnInit, OnDestroy {
 
   filterSapling(selectedSaplings: any[]) {
     if (selectedSaplings && selectedSaplings.length > 0) {
-      selectedSaplings.forEach(selectedSapling => {
-        this.saplingDataList = this.saplingDataList.filter(sapling =>
-          Number(sapling.saplingId) !== selectedSapling.saplingId
-        );
-      });
+      // Create a copy of the original saplingDataList with all properties
+      const originalSaplingList = this.saplingDataList.map(sapling => ({
+        ...sapling,
+        saplingId: Number(sapling.saplingId),
+        saplingName: sapling.saplingName,
+        saplingImage: sapling.saplingImage
+      }));
+      
+      // Filter out selected saplings from the dropdown list while preserving the data structure
+      this.saplingDataList = originalSaplingList.filter(sapling =>
+        !selectedSaplings.some(selected => selected.saplingId === sapling.saplingId)
+      );
     }
   }
 
